@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "data")
 STATE = os.path.join(DATA, "state.json")
-PER_CHANNEL = 12
+PER_CHANNEL = 8
 MAX_AGE_DAYS = 120
 UA = "ShouldIBuyBitcoin-static/1.0 (+GitHub Actions)"
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -216,32 +216,55 @@ def refresh_chain(m):
 # ---------------- weryfikacja kanałów YouTube (@nazwa → ID) ----------------
 
 
+def _words(t):
+    return {w for w in re.findall(r"[a-z0-9ąćęłńóśźż]+", (t or "").lower()) if len(w) >= 3}
+
+
+def name_match(expected, title):
+    """Czy tytuł kanału z RSS pasuje do nazwy z katalogu (chroni przed cudzym kanałem o podobnym @)."""
+    a, b = _words(expected), _words(title)
+    if a & b:
+        return True
+    ja, jb = "".join(sorted(a)), re.sub(r"[^a-z0-9]", "", (title or "").lower())
+    return bool(jb) and any(w in jb for w in a if len(w) >= 5) or bool(ja) and jb in ja
+
+
+def candidates(ex):
+    out = []
+    for h in [ex.get("handle")] + list(ex.get("handle_alt") or []):
+        if h and re.match(r"^@[\w.\-]{3,60}$", h) and h not in out:
+            out.append(h)
+    return out
+
+
 def resolve_handles(experts):
-    """Dla ekspertów z @nazwą bez ID kanału: odczytuje ID ze strony kanału i sprawdza, czy RSS działa.
-    Wynik zapisuje w data/resolved.json (raz sprawdzony kanał nie jest odpytywany ponownie przez 30 dni)."""
+    """Dla ekspertów z @nazwą bez ID kanału: odczytuje ID ze strony kanału, sprawdza RSS i zgodność nazwy.
+    Wynik w data/resolved.json (udane sprawdzenie ważne 30 dni, nieudane 3 dni)."""
     RESOLVED = os.path.join(DATA, "resolved.json")
     res = load(RESOLVED, {})
     for ex in experts:
-        h = ex.get("handle") or ""
-        if ex.get("channel_id") or not re.match(r"^@[\w.\-]{3,60}$", h):
+        if ex.get("channel_id"):
             continue
-        prev = res.get(h, {})
-        if prev.get("checked") and (now() - dt.datetime.fromisoformat(prev["checked"])).days < (30 if prev.get("id") else 3):
-            continue
-        rec = {"checked": iso(now()), "id": "", "title": "", "error": ""}
-        try:
-            html = get("https://www.youtube.com/" + h, 3_000_000).decode("utf-8", "replace")
-            m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
-                 or re.search(r'"externalId":"(UC[\w-]{22})"', html)
-                 or re.search(r'"channelId":"(UC[\w-]{22})"', html))
-            if not m:
-                raise ValueError("Nie znaleziono ID kanału")
-            title, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + m.group(1)))
-            rec.update({"id": m.group(1), "title": title, "videos": len(items)})
-        except Exception as e:  # noqa: BLE001
-            rec["error"] = str(e)[:200]
-        res[h] = rec
-        print(f"[kanał] {ex.get('name')} {h} → {rec.get('id') or 'BRAK'} „{rec.get('title', '')}” {rec.get('error', '')}")
+        for h in candidates(ex):
+            prev = res.get(h, {})
+            fresh = prev.get("checked") and (now() - dt.datetime.fromisoformat(prev["checked"])).days < (30 if prev.get("id") else 3)
+            if not fresh:
+                rec = {"checked": iso(now()), "id": "", "title": "", "error": ""}
+                try:
+                    html = get("https://www.youtube.com/" + h, 3_000_000).decode("utf-8", "replace")
+                    m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
+                         or re.search(r'"externalId":"(UC[\w-]{22})"', html)
+                         or re.search(r'"channelId":"(UC[\w-]{22})"', html))
+                    if not m:
+                        raise ValueError("Nie znaleziono ID kanału")
+                    title, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + m.group(1)))
+                    rec.update({"id": m.group(1), "title": title, "videos": len(items)})
+                except Exception as e:  # noqa: BLE001
+                    rec["error"] = str(e)[:200]
+                res[h] = prev = rec
+                print(f"[kanał] {ex.get('name')} {h} → {rec.get('id') or 'BRAK'} „{rec.get('title', '')}” {rec.get('error', '')}")
+            if prev.get("id") and name_match(ex.get("name"), prev.get("title")):
+                break
     with open(RESOLVED, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     return res
@@ -251,10 +274,13 @@ def with_resolved(experts, res):
     out = []
     for e in experts:
         e = dict(e)
-        r = res.get(e.get("handle") or "", {})
-        if not e.get("channel_id") and r.get("id"):
-            e["channel_id"] = r["id"]
-            e["yt_title"] = r.get("title", "")
+        if not e.get("channel_id"):
+            for h in candidates(e):
+                r = res.get(h, {})
+                if r.get("id") and name_match(e.get("name"), r.get("title")):
+                    e.update({"channel_id": r["id"], "handle": h, "yt_title": r.get("title", ""), "verified": True})
+                    break
+        e.pop("handle_alt", None)
         out.append(e)
     return out
 
@@ -365,7 +391,8 @@ def main():
     site = load(os.path.join(DATA, "site.json"), {})
     static = load(os.path.join(DATA, "static.json"), {})
     old = load(STATE, {})
-    market = refresh_market(old.get("_market", {}), static)
+    cache_path = os.path.join(DATA, "market_cache.json")
+    market = refresh_market(load(cache_path, {}) or old.get("_market", {}), static)
     market = refresh_chain(market)
     hist = refresh_history(market.setdefault("status", {}))
     res = resolve_handles(site.get("experts", []))
@@ -388,8 +415,9 @@ def main():
         "academy": site.get("academy", []),
         "texts": site.get("texts", {}),
         "thumbs": bool(site.get("thumbs")),
-        "_market": market,  # pełna historia do kolejnych uruchomień
     }
+    with open(cache_path, "w", encoding="utf-8") as f:  # pełna historia do kolejnych uruchomień (nie dla przeglądarki)
+        json.dump(market, f, ensure_ascii=False, separators=(",", ":"))
     tmp = STATE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, separators=(",", ":"))

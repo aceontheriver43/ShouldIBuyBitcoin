@@ -51,6 +51,12 @@ def fake_get(fail=()):
 
 
 class T(unittest.TestCase):
+    def test_name_match(self):
+        self.assertTrue(b.name_match("The Moon (Carl Runefelt)", "The Moon"))
+        self.assertTrue(b.name_match("Coin Bureau", "Coin Bureau"))
+        self.assertFalse(b.name_match("Brian Jung", "Cizzo"))
+        self.assertFalse(b.name_match("EllioTrades", "Shamon"))
+
     def test_levels_and_desc(self):
         self.assertEqual(b.levels_in("BTC 40K czy $70,000? 38 000 USD"), [40000, 70000, 38000])
         self.assertEqual(b.clean_desc("Opis\n#tag\nhttps://x\nKod rabatowy"), "Opis")
@@ -75,7 +81,9 @@ class T(unittest.TestCase):
                 self.assertGreater(len(h["c"]), 5000)
                 self.assertIn("ma200w", s["market"])
                 cb = [e for e in s["experts"] if e["key"] == "coinbureau"][0]
-                self.assertEqual(cb["channel_id"], "UCabcdefghijklmnopqrstuv")
+                # kanał testowy nazywa się „Kanał”, a nie „Coin Bureau” – nie wolno go przypisać
+                self.assertEqual(cb["channel_id"], "")
+                self.assertNotIn("handle_alt", cb)
                 self.assertEqual(s["feeds"]["channels"]["tk"]["status"], "auto")
                 ids = [v["id"] for v in s["feeds"]["videos"]]
                 self.assertEqual(ids.count("abcDEF12345"), 1)  # bez duplikatów

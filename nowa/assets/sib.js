@@ -77,6 +77,32 @@
       lang_btn: "PL"
     }
   };
+  Object.assign(TR.pl, {
+    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja",
+    s1_label: "Gdzie jesteśmy w cyklu?", s2_label: "Rynek", s3_label: "Historia", s4_label: "Sygnalizatory", s5_label: "Makro", s6_label: "Twoje źródła", s7_label: "Edukacja", s8_label: "Tylko w Twojej przeglądarce", s9_label: "Aplikacja mobilna",
+    guide_open: "Pierwszy raz? Poznaj Bitcoin", hero_app: "Aplikacja mobilna – zapisz się na listę →",
+    market_h: "Aktualna sytuacja Bitcoina", market_lead: "Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.",
+    cyc_h: "Cykle Bitcoina – porównanie historyczne", cyc_lead: "Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba – historia nie musi się powtórzyć.",
+    sig_h: "Dołek czy szczyt?", sig_lead: "Które warunki z dawnych dołków i szczytów są dziś spełnione, a których nie da się sprawdzić bez danych.",
+    mac_h: "Gospodarka i cykl 18-letni", mac_lead: "Stopy procentowe, inflacja, kredyt i przepływy ETF. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
+    ex_h: "Moi eksperci", ex_lead: "Sam wybierasz, kogo obserwujesz. Najnowsze filmy obserwowanych są na górze. Lista to propozycje, nie ranking jakości.",
+    ac_h: "Zrozum Bitcoin", ac_lead: "Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia.",
+    pf_h: "Mój portfel", wl_info: "Jeden wymagany adres e-mail. Bez karty, konta i płatności. Napiszemy wyłącznie o starcie aplikacji.",
+    foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem."
+  });
+  Object.assign(TR.en, {
+    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "App",
+    s1_label: "Where are we in the cycle?", s2_label: "Market", s3_label: "History", s4_label: "Signals", s5_label: "Macro", s6_label: "Your sources", s7_label: "Learn", s8_label: "Only in your browser", s9_label: "Mobile app",
+    guide_open: "First time? Meet Bitcoin", hero_app: "Mobile app – join the waitlist →",
+    market_h: "Bitcoin right now", market_lead: "The five most important readings in plain words. Every underlined term is clickable.",
+    cyc_h: "Bitcoin cycles – historical comparison", cyc_lead: "Real daily prices of past cycles overlaid on the current one. A few cycles are a small sample – history need not repeat.",
+    sig_h: "Bottom or top?", sig_lead: "Which conditions from past bottoms and tops are met today, and which cannot be checked without data.",
+    mac_h: "Economy and the 18-year cycle", mac_lead: "Interest rates, inflation, credit and ETF flows. The 18-year cycle is a hypothesis, not a crisis calendar.",
+    ex_h: "My experts", ex_lead: "You choose whom to follow. The newest videos from people you follow come first. The list is a suggestion, not a quality ranking.",
+    ac_h: "Understand Bitcoin", ac_lead: "Key terms without jargon: definition, how to read it, an example and the limits.",
+    pf_h: "My portfolio", wl_info: "One required e-mail address. No card, account or payment. We will only write about the app launch.",
+    foot_src: "Data: alternative.me (price, Fear & Greed), Bitstamp (daily price history), mempool.space (block height), NBP (FX rates), YouTube RSS (videos). On-chain and macro metrics are entered manually, always with a date and source."
+  });
   var L = function () { return U.lang === "en" ? "en" : "pl"; };
   var t = function (k) { return (TR[L()][k] != null ? TR[L()][k] : TR.pl[k]) || k; };
   var pick = function (pl, en) { return L() === "en" ? en : pl; };
@@ -142,6 +168,7 @@
     var m = {}, p = priceUsd(), pm = mkt().price, ath = athObj(), today = new Date().toISOString().slice(0, 10);
     ["mvrv", "mvrvz", "nupl", "realizedPrice", "puell", "ma200w", "ma200d", "fedTrend", "cpi", "hySpread", "etfFlow13d", "oiChange", "funding", "strategyAvgCost"].forEach(function (k) { var x = manual(k); if (x) m[k] = x; });
     if (mkt().ma200d_own) m.ma200d = { value: mkt().ma200d_own.value, date: mkt().ma200d_own.date, source: pick("obliczenie z historii cen", "computed from price history") };
+    ["ma200d", "ma200w"].forEach(function (k) { var a = mkt()[k]; if (a && a.value > 0 && (!m[k] || a.date >= m[k].date)) m[k] = { value: a.value, date: a.date, source: pick("obliczenie z cen dziennych (Bitstamp)", "computed from daily prices (Bitstamp)") }; });
     var fg = mkt().fng; if (fg && fg.value != null) m.fearGreed = { value: +fg.value, date: fg.at, source: "alternative.me" };
     if (p && pm) {
       var d = String(pm.at).slice(0, 10), older = function (o) { return o.date < d ? o.date : d; };
@@ -244,19 +271,104 @@
 
   /* ================= renderery: rynek ================= */
   function renderTop() {
-    var p = priceUsd(); $("#sib-top-price").textContent = p ? money(p) : "—";
+    var p = priceUsd(), el = $("#sib-top-price"); el.textContent = p ? money(p) : "—";
+    if (p && S.lastP && p !== S.lastP) { flash(el); setTimeout(function () { flash($("[data-price]")); }, 0); } if (p) S.lastP = p;
+  }
+  /* faza rynku: 5 kategorii z jawnych reguł (szacunek, nie pewność) */
+  var PH = {
+    bear: [["Bessa", "Bear market"], ["Cena ≥ 40% pod szczytem, bessa trwa krócej niż rok.", "Price ≥ 40% below the top, bear market shorter than a year."]],
+    accum: [["Akumulacja", "Accumulation"], ["Późna bessa: ≥ 40% pod szczytem od ponad roku i skrajny strach lub niska wycena.", "Late bear: ≥ 40% below the top for over a year with extreme fear or low valuation."]],
+    bull: [["Hossa", "Bull market"], ["Cena blisko szczytu (mniej niż 20% niżej).", "Price close to the top (less than 20% below)."]],
+    dist: [["Dystrybucja", "Distribution"], ["Cena przy szczycie i ≥ 3 warunki przegrzania spełnione.", "Price at the top with ≥ 3 overheating conditions met."]],
+    mixed: [["Niejednoznaczna", "Unclear"], ["Korekta 20–40% albo za mało danych na wniosek.", "A 20–40% correction or not enough data."]]
+  };
+  function phase2(m) {
+    var dd = m.drawdownPct && m.drawdownPct.value, days = m.daysSinceAth && m.daysSinceAth.value, fg = m.fearGreed && m.fearGreed.value, mv = m.mvrv && m.mvrv.value;
+    if (dd == null) return "mixed";
+    if (dd < 20) { var met = topConds(m).filter(function (c) { return c.r.st === "met"; }).length; return dd <= 10 && met >= 3 ? "dist" : "bull"; }
+    if (dd < 40) return "mixed";
+    if (days >= 365 && ((fg != null && fg <= 25) || (mv != null && mv <= 1))) return "accum";
+    return "bear";
+  }
+  function phase(m) { var k = phase2(m); return [PH[k][0][0].toLowerCase(), PH[k][0][1].toLowerCase()]; }
+  /* halving: z aktualnej wysokości bloku i średniego tempa bloków od ostatniego halvingu */
+  var LAST_H = { t: Date.parse("2024-04-20T00:09:27Z"), block: 840000 }, NEXT_H = 1050000;
+  function halvingInfo() {
+    var ch = mkt().chain, now = Date.now(), rough = true, h;
+    if (ch && ch.height > LAST_H.block && (now - Date.parse(ch.at)) < 3 * DAY) { h = ch.height + (now - Date.parse(ch.at)) / 1000 / (ch.avg_block_sec || 600); rough = false; }
+    else h = LAST_H.block + (now - LAST_H.t) / 600000;
+    var avg = (now - LAST_H.t) / 1000 / Math.max(1, h - LAST_H.block); if (!(avg > 300 && avg < 1200)) avg = 600;
+    var days = Math.max(0, (NEXT_H - h) * avg / 86400);
+    return { since: Math.floor((now - LAST_H.t) / DAY), days: Math.round(days), date: new Date(now + days * DAY), height: Math.floor(h), avg: avg, rough: rough, at: ch && ch.at };
+  }
+  var mon = function (d) { return d.toLocaleDateString(loc(), { month: "long", year: "numeric" }); };
+  function histLow() {
+    var h = CYC.hist, ath = athObj(); if (!h || !ath) return S.stat && S.stat.low;
+    var d0 = Date.parse(h.d0), a = Math.max(0, Math.round((Date.parse(ath.date) - d0) / DAY)), lo = null;
+    for (var i = a; i < h.c.length; i++) if (h.c[i] != null && (!lo || h.c[i] < lo.value)) lo = { value: h.c[i], date: new Date(d0 + i * DAY).toISOString().slice(0, 10) };
+    var sl = S.stat && S.stat.low; return sl && lo && sl.value < lo.value ? sl : (lo || sl);
   }
   function renderHero(m) {
     var p = priceUsd(), el = $("#sib-hero-kpi");
-    if (!p) { el.innerHTML = '<p class="sib-muted">' + pick("Dane rynkowe pojawią się po pierwszym pobraniu przez serwer (do 15 minut po instalacji).", "Market data will appear after the server's first fetch (up to 15 minutes after install).") + "</p>"; return; }
-    var ph = phase(m), dd = m.drawdownPct, fg = m.fearGreed, ch = mkt().price.chg24;
-    el.innerHTML = '<div class="sib-kpi-price"><div class="sib-k">' + t("price") + '</div><div class="sib-big">' + money(p) + "</div>" +
-      (ch != null ? '<span class="sib-chg ' + (ch >= 0 ? "up" : "dn") + '">' + (ch >= 0 ? "▲ " : "▼ ") + pct(ch, 1) + " " + t("h24") + "</span>" : "") +
-      (priceStale() ? ' <span class="sib-stale">' + t("stale") + "</span>" : "") + "</div>" +
-      '<div class="sib-kpis"><div><div class="sib-k">' + t("from_ath") + '</div><div class="sib-v">' + (dd ? "−" + nf(dd.value, 0) + "%" : "—") + "</div></div>" +
-      '<div><div class="sib-k">' + term("fearGreed", "Fear & Greed") + '</div><div class="sib-v">' + (fg ? nf(fg.value) + " <small>" + fgName(fg.value) + "</small>" : "—") + "</div></div>" +
-      '<div><div class="sib-k">' + pick("Faza (reguła)", "Phase (rule)") + '</div><div class="sib-v sib-v-s">' + (ph ? esc(ph[L() === "en" ? 1 : 0]) : "—") + "</div></div></div>" +
-      '<a class="sib-link" href="#rynek">' + pick("Co to znaczy? Zobacz rynek →", "What does it mean? See the market →") + "</a>";
+    if (!p) { el.innerHTML = '<p class="sib-muted">' + pick("Dane rynkowe pojawią się po pierwszym pobraniu przez serwer.", "Market data will appear after the server's first fetch.") + "</p>"; $("#sib-verdict").innerHTML = ""; return; }
+    var k = phase2(m), ph = PH[k], hv = halvingInfo(), ath = athObj(), dd = m.drawdownPct, ch = mkt().price.chg24, days = m.daysSinceAth ? m.daysSinceAth.value : null, ix = L() === "en" ? 1 : 0;
+    var dayCard;
+    if (k === "bull") { var lo = histLow(), dl = lo ? Math.floor((Date.now() - Date.parse(lo.date)) / DAY) : null; dayCard = '<div class="sib-k">' + pick("Dni od odnotowanego minimum", "Days since the recorded low") + '</div><div class="sib-hv">' + (dl != null ? nf(dl) : "—") + '</div><div class="sib-small">' + (lo ? pick("minimum ", "low ") + money(lo.value) + " · " + dfmt(lo.date) + pick(" – to nie jest potwierdzony początek hossy", " – not a confirmed start of a bull run") : "") + "</div>"; }
+    else dayCard = '<div class="sib-k">' + (k === "dist" ? pick("Dzień od szczytu", "Day since the top") : pick("Dzień bessy", "Bear market day")) + '</div><div class="sib-hv">' + (days != null ? nf(days) : "—") + '</div><div class="sib-small">' + pick("liczony od ostatniego ATH", "counted from the last ATH") + (ath ? " · " + dfmt(ath.date) : "") + "</div>";
+    el.innerHTML =
+      '<div class="sib-stat sib-stat-phase sib-ph-' + k + '"><div class="sib-k">' + term("cycle4", pick("Szacowana faza rynku", "Estimated market phase")) + '</div><div class="sib-hv">' + esc(ph[0][ix]) + '</div><div class="sib-small">' + esc(ph[1][ix]) + "</div></div>" +
+      '<div class="sib-stat">' + dayCard + "</div>" +
+      '<div class="sib-stat"><div class="sib-k">' + term("halving", pick("Do następnego halvingu", "To the next halving")) + '</div><div class="sib-hv">~' + nf(hv.days) + pick(" dni", " days") + '</div><div class="sib-small">' + pick("szac. ", "est. ") + esc(mon(hv.date)) + " · " + nf(hv.since) + pick(" dni od ostatniego", " days since the last") + "</div></div>" +
+      '<div class="sib-stat"><div class="sib-k">' + t("price") + '</div><div class="sib-hv" data-price>' + money(p) + '</div><div class="sib-small">' + (ch != null ? '<span class="sib-chg ' + (ch >= 0 ? "up" : "dn") + '">' + (ch >= 0 ? "▲ " : "▼ ") + pct(ch, 1) + "</span> " + t("h24") : "") + (dd ? " · " + term("drawdown", "−" + nf(dd.value, 0) + pick("% od ATH", "% from ATH")) : "") + (priceStale() ? ' <span class="sib-stale">' + t("stale") + "</span>" : "") + "</div></div>";
+    renderVerdict(m);
+  }
+  function semi(sc, kind) {
+    if (sc == null) return '<svg viewBox="0 0 100 56" class="sib-semi off" aria-hidden="true"><path d="M8 50A42 42 0 0 1 92 50" class="bg"/></svg>';
+    var a = Math.PI * (1 - Math.max(0.5, sc) / 100), x = 50 + 42 * Math.cos(a), y = 50 - 42 * Math.sin(a);
+    return '<svg viewBox="0 0 100 56" class="sib-semi" aria-hidden="true"><path d="M8 50A42 42 0 0 1 92 50" class="bg"/><path d="M8 50A42 42 0 0 1 ' + x.toFixed(2) + " " + y.toFixed(2) + '" class="fg ' + kind + '"/></svg>';
+  }
+  function lvlWord(sc, risk) { if (sc == null) return pick("brak danych", "no data"); return risk ? (sc >= 70 ? pick("Wysokie", "High") : sc >= 40 ? pick("Podwyższone", "Elevated") : pick("Niskie", "Low")) : (sc >= 70 ? pick("Wysoka", "High") : sc >= 40 ? pick("Umiarkowana", "Moderate") : pick("Niska", "Low")); }
+  function compOk(s, id) { return s.comps.filter(function (c) { return c.id === id && c.st === "ok"; })[0]; }
+  function verdict(o, r, m) {
+    var O = o.score, R = r.score, dd = m.drawdownPct ? m.drawdownPct.value : null, head;
+    if (O == null || R == null) head = pick("Za mało aktualnych danych, by uczciwie ocenić rynek.", "Not enough fresh data for a fair assessment.");
+    else if (O >= 60) head = R >= 55 ? pick("Rynek jest historycznie atrakcyjny, ale ryzyko dalszych spadków jest podwyższone.", "The market is historically attractive, but the risk of further falls is elevated.") : pick("Rynek jest historycznie atrakcyjny przy umiarkowanym ryzyku.", "The market is historically attractive with moderate risk.");
+    else if (O >= 40) head = pick("Sygnały są mieszane – ani wyraźnie tanio, ani wyraźnie drogo.", "Signals are mixed – neither clearly cheap nor clearly expensive.");
+    else head = R >= 55 ? pick("Na tle historii jest drogo, a ryzyko jest podwyższone.", "Expensive versus history, with elevated risk.") : pick("Na tle historii raczej drogo.", "Rather expensive versus history.");
+    var pro = [], con = [], c;
+    if ((c = compOk(o, "drawdown")) && c.pts >= 60) pro.push(pick("Cena jest " + nf(c.raw, 0) + "% poniżej szczytu – blisko głębokości dawnych bess (78–94%).", "Price is " + nf(c.raw, 0) + "% below the top – close to the depth of past bear markets (78–94%)."));
+    if ((c = compOk(o, "fearGreed")) && c.pts >= 60) pro.push(pick("Skrajny strach (Fear & Greed " + nf(c.raw) + ") – historycznie częsty w pobliżu dołków.", "Extreme fear (Fear & Greed " + nf(c.raw) + ") – historically common near bottoms."));
+    if ((c = compOk(o, "mvrv")) && c.pts >= 60) pro.push(pick("MVRV " + nf(c.raw, 2) + " – poziom z okolic dawnych dołków.", "MVRV " + nf(c.raw, 2) + " – a level seen near past bottoms."));
+    if ((c = compOk(o, "vs200w")) && c.pts >= 60) pro.push(pick("Cena jest blisko średniej 200 tygodni (" + pct(c.raw, 0) + ").", "Price is close to the 200-week average (" + pct(c.raw, 0) + ")."));
+    if ((c = compOk(o, "daysSinceAth")) && c.pts >= 80) pro.push(pick("Bessa trwa " + nf(c.raw) + " dni – dawne trwały 363–410 dni do dołka.", "The bear market has lasted " + nf(c.raw) + " days – past ones took 363–410 days to the low."));
+    if ((c = compOk(r, "etfFlow13d")) && c.pts >= 60) con.push(pick("Fundusze ETF notują odpływy – instytucje sprzedają.", "ETFs are seeing outflows – institutions are selling."));
+    if ((c = compOk(r, "vs200d")) && c.pts >= 60) con.push(pick("Cena jest " + nf(Math.abs(c.raw), 0) + "% poniżej średniej 200 dni – trend spadkowy trwa.", "Price is " + nf(Math.abs(c.raw), 0) + "% below the 200-day average – the downtrend continues."));
+    if ((c = compOk(r, "fedTrend")) && c.pts >= 75) con.push(pick("Fed podnosi stopy, co zwykle ogranicza płynność.", "The Fed is hiking, which usually tightens liquidity."));
+    if ((c = compOk(r, "cpi")) && c.pts >= 60) con.push(pick("Inflacja w USA jest wyraźnie powyżej celu.", "US inflation is clearly above target."));
+    if ((c = compOk(r, "strategyUnderwater")) && c.pts >= 60) con.push(pick("Strategy (największy firmowy posiadacz BTC) jest pod średnim kosztem zakupu.", "Strategy (the largest corporate holder) is below its average cost."));
+    if (dd != null && dd < 78) con.push(pick("Dawne bessy kończyły się spadkiem 78–94%. Obecny (" + nf(dd, 0) + "%) jest płytszy, więc niższe ceny są możliwe.", "Past bear markets ended after 78–94% falls. Today's (" + nf(dd, 0) + "%) is shallower, so lower prices are possible."));
+    if (!pro.length) pro.push(pick("Brak mocnych argumentów za atrakcyjnością w aktualnych danych.", "No strong case for attractiveness in the current data."));
+    return { head: head, pro: pro[0], con: con[0] || pick("Ryzyko jest zawsze obecne: kilka cykli to mała próba.", "Risk is always there: a few cycles are a small sample.") };
+  }
+  function renderVerdict(m) {
+    var o = S.scores.o, r = S.scores.r, v = verdict(o, r, m), pm = mkt().price;
+    $("#sib-verdict").innerHTML = '<div class="sib-v-gauges"><div class="sib-vg">' + '<div class="sib-k">' + term("opportunityScore", pick("Atrakcyjność (Opportunity)", "Opportunity")) + "</div>" + semi(o.score, "opp") + '<div class="sib-vg-n">' + (o.score == null ? "—" : o.score) + "<small>/100</small></div><span class=\"sib-pill opp\">" + lvlWord(o.score) + "</span></div>" +
+      '<div class="sib-vg"><div class="sib-k">' + term("riskScore", pick("Ryzyko (Risk)", "Risk")) + "</div>" + semi(r.score, "risk") + '<div class="sib-vg-n">' + (r.score == null ? "—" : r.score) + "<small>/100</small></div><span class=\"sib-pill risk\">" + lvlWord(r.score, true) + "</span></div></div>" +
+      '<div class="sib-v-txt"><div class="sib-k">' + pick("Wniosek na dziś", "Today's takeaway") + '</div><p class="sib-v-head">' + esc(v.head) + '</p><ul class="sib-v-list"><li class="pro"><b>' + pick("Za atrakcyjnością:", "Attractive:") + "</b> " + esc(v.pro) + '</li><li class="con"><b>' + pick("Ostrożnie:", "Caution:") + "</b> " + esc(v.con) + "</li></ul>" +
+      '<p class="sib-small">' + t("updated") + ": " + (pm ? ago(pm.at) : "—") + " · " + pick("wyniki 0–100 to nie prawdopodobieństwo zysku", "0–100 scores are not a probability of profit") + " · v" + esc(ENGINE) + ' · <a href="#rynek">' + pick("Jak liczymy?", "How is it calculated?") + "</a></p></div>";
+  }
+  /* pięć kluczowych odczytów */
+  function renderKeys(m) {
+    var el = $("#sib-keys"); if (!el) return;
+    var fg = m.fearGreed, dd = m.drawdownPct, mv = m.mvrv, w = m.priceVs200wPct, r = S.scores.r;
+    var fresh = function (x, d) { return x && (Date.now() - Date.parse(x.date)) / DAY <= d; };
+    var card = function (tid, title, val, txt, meta, cls) { return '<div class="sib-key' + (cls ? " " + cls : "") + '"><div class="sib-k">' + term(tid, title) + '</div><div class="sib-key-v">' + val + '</div><p class="sib-small">' + txt + '</p><div class="sib-key-m">' + meta + "</div></div>"; };
+    el.innerHTML =
+      card("fearGreed", "Fear & Greed", fg ? nf(fg.value) + " <small>" + fgName(fg.value) + "</small>" : "—", fg ? (fg.value <= 25 ? pick("Skrajny strach. Bywał przy dołkach, ale też tygodnie przed dalszymi spadkami.", "Extreme fear. Seen at bottoms, but also weeks before further falls.") : fg.value >= 75 ? pick("Chciwość – historycznie podnosi ryzyko korekty.", "Greed – historically raises correction risk.") : pick("Umiarkowane nastroje.", "Moderate sentiment.")) : t("nodata"), fg ? dfmt(fg.date) + " · alternative.me" : "") +
+      card("drawdown", pick("Spadek od szczytu", "Drawdown from ATH"), dd ? "−" + nf(dd.value, 0) + "%" : "—", pick("Dawne bessy kończyły się przy −78% do −94%.", "Past bear markets ended at −78% to −94%."), dd ? dfmt(dd.date) : "") +
+      card("mvrv", "MVRV", fresh(mv, 14) ? nf(mv.value, 2) : "—", fresh(mv, 14) ? (mv.value <= 1 ? pick("Poniżej 1: przeciętny posiadacz jest na stracie – tak było przy dawnych dołkach.", "Below 1: the average holder is at a loss – as at past bottoms.") : mv.value >= 3 ? pick("Wysoko – typowe dla przegrzania.", "High – typical for overheating.") : pick("Środek historycznego zakresu.", "Mid historical range.")) : pick("Brak aktualnego odczytu. Dane on-chain wymagają licencji, więc wpisujemy je ręcznie z datą.", "No fresh reading. On-chain data needs a licence, so we enter it manually with a date."), mv ? dfmt(mv.date) + (mv.source ? " · " + link(mv.source) : "") : "") +
+      card("ma200", pick("Cena vs średnia 200 tyg.", "Price vs 200-week avg."), w ? pct(w.value, 0) : "—", w ? (w.value <= 10 ? pick("Blisko lub poniżej średniej – tak wyglądały okolice dawnych dołków.", "Near or below the average – as around past bottoms.") : pick("Wyraźnie powyżej długoterminowej średniej.", "Well above the long-term average.")) : t("nodata"), m.ma200w ? pick("średnia ", "average ") + money(m.ma200w.value) + " · " + dfmt(m.ma200w.date) : "") +
+      card("liquidity", pick("Ryzyko makro", "Macro risk"), r.score == null ? "—" : r.score + "<small>/100</small>", r.score == null ? pick("Za mało aktualnych danych makro (" + nf(r.completeness * 100, 0) + "% pokrycia).", "Not enough fresh macro data (" + nf(r.completeness * 100, 0) + "% coverage).") : pick("Stopy, inflacja, ETF, dźwignia. Szczegóły w sekcji Gospodarka.", "Rates, inflation, ETFs, leverage. Details in the Economy section."), '<a href="#makro">' + pick("Gospodarka →", "Economy →") + "</a>");
   }
   var fgName = function (v) { return v <= 25 ? pick("skrajny strach", "extreme fear") : v <= 45 ? pick("strach", "fear") : v <= 55 ? pick("neutralnie", "neutral") : v <= 75 ? pick("chciwość", "greed") : pick("skrajna chciwość", "extreme greed"); };
 
@@ -266,19 +378,20 @@
     var xs = pts.map(function (p) { return Date.parse(p[0]); }), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
     var X = function (x) { return ((x - x0) / ((x1 - x0) || 1)) * W; }, Y = function (v) { return pad + (1 - (v - mn) / ((mx - mn) || 1)) * (H - 2 * pad); };
     var d = ys.map(function (v, i) { return (i ? "L" : "M") + X(xs[i]).toFixed(1) + " " + Y(v).toFixed(1); }).join("");
-    var dots = opts.dots ? pts.map(function (p, i) { return '<circle cx="' + X(xs[i]).toFixed(1) + '" cy="' + Y(ys[i]).toFixed(1) + '" r="4" fill="' + (p[2] || "#F7931A") + '"><title>' + esc(p[3] || "") + "</title></circle>"; }).join("") : "";
-    return '<svg class="sib-chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(opts.label || "") + '"><defs><linearGradient id="sibg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7931A" stop-opacity=".28"/><stop offset="1" stop-color="#F7931A" stop-opacity="0"/></linearGradient></defs>' +
-      (opts.dots ? "" : '<path d="' + d + "L" + W + " " + H + "L0 " + H + 'Z" fill="url(#sibg)"/>') + '<path d="' + d + '" fill="none" stroke="#F7931A" stroke-width="2" vector-effect="non-scaling-stroke"/>' + dots + "</svg>";
+    var dots = opts.dots ? pts.map(function (p, i) { return '<circle cx="' + X(xs[i]).toFixed(1) + '" cy="' + Y(ys[i]).toFixed(1) + '" r="4" fill="' + (p[2] || "#FF7029") + '"><title>' + esc(p[3] || "") + "</title></circle>"; }).join("") : "";
+    return '<svg class="sib-chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="' + esc(opts.label || "") + '"><defs><linearGradient id="sibg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7029" stop-opacity=".28"/><stop offset="1" stop-color="#FF7029" stop-opacity="0"/></linearGradient></defs>' +
+      (opts.dots ? "" : '<path d="' + d + "L" + W + " " + H + "L0 " + H + 'Z" fill="url(#sibg)"/>') + '<path d="' + d + '" fill="none" stroke="#FF7029" stroke-width="2" vector-effect="non-scaling-stroke"/>' + dots + "</svg>";
   }
   var chartDays = 90;
   function renderPrice(m) {
     var el = $("#sib-price-card"), p = priceUsd(), pm = mkt().price, ath = athObj(), low = S.stat && S.stat.low;
     if (!p) { el.innerHTML = '<p class="sib-muted">' + t("nodata") + "</p>"; return; }
     var hist = (mkt().hist || []).filter(function (x) { return Date.parse(x[0]) >= Date.now() - chartDays * DAY; });
+    if (CYC.hist) { var hd0 = Date.parse(CYC.hist.d0), from = Math.max(0, CYC.hist.c.length - chartDays); hist = []; for (var hi = from; hi < CYC.hist.c.length; hi++) if (CYC.hist.c[hi] != null) hist.push([new Date(hd0 + hi * DAY).toISOString().slice(0, 10), CYC.hist.c[hi]]); }
     var st = mkt().status || {};
     el.innerHTML = '<div class="sib-row-between"><div><div class="sib-k">' + t("price") + '</div><div class="sib-big">' + money(p) + "</div></div>" +
       '<div class="sib-seg sib-seg-sm" data-chart>' + [30, 90, 365].map(function (d) { return '<button type="button" data-days="' + d + '" class="' + (d === chartDays ? "on" : "") + '">' + (d === 365 ? pick("1 rok", "1 y") : d + pick(" dni", " d")) + "</button>"; }).join("") + "</div></div>" +
-      (hist.length >= 5 ? chartSvg(hist, { label: t("price") }) + '<p class="sib-small">' + pick("Wykres z cen zapisywanych przez serwer od instalacji wtyczki (" + hist.length + " dni). Od ", "Chart from prices saved by the server since install (" + hist.length + " days). From ") + money(Math.min.apply(null, hist.map(function (x) { return x[1]; }))) + pick(" do ", " to ") + money(Math.max.apply(null, hist.map(function (x) { return x[1]; }))) + ".</p>"
+      (hist.length >= 5 ? chartSvg(hist, { label: t("price") }) + '<p class="sib-small">' + (CYC.hist ? pick("Dzienne zamknięcia (Bitstamp), ostatnie " + hist.length + " dni. Od ", "Daily closes (Bitstamp), last " + hist.length + " days. From ") : pick("Wykres z cen zapisywanych przez serwer od instalacji wtyczki (" + hist.length + " dni). Od ", "Chart from prices saved by the server since install (" + hist.length + " days). From ")) + money(Math.min.apply(null, hist.map(function (x) { return x[1]; }))) + pick(" do ", " to ") + money(Math.max.apply(null, hist.map(function (x) { return x[1]; }))) + ".</p>"
         : '<p class="sib-note">' + pick("Wykres ceny buduje się z odczytów serwera: pojawi się po kilku dniach od instalacji. Do tego czasu zobacz historię cykli w sekcji „Cykle”.", "The price chart is built from server readings and will appear a few days after install. Meanwhile see cycle history in “Cycles”.") + "</p>") +
       '<dl class="sib-dl">' +
       "<div><dt>" + term("ath", t("ath")) + "</dt><dd>" + (ath ? money(ath.value) + " · " + dfmt(ath.date) : "—") + "</dd></div>" +
@@ -321,6 +434,7 @@
       }).join("") + "</tbody></table>";
   }
   function renderSignals(m) {
+    var more = $("#sib-sig-more"); if (more) more.innerHTML = S.stat && S.stat.rulers ? '<div class="sib-card sib-mt"><h3 class="sib-h3">' + pick("Dziś na tle dawnych dołków", "Today versus past bottoms") + "</h3>" + rulers(m) + "</div>" : "";
     $("#sib-bottom-sig").innerHTML = condBlock(t("bottom_h"), bottomConds(m), "b");
     $("#sib-top-sig").innerHTML = condBlock(t("top_h"), topConds(m), "t") + '<p class="sib-small">' + pick("Żaden pojedynczy wskaźnik nie gwarantuje dołka ani szczytu. Progi to przybliżone odczyty z kilku cykli.", "No single indicator guarantees a bottom or a top. Thresholds are approximate readings from a few cycles.") + "</p>";
   }
@@ -333,7 +447,7 @@
       '<p class="sib-plain">' + pick("Każdy składnik ma jawny próg: wartość „0 pkt” i „100 pkt”, między nimi skala liniowa przycięta do 0–100. Wynik to średnia ważona tylko z aktualnych składników. Gdy pokrycie danych spada poniżej 60%, wynik jest wstrzymany. Braki nigdy nie zwiększają atrakcyjności ani nie obniżają ryzyka. Opinie ekspertów nie są liczone. Wagi to propozycja startowa: brak jeszcze testu historycznego bez informacji z przyszłości.", "Each component has published thresholds (the “0 pts” and “100 pts” values) with a linear, clipped scale in between. The score is a weighted average of fresh components only. Below 60% data coverage the score is withheld. Gaps never raise opportunity or lower risk. Expert opinions are not counted. Weights are a starting proposal: there is no look-ahead-free historical test yet.") + "</p>" +
       "<h4>" + t("opp") + "</h4>" + compTable(o) + "<h4>" + t("risk") + "</h4>" + compTable(r) +
       '<p class="sib-small">' + pick("Przykłady fałszywych lub zbyt wczesnych sygnałów: w marcu 2020 r. Fear & Greed spadł do skrajnego strachu, a dno cyklu było wcześniej (grudzień 2018). W czerwcu 2022 r. MVRV spadło poniżej 1, a ostateczny dołek przyszedł dopiero w listopadzie 2022, ok. 15–20% niżej.", "Examples of false or early signals: in March 2020 Fear & Greed hit extreme fear while the cycle bottom was earlier (Dec 2018). In June 2022 MVRV fell below 1, yet the final low came only in November 2022, roughly 15–20% lower.") + "</p></div>" +
-      (S.stat && S.stat.rulers ? '<div class="sib-card sib-mt"><h3 class="sib-h3">' + pick("Dziś na tle dawnych dołków", "Today versus past bottoms") + "</h3>" + rulers(m) + "</div>" : "") +
+
       (sig.length ? '<div class="sib-card sib-mt"><h3 class="sib-h3">' + pick("Archiwum sygnalizatora dołka (15 warunków, ręczna ocena)", "Bottom-signal archive (15 conditions, manual review)") + "</h3><p class=\"sib-small\">" + esc(st.signals.source) + "</p>" +
         '<table class="sib-table"><thead><tr><th>' + pick("Warunek", "Condition") + "</th><th>" + pick("Próg", "Rule") + "</th><th>" + pick("Na dołkach", "At bottoms") + "</th><th>" + pick("Odczyt (12.2026)", "Reading (12.2026)") + "</th><th>Status</th>" + (sh.length ? "<th>2018</th><th>2022</th>" : "") + "</tr></thead><tbody>" +
         sig.map(function (r) { var h = sh.filter(function (x) { return x.id === r.id; })[0]; var m2 = { green: "met", orange: "near", red: "notmet" }; return "<tr><td>" + esc(r.name) + "</td><td>" + esc(r.rule) + "</td><td>" + esc(r.hist) + "</td><td>" + esc(r.current) + " " + link(r.source) + '</td><td><span class="sib-st sib-st-' + m2[r.status] + '">' + t(m2[r.status]) + "</span></td>" + (sh.length ? "<td>" + (h ? '<span class="sib-dot sib-st-' + m2[h.s2018] + '"></span>' : "") + "</td><td>" + (h ? '<span class="sib-dot sib-st-' + m2[h.s2022] + '"></span>' : "") + "</td>" : "") + "</tr>"; }).join("") +
@@ -446,7 +560,7 @@
   }
   function allocation(A, tot) {
     if (!tot) return "";
-    var cols = ["#F7931A", "#5fb3ff", "#4fd1a5", "#e9d36b", "#c38bff", "#ff7f7f", "#9aa4b2"];
+    var cols = ["#FF7029", "#5fb3ff", "#4fd1a5", "#e9d36b", "#c38bff", "#ff7f7f", "#9aa4b2"];
     var keys = Object.keys(A).filter(function (k) { return A[k].value > 0; }).sort(function (a, b) { return A[b].value - A[a].value; });
     return '<div class="sib-alloc">' + keys.map(function (k, i) { return '<span style="width:' + (A[k].value / tot * 100) + "%;background:" + cols[i % cols.length] + '" title="' + esc(k) + '"></span>'; }).join("") + "</div>" +
       '<div class="sib-legend">' + keys.map(function (k, i) { return '<span><i style="background:' + cols[i % cols.length] + '"></i>' + esc(k) + " " + nf(A[k].value / tot * 100, 0) + "%</span>"; }).join("") + "</div>";
@@ -507,22 +621,128 @@
   }
   function say(el, txt, cls) { if (!el) return; el.textContent = txt; el.className = "sib-msg " + (cls || ""); }
 
+  /* ================= wykres cykli (Chart.js, dane dzienne) ================= */
+  var CYC = { mode: null, log: false, chart: null, hist: null, loading: false, err: false };
+  var CYC_COL = ["#60A5FA", "#34D399", "#C084FC", "#FF7029"];
+  function loadScript(src) { return new Promise(function (res, rej) { if (window.Chart) return res(); var x = document.createElement("script"); x.src = src; x.async = true; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); }
+  async function ensureCyc() {
+    if (CYC.hist || CYC.loading || !CFG.history) { if (!CFG.history) renderCycleChart(); return; }
+    CYC.loading = true;
+    try { var r = await Promise.all([getJSON(CFG.history + "?t=" + Math.floor(Date.now() / 36e5), 20000), loadScript((CFG.assets || "assets/") + "vendor/chart.umd.min.js")]); CYC.hist = r[0]; }
+    catch (e) { CYC.err = true; }
+    CYC.loading = false; renderCycleChart(); if (S.st) { var mm = metrics(); renderHero(mm); renderPrice(mm); }
+  }
+  function cycData() {
+    var h = CYC.hist, d0 = Date.parse(h.d0), c = h.c.slice(), p = priceUsd(), today = Date.parse(new Date().toISOString().slice(0, 10));
+    var last = d0 + (c.length - 1) * DAY; if (p && today > last) { for (var t0 = last + DAY; t0 < today; t0 += DAY) c.push(null); c.push(p); }
+    var ix = function (iso) { return Math.round((Date.parse(iso) - d0) / DAY); };
+    var at = function (i) { for (var k = i; k >= 0; k--) if (c[k] != null) return c[k]; return null; };
+    var arg = function (a, b, fn) { var best = -1; for (var i = Math.max(0, a); i <= Math.min(c.length - 1, b); i++) if (c[i] != null && (best < 0 || fn(c[i], c[best]))) best = i; return best; };
+    var H = ["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20"].map(ix), end = c.length - 1;
+    var W = [["2013-01-01", "2014-06-30"], ["2017-01-01", "2018-06-30"], ["2021-01-01", "2022-06-30"], ["2024-06-01", null]];
+    var peaks = W.map(function (w) { return arg(ix(w[0]), w[1] ? ix(w[1]) : end, function (x, y) { return x > y; }); });
+    var bots = peaks.map(function (pk) { return arg(pk, Math.min(end, pk + 600), function (x, y) { return x < y; }); });
+    var names = ["2012–2016", "2016–2020", "2020–2024", pick("2024– (obecny)", "2024– (current)")];
+    return { c: c, d0: d0, at: at, H: H, peaks: peaks, bots: bots, end: end, names: names, curBotWorking: (end - bots[3]) < 180 };
+  }
+  function cycSeries(D, mode) {
+    var out = [], mk = { pk: [], bt: [], hv: [] };
+    for (var i = 0; i < 4; i++) {
+      var s0, s1, base;
+      if (mode === "ath") { s0 = D.peaks[i]; s1 = D.end; if (i < 3) { s1 = D.peaks[i + 1]; for (var r = D.bots[i]; r <= D.peaks[i + 1]; r++) if (D.c[r] != null && D.c[r] >= D.c[D.peaks[i]]) { s1 = r; break; } } }
+      else if (mode === "halving") { s0 = D.H[i]; s1 = i < 3 ? D.H[i + 1] : D.end; }
+      else { s0 = D.bots[i]; s1 = i < 3 ? D.bots[i + 1] : D.end; }
+      base = D.at(s0); if (!base || s0 < 0) { out.push([]); continue; }
+      var pts = [];
+      for (var k = s0; k <= s1; k++) { var v = D.c[k]; if (v == null) continue; pts.push({ x: k - s0, y: mode === "ath" ? v / base * 100 : v / base, p: v, d: D.d0 + k * DAY }); }
+      out.push(pts);
+      var addM = function (arr, idx) { if (idx >= s0 && idx <= s1 && D.c[idx] != null) arr.push({ x: idx - s0, y: mode === "ath" ? D.c[idx] / base * 100 : D.c[idx] / base, p: D.c[idx], d: D.d0 + idx * DAY, cyc: D.names[i] }); };
+      addM(mk.pk, D.peaks[i]); if (i < 3 && mode !== "ath") addM(mk.pk, D.peaks[i + 1]);
+      addM(mk.bt, D.bots[i]); if (i < 3) addM(mk.bt, D.bots[i + 1]);
+      D.H.forEach(function (hx) { addM(mk.hv, hx); });
+    }
+    return { lines: out, mk: mk };
+  }
+  function cycFmt(mode, y) { return mode === "ath" ? nf(y, y < 10 ? 1 : 0) + "%" : "×" + nf(y, y < 10 ? 2 : 1); }
+  function renderCycleChart() {
+    var el = $("#sib-cyc-chart"); if (!el) return;
+    if (!CFG.history || CYC.err) { el.innerHTML = '<h3 class="sib-h3">' + pick("Cykle Bitcoina nałożone na siebie", "Bitcoin cycles overlaid") + '</h3><p class="sib-note">' + pick("Wykres pojawi się po pierwszym pobraniu historii cen dziennych przez serwer.", "The chart will appear after the server first downloads daily price history.") + "</p>"; return; }
+    if (!CYC.hist || !window.Chart) { el.innerHTML = '<h3 class="sib-h3">' + pick("Cykle Bitcoina nałożone na siebie", "Bitcoin cycles overlaid") + '</h3><div class="sib-chartbox sib-skel"></div>'; return; }
+    var m = S.st ? metrics() : {}, k = S.st ? phase2(m) : "bear";
+    if (!CYC.mode) { CYC.mode = k === "bull" || k === "dist" ? "halving" : "ath"; CYC.log = CYC.mode !== "ath"; }
+    var D = cycData(), mode = CYC.mode, SR = cycSeries(D, mode);
+    var xLab = { ath: pick("Dni od szczytu cyklu (ATH)", "Days since the cycle top (ATH)"), halving: pick("Dni od halvingu", "Days since the halving"), bottom: pick("Dni od dołka", "Days since the bottom") }[mode];
+    var yLab = { ath: pick("% ceny szczytu (100% = ATH)", "% of the top price (100% = ATH)"), halving: pick("× cena z dnia halvingu", "× halving-day price"), bottom: pick("× cena dołka", "× bottom price") }[mode];
+    var modeBtn = function (v, l) { return '<button type="button" data-cm="' + v + '" class="' + (mode === v ? "on" : "") + '" aria-pressed="' + (mode === v) + '">' + l + "</button>"; };
+    var cur = SR.lines[3], here = cur.length ? cur[cur.length - 1] : null;
+    el.innerHTML = '<div class="sib-row-between"><div><h3 class="sib-h3">' + pick("Cykle Bitcoina nałożone na siebie", "Bitcoin cycles overlaid") + '</h3><p class="sib-small">' + pick("Oś X: faktyczne dni od wspólnego wydarzenia. Przyszłości nie rysujemy.", "X axis: actual days since a common event. We do not draw the future.") + "</p></div>" +
+      '<div class="sib-chart-ctl"><div class="sib-seg sib-seg-sm" role="group" aria-label="' + pick("Punkt odniesienia", "Reference point") + '">' + modeBtn("ath", pick("Od ATH", "From ATH")) + modeBtn("halving", pick("Od halvingu", "From halving")) + modeBtn("bottom", pick("Od dołka", "From bottom")) + '</div><div class="sib-seg sib-seg-sm" role="group" aria-label="' + pick("Skala", "Scale") + '"><button type="button" data-cl="0" class="' + (CYC.log ? "" : "on") + '">' + pick("Liniowa", "Linear") + '</button><button type="button" data-cl="1" class="' + (CYC.log ? "on" : "") + '">Log</button></div></div></div>' +
+      '<div class="sib-chartbox"><canvas id="sib-cyc-canvas" role="img" aria-label="' + esc(pick("Wykres porównania cykli Bitcoina: ", "Bitcoin cycle comparison chart: ") + xLab + ", " + yLab) + '"></canvas></div>' +
+      (mode === "bottom" && D.curBotWorking ? '<p class="sib-small sib-warn">' + pick("Obecny dołek jest roboczy: to najniższa cena od szczytu, nie potwierdzone dno.", "The current bottom is provisional: the lowest price since the top, not a confirmed low.") + "</p>" : "") +
+      '<div id="sib-cyc-cmp"></div>' +
+      '<p class="sib-small">' + pick("Źródło: ", "Source: ") + esc(CYC.hist.src || "Bitstamp") + pick(", dane do ", ", data to ") + dfmt(CYC.hist.d1) + pick("; ostatni punkt = bieżąca cena (alternative.me). Kliknij pozycję legendy, aby ukryć linię.", "; last point = current price (alternative.me). Click a legend item to hide a line.") + "</p>";
+    if (CYC.chart) { CYC.chart.destroy(); CYC.chart = null; }
+    var ds = SR.lines.map(function (pts, i) { return { label: D.names[i], data: pts, borderColor: CYC_COL[i], backgroundColor: CYC_COL[i], borderWidth: i === 3 ? 3.5 : 1.6, pointRadius: 0, pointHoverRadius: i === 3 ? 5 : 3, tension: 0, order: i === 3 ? 0 : 2 }; });
+    var mkDs = function (label, arr, style, col, size) { return { type: "scatter", label: label, data: arr, pointStyle: style, backgroundColor: col, borderColor: "#09090B", borderWidth: 1.5, pointRadius: size, pointHoverRadius: size + 2, order: 1 }; };
+    ds.push(mkDs(pick("Szczyty", "Tops"), SR.mk.pk, "triangle", "#FAFAFA", 6), mkDs(pick("Dołki", "Bottoms"), SR.mk.bt, "circle", "#A1A1AA", 5), mkDs("Halvingi", SR.mk.hv, "rectRot", "#FBBF24", 5));
+    if (here) ds.push({ type: "scatter", label: pick("Jesteśmy tutaj", "We are here"), data: [here], backgroundColor: "#FF7029", borderColor: "#FAFAFA", borderWidth: 2.5, pointRadius: 7, pointHoverRadius: 9, order: -1, sibHere: true });
+    var mob = window.innerWidth < 640, gridC = "rgba(255,255,255,.06)", tickC = "#A1A1AA";
+    var hereLabel = { id: "sibHere", afterDatasetsDraw: function (ch) {
+      ch.data.datasets.forEach(function (d, i) { if (!d.sibHere || !ch.isDatasetVisible(i)) return; var pt = ch.getDatasetMeta(i).data[0]; if (!pt) return; var ctx = ch.ctx, txt = pick("Jesteśmy tutaj", "We are here"); ctx.save(); ctx.font = "700 12px Manrope, Inter, sans-serif"; var w = ctx.measureText(txt).width + 14, x = Math.min(pt.x - w / 2, ch.chartArea.right - w), y = pt.y - 32; if (y < ch.chartArea.top) y = pt.y + 14; ctx.fillStyle = "#FF7029"; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, 20, 6); else ctx.rect(x, y, w, 20); ctx.fill(); ctx.fillStyle = "#09090B"; ctx.textBaseline = "middle"; ctx.fillText(txt, x + 7, y + 10); ctx.restore(); });
+    } };
+    CYC.chart = new window.Chart($("#sib-cyc-canvas").getContext("2d"), {
+      type: "line", data: { datasets: ds }, plugins: [hereLabel],
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false, parsing: false, normalized: true,
+        interaction: { mode: "nearest", axis: "x", intersect: false },
+        scales: {
+          x: { type: "linear", min: 0, title: { display: true, text: xLab, color: tickC }, ticks: { color: tickC, maxTicksLimit: mob ? 5 : 9, callback: function (v) { return nf(v); } }, grid: { color: gridC } },
+          y: { type: CYC.log ? "logarithmic" : "linear", max: mode === "ath" && !CYC.log ? 110 : undefined, min: mode === "ath" && !CYC.log ? 0 : undefined, title: { display: !mob, text: yLab, color: tickC }, ticks: { color: tickC, maxTicksLimit: mob ? 6 : 8, callback: function (v) { return cycFmt(mode, v); } }, grid: { color: gridC } }
+        },
+        plugins: {
+          legend: { position: "bottom", labels: { color: "#FAFAFA", usePointStyle: true, boxWidth: 10, padding: mob ? 10 : 16, font: { size: mob ? 11 : 12 } } },
+          tooltip: { backgroundColor: "#141416", borderColor: "#323238", borderWidth: 1, titleColor: "#FAFAFA", bodyColor: "#E4E4E7", padding: 10,
+            callbacks: {
+              title: function (it) { var r = it[0].raw; return (it[0].dataset.type === "scatter" && r.cyc ? r.cyc + " · " : "") + it[0].dataset.label; },
+              label: function (it) { var r = it.raw; return [dfmt(new Date(r.d).toISOString()) + " · " + pick("dzień ", "day ") + nf(r.x), "$" + nf(r.p, r.p < 100 ? 2 : 0) + " · " + cycFmt(mode, r.y) + (mode === "ath" ? " (" + pct(r.y - 100, 0) + ")" : " (" + pct((r.y - 1) * 100, 0) + ")")]; }
+            } }
+        }
+      }
+    });
+    var box = el.querySelector(".sib-chartbox"); if (!S.cycDrawn && !REDUCED) { box.classList.add("sib-draw"); S.cycDrawn = true; }
+    renderCycCmp(D, m);
+  }
+  function renderCycCmp(D, m) {
+    var el = $("#sib-cyc-cmp"); if (!el) return;
+    var dsa = m.daysSinceAth ? m.daysSinceAth.value : D.end - D.peaks[3], rows = [];
+    for (var i = 0; i < 4; i++) {
+      var pk = D.peaks[i], bt = D.bots[i], pv = D.at(pk), bv = D.at(bt), nextPk = i < 3 ? D.at(D.peaks[i + 1]) : null, cur = i === 3;
+      var same = !cur && pk + dsa <= D.end ? D.at(pk + dsa) : null;
+      rows.push("<tr" + (cur ? ' class="cur"' : "") + '><td><i class="sib-sw" style="background:' + CYC_COL[i] + '"></i>' + esc(D.names[i]) + "</td><td>$" + nf(pv, pv < 100 ? 2 : 0) + '<div class="sib-small">' + dfmt(new Date(D.d0 + pk * DAY).toISOString()) + '</div></td><td class="n">−' + nf((1 - bv / pv) * 100, 0) + "%" + (cur ? "*" : "") + '</td><td class="n">' + nf(bt - pk) + (cur ? "*" : "") + '</td><td class="n">' + (nextPk ? "×" + nf(nextPk / bv, nextPk / bv < 30 ? 1 : 0) : "—") + '</td><td class="n">' + (cur ? "−" + nf((1 - D.at(D.end) / pv) * 100, 0) + "%" : same != null ? pct((same / pv - 1) * 100, 0) : "—") + "</td></tr>");
+    }
+    var prevSame = [0, 1, 2].map(function (i) { var v = D.peaks[i] + dsa <= D.end ? D.at(D.peaks[i] + dsa) : null; return v ? D.names[i] + ": " + pct((v / D.at(D.peaks[i]) - 1) * 100, 0) : null; }).filter(Boolean);
+    var depth = [0, 1, 2].map(function (i) { return (1 - D.at(D.bots[i]) / D.at(D.peaks[i])) * 100; }), dur = [0, 1, 2].map(function (i) { return D.bots[i] - D.peaks[i]; });
+    var curDd = (1 - D.at(D.end) / D.at(D.peaks[3])) * 100;
+    el.innerHTML = '<div class="sib-scroll"><table class="sib-table sib-cmp"><thead><tr><th>' + pick("Cykl", "Cycle") + "</th><th>" + pick("Szczyt", "Top") + "</th><th>" + pick("Głębokość bessy", "Bear depth") + "</th><th>" + pick("ATH → dołek (dni)", "ATH → low (days)") + "</th><th>" + pick("Mnożnik hossy", "Bull multiple") + "</th><th>" + pick("Dzień ", "Day ") + nf(dsa) + pick(" od ATH", " after ATH") + "</th></tr></thead><tbody>" + rows.join("") + "</tbody></table></div>" +
+      '<p class="sib-small">* ' + pick("obecny cykl: najniższa cena od szczytu do dziś (dołek roboczy). Mnożnik hossy = cena kolejnego szczytu / cena dołka.", "current cycle: lowest price since the top so far (provisional low). Bull multiple = next top / bottom price.") + "</p>" +
+      '<p class="sib-plain sib-interp"><b>' + pick("Co to znaczy: ", "What it means: ") + "</b>" + pick("Dziś, w dniu " + nf(dsa) + " od szczytu, cena jest " + nf(curDd, 0) + "% niżej. W tym samym dniu poprzednich cykli: " + prevSame.join(", ") + ". Dawne dołki przyszły po " + nf(Math.min.apply(null, dur)) + "–" + nf(Math.max.apply(null, dur)) + " dniach, przy spadku " + nf(Math.min.apply(null, depth), 0) + "–" + nf(Math.max.apply(null, depth), 0) + "%. Każda bessa była płytsza od poprzedniej, a każda hossa dawała mniejszy mnożnik – to tylko trzy obserwacje, nie reguła.",
+        "Today, day " + nf(dsa) + " after the top, price is " + nf(curDd, 0) + "% lower. On the same day of past cycles: " + prevSame.join(", ") + ". Past lows came after " + nf(Math.min.apply(null, dur)) + "–" + nf(Math.max.apply(null, dur)) + " days, at a " + nf(Math.min.apply(null, depth), 0) + "–" + nf(Math.max.apply(null, depth), 0) + "% drop. Each bear market was shallower and each bull run gave a smaller multiple – only three observations, not a rule.") + "</p>";
+  }
+
   /* ================= cykle ================= */
   function renderCycles() {
     var st = S.stat; if (!st) return;
     var bears = st.bears.rows || [], halv = st.halv_tab.rows || [], hp = st.halv_pts.rows || [];
-    var colors = { "dołek przed": "#4fd1a5", halving: "#9aa4b2", szczyt: "#F7931A", "dołek po": "#ff7f7f" };
+    var colors = { "dołek przed": "#4fd1a5", halving: "#9aa4b2", szczyt: "#FF7029", "dołek po": "#ff7f7f" };
     var pts = hp.filter(function (r) { return r.price > 0; }).map(function (r) { return [r.date, r.price, colors[r.kind] || "#fff", r.cycle + " · " + r.kind + " · $" + nf(r.price)]; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
     var mult = [["2013", 538], ["2017", 112], ["2021", 21.56], ["2025", 7.99]];
     $("#sib-cycles").innerHTML =
       '<div class="sib-grid2"><div class="sib-card"><h3 class="sib-h3">' + pick("Bessy: spadek od szczytu do dołka", "Bear markets: drop from top to bottom") + "</h3>" +
-      bears.map(function (r) { var cur = r.current === "tak"; return '<div class="sib-hbar"><div class="sib-row-between"><span><b>' + esc(r.cycle) + '</b> <span class="sib-small">' + esc(r.peak) + " → " + esc(r.low) + '</span></span><b class="' + (cur ? "sib-or" : "dn") + '">−' + nf(r.drawdown, 1) + '%</b></div><div class="sib-track"><span style="width:' + r.drawdown + "%;" + (cur ? "background:#F7931A" : "") + '"></span></div><div class="sib-small">' + nf(r.days) + pick(" dni od szczytu do dołka", " days from top to bottom") + (cur ? pick(" (na razie)", " (so far)") : "") + "</div></div>"; }).join("") +
+      bears.map(function (r) { var cur = r.current === "tak"; return '<div class="sib-hbar"><div class="sib-row-between"><span><b>' + esc(r.cycle) + '</b> <span class="sib-small">' + esc(r.peak) + " → " + esc(r.low) + '</span></span><b class="' + (cur ? "sib-or" : "dn") + '">−' + nf(r.drawdown, 1) + '%</b></div><div class="sib-track"><span style="width:' + r.drawdown + "%;" + (cur ? "background:#FF7029" : "") + '"></span></div><div class="sib-small">' + nf(r.days) + pick(" dni od szczytu do dołka", " days from top to bottom") + (cur ? pick(" (na razie)", " (so far)") : "") + "</div></div>"; }).join("") +
       '<p class="sib-small">USD. ' + esc(st.bears.source) + "</p></div>" +
       '<div class="sib-card"><h3 class="sib-h3">' + pick("Hossy słabną: mnożnik od dołka do szczytu", "Bull runs weaken: multiple from bottom to top") + "</h3>" +
-      mult.map(function (x) { return '<div class="sib-hbar"><div class="sib-row-between"><b>' + x[0] + '</b><b class="sib-or">×' + nf(x[1], x[1] < 30 ? 1 : 0) + '</b></div><div class="sib-track"><span style="width:' + (Math.log10(x[1]) / Math.log10(600) * 100) + '%;background:#F7931A"></span></div></div>'; }).join("") +
+      mult.map(function (x) { return '<div class="sib-hbar"><div class="sib-row-between"><b>' + x[0] + '</b><b class="sib-or">×' + nf(x[1], x[1] < 30 ? 1 : 0) + '</b></div><div class="sib-track"><span style="width:' + (Math.log10(x[1]) / Math.log10(600) * 100) + '%;background:#FF7029"></span></div></div>'; }).join("") +
       '<p class="sib-plain">' + pick("Każda hossa dawała mniejszy mnożnik, a bessy były płytsze. Ekstrapolacja tego trendu nie jest pewna: to tylko 4 obserwacje.", "Each bull market gave a smaller multiple and bear markets got shallower. Extrapolating this is uncertain: it is only 4 observations.") + '</p><p class="sib-small">' + pick("Skala logarytmiczna. Mnożniki orientacyjne (dane projektu).", "Log scale. Approximate multiples (project data).") + "</p></div></div>" +
-      '<div class="sib-card sib-mt"><h3 class="sib-h3">' + pick("Dołki, halvingi i szczyty (skala logarytmiczna)", "Bottoms, halvings and tops (log scale)") + "</h3>" + chartSvg(pts, { log: true, dots: true, h: 180, label: "BTC cycles" }) +
-      '<div class="sib-legend"><span><i style="background:#4fd1a5"></i>' + pick("dołek", "bottom") + '</span><span><i style="background:#9aa4b2"></i>halving</span><span><i style="background:#F7931A"></i>' + pick("szczyt", "top") + "</span></div></div>" +
       '<div class="sib-card sib-mt"><h3 class="sib-h3">' + term("halving", pick("Halvingi", "Halvings")) + '</h3><div class="sib-scroll"><table class="sib-table"><thead><tr><th>' + pick("Cykl", "Cycle") + "</th><th>" + pick("Cena w dniu halvingu", "Price at halving") + "</th><th>" + pick("Dołek → halving", "Bottom → halving") + "</th><th>" + pick("Halving → szczyt", "Halving → top") + "</th><th>" + pick("Szczyt", "Top") + "</th><th>" + pick("Mnożnik od halvingu", "Multiple from halving") + "</th></tr></thead><tbody>" +
       halv.map(function (r) { return '<tr class="' + (r.current === "tak" ? "cur" : "") + '"><td>' + esc(r.cycle) + '<div class="sib-small">' + esc(r.halving) + '</div></td><td class="n">' + (r.h_price ? "$" + nf(r.h_price) : "—") + '</td><td class="n">' + esc(r.bottom_to_h) + ' d</td><td class="n">' + esc(r.h_to_peak) + " d</td><td>" + esc(r.peak) + '</td><td class="n">' + (r.mult_peak ? "×" + nf(r.mult_peak, 1) : "—") + "</td></tr>"; }).join("") +
       '</tbody></table></div><p class="sib-small">' + pick("Dzienna emisja: 450 BTC po 2024 r., 225 po 2028 r., 112,5 po 2032 r. Mniejsza emisja nie gwarantuje wzrostów bez popytu.", "Daily issuance: 450 BTC after 2024, 225 after 2028, 112.5 after 2032. Lower issuance does not guarantee gains without demand.") + "</p></div>" +
@@ -542,17 +762,17 @@
   function experts() { return (S.st && S.st.experts) || []; }
   function defaultFollow() { return experts().filter(function (e) { return e.recommended; }).map(function (e) { return e.key; }); }
   function follow() { return U.follow || defaultFollow(); }
-  var vf = "all", hideShorts = true;
+  var vf = "all", hideShorts = true, exTab = "fol", exQ = "";
   function chStatus(e) {
     var ch = (S.st.feeds.channels || {})[e.key];
-    if (!e.channel_id) return ["link", pick("tylko link", "link only")];
+    if (!e.channel_id) return e.handle ? ["pending", pick("kanał do weryfikacji", "channel to verify")] : ["link", pick("tylko link", "link only")];
     if (!ch) return ["pending", pick("oczekuje na pierwsze pobranie", "awaiting first fetch")];
     if (ch.status === "error") return ["error", pick("błąd pobierania", "fetch error")];
     return ["auto", pick("automatycznie", "automatic")];
   }
   function expertCard(e, on, idx, n) {
     var a = ACT[e.stance_action] || ACT.none, s = chStatus(e);
-    var url = e.handle ? "https://www.youtube.com/" + e.handle : e.channel_id ? "https://www.youtube.com/channel/" + e.channel_id : e.x_url;
+    var url = e.channel_id ? (e.handle ? "https://www.youtube.com/" + e.handle : "https://www.youtube.com/channel/" + e.channel_id) : e.handle ? "https://www.youtube.com/results?search_query=" + encodeURIComponent(e.name) : e.x_url;
     return '<div class="sib-ex' + (on ? " on" : "") + '"><div class="sib-ex-head"><b>' + esc(e.name) + "</b>" + (e.recommended ? '<span class="sib-tag sib-tag-or">' + pick("polecany", "suggested") + "</span>" : "") + '<span class="sib-tag">' + esc(String(e.lang).toUpperCase()) + "</span>" + '<span class="sib-tag sib-s-' + s[0] + '">' + esc(s[1]) + "</span>" +
       '<span class="sib-ex-acts">' + (on ? '<button type="button" class="sib-icon" data-mv="' + idx + '" data-d="-1" ' + (idx === 0 ? "disabled" : "") + ' aria-label="' + pick("W górę", "Up") + '">▲</button><button type="button" class="sib-icon" data-mv="' + idx + '" data-d="1" ' + (idx === n - 1 ? "disabled" : "") + ' aria-label="' + pick("W dół", "Down") + '">▼</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-unf="' + esc(e.key) + '">' + pick("Przestań obserwować", "Unfollow") + "</button>" : '<button type="button" class="sib-btn sib-btn-sm" data-fol="' + esc(e.key) + '">' + pick("Obserwuj", "Follow") + "</button>") + "</span></div>" +
       '<div class="sib-small"><span class="sib-st sib-st-' + a[1] + '">' + esc(e.stance_label || a[0][L() === "en" ? 1 : 0]) + "</span>" + (e.stance_date ? " · " + dfmt(e.stance_date) : "") + (e.stance_src ? " · " + link(e.stance_src, pick("źródło", "source")) : "") + (L() === "en" && e.stance_label ? " · (PL)" : "") + "</div>" +
@@ -569,16 +789,25 @@
     var list = vids.filter(function (v) { return (!hideShorts || !v.short) && (vf === "all" || v.channel === vf); });
     var feeds = S.st.feeds, fails = Object.keys(feeds.channels || {}).filter(function (k) { return feeds.channels[k].status === "error"; });
     var notes = (S.st.notes || []).slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-    el.innerHTML =
-      '<div class="sib-grid2"><div><h3 class="sib-h3">' + t("exp_follow") + " (" + (fol.length + U.custom.length) + ")</h3>" +
+    var q = exQ.trim().toLowerCase(), match = function (e) { return !q || (e.name + " " + (e.handle || "") + " " + (e.style || "")).toLowerCase().indexOf(q) >= 0; };
+    var tabs = [["fol", pick("Obserwowani", "Following") + " (" + (fol.length + U.custom.length) + ")"], ["pl", pick("Polska", "Poland")], ["global", pick("Świat", "World")]];
+    var bar = '<div class="sib-ex-bar"><div class="sib-seg" role="tablist" aria-label="' + pick("Katalog ekspertów", "Expert catalogue") + '">' + tabs.map(function (x) { return '<button type="button" role="tab" data-xt="' + x[0] + '" aria-selected="' + (exTab === x[0] && !q) + '" class="' + (exTab === x[0] && !q ? "on" : "") + '">' + esc(x[1]) + "</button>"; }).join("") + '</div><input type="search" id="sib-exq" placeholder="' + pick("Szukaj eksperta lub kanału…", "Search experts or channels…") + '" value="' + esc(exQ) + '" aria-label="' + pick("Szukaj eksperta", "Search experts") + '"></div>';
+    if (q || exTab !== "fol") {
+      var pool = ex.filter(function (e) { return (q || e.region === exTab) && match(e); }).sort(function (a, b) { return (b.recommended ? 1 : 0) - (a.recommended ? 1 : 0) || (a.priority || 9) - (b.priority || 9) || a.name.localeCompare(b.name); });
+      el.innerHTML = bar + '<p class="sib-small">' + (q ? pick("Wyniki wyszukiwania: ", "Search results: ") + pool.length : pick("Propozycje do obserwowania – kolejność nie jest rankingiem jakości. Kanały „do weryfikacji” pokazujemy jako link, dopóki serwer nie potwierdzi ich oficjalnego RSS.", "Suggestions to follow – the order is not a quality ranking. Channels “to verify” are shown as links until the server confirms their official RSS.")) + '</p><div class="sib-ex-grid">' + (pool.length ? pool.map(function (e) { var i = fol.indexOf(e.key); return expertCard(e, i >= 0, i, fol.length); }).join("") : '<p class="sib-muted">' + pick("Brak wyników.", "No results.") + "</p>") + "</div>";
+      return;
+    }
+    var sugg = rest.filter(function (e) { return e.recommended || e.channel_id; }).slice(0, 6);
+    el.innerHTML = bar +
+      '<div class="sib-card sib-vidcard"><h3 class="sib-h3">' + t("videos") + '</h3><div class="sib-chips">' + [["all", pick("Wszyscy obserwowani", "All followed")]].concat(fol.filter(function (k) { return byKey[k].channel_id; }).map(function (k) { return [k, byKey[k].name]; })).map(function (x) { return '<button type="button" class="sib-chip' + (vf === x[0] ? " on" : "") + '" data-vf="' + esc(x[0]) + '">' + esc(x[1]) + "</button>"; }).join("") + '<button type="button" class="sib-chip' + (hideShorts ? "" : " on") + '" data-shorts>' + (hideShorts ? pick("Pokaż shorty", "Show shorts") : pick("Shorty widoczne", "Shorts shown")) + "</button></div>" +
+      '<div class="sib-vids">' + (list.length ? list.slice(0, 12).map(vidItem).join("") : '<p class="sib-muted">' + pick("Brak filmów dla tego wyboru.", "No videos for this selection.") + "</p>") + "</div>" +
+      '<p class="sib-small">' + pick("Filmy wykrywamy w kanałach RSS YouTube (tytuł, data, link, opis autora) – nie oglądamy ich i nie streszczamy automatycznie. Ostatnie sprawdzenie: ", "Videos are detected via YouTube RSS (title, date, link, author's description) – we do not watch or auto-summarise them. Last check: ") + (feeds.updated ? ago(feeds.updated) : "—") + "." + (fails.length ? " " + pick("Chwilowo niedostępne: ", "Temporarily unavailable: ") + esc(fails.map(function (k) { return (byKey[k] || {}).name || k; }).join(", ")) + "." : "") + "</p></div>" +
+      '<div class="sib-grid2 sib-mt"><div><h3 class="sib-h3">' + t("exp_follow") + " (" + (fol.length + U.custom.length) + ")</h3>" +
       (fol.length ? fol.map(function (k, i) { return expertCard(byKey[k], true, i, fol.length); }).join("") : '<p class="sib-muted">' + pick("Nikogo nie obserwujesz. Wybierz osoby z listy proponowanych.", "You follow no one. Pick people from the suggested list.") + "</p>") +
       U.custom.map(function (c, i) { var cs = S.custom[c.id || c.url]; var st = c.type !== "yt" ? ["link", pick("tylko link", "link only")] : cs && cs.error ? ["error", pick("błąd", "error")] : cs ? ["auto", pick("automatycznie", "automatic")] : ["pending", pick("oczekuje", "pending")]; return '<div class="sib-ex on"><div class="sib-ex-head"><b>' + esc(c.title || c.url) + '</b><span class="sib-tag">' + pick("własne", "custom") + '</span><span class="sib-tag sib-s-' + st[0] + '">' + st[1] + '</span><span class="sib-ex-acts"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-rmc="' + i + '">' + pick("Usuń", "Remove") + '</button></span></div><div class="sib-small">' + link(c.url, c.url) + (cs && cs.error ? " · " + esc(cs.error) : "") + "</div></div>"; }).join("") +
       '<h3 class="sib-h3 sib-mt">' + t("exp_add") + '</h3><form id="sib-addsrc" class="sib-wl-row" novalidate><input name="u" placeholder="https://www.youtube.com/@nazwa · https://x.com/… · https://…" aria-label="' + t("exp_add") + '"><button class="sib-btn" type="submit">' + pick("Dodaj", "Add") + '</button></form><p class="sib-msg" id="sib-addmsg" role="status"></p>' +
       '<p class="sib-small">' + pick("YouTube: filmy pobiera serwer z oficjalnego kanału RSS (co najwyżej co 3 h). X i strony: zapisujemy tylko link (brak darmowego, legalnego dostępu do treści). Własne źródła zapisują się tylko w tej przeglądarce.", "YouTube: videos are fetched by the server from the official RSS feed (at most every 3 h). X and websites: we only save the link (no free, legal access to content). Custom sources are stored only in this browser.") + "</p></div>" +
-      "<div><h3 class=\"sib-h3\">" + t("exp_suggest") + "</h3>" + rest.map(function (e) { return expertCard(e, false); }).join("") + "</div></div>" +
-      '<div class="sib-card sib-mt"><h3 class="sib-h3">' + t("videos") + '</h3><div class="sib-chips">' + [["all", pick("Wszyscy obserwowani", "All followed")]].concat(fol.filter(function (k) { return byKey[k].channel_id; }).map(function (k) { return [k, byKey[k].name]; })).map(function (x) { return '<button type="button" class="sib-chip' + (vf === x[0] ? " on" : "") + '" data-vf="' + esc(x[0]) + '">' + esc(x[1]) + "</button>"; }).join("") + '<button type="button" class="sib-chip' + (hideShorts ? "" : " on") + '" data-shorts>' + (hideShorts ? pick("Pokaż shorty", "Show shorts") : pick("Shorty widoczne", "Shorts shown")) + "</button></div>" +
-      '<div class="sib-vids">' + (list.length ? list.slice(0, 12).map(vidItem).join("") : '<p class="sib-muted">' + pick("Brak filmów dla tego wyboru.", "No videos for this selection.") + "</p>") + "</div>" +
-      '<p class="sib-small">' + pick("Filmy wykrywamy w kanałach RSS YouTube (tytuł, data, link, opis autora) – nie oglądamy ich i nie streszczamy automatycznie. Ostatnie sprawdzenie: ", "Videos are detected via YouTube RSS (title, date, link, author's description) – we do not watch or auto-summarise them. Last check: ") + (feeds.updated ? ago(feeds.updated) : "—") + "." + (fails.length ? " " + pick("Chwilowo niedostępne: ", "Temporarily unavailable: ") + esc(fails.map(function (k) { return (byKey[k] || {}).name || k; }).join(", ")) + "." : "") + "</p></div>" +
+      "<div><h3 class=\"sib-h3\">" + t("exp_suggest") + "</h3>" + (sugg.length ? sugg.map(function (e) { return expertCard(e, false); }).join("") : '<p class="sib-muted">' + pick("Wszystkich polecanych już obserwujesz.", "You already follow all suggestions.") + "</p>") + '<p><button type="button" class="sib-link" data-xt="' + (L() === "en" ? "global" : "pl") + '">' + pick("Zobacz cały katalog →", "See the full catalogue →") + "</button></p></div></div>" +
       (notes.length ? '<details class="sib-more"><summary>' + t("notes") + " (" + notes.length + ')</summary><div class="sib-card"><p class="sib-small">' + pick("Krótkie notatki redakcji (nasze słowa, nie opis autora) z datą i linkiem. Oznaczone „historyczna” dotyczą minionych analiz.", "Short editorial notes (our words, not the author's) with a date and link. “Historical” ones refer to past analyses.") + "</p>" +
         notes.map(function (n) { return '<div class="sib-note-i"><div class="sib-small"><b>' + esc(n.expert) + "</b> · " + esc(n.date) + (n.historical ? ' · <span class="sib-tag">' + pick("historyczna", "historical") + "</span>" : "") + "</div><div><b>" + esc(n.title) + "</b></div><div class=\"sib-plain\">" + esc(n.text) + "</div>" + (n.url ? '<div class="sib-small">' + link(n.url) + "</div>" : "") + "</div>"; }).join("") + "</div></details>" : "") +
       trackRecord();
@@ -618,7 +847,8 @@
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       var fol = follow().slice();
-      if (b.dataset.fol) { fol.push(b.dataset.fol); U.follow = fol; saveU(); renderExperts(); }
+      if (b.dataset.xt) { exTab = b.dataset.xt; exQ = ""; renderExperts(); return; }
+      if (b.dataset.fol) { fol.push(b.dataset.fol); U.follow = fol; saveU(); renderExperts(); var nx = experts().filter(function (x) { return x.key === b.dataset.fol; })[0]; toast((nx ? nx.name : "") + pick(" – dodano do obserwowanych. Nowe filmy pojawią się w zakładce Obserwowani.", " – added to followed. Their videos will appear under Following.")); }
       else if (b.dataset.unf) { U.follow = fol.filter(function (k) { return k !== b.dataset.unf; }); saveU(); renderExperts(); }
       else if (b.dataset.mv != null) { var i = +b.dataset.mv, j = i + (+b.dataset.d); if (j >= 0 && j < fol.length) { var x = fol[i]; fol[i] = fol[j]; fol[j] = x; U.follow = fol; saveU(); renderExperts(); } }
       else if (b.dataset.rmc != null) { U.custom.splice(+b.dataset.rmc, 1); saveU(); renderExperts(); }
@@ -710,52 +940,6 @@
   function openModal(sel) { lastFocus = document.activeElement; var m = $(sel); m.hidden = false; document.documentElement.classList.add("sib-noscroll"); var f = m.querySelector("button, input, a"); if (f) f.focus(); }
   function closeModal(sel) { $(sel).hidden = true; if ($("#sib-guide").hidden && $("#sib-term").hidden) document.documentElement.classList.remove("sib-noscroll"); if (lastFocus) lastFocus.focus(); }
 
-  /* ================= symulator ================= */
-  var SIM = { capital: 10000, tr: [[100, 40], [85, 30], [70, 30]], exit: 160000, fee: 0.5, tax: 19, years: 3, fxNow: null, fxExit: null };
-  function simCalc(sc) {
-    var p = priceUsd() || 50000, shares = sc.tr.reduce(function (a, x) { return a + (+x[1] > 0 ? +x[1] : 0); }, 0) || 1;
-    var cap = sc.capital / perUsd(U.cur), btc = 0, spent = 0;
-    sc.tr.forEach(function (x) { var share = +x[1] > 0 ? +x[1] / shares : 0, price = p * (+x[0] || 100) / 100; if (!(share > 0)) return; var c = cap * share; spent += c; btc += c * (1 - sc.fee / 100) / price; });
-    var gross = btc * sc.exitUsd * (1 - sc.fee / 100);
-    var fxRatio = U.cur === "USD" ? 1 : (sc.fxExit || perUsd(U.cur)) / perUsd(U.cur);
-    var grossLocal = gross * fxRatio, gain = grossLocal - cap, tax = gain > 0 ? gain * sc.tax / 100 : 0, net = grossLocal - tax, mult = cap > 0 ? net / cap : 0;
-    var cagr = sc.years > 0 && mult > 0 ? Math.pow(mult, 1 / sc.years) - 1 : null;
-    return { btc: btc, avg: btc > 0 ? spent * (1 - sc.fee / 100) / btc : null, net: net, tax: tax, profit: net - cap, mult: mult, cagr: cagr, cap: cap };
-  }
-  function renderSim() {
-    var p = priceUsd();
-    var cur = U.cur, exitUsd = SIM.exit;
-    var res = simCalc(Object.assign({}, SIM, { exitUsd: exitUsd }));
-    var scen = [[pick("Spadek o 50% od dziś", "50% drop from today"), p ? p * 0.5 : 25000], [pick("Stagnacja (cena jak dziś)", "Stagnation (price as today)"), p || 50000], [pick("Powrót do ATH", "Back to ATH"), (athObj() || { value: 126000 }).value], [pick("Ekstrapolacja 2029 (~160 tys.)", "2029 extrapolation (~160k)"), 160000], [pick("Umiarkowana adopcja (~200 tys.)", "Moderate adoption (~200k)"), 200000]];
-    $("#sib-sim").innerHTML = '<div class="sib-grid2"><div class="sib-card"><form id="sib-simf" class="sib-fields" novalidate>' +
-      '<label>' + pick("Kwota", "Amount") + " (" + esc(cur) + ')<input name="capital" inputmode="decimal" value="' + SIM.capital + '"></label>' +
-      '<label>' + pick("Cena wyjścia (USD)", "Exit price (USD)") + '<input name="exit" inputmode="decimal" value="' + SIM.exit + '"></label>' +
-      '<label>' + pick("Prowizja (% za transakcję)", "Fee (% per trade)") + '<input name="fee" inputmode="decimal" value="' + SIM.fee + '"></label>' +
-      '<label>' + pick("Podatek od zysku (%, hipotetycznie)", "Tax on gains (%, hypothetical)") + '<input name="tax" inputmode="decimal" value="' + SIM.tax + '"></label>' +
-      '<label>' + pick("Lata do wyjścia", "Years to exit") + '<input name="years" inputmode="decimal" value="' + SIM.years + '"></label>' +
-      (cur !== "USD" ? '<label>' + pick("Kurs ", "Rate ") + "USD/" + esc(cur) + pick(" przy wyjściu", " at exit") + '<input name="fxExit" inputmode="decimal" value="' + (SIM.fxExit || nf(perUsd(cur), 4)) + '"></label>' : "") +
-      '<div class="sib-wide"><b>' + pick("Zakupy w częściach", "Buying in parts") + '</b><p class="sib-small">' + pick("Cena jako % dzisiejszej (100 = dziś, 85 = o 15% niżej) i udział kwoty. Niższe poziomy mogą nie zostać osiągnięte.", "Price as % of today (100 = today, 85 = 15% lower) and share of the amount. Lower levels may never be reached.") + "</p>" +
-      SIM.tr.map(function (x, i) { return '<div class="sib-trrow"><span>' + (i + 1) + '.</span><label>' + pick("cena %", "price %") + '<input data-tr="' + i + '" data-c="0" inputmode="decimal" value="' + x[0] + '"></label><label>' + pick("udział", "share") + '<input data-tr="' + i + '" data-c="1" inputmode="decimal" value="' + x[1] + '"></label></div>'; }).join("") + "</div></form></div>" +
-      '<div class="sib-card"><h3 class="sib-h3">' + pick("Wynik", "Result") + '</h3><dl class="sib-dl">' +
-      "<div><dt>" + pick("Kupione BTC", "BTC bought") + "</dt><dd>" + nf(res.btc, 6) + "</dd></div>" +
-      "<div><dt>" + pick("Średnia cena zakupu", "Average buy price") + "</dt><dd>" + (res.avg ? money(res.avg, "USD") : "—") + "</dd></div>" +
-      "<div><dt>" + pick("Podatek (hipotetyczny)", "Tax (hypothetical)") + "</dt><dd>" + money(res.tax) + "</dd></div>" +
-      "<div><dt>" + pick("Na koniec, netto", "Net at the end") + "</dt><dd><b>" + money(res.net) + "</b></dd></div>" +
-      "<div><dt>" + pick("Zysk / strata", "Profit / loss") + '</dt><dd class="' + (res.profit >= 0 ? "up" : "dn") + '">' + (res.profit >= 0 ? "+" : "−") + money(Math.abs(res.profit)) + " (×" + nf(res.mult, 2) + ")</dd></div>" +
-      "<div><dt>" + term("cagr", "CAGR") + "</dt><dd>" + (res.cagr == null ? "—" : pct(res.cagr * 100, 1) + pick(" rocznie", " a year")) + "</dd></div></dl>" +
-      "<h4>" + pick("Ten sam plan przy różnych cenach wyjścia", "The same plan at different exit prices") + '</h4><table class="sib-table"><tbody>' +
-      scen.map(function (s) { var r = simCalc(Object.assign({}, SIM, { exitUsd: s[1] })); return "<tr><td>" + esc(s[0]) + '<div class="sib-small">$' + nf(s[1]) + '</div></td><td class="n ' + (r.profit >= 0 ? "up" : "dn") + '">' + (r.profit >= 0 ? "+" : "−") + money(Math.abs(r.profit)) + '</td><td class="n">' + (r.cagr == null ? "—" : pct(r.cagr * 100, 0)) + "</td></tr>"; }).join("") +
-      '</tbody></table><p class="sib-small">' + pick("Założenia: cena bieżąca jako punkt odniesienia, ta sama prowizja przy kupnie i sprzedaży, podatek tylko od dodatniego wyniku (w Polsce 19% od dochodu z kryptoaktywów – sprawdź aktualne przepisy). Bez inflacji i kosztu alternatywnego. To nie jest prognoza.", "Assumptions: today's price as reference, the same fee on buy and sell, tax only on positive results (Poland: 19% on crypto income – check current law). No inflation or opportunity cost. Not a forecast.") + "</p></div></div>";
-  }
-  function simEvents() {
-    $("#sib-sim").addEventListener("change", function (e) {
-      var i = e.target; var v = num(i.value);
-      if (i.dataset.tr != null) { SIM.tr[+i.dataset.tr][+i.dataset.c] = v == null ? 0 : Math.max(0, v); }
-      else if (i.name && v != null) { SIM[i.name] = i.name === "fxExit" ? v : Math.max(0, v); }
-      renderSim();
-    });
-  }
-
   /* ================= lista oczekujących ================= */
   async function getJSON(url, ms) {
     var c = new AbortController(), to = setTimeout(function () { c.abort(); }, ms || 12000);
@@ -790,12 +974,13 @@
 
   /* ================= samouczek ================= */
   var g = 0, G = {};
-  var GN = 6;
-  function openGuide() { g = 0; G = { lang: L(), cur: U.cur, exp: U.exp, bought: U.bought, budget: U.budget, goal: U.goal, follow: follow().slice() }; drawGuide(); openModal("#sib-guide"); }
+  var GN = 7;
+  function openGuide(start) { g = typeof start === "number" && start < GN ? start : 0; $("#sib-first").hidden = true; G = { lang: L(), cur: U.cur, exp: U.exp, bought: U.bought, budget: U.budget, goal: U.goal, follow: follow().slice() }; drawGuide(); openModal("#sib-guide"); }
   function closeGuide(done) {
     if (done) { Object.assign(U, { exp: G.exp, bought: G.bought, budget: G.budget, goal: G.goal, follow: G.follow }); }
-    U.onboarded = true; saveU(); closeModal("#sib-guide"); renderAll(); showHints();
-    if (done && G.bought === "yes") document.getElementById("portfel").scrollIntoView({ behavior: "smooth" });
+    if (done) { U.onboarded = true; U.gstep = 0; } else if (!U.onboarded) { U.gstep = g; }
+    saveU(); closeModal("#sib-guide"); renderAll(); showHints(); showFirst();
+    if (done) setTimeout(function () { tourStep(0); }, 250);
   }
   function choice(key, opts) { return '<div class="sib-choice">' + opts.map(function (o) { return '<button type="button" data-g="' + key + '" data-v="' + o[0] + '" class="' + (G[key] === o[0] ? "on" : "") + '">' + esc(o[1]) + "</button>"; }).join("") + "</div>"; }
   function drawGuide() {
@@ -805,12 +990,16 @@
     next.textContent = g === GN - 1 ? t("done") : t("next");
     if (g === 0) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Witaj! Język i waluta", "Welcome! Language and currency") + '</h2><p class="sib-plain">' + pick("Ta strona nie mówi, co masz zrobić. Pomaga zrozumieć rynek. Odpowiedzi zapiszą się tylko w tej przeglądarce.", "This site does not tell you what to do. It helps you understand the market. Answers are saved only in this browser.") + "</p>" + choice("lang", [["pl", "Polski"], ["en", "English"]]) + choice("cur", [["PLN", "PLN"], ["USD", "USD"], ["EUR", "EUR"]]);
     if (g === 1) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Jakie masz doświadczenie?", "What is your experience?") + "</h2>" + choice("exp", [["new", pick("Dopiero zaczynam", "Just starting")], ["some", pick("Trochę wiem", "I know a bit")], ["adv", pick("Znam wskaźniki on-chain", "I know on-chain metrics")]]);
-    if (g === 2) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Czy już kupowałeś kryptowaluty?", "Have you bought crypto before?") + "</h2>" + choice("bought", [["yes", pick("Tak – dodam transakcje w portfelu", "Yes – I will add transactions")], ["no", pick("Nie – zacznę od pustego portfela", "No – start with an empty portfolio")]]) +
+    if (g === 2) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Czy masz już kryptowaluty?", "Have you bought crypto before?") + "</h2>" + choice("bought", [["yes", pick("Tak – dodam transakcje w portfelu", "Yes – I will add transactions")], ["no", pick("Nie – zacznę od pustego portfela", "No – start with an empty portfolio")]]) +
       '<label class="sib-inline">' + pick("Budżet (opcjonalnie, ", "Budget (optional, ") + esc(G.cur) + ')<input data-gb inputmode="decimal" value="' + (G.budget || "") + '"></label><p class="sib-small">' + pick("Zasada: inwestuj tylko kwotę, której utratę zniesiesz. Transakcje (monety, ilości, ceny, daty) możesz dodać później.", "Rule: only invest what you can afford to lose. Transactions (coins, amounts, prices, dates) can be added later.") + "</p>";
-    if (g === 3) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Jaki masz cel?", "What is your goal?") + "</h2>" + choice("goal", [["learn", pick("Chcę zrozumieć rynek", "Understand the market")], ["first", pick("Planuję pierwszy zakup", "Plan my first purchase")], ["long", pick("Inwestuję długoterminowo", "Invest long term")], ["organize", pick("Chcę uporządkować portfel", "Organise my portfolio")]]);
-    if (g === 4) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Kogo chcesz obserwować?", "Whom do you want to follow?") + '</h2><p class="sib-small">' + pick("Nie musisz nikogo wybierać. Eksperci często się nie zgadzają – kilka różnych podejść daje pełniejszy obraz.", "You do not have to pick anyone. Experts often disagree – several approaches give a fuller picture.") + '</p><div class="sib-gex">' +
+    if (g === 3) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Twoje monety", "Your coins") + "</h2>" + (G.bought !== "yes" ? '<p class="sib-plain">' + pick("Zaczynasz z pustym portfelem – to w porządku. Transakcje dodasz w każdej chwili w sekcji Portfel.", "You start with an empty portfolio – that is fine. You can add transactions any time in the Portfolio section.") + "</p>" :
+      '<p class="sib-small">' + pick("Dodaj posiadane monety: ilość, cenę zakupu i datę. Możesz to też zrobić później.", "Add the coins you hold: amount, purchase price and date. You can also do it later.") + "</p>" +
+      (U.tx.length ? '<ul class="sib-why">' + U.tx.map(function (x) { return "<li>" + nf(x.qty, x.qty < 1 ? 6 : 4) + " " + esc(x.asset) + " · " + nf(x.price, 2) + " " + esc(x.cur) + " · " + esc(x.date) + "</li>"; }).join("") + "</ul>" : "") +
+      '<div class="sib-fields sib-gtx"><label>' + pick("Moneta", "Coin") + '<input data-gt="asset" value="BTC" maxlength="10"></label><label>' + pick("Ilość", "Amount") + '<input data-gt="qty" inputmode="decimal" placeholder="0,01"></label><label>' + pick("Cena za 1", "Price per 1") + '<input data-gt="price" inputmode="decimal"></label><label>' + pick("Waluta", "Currency") + '<select data-gt="cur">' + ["PLN", "USD", "EUR"].map(function (c) { return "<option" + (c === G.cur ? " selected" : "") + ">" + c + "</option>"; }).join("") + '</select></label><label>' + pick("Data zakupu", "Purchase date") + '<input type="date" data-gt="date" value="' + new Date().toISOString().slice(0, 10) + '" max="' + new Date().toISOString().slice(0, 10) + '"></label></div><div class="sib-row-btns"><button type="button" class="sib-btn sib-ghost" data-gadd>' + pick("Dodaj do portfela", "Add to portfolio") + '</button><span class="sib-msg" id="sib-gmsg" role="status"></span></div>');
+    if (g === 4) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Jaki masz cel?", "What is your goal?") + "</h2>" + choice("goal", [["learn", pick("Chcę zrozumieć rynek", "Understand the market")], ["first", pick("Planuję pierwszy zakup", "Plan my first purchase")], ["long", pick("Inwestuję długoterminowo", "Invest long term")], ["organize", pick("Chcę uporządkować portfel", "Organise my portfolio")]]);
+    if (g === 5) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Kogo chcesz obserwować?", "Whom do you want to follow?") + '</h2><p class="sib-small">' + pick("Nie musisz nikogo wybierać. Eksperci często się nie zgadzają – kilka różnych podejść daje pełniejszy obraz.", "You do not have to pick anyone. Experts often disagree – several approaches give a fuller picture.") + '</p><div class="sib-gex">' +
       experts().map(function (e) { var on = G.follow.indexOf(e.key) >= 0; return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-ge="' + esc(e.key) + '"' + (on ? " checked" : "") + "> <b>" + esc(e.name) + '</b> <span class="sib-tag">' + esc(String(e.lang).toUpperCase()) + "</span>" + (e.recommended ? ' <span class="sib-tag sib-tag-or">' + pick("polecany", "suggested") + "</span>" : "") + "</label>"; }).join("") + "</div>";
-    if (g === 5) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Gotowe!", "All set!") + '</h2><ol class="sib-why"><li>' + pick("<b>Rynek</b>: cena, dwa wyniki 0–100 i warunki dołka/szczytu.", "<b>Market</b>: price, two 0–100 scores and bottom/top conditions.") + "</li><li>" + pick("<b>Mój portfel</b>: transakcje i wynik, tylko w przeglądarce.", "<b>My portfolio</b>: transactions and results, browser only.") + "</li><li>" + pick("<b>Moi eksperci</b>: filmy i stanowiska osób, które wybrałeś.", "<b>My experts</b>: videos and stances of people you chose.") + "</li><li>" + pick("<b>Akademia</b>: kliknij każde podkreślone pojęcie, by zobaczyć wyjaśnienie.", "<b>Academy</b>: tap any underlined term for an explanation.") + "</li></ol><p class=\"sib-small\">" + pick("Samouczek uruchomisz ponownie w stopce strony.", "Restart the tour from the page footer.") + "</p>";
+    if (g === 6) b.innerHTML = step + '<h2 id="sib-g-title" class="sib-h2">' + pick("Gotowe!", "All set!") + '</h2><ol class="sib-why"><li>' + pick("<b>Rynek</b>: cena, dwa wyniki 0–100 i warunki dołka/szczytu.", "<b>Market</b>: price, two 0–100 scores and bottom/top conditions.") + "</li><li>" + pick("<b>Mój portfel</b>: transakcje i wynik, tylko w przeglądarce.", "<b>My portfolio</b>: transactions and results, browser only.") + "</li><li>" + pick("<b>Moi eksperci</b>: filmy i stanowiska osób, które wybrałeś.", "<b>My experts</b>: videos and stances of people you chose.") + "</li><li>" + pick("<b>Akademia</b>: kliknij każde podkreślone pojęcie, by zobaczyć wyjaśnienie.", "<b>Academy</b>: tap any underlined term for an explanation.") + "</li></ol><p class=\"sib-small\">" + pick("Samouczek uruchomisz ponownie w stopce strony.", "Restart the tour from the page footer.") + "</p>";
   }
   function guideEvents() {
     $("#sib-g-body").addEventListener("click", function (e) {
@@ -824,14 +1013,25 @@
       if (e.target.dataset.ge) { var k = e.target.dataset.ge; G.follow = e.target.checked ? G.follow.concat([k]) : G.follow.filter(function (x) { return x !== k; }); drawGuide(); }
       if (e.target.hasAttribute("data-gb")) G.budget = num(e.target.value);
     });
-    $("#sib-g-next").addEventListener("click", function () { if (g < GN - 1) { g++; drawGuide(); } else closeGuide(true); });
-    $("#sib-g-back").addEventListener("click", function () { if (g) { g--; drawGuide(); } });
+    $("#sib-g-next").addEventListener("click", function () { if (g < GN - 1) { g++; U.gstep = g; saveU(); drawGuide(); } else closeGuide(true); });
+    $("#sib-g-back").addEventListener("click", function () { if (g) { g--; U.gstep = g; saveU(); drawGuide(); } });
+    $("#sib-g-body").addEventListener("click", async function (e) {
+      if (!e.target.closest("[data-gadd]")) return;
+      var v = function (k) { var i = $("[data-gt=" + k + "]"); return i ? i.value : ""; }, msg = $("#sib-gmsg");
+      var x = { asset: String(v("asset")).toUpperCase().trim(), qty: num(v("qty")), price: num(v("price")), cur: v("cur"), fee: 0, date: v("date"), note: "", side: "buy" };
+      if (!ASSET_RE.test(x.asset)) return say(msg, pick("Podaj symbol monety, np. BTC.", "Enter a coin symbol, e.g. BTC."), "warn");
+      if (!(x.qty > 0) || !(x.price > 0)) return say(msg, pick("Ilość i cena muszą być większe od zera.", "Amount and price must be above zero."), "warn");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date) || x.date > new Date().toISOString().slice(0, 10)) return say(msg, pick("Podaj poprawną datę.", "Enter a valid date."), "warn");
+      x.id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); x.fx = 1; x.fxDate = "";
+      if (x.cur !== "USD") { say(msg, pick("Pobieram kurs NBP…", "Fetching NBP rate…"), ""); try { var r1 = await fxOn("USD", x.date), r2 = x.cur === "EUR" ? await fxOn("EUR", x.date) : null; x.fx = x.cur === "PLN" ? 1 / r1.mid : r2.mid / r1.mid; x.fxDate = r1.date; } catch (er) { x.fx = 1 / perUsd(x.cur); } }
+      U.tx.push(x); saveU(); drawGuide(); say($("#sib-gmsg"), pick("Dodano. Możesz dodać kolejną monetę albo przejść dalej.", "Added. Add another coin or continue."), "ok");
+    });
     $("#sib-g-skip").addEventListener("click", function () { closeGuide(false); });
   }
   function showHints() {
     var H = {
       rynek: U.exp === "new" ? pick("Zacznij od ceny i „Od szczytu”. Każde podkreślone pojęcie można kliknąć.", "Start with the price and “From the top”. Every underlined term is clickable.") : pick("Rozwiń „Pokaż szczegóły”, aby zobaczyć składniki wyników, progi i daty odczytów.", "Open “Show details” to see score components, thresholds and reading dates."),
-      portfel: U.bought === "yes" ? pick("Dodaj swoje transakcje: moneta, ilość, cena, data. Sprzedaże zmniejszają saldo metodą średniego kosztu.", "Add your transactions: coin, amount, price, date. Sales reduce holdings using average cost.") : pick("Portfel jest pusty – to w porządku. Możesz ustawić budżet i sprawdzić plan w Symulatorze.", "The portfolio is empty – that is fine. Set a budget and try the Simulator."),
+      portfel: U.bought === "yes" ? pick("Dodaj swoje transakcje: moneta, ilość, cena, data. Sprzedaże zmniejszają saldo metodą średniego kosztu.", "Add your transactions: coin, amount, price, date. Sales reduce holdings using average cost.") : pick("Portfel jest pusty – to w porządku. Możesz ustawić budżet i dodać transakcje, gdy zaczniesz.", "The portfolio is empty – that is fine. Set a budget and add transactions when you start."),
       eksperci: follow().length ? pick("Obserwowani są na górze. Strzałkami zmienisz kolejność.", "Followed experts are on top. Use the arrows to reorder.") : pick("Wybierz kilka osób o różnym podejściu, np. on-chain, makro i analiza techniczna.", "Pick a few people with different approaches, e.g. on-chain, macro and technical analysis.")
     };
     $$("[data-hint]").forEach(function (el) { var k = el.dataset.hint; if (!U.onboarded || U.hints[k]) { el.hidden = true; return; } el.hidden = false; el.innerHTML = "<span>💡 " + esc(H[k]) + '</span><button type="button" class="sib-link" data-hint-x="' + k + '">' + pick("Rozumiem", "Got it") + "</button>"; });
@@ -849,14 +1049,54 @@
     saveU();
   }
 
+  /* ================= animacje i pomocnicze ================= */
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setupReveal() {
+    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 || navigator.deviceMemory && navigator.deviceMemory <= 2) root.classList.add("sib-lite");
+    var cyc = document.getElementById("cykle");
+    if (!("IntersectionObserver" in window)) { ensureCyc(); return; }
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { ensureCyc(); o.disconnect(); } }); }, { rootMargin: "800px 0px" }).observe(cyc);
+    if (REDUCED) return;
+    root.classList.add("sib-js");
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.02 });
+    $$(".sib-sec:not(.sib-hero)").forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top < window.innerHeight) sec.classList.add("in"); else io.observe(sec); });
+  }
+  function flash(el) { if (!el || REDUCED) return; el.classList.remove("sib-flash"); void el.offsetWidth; el.classList.add("sib-flash"); }
+  var toastT;
+  function toast(txt) { var el = $("#sib-toast"); if (!el) return; el.textContent = txt; el.hidden = false; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("on"); setTimeout(function () { el.hidden = true; }, 300); }, 3800); }
+  function showFirst() {
+    var el = $("#sib-first"); if (!el) return;
+    if (U.onboarded || U.gdismiss) { el.hidden = true; return; }
+    var resume = U.gstep > 0;
+    el.innerHTML = '<div><b>' + (resume ? pick("Dokończ konfigurację", "Finish the setup") : pick("Pierwszy raz tutaj?", "First time here?")) + "</b><p>" + (resume ? pick("Konfiguracja zatrzymała się na kroku " + (U.gstep + 1) + " z " + GN + ".", "You stopped at step " + (U.gstep + 1) + " of " + GN + ".") : pick("Skonfiguruj stronę w minutę: język, waluta, doświadczenie, portfel i eksperci. Bez logowania i bez e-maila.", "Set up the site in a minute: language, currency, experience, portfolio and experts. No sign-up, no e-mail.")) + '</p></div><div class="sib-row-btns"><button type="button" class="sib-btn sib-btn-sm" data-first="go">' + (resume ? pick("Wznów", "Resume") : pick("Zaczynamy", "Let's start")) + '</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-first="no">' + pick("Nie teraz", "Not now") + "</button></div>";
+    el.hidden = false;
+  }
+  var TOUR = [
+    ["rynek", ["Tu widzisz pięć najważniejszych odczytów i dwa wyniki 0–100. Kliknij podkreślone pojęcie, aby zobaczyć definicję.", "Here are the five key readings and two 0–100 scores. Click an underlined term for its definition."]],
+    ["cykle", ["Pomarańczowa linia to obecny cykl. Porównaj go z poprzednimi – przełącz punkt odniesienia: od ATH, halvingu lub dołka.", "The orange line is the current cycle. Compare it with past ones – switch the reference: from ATH, halving or bottom."]],
+    ["eksperci", ["Najnowsze filmy obserwowanych osób. Zakładki Polska i Świat to katalog propozycji.", "The latest videos from people you follow. The Poland and World tabs are a catalogue of suggestions."]],
+    ["portfel", ["Twoje transakcje zostają tylko w tej przeglądarce. Zrób eksport, zanim wyczyścisz przeglądarkę.", "Your transactions stay only in this browser. Export before clearing the browser."]]
+  ];
+  var tourI = -1;
+  function tourStep(i) {
+    var el = $("#sib-tour"); $$(".sib-tour-on").forEach(function (x) { x.classList.remove("sib-tour-on"); });
+    if (i < 0 || i >= TOUR.length) { el.hidden = true; tourI = -1; return; }
+    tourI = i; var sec = document.getElementById(TOUR[i][0]); sec.classList.add("in"); var hd = sec.querySelector(".sib-sec-head") || sec; hd.classList.add("sib-tour-on");
+    sec.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+    el.innerHTML = '<div class="sib-small">' + pick("Oprowadzanie ", "Tour ") + (i + 1) + " / " + TOUR.length + "</div><p>" + esc(TOUR[i][1][L() === "en" ? 1 : 0]) + '</p><div class="sib-row-btns"><button type="button" class="sib-btn sib-btn-sm" data-tour="next">' + (i === TOUR.length - 1 ? pick("Koniec", "Finish") : t("next")) + '</button><button type="button" class="sib-link" data-tour="end">' + pick("Zakończ", "End tour") + "</button></div>";
+    el.hidden = false;
+  }
+
   /* ================= render ================= */
   function renderAll() {
     applyLang();
     $("[data-set-cur]").value = U.cur;
     if (!S.st) return;
     var m = metrics();
-    renderTop(); renderHero(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
-    renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); renderSim(); showHints();
+    S.scores = { o: score("opp", m), r: score("risk", m) };
+    renderTop(); renderHero(m); renderKeys(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
+    if (CYC.hist && window.Chart) renderCycleChart(); else if (!CYC.loading && (CYC.err || !CFG.history)) renderCycleChart();
+    renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); showHints();
     var st = mkt().status || {};
     $("#sib-data-info").textContent = pick("Cena: ", "Price: ") + (mkt().price ? ago(mkt().price.at) : "—") + " · " + pick("filmy: ", "videos: ") + (S.st.feeds.updated ? ago(S.st.feeds.updated) : "—") + " · " + pick("wskaźniki ręczne: stan z dat przy odczytach", "manual indicators: as of the dates shown") + (S.offline ? " · " + pick("TRYB OFFLINE – dane mogą być nieaktualne", "OFFLINE – data may be stale") : "");
   }
@@ -867,12 +1107,16 @@
       if (e.target.closest("[data-close]") || e.target.classList.contains("sib-modal")) { var md = e.target.closest(".sib-modal"); if (md && md.id === "sib-term") closeModal("#sib-term"); return; }
       var hx = e.target.closest("[data-hint-x]"); if (hx) { U.hints[hx.dataset.hintX] = 1; saveU(); showHints(); return; }
       var cb = e.target.closest("[data-chart] button"); if (cb) { chartDays = +cb.dataset.days; renderPrice(metrics()); return; }
-      if (e.target.closest("[data-set-lang]")) { U.lang = L() === "pl" ? "en" : "pl"; renderAll(); return; }
+      if (e.target.closest("[data-set-lang]")) { U.lang = L() === "pl" ? "en" : "pl"; renderAll(); if (tourI >= 0) tourStep(tourI); showFirst(); return; }
+      var fb = e.target.closest("[data-first]"); if (fb) { $("#sib-first").hidden = true; if (fb.dataset.first === "go") openGuide(U.gstep || 0); else { U.gdismiss = 1; saveU(); } return; }
+      var tb2 = e.target.closest("[data-tour]"); if (tb2) { tourStep(tb2.dataset.tour === "next" ? tourI + 1 : -1); return; }
+      var cm = e.target.closest("[data-cm]"); if (cm) { CYC.mode = cm.dataset.cm; CYC.log = CYC.mode !== "ath"; renderCycleChart(); return; }
+      var cl = e.target.closest("[data-cl]"); if (cl) { CYC.log = cl.dataset.cl === "1"; renderCycleChart(); return; }
     });
-    root.addEventListener("input", function (e) { if (e.target.id === "sib-acq") { acQ = e.target.value; var pos = e.target.selectionStart; renderAcademy(); var i = $("#sib-acq"); i.focus(); i.setSelectionRange(pos, pos); } });
+    root.addEventListener("input", function (e) { if (e.target.id === "sib-exq") { exQ = e.target.value; var ps = e.target.selectionStart; renderExperts(); var qi = $("#sib-exq"); qi.focus(); qi.setSelectionRange(ps, ps); return; } if (e.target.id === "sib-acq") { acQ = e.target.value; var pos = e.target.selectionStart; renderAcademy(); var i = $("#sib-acq"); i.focus(); i.setSelectionRange(pos, pos); } });
     $("[data-set-cur]").addEventListener("change", function (e) { U.cur = e.target.value; saveU(); renderAll(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("#sib-term").hidden) closeModal("#sib-term"); else if (!$("#sib-guide").hidden) closeGuide(false); } });
-    pfEvents(); expEvents(); simEvents(); wlEvents(); guideEvents(); setupNav();
+    pfEvents(); expEvents(); wlEvents(); guideEvents(); setupNav(); setupReveal();
   }
 
   /* ================= start ================= */
@@ -894,7 +1138,8 @@
   events();
   applyLang();
   load().then(function () {
-    if (!U.onboarded) openGuide();
+    setTimeout(showFirst, 3500);
+    (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { ensureCyc(); });
     loadCustom().then(function () { if (U.custom.length && S.st) renderExperts(); });
   });
   setInterval(function () { if (document.visibilityState === "visible") load(); }, 5 * 60 * 1000);

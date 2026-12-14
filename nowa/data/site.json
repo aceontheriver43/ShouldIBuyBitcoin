@@ -2,12 +2,12 @@
  "_info": "Treści strony. Edytuj na GitHubie (ikona ołówka), zapisz – strona odświeży się w kilka minut. W wersji WordPress to samo edytuje się w panelu.",
  "texts": {
   "hero_title": {
-   "pl": "Bitcoin bez szumu. Krok po kroku.",
-   "en": "Bitcoin without the noise. Step by step."
+   "pl": "Czy Bitcoin jest teraz tani?",
+   "en": "Is Bitcoin cheap right now?"
   },
   "hero_lead": {
-   "pl": "Zrozum rynek, poznaj historię cykli, śledź wybranych ekspertów i kontroluj swój portfel w jednym miejscu. Za darmo, bez logowania, bez obietnic zysku.",
-   "en": "Understand the market, learn cycle history, follow the experts you choose and track your portfolio in one place. Free, no sign-up, no profit promises."
+   "pl": "Zrozum rynek, zanim zainwestujesz.",
+   "en": "Understand the market before you invest."
   },
   "cta": {
    "pl": "Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.",
@@ -18,8 +18,8 @@
    "en": "I agree to the processing of my e-mail address solely to notify me about the launch of the Should I Buy Bitcoin? mobile app. I can withdraw consent at any time."
   },
   "priority_note": {
-   "pl": "Pierwsze osoby z listy mogą otrzymać pierwszeństwo zaproszenia do testów. Zapis jest darmowy i nie jest subskrypcją newslettera.",
-   "en": "The first people on the list may get priority invitations to testing. Joining is free and is not a newsletter subscription."
+   "pl": "Zapis jest darmowy i nie jest subskrypcją newslettera. Możesz wypisać się w każdej chwili.",
+   "en": "Joining is free and is not a newsletter subscription. You can unsubscribe at any time."
   }
  },
  "experts": [
@@ -319,7 +319,12 @@
    "stance_label": "",
    "stance_date": "",
    "stance_src": "",
-   "x_url": ""
+   "x_url": "",
+   "handle_alt": [
+    "@InstytutKryptografiiPL",
+    "@Instytut.Kryptografii",
+    "@IKryptografii"
+   ]
   },
   {
    "key": "koszary",
@@ -409,7 +414,12 @@
    "stance_label": "",
    "stance_date": "",
    "stance_src": "",
-   "x_url": ""
+   "x_url": "",
+   "handle_alt": [
+    "@BrianJungYT",
+    "@brianjungofficial",
+    "@BrianJungCrypto"
+   ]
   },
   {
    "key": "altcoindaily",
@@ -445,7 +455,12 @@
    "stance_label": "",
    "stance_date": "",
    "stance_src": "",
-   "x_url": ""
+   "x_url": "",
+   "handle_alt": [
+    "@CryptoBanterGroup",
+    "@Cryptobanter1",
+    "@crypto_banter"
+   ]
   },
   {
    "key": "moon",
@@ -463,7 +478,12 @@
    "stance_label": "",
    "stance_date": "",
    "stance_src": "",
-   "x_url": ""
+   "x_url": "",
+   "handle_alt": [
+    "@TheMoon",
+    "@CarlRunefelt",
+    "@TheMoonCarlRunefelt"
+   ]
   },
   {
    "key": "whiteboard",
@@ -553,7 +573,12 @@
    "stance_label": "",
    "stance_date": "",
    "stance_src": "",
-   "x_url": ""
+   "x_url": "",
+   "handle_alt": [
+    "@LarkDavis",
+    "@larkdavis1",
+    "@TheCryptoLarkOfficial"
+   ]
   },
   {
    "key": "ivan",
@@ -643,7 +668,12 @@
    "stance_label": "",
    "stance_date": "",
    "stance_src": "",
-   "x_url": ""
+   "x_url": "",
+   "handle_alt": [
+    "@EllioTradesCrypto",
+    "@elliotrades_official",
+    "@EllioTradesOfficial"
+   ]
   },
   {
    "key": "ccv",
