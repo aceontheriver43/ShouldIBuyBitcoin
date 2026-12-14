@@ -25,13 +25,18 @@ jobs:
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Pobierz nowe filmy
         run: python3 scripts/fetch_videos.py
+      - name: Nowa wersja – testy skryptu
+        run: python3 -m unittest discover -s nowa/scripts -p "test_*.py" -v
+      - name: Nowa wersja – dane (rynek, kursy NBP, YouTube)
+        run: python3 nowa/scripts/build_state.py
       - name: Zapisz zmiany
         run: |
-          if [[ -n "$(git status --porcelain data/)" ]]; then
+          if [[ -n "$(git status --porcelain data/ nowa/data/)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/videos_auto.json
-            git commit -m "Aktualizacja filmów $(date -u +%Y-%m-%dT%H:%MZ)"
+            [[ -f nowa/data/state.json ]] && git add nowa/data/state.json
+            git commit -m "Aktualizacja danych $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           else
             echo "Brak nowych filmów"

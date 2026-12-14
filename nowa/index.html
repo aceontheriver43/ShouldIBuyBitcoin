@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should I Buy Bitcoin? – Bitcoin bez szumu (wersja podglądowa)</title>
+<meta name="description" content="Darmowa strona dla początkujących: rynek Bitcoina prostymi słowami, historia cykli, eksperci z YouTube, lokalny portfel i symulator. Materiał edukacyjny, nie porada inwestycyjna.">
+<meta name="theme-color" content="#101114">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/sib.css?v=1.0.0">
+<style>.sib-preview{background:#F7931A;color:#101114;font:600 14px/1.4 system-ui,sans-serif;text-align:center;padding:8px 12px}</style>
+</head>
+<body class="sib-full">
+<div class="sib-preview">Wersja podglądowa na GitHubie. Zapisy na listę oczekujących ruszą po przeniesieniu na WordPress.</div>
+<div class="sib" id="sib-app" data-lang="pl">
+<a class="sib-skip" href="#rynek" data-i18n="skip">Przejdź do treści</a>
+<header class="sib-top">
+	<div class="sib-top-in">
+		<a class="sib-brand" href="#start"><img decoding="async" src="assets/logo.svg" width="34" height="34" alt=""><span>Should I Buy Bitcoin?<small data-i18n="tagline">Mniej szumu. Mądrzejsze decyzje.</small></span></a>
+		<div class="sib-live" aria-live="polite"><span>BTC</span> <b id="sib-top-price">—</b></div>
+		<div class="sib-prefs">
+			<button type="button" class="sib-chip" data-set-lang aria-label="Language / Język">EN</button>
+			<select data-set-cur aria-label="Waluta / Currency"><option>PLN</option><option>USD</option><option>EUR</option></select>
+		</div>
+	</div>
+	<nav class="sib-nav" aria-label="Sekcje">
+		<a href="#start" data-i18n="nav_start">Start</a>
+		<a href="#rynek" data-i18n="nav_market">Rynek</a>
+		<a href="#portfel" data-i18n="nav_pf">Mój portfel</a>
+		<a href="#cykle" data-i18n="nav_cycles">Cykle i historia</a>
+		<a href="#eksperci" data-i18n="nav_experts">Moi eksperci</a>
+		<a href="#makro" data-i18n="nav_macro">Makro</a>
+		<a href="#akademia" data-i18n="nav_academy">Akademia</a>
+		<a href="#symulator" data-i18n="nav_sim">Symulator</a>
+		<a href="#zapis" class="sib-nav-cta" data-i18n="nav_app">Aplikacja</a>
+	</nav>
+</header>
+
+<main class="sib-main">
+<section id="start" class="sib-sec sib-hero">
+	<h1 data-t="hero_title">Bitcoin bez szumu. Krok po kroku.</h1>
+	<p class="sib-lead" data-t="hero_lead">Zrozum rynek, poznaj historię cykli, śledź wybranych ekspertów i kontroluj swój portfel w jednym miejscu. Za darmo, bez logowania, bez obietnic zysku.</p>
+	<div class="sib-hero-grid">
+		<div class="sib-card sib-hero-kpi" id="sib-hero-kpi"><p class="sib-muted" data-i18n="loading">Ładowanie danych…</p></div>
+		<div class="sib-card sib-cta-card">
+			<h2 class="sib-h3" data-t="cta">Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.</h2>
+				<form class="sib-wl" method="post" action="#zapis" data-wl novalidate>
+		
+		<input type="hidden" name="stamp" value="">
+		<input type="hidden" name="lang" value="pl" data-lang-field>
+		<div class="sib-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+		<div class="sib-wl-row">
+			<label class="sib-sr" for="sib-wl-top-email" data-i18n="wl_email">Adres e-mail</label>
+			<input id="sib-wl-top-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="twoj@email.pl" data-i18n-ph="wl_ph">
+			<button type="submit" class="sib-btn" data-i18n="wl_btn">Zapisz mnie</button>
+		</div>
+		<label class="sib-cb"><input type="checkbox" name="consent" value="1" required>
+			<span><span data-t="consent">Zgadzam się na przetwarzanie mojego adresu e-mail wyłącznie w celu powiadomienia mnie o starcie aplikacji mobilnej Should I Buy Bitcoin?. Zgodę mogę wycofać w każdej chwili.</span>
+			</span>
+		</label>
+		<p class="sib-small" data-t="priority_note">Pierwsze osoby z listy mogą otrzymać pierwszeństwo zaproszenia do testów. Zapis jest darmowy i nie jest subskrypcją newslettera.</p>
+		<p class="sib-msg" role="status" aria-live="polite"></p>
+	</form>
+			</div>
+	</div>
+	<div class="sib-row-btns"><button type="button" class="sib-btn sib-ghost" data-guide data-i18n="guide_open">Krótki samouczek (1 min)</button></div>
+	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
+</section>
+
+<section id="rynek" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="market_h">Rynek</span> <em data-i18n="market_em">prostymi słowami</em></h2>
+	<div class="sib-hint" data-hint="rynek" hidden></div>
+	<div class="sib-grid2">
+		<div class="sib-card" id="sib-price-card"></div>
+		<div class="sib-card" id="sib-scores"></div>
+	</div>
+	<div class="sib-grid2 sib-mt">
+		<div class="sib-card" id="sib-bottom-sig"></div>
+		<div class="sib-card" id="sib-top-sig"></div>
+	</div>
+	<details class="sib-more"><summary data-i18n="details">Pokaż szczegóły</summary><div id="sib-market-details"></div></details>
+</section>
+
+<section id="portfel" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="pf_h">Mój</span> <em data-i18n="pf_em">portfel</em></h2>
+	<p class="sib-lead" data-i18n="pf_lead">Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer i nie mamy kont.</p>
+	<div class="sib-hint" data-hint="portfel" hidden></div>
+	<div id="sib-pf"></div>
+</section>
+
+<section id="cykle" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="cyc_h">Cykle</span> <em data-i18n="cyc_em">i historia</em></h2>
+	<p class="sib-lead" data-i18n="cyc_lead">Jak wyglądały poprzednie hossy i bessy. Kilka cykli to mała próba, więc historia nie musi się powtórzyć.</p>
+	<div id="sib-cycles"></div>
+</section>
+
+<section id="eksperci" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="ex_h">Moi</span> <em data-i18n="ex_em">eksperci</em></h2>
+	<p class="sib-lead" data-i18n="ex_lead">Sam wybierasz, kogo obserwujesz. Pokazujemy najnowsze filmy i opisane ręcznie stanowiska z datą i linkiem. Opinie nie wpływają na wyniki matematyczne.</p>
+	<div class="sib-hint" data-hint="eksperci" hidden></div>
+	<div id="sib-experts"></div>
+</section>
+
+<section id="makro" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="mac_h">Makro</span> <em data-i18n="mac_em">i cykl 18-letni</em></h2>
+	<p class="sib-lead" data-i18n="mac_lead">Stopy procentowe, inflacja, kredyt i przepływy ETF. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.</p>
+	<div id="sib-macro"></div>
+</section>
+
+<section id="akademia" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="ac_h">Akademia</span> <em data-i18n="ac_em">bez żargonu</em></h2>
+	<div id="sib-academy"></div>
+	<div id="faq"></div>
+</section>
+
+<section id="symulator" class="sib-sec">
+	<h2 class="sib-h2"><span data-i18n="sim_h">Symulator</span> <em data-i18n="sim_em">„co jeśli”</em></h2>
+	<p class="sib-lead" data-i18n="sim_lead">Policz zakupy w częściach, prowizje, kurs walut, hipotetyczny podatek i roczny zwrot (CAGR). Pokazujemy też scenariusze straty.</p>
+	<div id="sib-sim"></div>
+</section>
+
+<section id="zapis" class="sib-sec sib-cta-bottom">
+	<div class="sib-card sib-cta-card">
+		<h2 class="sib-h2" data-t="cta">Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.</h2>
+		<p class="sib-muted" data-i18n="wl_info">Jeden wymagany adres e-mail. Bez karty, konta i danych inwestycyjnych. Napiszemy wyłącznie o starcie aplikacji.</p>
+			<form class="sib-wl" method="post" action="#zapis" data-wl novalidate>
+		
+		<input type="hidden" name="stamp" value="">
+		<input type="hidden" name="lang" value="pl" data-lang-field>
+		<div class="sib-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+		<div class="sib-wl-row">
+			<label class="sib-sr" for="sib-wl-bottom-email" data-i18n="wl_email">Adres e-mail</label>
+			<input id="sib-wl-bottom-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="twoj@email.pl" data-i18n-ph="wl_ph">
+			<button type="submit" class="sib-btn" data-i18n="wl_btn">Zapisz mnie</button>
+		</div>
+		<label class="sib-cb"><input type="checkbox" name="consent" value="1" required>
+			<span><span data-t="consent">Zgadzam się na przetwarzanie mojego adresu e-mail wyłącznie w celu powiadomienia mnie o starcie aplikacji mobilnej Should I Buy Bitcoin?. Zgodę mogę wycofać w każdej chwili.</span>
+			</span>
+		</label>
+		<p class="sib-small" data-t="priority_note">Pierwsze osoby z listy mogą otrzymać pierwszeństwo zaproszenia do testów. Zapis jest darmowy i nie jest subskrypcją newslettera.</p>
+		<p class="sib-msg" role="status" aria-live="polite"></p>
+	</form>
+		</div>
+	<div class="sib-card sib-mt" id="sib-install">
+		<h3 class="sib-h3" data-i18n="inst_h">Dodaj stronę do ekranu telefonu</h3>
+		<p class="sib-muted" data-i18n="inst_txt">Android (Chrome): menu ⋮ → Zainstaluj aplikację. iPhone (Safari): Udostępnij → Do ekranu początkowego.</p>
+		<button type="button" class="sib-btn" id="sib-install-btn" hidden data-i18n="inst_btn">Zainstaluj teraz</button>
+	</div>
+</section>
+</main>
+
+<footer class="sib-foot">
+	<p id="sib-data-info"></p>
+	<p><span data-i18n="foot_src">Dane: alternative.me (cena, Fear &amp; Greed), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem.</span>
+		· <button type="button" class="sib-link" data-guide data-i18n="guide_again">Samouczek od nowa</button></p>
+	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
+	<noscript><p>Ta strona do pokazania danych potrzebuje JavaScript. Formularz zapisu działa także bez niego.</p></noscript>
+</footer>
+
+<div class="sib-modal" id="sib-guide" hidden role="dialog" aria-modal="true" aria-labelledby="sib-g-title">
+	<div class="sib-sheet">
+		<div class="sib-g-top"><div class="sib-progress"><span id="sib-g-bar"></span></div><button type="button" class="sib-link" id="sib-g-skip" data-i18n="skip_btn">Pomiń</button></div>
+		<div id="sib-g-body"></div>
+		<div class="sib-g-nav"><button type="button" class="sib-btn sib-ghost" id="sib-g-back" data-i18n="back">Wstecz</button><button type="button" class="sib-btn" id="sib-g-next" data-i18n="next">Dalej</button></div>
+	</div>
+</div>
+<div class="sib-modal" id="sib-term" hidden role="dialog" aria-modal="true" aria-labelledby="sib-term-title">
+	<div class="sib-sheet"><button type="button" class="sib-x" data-close aria-label="Zamknij">×</button><div id="sib-term-body"></div></div>
+</div>
+</div>
+
+<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=1.0.0", "assets": "assets/", "stamp": "", "privacy": "", "pwa": false, "version": "1.0.0-github", "engine": "0.2.0-experimental"};</script>
+<script src="assets/sib.js?v=1.0.0"></script>
+</body>
+</html>

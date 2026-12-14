@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Buduje nowa/data/state.json dla wersji GitHub Pages.
+
+Odpowiednik WP-Cron z wtyczki WordPress: pobiera darmowe dane (alternative.me,
+NBP, kanały RSS YouTube), łączy je z treściami z data/site.json i zapisuje jeden
+plik, który czyta strona. Bez kluczy API, bez płatnych usług.
+Przy błędzie źródła zostają ostatnie poprawne dane (z datą), a status = błąd.
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+DATA = os.path.join(ROOT, "data")
+STATE = os.path.join(DATA, "state.json")
+PER_CHANNEL = 12
+MAX_AGE_DAYS = 120
+UA = "ShouldIBuyBitcoin-static/1.0 (+GitHub Actions)"
+NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+      "m": "http://search.yahoo.com/mrss/"}
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def iso(t):
+    return t.isoformat()
+
+
+def get(url, limit=3_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return r.read(limit)
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def ok(status, src):
+    status[src] = {"ok": True, "last_ok": iso(now())}
+
+
+def fail(status, src, err):
+    prev = status.get(src, {})
+    status[src] = {"ok": False, "last_ok": prev.get("last_ok", ""), "error": str(err)[:200]}
+    print(f"[{src}] błąd: {err}", file=sys.stderr)
+
+
+# ---------------- rynek ----------------
+def refresh_market(m, static):
+    st = m.setdefault("status", {})
+    try:
+        j = json.loads(get("https://api.alternative.me/v2/ticker/?limit=100&convert=USD&structure=array"))
+        coins, btc = {}, None
+        for c in j.get("data", []):
+            q = (c.get("quotes") or {}).get("USD") or {}
+            if not c.get("symbol") or q.get("price") is None:
+                continue
+            sym = re.sub(r"[^A-Za-z0-9]", "", c["symbol"]).upper()
+            coins[sym] = [float(q["price"]), str(c.get("name", ""))[:60]]
+            if sym == "BTC":
+                btc = (c, q)
+        if not btc or coins["BTC"][0] <= 0:
+            raise ValueError("Brak BTC w odpowiedzi")
+        c, q = btc
+        price = coins["BTC"][0]
+        m["price"] = {"usd": price, "chg24": q.get("percentage_change_24h"),
+                      "at": iso(dt.datetime.fromtimestamp(int(c.get("last_updated") or now().timestamp()), dt.timezone.utc)),
+                      "src": "alternative.me"}
+        m["coins"] = coins
+        day = now().date().isoformat()
+        hist = dict(m.get("hist") or [])
+        hist[day] = round(price, 2)
+        m["hist"] = sorted(hist.items())[-1500:]
+        ath = m.get("ath") or static.get("ath")
+        if not ath or price > float(ath["value"]):
+            ath = {"value": round(price, 2), "date": day,
+                   "source": "alternative.me (odczyt co 3 h; szczyt śróddzienny może być wyższy)"}
+        m["ath"] = ath
+        ok(st, "price")
+    except Exception as e:  # noqa: BLE001 – każde źródło może zawieść, strona ma działać dalej
+        fail(st, "price", e)
+
+    try:
+        j = json.loads(get("https://api.alternative.me/fng/?limit=30"))
+        d = j["data"]
+        m["fng"] = {"value": int(d[0]["value"]),
+                    "at": dt.datetime.fromtimestamp(int(d[0]["timestamp"]), dt.timezone.utc).date().isoformat(),
+                    "hist": [[dt.datetime.fromtimestamp(int(x["timestamp"]), dt.timezone.utc).date().isoformat(), int(x["value"])]
+                             for x in reversed(d)]}
+        ok(st, "fng")
+    except Exception as e:  # noqa: BLE001
+        fail(st, "fng", e)
+
+    try:
+        j = json.loads(get("https://api.nbp.pl/api/exchangerates/tables/A/?format=json"))
+        fx = {"date": j[0]["effectiveDate"]}
+        for r in j[0]["rates"]:
+            if r["code"] in ("USD", "EUR"):
+                fx[r["code"]] = float(r["mid"])
+        if not fx.get("USD") or not fx.get("EUR"):
+            raise ValueError("Brak USD/EUR w tabeli NBP")
+        m["fx"] = fx
+        ok(st, "fx")
+    except Exception as e:  # noqa: BLE001
+        fail(st, "fx", e)
+    return m
+
+
+def public_market(m):
+    out = {k: m.get(k) for k in ("price", "fng", "fx", "ath")}
+    out["coins"] = m.get("coins", {})
+    out["hist"] = m.get("hist", [])
+    out["status"] = {s: {"ok": bool(m.get("status", {}).get(s, {}).get("ok")),
+                         "last_ok": m.get("status", {}).get(s, {}).get("last_ok", "")} for s in ("price", "fng", "fx")}
+    if len(out["hist"]) >= 200:
+        last = [v for _, v in out["hist"][-200:]]
+        out["ma200d_own"] = {"value": round(sum(last) / 200, 2), "date": now().date().isoformat()}
+    return out
+
+
+# ---------------- YouTube RSS ----------------
+SKIP = ("reklama", "afiliac", "discord", "zarejestruj", "kod rabat", "subskryb", "dołącz do", "sponsor", "referral")
+
+
+def clean_desc(text, limit=260):
+    out, n = [], 0
+    for line in re.split(r"\r\n|\r|\n", text or ""):
+        s = line.strip()
+        if not s or s[0] == "#" or re.search(r"https?://", s, re.I) or re.match(r"^[-=_*·•]{5,}$", s):
+            continue
+        if any(k in s.lower() for k in SKIP):
+            continue
+        out.append(s)
+        n += len(s)
+        if n > limit:
+            break
+    j = " ".join(out)
+    return j[: limit - 1] + "…" if len(j) > limit else j
+
+
+LEVEL_RE = re.compile(r"(?<![\w.,])\$?\s?(\d{1,3}(?:[  .,]\d{3})+|\d{2,3}(?:[.,]\d)?\s?[kK])\s?(?:\$|USD|usd)?(?![\w%])")
+
+
+def levels_in(title):
+    found = []
+    for raw in LEVEL_RE.findall(title or ""):
+        if raw[-1] in "kK":
+            val = float(raw[:-1].strip().replace(",", ".")) * 1000
+        else:
+            val = float(re.sub(r"[  .,]", "", raw))
+        if 1000 <= val <= 10_000_000:
+            found.append(int(val))
+    return found
+
+
+def parse(xml):
+    root = ET.fromstring(xml)  # ElementTree nie pobiera zewnętrznych encji
+    items = []
+    for e in root.findall("a:entry", NS):
+        vid = (e.findtext("yt:videoId", "", NS) or "").strip()
+        if not re.match(r"^[A-Za-z0-9_-]{6,20}$", vid):
+            continue
+        url = ""
+        for link in e.findall("a:link", NS):
+            if link.get("rel") == "alternate":
+                url = link.get("href", "")
+        if not re.match(r"^https://(www\.)?youtube\.com/", url):
+            url = "https://www.youtube.com/watch?v=" + vid
+        title = (e.findtext("a:title", "", NS) or "").strip()
+        items.append({"id": vid, "title": title, "published": e.findtext("a:published", "", NS),
+                      "url": url, "short": "/shorts/" in url,
+                      "desc": clean_desc(e.findtext("m:group/m:description", "", NS)),
+                      "levels": levels_in(title)})
+    return (root.findtext("a:title", "", NS) or "").strip(), items
+
+
+def refresh_feeds(prev, experts):
+    vids = {v["id"]: v for v in prev.get("videos", [])}
+    chs, keys, t = {}, set(), iso(now())
+    for ex in experts:
+        if ex.get("enabled") is False or not ex.get("key"):
+            continue
+        key = ex["key"]
+        keys.add(key)
+        cid = ex.get("channel_id") or ""
+        if not re.match(r"^UC[A-Za-z0-9_-]{22}$", cid):
+            chs[key] = {"status": "link"}
+            continue
+        try:
+            _, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid))
+        except Exception as e:  # noqa: BLE001
+            chs[key] = {"status": "error", "error": str(e)[:200],
+                        "last_ok": prev.get("channels", {}).get(key, {}).get("last_ok", "")}
+            print(f"[youtube:{key}] błąd: {e}", file=sys.stderr)
+            continue
+        new = 0
+        for it in items[:PER_CHANNEL]:
+            it["channel"] = key
+            if it["id"] in vids:
+                it["first_seen"] = vids[it["id"]].get("first_seen", t)
+            else:
+                it["first_seen"] = t
+                new += 1
+            vids[it["id"]] = it
+        chs[key] = {"status": "auto", "last_ok": t, "new": new}
+    cut = now() - dt.timedelta(days=MAX_AGE_DAYS)
+
+    def fresh(v):
+        try:
+            return dt.datetime.fromisoformat(v["published"]) >= cut
+        except ValueError:
+            return False
+
+    out, per = [], {}
+    for v in sorted(vids.values(), key=lambda v: v["published"], reverse=True):
+        if v["channel"] in keys and fresh(v):
+            per[v["channel"]] = per.get(v["channel"], 0) + 1
+            if per[v["channel"]] <= PER_CHANNEL:
+                out.append(v)
+    return {"updated": t, "channels": chs, "videos": out}
+
+
+def main():
+    site = load(os.path.join(DATA, "site.json"), {})
+    static = load(os.path.join(DATA, "static.json"), {})
+    old = load(STATE, {})
+    market = refresh_market(old.get("_market", {}), static)
+    feeds = refresh_feeds(old.get("feeds", {}), site.get("experts", []))
+    experts = [{k: v for k, v in e.items() if k != "enabled"} for e in site.get("experts", []) if e.get("enabled") is not False]
+    state = {
+        "generated": iso(now()),
+        "market": public_market(market),
+        "feeds": feeds,
+        "experts": experts,
+        "notes": site.get("notes", []),
+        "metrics": site.get("metrics", []),
+        "academy": site.get("academy", []),
+        "texts": site.get("texts", {}),
+        "thumbs": bool(site.get("thumbs")),
+        "_market": market,  # pełna historia do kolejnych uruchomień
+    }
+    tmp = STATE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, STATE)
+    print("OK", state["generated"], "cena:", (market.get("price") or {}).get("usd"), "filmy:", len(feeds["videos"]))
+
+
+if __name__ == "__main__":
+    main()

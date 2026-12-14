@@ -1,0 +1,75 @@
+"""Testy skryptu build_state.py bez internetu (odpowiedzi podstawione)."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_state as b  # noqa: E402
+
+FEED = """<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+<title>Kanał</title>
+<entry><yt:videoId>abcDEF12345</yt:videoId><title>BTC 40K czy $70,000?</title><link rel="alternate" href="https://www.youtube.com/watch?v=abcDEF12345"/>
+<published>{pub}</published><media:group><media:description>Opis filmu
+#hashtag
+https://link.example
+Kod rabatowy tutaj</media:description></media:group></entry>
+<entry><yt:videoId>bad id!</yt:videoId><title>x</title><published>{pub}</published></entry>
+</feed>"""
+
+
+def fake_get(fail=()):
+    def g(url, limit=0):
+        if any(f in url for f in fail):
+            raise OSError("timeout (test)")
+        if "v2/ticker" in url:
+            return json.dumps({"data": [{"symbol": "BTC", "name": "Bitcoin", "last_updated": 1797000000,
+                                         "quotes": {"USD": {"price": 46740.0, "percentage_change_24h": -2.35}}},
+                                        {"symbol": "ETH", "name": "Ethereum", "quotes": {"USD": {"price": 1443.6}}}]}).encode()
+        if "fng" in url:
+            return json.dumps({"data": [{"value": "6", "timestamp": "1797206400"}, {"value": "7", "timestamp": "1797120000"}]}).encode()
+        if "nbp.pl" in url:
+            return json.dumps([{"effectiveDate": "2026-12-11", "rates": [{"code": "USD", "mid": 4.13}, {"code": "EUR", "mid": 4.48}]}]).encode()
+        if "youtube.com" in url:
+            return FEED.format(pub=b.iso(b.now())).encode()
+        raise OSError("nieznany adres " + url)
+    return g
+
+
+class T(unittest.TestCase):
+    def test_levels_and_desc(self):
+        self.assertEqual(b.levels_in("BTC 40K czy $70,000? 38 000 USD"), [40000, 70000, 38000])
+        self.assertEqual(b.clean_desc("Opis\n#tag\nhttps://x\nKod rabatowy"), "Opis")
+
+    def test_full_run_and_failure_keeps_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("site.json", "static.json"):
+                src = os.path.join(os.path.dirname(__file__), "..", "data", name)
+                with open(src, encoding="utf-8") as f, open(os.path.join(d, name), "w", encoding="utf-8") as o:
+                    o.write(f.read())
+            with mock.patch.object(b, "DATA", d), mock.patch.object(b, "STATE", os.path.join(d, "state.json")):
+                with mock.patch.object(b, "get", fake_get()):
+                    b.main()
+                s = json.load(open(os.path.join(d, "state.json"), encoding="utf-8"))
+                self.assertEqual(s["market"]["price"]["usd"], 46740.0)
+                self.assertEqual(s["market"]["fx"]["USD"], 4.13)
+                self.assertTrue(s["market"]["status"]["price"]["ok"])
+                self.assertEqual(s["feeds"]["channels"]["alden"]["status"], "link")
+                self.assertEqual(s["feeds"]["channels"]["tk"]["status"], "auto")
+                ids = [v["id"] for v in s["feeds"]["videos"]]
+                self.assertEqual(ids.count("abcDEF12345"), 1)  # bez duplikatów
+                self.assertNotIn("bad id!", ids)
+                # Drugie uruchomienie: źródła padają – zostają stare dane, status = błąd.
+                with mock.patch.object(b, "get", fake_get(fail=("alternative.me", "nbp.pl", "youtube.com"))):
+                    b.main()
+                s2 = json.load(open(os.path.join(d, "state.json"), encoding="utf-8"))
+                self.assertEqual(s2["market"]["price"]["usd"], 46740.0)
+                self.assertFalse(s2["market"]["status"]["price"]["ok"])
+                self.assertEqual(s2["feeds"]["channels"]["tk"]["status"], "error")
+                self.assertEqual(len(s2["feeds"]["videos"]), len(s["feeds"]["videos"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
