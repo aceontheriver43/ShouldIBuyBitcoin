@@ -32,6 +32,18 @@ def fake_get(fail=()):
             return json.dumps({"data": [{"value": "6", "timestamp": "1797206400"}, {"value": "7", "timestamp": "1797120000"}]}).encode()
         if "nbp.pl" in url:
             return json.dumps([{"effectiveDate": "2026-12-11", "rates": [{"code": "USD", "mid": 4.13}, {"code": "EUR", "mid": 4.48}]}]).encode()
+        if "bitstamp.net" in url:
+            import re as _re
+            st = int(_re.search(r"start=(\d+)", url).group(1))
+            last = int(b.now().timestamp()) // 86400 * 86400
+            rows = [{"timestamp": str(t), "close": str(100 + (t // 86400) % 50)} for t in range(st - st % 86400, min(last, st + 1000 * 86400), 86400)]
+            return json.dumps({"data": {"pair": "BTC/USD", "ohlc": rows}}).encode()
+        if "blocks/tip/height" in url:
+            return b"928000"
+        if "difficulty-adjustment" in url:
+            return json.dumps({"timeAvg": 598000}).encode()
+        if "youtube.com/@" in url:
+            return b'<link rel="canonical" href="https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv">'
         if "youtube.com" in url:
             return FEED.format(pub=b.iso(b.now())).encode()
         raise OSError("nieznany adres " + url)
@@ -57,18 +69,29 @@ class T(unittest.TestCase):
                 self.assertEqual(s["market"]["fx"]["USD"], 4.13)
                 self.assertTrue(s["market"]["status"]["price"]["ok"])
                 self.assertEqual(s["feeds"]["channels"]["alden"]["status"], "link")
+                self.assertEqual(s["market"]["chain"]["height"], 928000)
+                h = json.load(open(os.path.join(d, "history.json")))
+                self.assertEqual(h["d0"], "2011-08-18")
+                self.assertGreater(len(h["c"]), 5000)
+                self.assertIn("ma200w", s["market"])
+                cb = [e for e in s["experts"] if e["key"] == "coinbureau"][0]
+                self.assertEqual(cb["channel_id"], "UCabcdefghijklmnopqrstuv")
                 self.assertEqual(s["feeds"]["channels"]["tk"]["status"], "auto")
                 ids = [v["id"] for v in s["feeds"]["videos"]]
                 self.assertEqual(ids.count("abcDEF12345"), 1)  # bez duplikatów
                 self.assertNotIn("bad id!", ids)
                 # Drugie uruchomienie: źródła padają – zostają stare dane, status = błąd.
-                with mock.patch.object(b, "get", fake_get(fail=("alternative.me", "nbp.pl", "youtube.com"))):
+                with mock.patch.object(b, "get", fake_get(fail=("alternative.me", "nbp.pl", "youtube.com", "bitstamp", "mempool"))):
                     b.main()
                 s2 = json.load(open(os.path.join(d, "state.json"), encoding="utf-8"))
                 self.assertEqual(s2["market"]["price"]["usd"], 46740.0)
                 self.assertFalse(s2["market"]["status"]["price"]["ok"])
                 self.assertEqual(s2["feeds"]["channels"]["tk"]["status"], "error")
                 self.assertEqual(len(s2["feeds"]["videos"]), len(s["feeds"]["videos"]))
+                self.assertEqual(s2["market"]["chain"]["height"], 928000)
+                self.assertFalse(s2["market"]["status"]["chain"]["ok"])
+                h2 = json.load(open(os.path.join(d, "history.json")))
+                self.assertEqual(len(h2["c"]), len(h["c"]))
 
 
 if __name__ == "__main__":

@@ -129,6 +129,136 @@ def public_market(m):
     return out
 
 
+# ---------------- historia dzienna (Bitstamp) ----------------
+HIST_START = dt.date(2011, 8, 18)
+
+
+def bitstamp(start_ts, limit=1000):
+    url = f"https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit={limit}&start={int(start_ts)}"
+    j = json.loads(get(url, 5_000_000))
+    out = {}
+    for r in j["data"]["ohlc"]:
+        d = dt.datetime.fromtimestamp(int(r["timestamp"]), dt.timezone.utc).date()
+        out[d] = float(r["close"])
+    return out
+
+
+def refresh_history(status):
+    """Dzienne ceny zamknięcia BTC/USD (00:00 UTC) z publicznego API Bitstamp, od 18.08.2011."""
+    HIST = os.path.join(DATA, "history.json")
+    h = load(HIST, {})
+    closes = {}
+    if h.get("d0") and h.get("c"):
+        d0 = dt.date.fromisoformat(h["d0"])
+        for i, v in enumerate(h["c"]):
+            if v is not None:
+                closes[d0 + dt.timedelta(days=i)] = v
+    try:
+        start = max(closes) - dt.timedelta(days=5) if closes else HIST_START
+        today = now().date()
+        while start <= today:
+            ts = dt.datetime(start.year, start.month, start.day, tzinfo=dt.timezone.utc).timestamp()
+            got = bitstamp(ts)
+            if not got:
+                break
+            closes.update(got)
+            nxt = max(got) + dt.timedelta(days=1)
+            if nxt <= start:
+                break
+            start = nxt
+        # dzisiejsza świeca jest niepełna – nie zapisujemy jej jako zamknięcia
+        closes.pop(today, None)
+        d0, d1 = min(closes), max(closes)
+        arr = []
+        for i in range((d1 - d0).days + 1):
+            v = closes.get(d0 + dt.timedelta(days=i))
+            arr.append(round(v, 2) if v is not None else None)
+        out = {"src": "Bitstamp BTC/USD, dzienne zamknięcie 00:00 UTC", "url": "https://www.bitstamp.net/api/",
+               "d0": d0.isoformat(), "d1": d1.isoformat(), "updated": iso(now()), "c": arr}
+        tmp = HIST + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(out, f, separators=(",", ":"))
+        os.replace(tmp, HIST)
+        ok(status, "history")
+        return out
+    except Exception as e:  # noqa: BLE001
+        fail(status, "history", e)
+        return h
+
+
+def averages(h):
+    """Średnia 200-dniowa i 200-tygodniowa (1400 dni) z dziennych zamknięć."""
+    vals = [v for v in (h.get("c") or []) if v is not None]
+    out = {}
+    if len(vals) >= 200:
+        out["ma200d"] = {"value": round(sum(vals[-200:]) / 200, 2), "date": h["d1"], "source": h.get("src", "")}
+    if len(vals) >= 1400:
+        out["ma200w"] = {"value": round(sum(vals[-1400:]) / 1400, 2), "date": h["d1"], "source": h.get("src", "")}
+    return out
+
+
+# ---------------- blockchain: wysokość bloku (halving) ----------------
+def refresh_chain(m):
+    st = m.setdefault("status", {})
+    try:
+        height = int(get("https://mempool.space/api/blocks/tip/height", 100).decode().strip())
+        adj = json.loads(get("https://mempool.space/api/v1/difficulty-adjustment", 100_000))
+        avg = float(adj.get("timeAvg", 600000)) / 1000
+        if not (800000 < height < 5_000_000) or not (300 < avg < 1200):
+            raise ValueError("Nieprawidłowe dane bloku")
+        m["chain"] = {"height": height, "avg_block_sec": round(avg, 1), "at": iso(now()), "src": "mempool.space"}
+        ok(st, "chain")
+    except Exception as e:  # noqa: BLE001
+        fail(st, "chain", e)
+    return m
+
+
+# ---------------- weryfikacja kanałów YouTube (@nazwa → ID) ----------------
+
+
+def resolve_handles(experts):
+    """Dla ekspertów z @nazwą bez ID kanału: odczytuje ID ze strony kanału i sprawdza, czy RSS działa.
+    Wynik zapisuje w data/resolved.json (raz sprawdzony kanał nie jest odpytywany ponownie przez 30 dni)."""
+    RESOLVED = os.path.join(DATA, "resolved.json")
+    res = load(RESOLVED, {})
+    for ex in experts:
+        h = ex.get("handle") or ""
+        if ex.get("channel_id") or not re.match(r"^@[\w.\-]{3,60}$", h):
+            continue
+        prev = res.get(h, {})
+        if prev.get("checked") and (now() - dt.datetime.fromisoformat(prev["checked"])).days < (30 if prev.get("id") else 3):
+            continue
+        rec = {"checked": iso(now()), "id": "", "title": "", "error": ""}
+        try:
+            html = get("https://www.youtube.com/" + h, 3_000_000).decode("utf-8", "replace")
+            m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
+                 or re.search(r'"externalId":"(UC[\w-]{22})"', html)
+                 or re.search(r'"channelId":"(UC[\w-]{22})"', html))
+            if not m:
+                raise ValueError("Nie znaleziono ID kanału")
+            title, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + m.group(1)))
+            rec.update({"id": m.group(1), "title": title, "videos": len(items)})
+        except Exception as e:  # noqa: BLE001
+            rec["error"] = str(e)[:200]
+        res[h] = rec
+        print(f"[kanał] {ex.get('name')} {h} → {rec.get('id') or 'BRAK'} „{rec.get('title', '')}” {rec.get('error', '')}")
+    with open(RESOLVED, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    return res
+
+
+def with_resolved(experts, res):
+    out = []
+    for e in experts:
+        e = dict(e)
+        r = res.get(e.get("handle") or "", {})
+        if not e.get("channel_id") and r.get("id"):
+            e["channel_id"] = r["id"]
+            e["yt_title"] = r.get("title", "")
+        out.append(e)
+    return out
+
+
 # ---------------- YouTube RSS ----------------
 SKIP = ("reklama", "afiliac", "discord", "zarejestruj", "kod rabat", "subskryb", "dołącz do", "sponsor", "referral")
 
@@ -236,11 +366,21 @@ def main():
     static = load(os.path.join(DATA, "static.json"), {})
     old = load(STATE, {})
     market = refresh_market(old.get("_market", {}), static)
-    feeds = refresh_feeds(old.get("feeds", {}), site.get("experts", []))
-    experts = [{k: v for k, v in e.items() if k != "enabled"} for e in site.get("experts", []) if e.get("enabled") is not False]
+    market = refresh_chain(market)
+    hist = refresh_history(market.setdefault("status", {}))
+    res = resolve_handles(site.get("experts", []))
+    all_ex = with_resolved(site.get("experts", []), res)
+    feeds = refresh_feeds(old.get("feeds", {}), all_ex)
+    experts = [{k: v for k, v in e.items() if k != "enabled"} for e in all_ex if e.get("enabled") is not False]
+    pub = public_market(market)
+    pub.update(averages(hist))
+    pub["chain"] = market.get("chain")
+    pub["history"] = {"d0": hist.get("d0"), "d1": hist.get("d1"), "src": hist.get("src"), "updated": hist.get("updated")}
+    for s_ in ("chain", "history"):
+        pub["status"][s_] = {"ok": bool(market["status"].get(s_, {}).get("ok")), "last_ok": market["status"].get(s_, {}).get("last_ok", "")}
     state = {
         "generated": iso(now()),
-        "market": public_market(market),
+        "market": pub,
         "feeds": feeds,
         "experts": experts,
         "notes": site.get("notes", []),
