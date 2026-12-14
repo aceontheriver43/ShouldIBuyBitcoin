@@ -56,6 +56,50 @@ Dopóki adres jest pusty, formularz uczciwie pokazuje „Zapisy ruszą wkrótce�
 ### Własna domena (opcjonalnie)
 Kup domenę (np. w OVH, home.pl, Cloudflare), w **Settings → Pages → Custom domain** wpisz ją i dodaj u rejestratora rekord CNAME wskazujący `TWOJA-NAZWA.github.io`.
 
+## Aktualizacja z 14.12.2026 (wersja 2): co podmienić w repozytorium
+
+Na GitHubie: repozytorium → **Add file → Upload files** → przeciągnij pliki z paczki `aktualizacja-v2.zip`
+**z zachowaniem folderów** (przeciągnij całe foldery `assets`, `data`, `cloudflare-worker` razem z plikami w głównym folderze) → **Commit changes**.
+
+| Plik | Co się zmieniło |
+|---|---|
+| `index.html` | nowa, prostsza struktura: Start, Eksperci, Rynek, Portfel, FAQ |
+| `assets/app.js` | przewodnik, portfel, wybór ekspertów, podział zakupów, trafność prognoz, FAQ |
+| `assets/style.css` | nowy wygląd kart, przewodnika i formularzy |
+| `sw.js` | nowa wersja pamięci offline (telefony pobiorą nowe pliki) |
+| `data/experts.json` | **nowy**: stanowiska ekspertów z datą i źródłem |
+| `data/track_record.json` | **nowy**: 24 dawne prognozy i ich wynik |
+| `cloudflare-worker/worker.js` | **nowy, opcjonalny**: pośrednik dla własnych youtuberów |
+
+**Nie nadpisuj:** `assets/config.js`, jeśli wpisałeś w nim adres Formspree (dopisz tylko linię `feedProxy: "",`; bez niej strona też działa),
+oraz `data/videos_auto.json`, bo ten plik co 3 godziny aktualizuje GitHub.
+
+**Folder `.github`**: przeglądarka często pomija ukryte foldery przy przeciąganiu. Jeśli w repozytorium nie ma pliku
+`.github/workflows/update-and-deploy.yml`, kliknij **Add file → Create new file**, w polu nazwy wpisz dokładnie
+`.github/workflows/update-and-deploy.yml` (ukośniki same utworzą foldery), wklej zawartość pliku z paczki i **Commit changes**.
+W tej aktualizacji ten plik się nie zmienił.
+
+Sprawdzenie: po 1–2 minutach otwórz stronę. Przy pierwszej wizycie powinien pojawić się przewodnik „Witaj!”.
+Jeśli telefon pokazuje starą wersję, zamknij stronę i otwórz ją ponownie (lub odśwież dwa razy).
+
+### Własni youtuberzy: pośrednik Cloudflare (opcjonalnie, 0 zł, ok. 10 minut)
+YouTube nie pozwala przeglądarce pobierać kanałów RSS z innych stron (brak nagłówków CORS), więc filmy dodanych
+przez użytkownika kanałów muszą przejść przez mały pośrednik. Bez niego kanał się zapisze, ale filmy się nie wczytają.
+1. Załóż darmowe konto na https://dash.cloudflare.com (plan Free).
+2. **Workers & Pages → Create → Create Worker** → nazwa np. `sib-feed` → **Deploy**.
+3. **Edit code** → usuń przykładowy kod, wklej całość `cloudflare-worker/worker.js` → **Deploy**.
+4. Skopiuj adres workera (np. `https://sib-feed.twojanazwa.workers.dev`) i wpisz go w `assets/config.js` w `feedProxy: "…"`.
+5. Test: otwórz `https://sib-feed.twojanazwa.workers.dev/feed?id=UCjF8qr5XHHWJF-L7BIUx0xA`. Sukces = tekst XML z filmami Tonie Kapitał.
+Pośrednik obsługuje tylko pobranie kanału i zamianę @nazwy na identyfikator, przyjmuje zapytania tylko z Twojej strony i nic nie zapisuje.
+
+### Dane użytkownika
+Budżet, zakupy, wybrani eksperci i własne kanały zapisują się w `localStorage` przeglądarki. Strona nie ma serwera
+ani kont, więc nie przechowuje danych osobowych. Minus: dane nie przechodzą między telefonem a komputerem (jest eksport w Portfelu).
+
+### Aktualizacja stanowisk ekspertów
+`data/experts.json`: po nowym filmie zmień `stance` (action: buy/wait/cautious/out/none, label, date, bottom, levels, entry, src).
+`levels` to poziomy cen podane przez eksperta. Na ich podstawie strona proponuje podział zakupów na części.
+
 ## Aktualizacja danych on-chain i makro
 Wskaźniki są w `data/*.json` w formacie `{"rows": [...], "input": [...]}`.
 Po aktualizacji dashboardu (`btc-dashboard/gen.py`, `c18.py`) skopiuj nowe pliki JSON do `data/`
