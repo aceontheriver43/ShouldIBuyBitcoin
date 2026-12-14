@@ -1,0 +1,17 @@
+{
+  "name": "Should I Buy Bitcoin?",
+  "short_name": "Should I Buy BTC?",
+  "description": "Cykl BTC, wskaźniki dołka i najnowsze filmy analityków. Less noise. Smarter decisions.",
+  "lang": "pl",
+  "start_url": "./#rynek",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060d0c",
+  "theme_color": "#0a1715",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

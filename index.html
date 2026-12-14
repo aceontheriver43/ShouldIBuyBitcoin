@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Should I Buy Bitcoin? · cykl BTC, wskaźniki i opinie analityków</title>
+<meta name="description" content="Bitcoin bez szumu: cena, spadek od ATH, wskaźniki dołka, cykle, makro i najnowsze filmy analityków w jednym miejscu. Narzędzie edukacyjne, nie porada inwestycyjna.">
+<meta name="theme-color" content="#0a1715">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Should I Buy BTC?">
+<meta property="og:title" content="Should I Buy Bitcoin?">
+<meta property="og:description" content="Less noise. Smarter decisions. Cykl BTC, wskaźniki dołka i opinie analityków.">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="logo" aria-hidden="true">₿</div>
+    <div class="brand">Should I Buy Bitcoin?<small>Less noise. Smarter decisions.</small></div>
+    <div class="live" aria-live="polite"><span id="topPriceLbl">BTC/USD</span><b id="topPrice">—</b></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sekcje"></nav>
+</header>
+
+<main>
+  <!-- RYNEK -->
+  <section class="view on" id="v-rynek" aria-labelledby="h-rynek">
+    <h1 id="h-rynek">Bitcoin <em>bez szumu</em></h1>
+    <p class="lead">Gdzie jesteśmy w cyklu, jak daleko od szczytu i co mówią wskaźniki, które wyznaczały poprzednie dołki. Dane z datą i źródłem.</p>
+    <div class="hero">
+      <div class="card hl">
+        <div class="k">Cena BTC <span id="priceStale" class="stale" hidden>NIEAKTUALNE</span></div>
+        <div class="price num" id="price">—</div>
+        <div><span id="chg" class="chg"></span> <span class="muted num" id="pricePln"></span></div>
+        <svg class="spark" id="spark" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Wykres ceny"></svg>
+        <div class="s" id="sparkLbl"></div>
+        <div class="range" id="range"><button data-d="30">1M</button><button data-d="90" class="on">3M</button><button data-d="365">1R</button></div>
+        <div class="s" id="priceSrc"></div>
+      </div>
+      <div class="card">
+        <div class="k">Fear &amp; Greed (sentyment)</div>
+        <div class="gauge"><svg id="fgGauge" width="120" height="72" viewBox="0 0 120 72"></svg>
+          <div><div class="v num" id="fgVal">—</div><div class="muted" id="fgLbl"></div></div></div>
+        <div class="s" id="fgSrc"></div>
+        <div class="k mt">Dołek cyklu (dotychczas)</div>
+        <div class="v num" id="lowVal">—</div>
+        <div class="s" id="lowSrc"></div>
+      </div>
+    </div>
+    <div class="grid mt" id="kpis"></div>
+
+    <h2>Sygnalizator dołka</h2>
+    <div class="card">
+      <div id="tallyTxt" class="muted"></div>
+      <div class="tally" id="tally"></div>
+      <div class="legend"><span><span class="st green">spełniony</span></span><span><span class="st orange">blisko</span></span><span><span class="st red">niespełniony</span></span></div>
+      <p class="s">Progi wzięte z dołków 2015, 2018 i 2022. Żaden pojedynczy wskaźnik nie gwarantuje dołka; trzy cykle to mała próba.</p>
+      <button class="btn ghost mt" data-go="sygnaly">Zobacz wszystkie sygnały</button>
+    </div>
+
+    <h2>Najnowsze filmy analityków</h2>
+    <div class="card"><div class="list" id="latestVids"></div>
+      <button class="btn ghost mt" data-go="eksperci">Wszystkie filmy</button></div>
+  </section>
+
+  <!-- SYGNAŁY -->
+  <section class="view" id="v-sygnaly" aria-labelledby="h-syg">
+    <h1 id="h-syg">Sygnały <em>dołka</em></h1>
+    <p class="lead">Każdy wskaźnik porównany z odczytami na dołkach poprzednich bess. Zielony = warunek z dawnych dołków spełniony.</p>
+    <h2>Teraz na tle dawnych dołków</h2>
+    <div class="card" id="rulers"></div>
+    <h2>Lista kontrolna</h2>
+    <div class="g3" id="signals"></div>
+  </section>
+
+  <!-- CYKLE -->
+  <section class="view" id="v-cykle" aria-labelledby="h-cyk">
+    <h1 id="h-cyk">Cykle <em>i scenariusze</em></h1>
+    <p class="lead">Bessy są coraz płytsze, a mnożniki hoss coraz mniejsze. Poniżej historia, halvingi i robocze scenariusze dołka – hipotezy, nie prognozy.</p>
+    <h2>Historyczne bessy</h2>
+    <div class="card" id="bears"></div>
+    <h2>Scenariusze dołka (model)</h2>
+    <div class="card"><div id="scen"></div><p class="s" id="scenNote"></p></div>
+    <h2>Halvingi</h2>
+    <div class="card tbl" id="halv"></div>
+    <h2>Przebicie Realized Price a ostateczny dołek</h2>
+    <div class="card tbl" id="analogs"></div>
+  </section>
+
+  <!-- EKSPERCI -->
+  <section class="view" id="v-eksperci" aria-labelledby="h-eks">
+    <h1 id="h-eks">Co mówią <em>analitycy</em></h1>
+    <p class="lead">Najnowsze filmy obserwowanych twórców, pobierane automatycznie z oficjalnych kanałów YouTube. Pokazujemy tytuł, datę i opis autora. Treść filmów nie jest automatycznie streszczana.</p>
+    <div class="filters" id="vf"></div>
+    <div class="card"><div class="list" id="allVids"></div><p class="s" id="vidsUpd"></p></div>
+    <h2>Analizy z materiałów projektu</h2>
+    <div class="card"><p class="s" style="margin-top:0">Opracowane ręcznie na podstawie obejrzanych materiałów. Opinie twórców nie wpływają na sygnalizator.</p><div class="list" id="analyses"></div></div>
+  </section>
+
+  <!-- MAKRO -->
+  <section class="view" id="v-makro" aria-labelledby="h-mak">
+    <h1 id="h-mak">Makro i <em>cykl 18-letni</em></h1>
+    <p class="lead">Czy dane potwierdzają kryzys kredytowo-nieruchomościowy w latach 2026–2028? Sprawdzamy fakty, nie sam kalendarz.</p>
+    <h2>Sygnały kryzysu</h2>
+    <div class="g3" id="c18sig"></div>
+    <h2>Poprzednie szczyty cyklu 18-letniego</h2>
+    <div class="card tbl" id="c18hist"></div>
+    <h2>Prognozy autorów teorii</h2>
+    <div class="g3" id="c18exp"></div>
+    <h2>Przepływy ETF na BTC (mln USD dziennie)</h2>
+    <div class="card"><svg id="etf" viewBox="0 0 600 200" style="width:100%;height:200px" role="img" aria-label="Przepływy ETF"></svg><p class="s" id="etfSrc"></p></div>
+  </section>
+
+  <!-- APLIKACJA -->
+  <section class="view" id="v-aplikacja" aria-labelledby="h-app">
+    <h1 id="h-app">Aplikacja <em>już wkrótce</em></h1>
+    <div class="promo">
+      <div>
+        <p class="lead">Pracujemy nad aplikacją <b>Should I Buy Bitcoin?</b> na Androida i iPhone'a. Zapisz się, a damy znać, gdy wystartują testy.</p>
+        <ul class="ul">
+          <li><b>Opportunity Score i Risk Score</b> – dwa osobne wyniki 0–100 z jawną metodologią.</li>
+          <li><b>Powiadomienia</b> o nowych filmach analityków i zmianach sygnałów.</li>
+          <li><b>Portfel</b> z zapisem transakcji, średnim kosztem i wynikiem w USD i PLN.</li>
+          <li><b>Akademia</b> – każdy wskaźnik wyjaśniony prostym językiem.</li>
+        </ul>
+        <form id="signup" name="zapisy" method="POST" novalidate>
+          <input type="hidden" name="form-name" value="zapisy">
+          <p hidden><label>Nie wypełniaj: <input name="bot-field"></label></p>
+          <div class="f">
+            <input type="email" name="email" id="email" required placeholder="twój@email.pl" autocomplete="email" aria-label="Adres e-mail">
+            <button class="btn" type="submit" id="signupBtn">Zapisz mnie</button>
+          </div>
+          <label class="cb"><input type="checkbox" name="zgoda" id="zgoda" required><span>Zgadzam się na przetwarzanie mojego adresu e-mail wyłącznie w celu powiadomienia o starcie aplikacji. Mogę w każdej chwili poprosić o usunięcie. <a href="privacy.html">Polityka prywatności</a></span></label>
+          <div class="msg" id="signupMsg" role="status"></div>
+        </form>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="mini"><div class="k">Cena BTC</div><div class="v num" id="phPrice" style="font-size:24px">—</div></div>
+        <div class="mini"><div class="k">Opportunity Score</div><div class="v" style="font-size:18px;color:var(--mu)">w aplikacji</div><div class="tally" style="margin:6px 0 0;height:6px"><span style="width:0;background:var(--gold)"></span></div></div>
+        <div class="mini"><div class="k">Risk Score</div><div class="v" style="font-size:18px;color:var(--mu)">w aplikacji</div></div>
+        <div class="mini"><div class="k">Nowy film</div><div style="font-size:12px" id="phVid">—</div></div>
+      </div>
+    </div>
+    <h2>Zainstaluj tę stronę na telefonie</h2>
+    <div class="g3">
+      <div class="card"><h3>Android (Chrome)</h3><p class="muted">Menu ⋮ → <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>.</p><button class="btn" id="installBtn" hidden>Zainstaluj teraz</button></div>
+      <div class="card"><h3>iPhone (Safari)</h3><p class="muted">Przycisk <b>Udostępnij</b> → <b>Do ekranu początkowego</b>. Strona otworzy się jak aplikacja, bez paska przeglądarki.</p></div>
+      <div class="card"><h3>Działa offline</h3><p class="muted">Ostatnio pobrane dane zostają w telefonie. Bez internetu zobaczysz je z etykietą <span class="stale" style="margin:0">NIEAKTUALNE</span>.</p></div>
+    </div>
+  </section>
+
+  <p class="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją w rozumieniu przepisów. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków. Scenariusze i progi to hipotezy oparte na kilku cyklach, czyli małej próbie.</p>
+</main>
+
+<footer>
+  <div id="dataInfo"></div>
+  <div class="mt">Dane: CoinGecko (cena), alternative.me (Fear &amp; Greed), YouTube RSS (filmy), Farside (ETF), źródła podane przy każdym odczycie. · <a href="privacy.html">Prywatność</a></div>
+</footer>
+
+<nav class="bnav" id="bnav" aria-label="Nawigacja"></nav>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

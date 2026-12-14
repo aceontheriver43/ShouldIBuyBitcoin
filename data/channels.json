@@ -1,0 +1,12 @@
+{"_info":"Kanały zweryfikowane 14.12.2026: wyszukiwarka YouTube + zgodność tytułów z materiałami projektu + kanał RSS zwraca filmy. Kanał RSS: https://www.youtube.com/feeds/videos.xml?channel_id=<id>",
+"channels":[
+{"key":"tk","name":"Tonie Kapitał","handle":"@TonieKapital","id":"UCjF8qr5XHHWJF-L7BIUx0xA","lang":"pl","priority":1,"verified":true,"note":""},
+{"key":"t21","name":"Trader21 (Independent Trader)","handle":"@Independent_Trader","id":"UC5i9ec-XjBw1iWkRtSxAieg","lang":"pl","priority":1,"verified":true,"note":"Filmy Tradera21 ukazują się na kanale Independent Trader (np. „Czy najgorsze na Bitcoinie już za nami? - Trader21”). Kanał publikuje też materiały innych autorów."},
+{"key":"phil","name":"Phil Konieczny","handle":"@PhilKonieczny","id":"UCQpBmjL9kJ768fty4tbqa6Q","lang":"pl","priority":1,"verified":true,"note":""},
+{"key":"stasiak","name":"Crypto Stasiak","handle":"@CryptoStasiak001","id":"UCEKPFXYkMvpWMbdYSB5QQkg","lang":"pl","priority":2,"verified":true,"note":""},
+{"key":"stanek","name":"Stanek","handle":"@Stanek.podcast","id":"UCriDxpaAvyVunFja2SMmS8Q","lang":"pl","priority":2,"verified":true,"note":""},
+{"key":"jarzombek","name":"Kamil Jarzombek","handle":"@Jarzombekk","id":"UCsaWU2rEXFkufFN_43jH2MA","lang":"pl","priority":2,"verified":true,"note":""},
+{"key":"pifagor","name":"Pifagor Trade","handle":"@Pifagortrade","id":"UCdf_TO3eYKe6wtHGyIOg3Jg","lang":"ru","priority":2,"verified":true,"note":"Kanał rosyjskojęzyczny."},
+{"key":"cowen","name":"Benjamin Cowen","handle":"@benjaminjcowen","id":"UCRvqjQPSeaWn-uEx-w0XOIg","lang":"en","priority":2,"verified":true,"note":"W wynikach wyszukiwania są kanały podszywające się (np. @lnto_thecryptoverse). Właściwy ma ok. 1 mln subskrypcji."},
+{"key":"strategy","name":"Michael Saylor / Strategy","handle":"@strategy","id":"UCd6VYGFkZ3mFLPAyJwwTjMg","lang":"en","priority":2,"verified":false,"note":"Kanał publikuje wystąpienia Saylora, ale strona strategy.com do niego nie linkuje. Główne komunikaty Saylora są na X (@saylor)."}
+]}
