@@ -1,9 +1,9 @@
-# Co 3 godziny pobiera nowe filmy z kanałów RSS YouTube, zapisuje je w repozytorium
-# i publikuje stronę na GitHub Pages. Można też uruchomić ręcznie: Actions → "Aktualizuj i publikuj" → Run workflow.
+# Co godzinę pobiera nowe filmy z kanałów RSS YouTube, dane rynkowe i aktualności (RSS wydawców),
+# zapisuje je w repozytorium i publikuje stronę na GitHub Pages (darmowe dla publicznego repozytorium). Można też uruchomić ręcznie: Actions → "Aktualizuj i publikuj" → Run workflow.
 name: Aktualizuj i publikuj
 on:
   schedule:
-    - cron: "5 */3 * * *"      # co 3 h (UTC); 07:05 UTC = 8:05 w Polsce zimą
+    - cron: "17 * * * *"       # co godzinę, 17 minut po pełnej godzinie (UTC)
   push:
     branches: [main]
   workflow_dispatch:
@@ -29,6 +29,9 @@ jobs:
         run: python3 -m unittest discover -s nowa/scripts -p "test_*.py" -v
       - name: Nowa wersja – dane (rynek, kursy NBP, YouTube)
         run: python3 nowa/scripts/build_state.py
+      - name: Nowa wersja – aktualności i bezpieczeństwo (RSS)
+        run: python3 nowa/scripts/build_news.py
+        timeout-minutes: 10
       - name: Zapisz zmiany
         run: |
           if [[ -n "$(git status --porcelain data/ nowa/data/)" ]]; then
