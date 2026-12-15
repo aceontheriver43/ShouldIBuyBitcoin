@@ -725,3 +725,6 @@ html{scroll-behavior:smooth}
 @media (max-width:640px){.ap-panel{padding:16px}.ap-panel-head h3{font-size:19px}.wi-chart{height:280px}.rep{padding:16px}.rep-kpi{grid-template-columns:1fr 1fr}.wi-card b{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.ap-panel,.push-n{animation:none}}
 @media (min-width:1001px){.ap-tabs{flex-wrap:wrap;border-radius:18px;overflow:visible}}
+.push-ic{background:url(logo.png) center/cover no-repeat;font-size:0;color:transparent;border-radius:8px}
+.ap-ph-push b{display:flex;align-items:center;gap:6px}.ap-ph-push b img{border-radius:4px}
+.sib-brand img{border-radius:8px}
