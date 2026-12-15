@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplikacja Should I Buy Bitcoin? – plan DCA, plan wyjścia, PIT-38 (wersja podglądowa)</title>
+<meta name="description" content="Przyszła aplikacja mobilna Should I Buy Bitcoin?: darmowa wersja i Premium z planem DCA, planem wyjścia, PIT-38 w PLN i powiadomieniami. Zapisz się na listę oczekujących.">
+<meta name="theme-color" content="#09090B">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="preload" href="../assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sib.css?v=362ef0f7b6">
+<style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+</head>
+<body class="sib-full">
+<div class="sib-preview">Wersja podglądowa na GitHubie. Zapisy na listę oczekujących ruszą po przeniesieniu na WordPress.</div>
+<div class="sib" id="sib-app" data-lang="pl"><header class="sib-top">
+	<div class="sib-top-in">
+		<a class="sib-brand" href="../#start" aria-label="Should I Buy Bitcoin? – start"><img decoding="async" src="../assets/logo.svg" width="34" height="34" alt=""><span>Should I Buy <b>Bitcoin?</b></span></a>
+		<button type="button" class="sib-menu-btn" aria-expanded="false" aria-controls="sib-nav" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="menu">Menu</span></button>
+		<nav class="sib-nav" id="sib-nav" aria-label="Sekcje">
+			<a href="../#start" data-i18n="nav_start">Start</a>
+			<a href="../#rynek" data-i18n="nav_market">Rynek</a>
+			<a href="../#cykle" data-i18n="nav_cycles">Cykle</a>
+			<a href="../#sygnaly" data-i18n="nav_signals">Dołek czy szczyt</a>
+			<a href="../#makro" data-i18n="nav_macro">Gospodarka</a>
+			<a href="../#eksperci" data-i18n="nav_experts">Eksperci</a>
+			<a href="../#aktualnosci" data-i18n="nav_news">Aktualności</a>
+			<a href="../#akademia" data-i18n="nav_academy">Edukacja</a>
+			<a href="../#portfel" data-i18n="nav_pf">Portfel</a>
+			<a href="./" class="sib-nav-cta on" aria-current="page" data-i18n="nav_app">Aplikacja</a>
+		</nav>
+		<div class="sib-prefs">
+			<span class="sib-live" aria-live="polite"><span>BTC</span> <b id="sib-top-price">—</b></span>
+			<button type="button" class="sib-chip" data-set-lang aria-label="Language / Język">EN</button>
+			
+		</div>
+	</div>
+</header><main class="sib-main sib-apppage">
+<section class="sib-sec ap-hero" id="start-app">
+	<div class="ap-hero-grid">
+		<div>
+			<p class="sib-eyebrow"><span class="sib-num">APP</span><span data-en="Mobile app · coming soon">Aplikacja mobilna · w przygotowaniu</span></p>
+			<h1 class="ap-h1" data-en="Your Bitcoin plan. &lt;span&gt;Without the emotions.&lt;/span&gt;">Twój plan na Bitcoina. <span>Bez emocji.</span></h1>
+			<p class="sib-lead" data-en="A free app with everything from the website, plus your portfolio. Premium adds a buying plan, an exit plan, Polish PIT-38 tax help and notifications – so you stick to your own rules instead of reacting to headlines.">Darmowa aplikacja z tym, co znasz ze strony, plus Twój portfel. Premium dodaje plan zakupów, plan wyjścia, pomoc przy PIT-38 i powiadomienia – żeby trzymać się własnych zasad, a nie reagować na nagłówki.</p>
+			<div class="sib-row-btns"><a class="sib-btn" href="#lista" data-en="Join the waitlist">Zapisz się na listę</a><a class="sib-btn sib-ghost" href="#porownanie" data-en="Compare versions">Porównaj wersje</a></div>
+			<p class="sib-small ap-note" data-en="We are not selling anything today and we do not take payments. The list helps us decide whether to build the app and at what price.">Dziś niczego nie sprzedajemy i nie pobieramy płatności. Lista pomoże nam zdecydować, czy i za ile budować aplikację.</p>
+		</div>
+		<div class="ap-phone" aria-hidden="true">
+			<div class="ap-phone-in">
+				<div class="ap-ph-top"><span>9:41</span><span>●●● ▮</span></div>
+				<div class="ap-ph-card ap-ph-phase"><small data-en="Estimated market phase">Szacowana faza rynku</small><b data-en="Accumulation">Akumulacja</b><i style="--w:78%"></i></div>
+				<div class="ap-ph-card"><small data-en="My DCA plan · 500 zł / month">Mój plan DCA · 500 zł / mies.</small><b data-en="Purchase day: Monday">Dzień zakupu: poniedziałek</b><span class="ap-ph-row"><em data-en="My rule in this phase">Moja zasada w tej fazie</em><strong>× 1,5 = 750 zł</strong></span></div>
+				<div class="ap-ph-card"><small data-en="My exit plan">Mój plan wyjścia</small><span class="ap-ph-row"><em>MVRV &gt; 3</em><strong data-en="sell 10%">sprzedaj 10%</strong></span><span class="ap-ph-row"><em>MVRV &gt; 3,5</em><strong data-en="sell 15%">sprzedaj 15%</strong></span><span class="ap-ph-bar"><i style="--w:34%"></i></span></div>
+				<div class="ap-ph-push"><b>Should I Buy Bitcoin?</b><span data-en="Today is your purchase day. Your rule: 750 zł.">Dziś Twój dzień zakupu. Twoja zasada: 750 zł.</span></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="sib-sec" id="funkcje">
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">01</span><span data-en="Premium">Premium</span></p><h2 class="sib-h2" data-en="What saves you time, nerves and money">Co oszczędza czas, nerwy i pieniądze</h2><p class="sib-lead" data-en="You set the rules – the app reminds you and does the maths. No “buy now / sell now” buttons.">Ty ustalasz zasady – aplikacja przypomina i liczy. Bez przycisków „kup teraz / sprzedaj teraz”.</p></div>
+	<div class="ap-feats">
+		<article class="ap-feat ap-feat-top"><span class="ap-ico" aria-hidden="true">◷</span><span class="ap-badge" data-en="Core">Najważniejsze</span><h3 data-en="DCA plan with reminders">Plan DCA z przypomnieniami</h3><p data-en="Set a monthly budget, e.g. 500 zł, and your own multipliers per market phase (e.g. more in accumulation, less when overheated). The app reminds you on purchase day and shows the amount your rules give.">Ustalasz budżet, np. 500 zł miesięcznie, i własne mnożniki dla faz rynku (np. więcej w akumulacji, mniej przy przegrzaniu). Aplikacja przypomina w dniu zakupu i pokazuje kwotę wynikającą z Twoich zasad.</p><p class="ap-cav" data-en="These are your rules, not our recommendation.">To Twoje zasady, nie nasza rekomendacja.</p></article>
+		<article class="ap-feat ap-feat-top"><span class="ap-ico" aria-hidden="true">⤴</span><span class="ap-badge" data-en="Core">Najważniejsze</span><h3 data-en="Bull-market exit plan">Plan wyjścia na hossę</h3><p data-en="Decide in calm times when you will sell in parts – e.g. 10% when MVRV exceeds 3. You get a notification when a threshold you chose is reached. Most beginners never take profits at the top.">Ustalasz na spokojnie, kiedy sprzedajesz częściami – np. 10% przy MVRV powyżej 3. Dostajesz powiadomienie, gdy Twój próg zostanie osiągnięty. Większość początkujących nie realizuje zysków na szczycie.</p><p class="ap-cav" data-en="Thresholds are yours; indicators can fail.">Progi wybierasz Ty; wskaźniki mogą zawieść.</p></article>
+		<article class="ap-feat ap-feat-top"><span class="ap-ico" aria-hidden="true">%</span><span class="ap-badge" data-en="Core">Najważniejsze</span><h3 data-en="PIT-38 tax in PLN">Podatek PIT-38 w PLN</h3><p data-en="Costs and income converted at the NBP rate from the business day before each transaction, a yearly summary and an export ready to copy into PIT-38 – the Polish problem foreign tools do not solve.">Koszty i przychody przeliczone po kursie NBP z dnia roboczego poprzedzającego transakcję, roczne podsumowanie i eksport gotowy do przepisania do PIT-38. Polski problem, którego zagraniczne narzędzia nie rozwiązują.</p><p class="ap-cav" data-en="Help with calculations, not tax advice.">Pomoc w obliczeniach, nie doradztwo podatkowe.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">⇩</span><h3 data-en="Import from exchanges">Import transakcji z giełd</h3><p data-en="Load the CSV history file from Binance, Kanga, Zonda and others instead of typing transactions by hand.">Wczytujesz plik CSV z historią z Binance, Kangi, Zondy i innych zamiast przepisywać transakcje ręcznie.</p><p class="ap-cav" data-en="No exchange passwords and no API keys with withdrawal rights.">Bez haseł do giełd i bez kluczy API z prawem wypłat.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">✉</span><h3 data-en="2-minute weekly report">Raport tygodniowy w 2 minuty</h3><p data-en="What changed in the market, your plan and the experts you follow – and whether your own rules require any action.">Co zmieniło się na rynku, w Twoim planie i u obserwowanych ekspertów – i czy Twoje zasady wymagają jakiegoś działania.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">★</span><h3 data-en="Expert track record">Ranking trafności ekspertów</h3><p data-en="Past price levels from experts’ videos compared with what actually happened, updated continuously. Shows history, not guarantees.">Dawne poziomy cen z filmów ekspertów porównane z tym, co się wydarzyło, aktualizowane na bieżąco. Pokazuje historię, nie gwarancje.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">⟲</span><h3 data-en="“What if” simulator">Symulator „co by było gdyby”</h3><p data-en="DCA from any date compared with a deposit, an S&amp;P 500 ETF and gold – all in PLN, on real historical prices.">DCA od dowolnej daty porównane z lokatą, ETF na S&amp;P 500 i złotem – wszystko w PLN, na prawdziwych cenach historycznych.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">⛨</span><h3 data-en="Security checklist">Checklista bezpieczeństwa</h3><p data-en="Step by step: moving BTC from an exchange to a hardware wallet, backing up the recovery phrase, test transaction.">Krok po kroku: przeniesienie BTC z giełdy na portfel sprzętowy, kopia frazy odzyskiwania, transakcja testowa.</p><p class="ap-cav" data-en="We never ask for your seed phrase.">Nigdy nie prosimy o seed phrase.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">🔔</span><h3 data-en="Push notifications">Powiadomienia push</h3><p data-en="Market phase change, security alerts from official sources, new videos from experts you follow, purchase day and your exit thresholds.">Zmiana fazy rynku, alerty bezpieczeństwa z oficjalnych źródeł, nowe filmy obserwowanych ekspertów, dzień zakupu i Twoje progi wyjścia.</p></article>
+	</div>
+</section>
+
+<section class="sib-sec" id="porownanie">
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">02</span><span data-en="Compare">Porównanie</span></p><h2 class="sib-h2" data-en="Free stays free">Darmowe zostaje darmowe</h2><p class="sib-lead" data-en="Knowledge stays open. Premium is about convenience: alerts, personalisation, history and taxes.">Wiedza zostaje otwarta. Premium to wygoda: alerty, personalizacja, historia i podatki.</p></div>
+	<div class="ap-table-wrap">
+	<table class="ap-table">
+		<thead><tr><th scope="col"></th><th scope="col" data-en="Website">Strona</th><th scope="col" data-en="Free app">Aplikacja</th><th scope="col" class="ap-prem">Premium</th></tr></thead>
+		<tbody>
+			<tr><th scope="row" data-en="Market phase, Opportunity and Risk">Faza rynku, Opportunity i Risk</th><td>✓</td><td>✓</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="Education and cycles">Edukacja i cykle</th><td>✓</td><td>✓</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="News and security alerts">Aktualności i alerty bezpieczeństwa</th><td>✓</td><td>✓</td><td data-en="✓ + push">✓ + push</td></tr>
+			<tr><th scope="row" data-en="Experts">Eksperci</th><td>✓</td><td>✓</td><td data-en="✓ + track record">✓ + historia trafności</td></tr>
+			<tr><th scope="row" data-en="Portfolio">Portfel</th><td data-en="in browser">w przeglądarce</td><td>✓</td><td data-en="✓ + exchange import">✓ + import z giełd</td></tr>
+			<tr><th scope="row" data-en="DCA plan with reminders">Plan DCA z przypomnieniami</th><td>—</td><td>—</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="Exit plan with alerts">Plan wyjścia z alertami</th><td>—</td><td>—</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="PIT-38 in PLN">PIT-38 w PLN</th><td>—</td><td>—</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="Weekly report">Raport tygodniowy</th><td>—</td><td>—</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="“What if” simulator">Symulator „co by było gdyby”</th><td>—</td><td>—</td><td>✓</td></tr>
+			<tr><th scope="row" data-en="Security checklist">Checklista bezpieczeństwa</th><td>✓</td><td>✓</td><td data-en="✓ + progress">✓ + postęp</td></tr>
+		</tbody>
+	</table>
+	</div>
+	<div class="ap-prices">
+		<div class="sib-card ap-price"><h3 data-en="Website and app">Strona i aplikacja</h3><p class="ap-amt">0 zł</p><p class="sib-muted" data-en="Forever. No account required on the website.">Zawsze. Na stronie bez zakładania konta.</p></div>
+		<div class="sib-card ap-price ap-price-prem"><h3>Premium</h3><p class="ap-amt" data-en="approx. 19–29 zł &lt;small&gt;/ month&lt;/small&gt;">ok. 19–29 zł <small>/ mies.</small></p><p class="sib-muted" data-en="or approx. 199 zł / year · 7 days free trial">lub ok. 199 zł / rok · 7 dni za darmo</p><p class="sib-small" data-en="Planned price, not final. We will set it based on answers from the waitlist.">Cena planowana, nie ostateczna. Ustalimy ją na podstawie odpowiedzi z listy oczekujących.</p></div>
+	</div>
+</section>
+
+<section class="sib-sec sib-cta-bottom" id="lista">
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">03</span><span data-en="Waitlist">Lista oczekujących</span></p><h2 class="sib-h2" data-en="Help us decide what to build">Pomóż nam zdecydować, co zbudować</h2><p class="sib-lead" data-en="Leave your e-mail and answer two questions. We will only write about the app launch.">Zostaw e-mail i odpowiedz na dwa pytania. Napiszemy wyłącznie o starcie aplikacji.</p></div>
+	<form class="sib-card ap-form" id="ap-form" novalidate>
+		<fieldset><legend data-en="What price for Premium seems fair to you?">Jaka cena Premium wydaje Ci się uczciwa?</legend>
+			<label class="ap-opt"><input type="radio" name="wtp" value="0"> <span data-en="The free version is enough for me">Wystarczy mi wersja darmowa</span></label>
+			<label class="ap-opt"><input type="radio" name="wtp" value="15"> <span data-en="up to 15 zł / month">do 15 zł / mies.</span></label>
+			<label class="ap-opt"><input type="radio" name="wtp" value="19-29"> <span>19–29 zł / mies.</span></label>
+			<label class="ap-opt"><input type="radio" name="wtp" value="199y"> <span data-en="199 zł / year">199 zł / rok</span></label>
+			<label class="ap-opt"><input type="radio" name="wtp" value="more"> <span data-en="more, if the features prove useful">więcej, jeśli funkcje się sprawdzą</span></label>
+		</fieldset>
+		<fieldset><legend data-en="Which features matter most? (up to 3)">Które funkcje są najważniejsze? (maks. 3)</legend>
+			<div class="ap-chks">
+				<label class="ap-chk"><input type="checkbox" name="feat" value="dca"> <span data-en="DCA plan">Plan DCA</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="exit"> <span data-en="Exit plan">Plan wyjścia</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="pit"> <span>PIT-38</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="import"> <span data-en="Exchange import">Import z giełd</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="report"> <span data-en="Weekly report">Raport tygodniowy</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="experts"> <span data-en="Expert track record">Trafność ekspertów</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="sim"> <span data-en="Simulator">Symulator</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="sec"> <span data-en="Security checklist">Checklista bezpieczeństwa</span></label>
+				<label class="ap-chk"><input type="checkbox" name="feat" value="push"> <span data-en="Push notifications">Powiadomienia push</span></label>
+			</div>
+		</fieldset>
+		<div class="sib-wl-row"><label class="sib-sr" for="ap-email">E-mail</label><input id="ap-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="twoj@email.pl"><button type="submit" class="sib-btn" data-en="Join the list">Zapisz mnie</button></div>
+		<label class="sib-cb"><input type="checkbox" name="consent" value="1" required> <span data-en="I agree to receive one e-mail about the app launch. I can unsubscribe at any time.">Zgadzam się na wiadomość e-mail o starcie aplikacji. Mogę wypisać się w każdej chwili.</span></label>
+		<p class="sib-small" data-en="Signing up is free and is not a newsletter subscription. Answers to the questions are optional.">Zapis jest darmowy i nie jest subskrypcją newslettera. Odpowiedzi na pytania są dobrowolne.</p>
+		<p class="sib-msg" id="ap-msg" role="status" aria-live="polite"></p>
+	</form>
+</section>
+
+<section class="sib-sec" id="faq-app">
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">04</span><span>FAQ</span></p><h2 class="sib-h2" data-en="Questions">Pytania</h2></div>
+	<div class="ap-faq">
+		<details><summary data-en="Will the app tell me when to buy or sell?">Czy aplikacja powie mi, kiedy kupić albo sprzedać?</summary><p data-en="No. It shows data in plain words and reminds you of rules you set yourself. It does not give “buy now / sell now” signals and is not investment advice.">Nie. Pokazuje dane prostymi słowami i przypomina o zasadach, które ustalasz. Nie daje sygnałów „kup teraz / sprzedaj teraz” i nie jest poradą inwestycyjną.</p></details>
+		<details><summary data-en="Will I have to give my keys or exchange passwords?">Czy będę musieć podać klucze albo hasła do giełdy?</summary><p data-en="Never. No seed phrase, private keys or exchange passwords. Import works from a CSV file downloaded from your exchange.">Nigdy. Żadnej frazy seed, kluczy prywatnych ani haseł do giełd. Import działa z pliku CSV pobranego z Twojej giełdy.</p></details>
+		<details><summary data-en="Will the website stay free?">Czy strona zostanie darmowa?</summary><p data-en="Yes. Market phase, education, cycles, news and experts stay free on the website.">Tak. Faza rynku, edukacja, cykle, aktualności i eksperci zostają za darmo na stronie.</p></details>
+		<details><summary data-en="When will the app launch?">Kiedy start aplikacji?</summary><p data-en="We do not give a date. First we collect the waitlist and answers – they decide whether and in what shape the app will be built. Everyone on the list gets one e-mail when it launches.">Nie podajemy daty. Najpierw zbieramy listę i odpowiedzi – to one zdecydują, czy i w jakim kształcie powstanie aplikacja. Każda osoba z listy dostanie jedną wiadomość o starcie.</p></details>
+	</div>
+	<p class="sib-row-btns ap-back"><a class="sib-btn sib-ghost" href="../#start" data-en="← Back to the website">← Wróć na stronę główną</a></p>
+</section>
+</main>
+<footer class="sib-foot"><div class="sib-foot-brand"><img src="../assets/logo.svg" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div><p class="sib-disc" data-en="Educational material. Not investment, tax or legal advice. Crypto-assets carry a high risk of losing money. Prices and features of the app are plans, not an offer.">Materiał edukacyjny. Nie jest poradą inwestycyjną, podatkową ani prawną. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków. Ceny i funkcje aplikacji to plany, a nie oferta.</p></footer></div>
+<script>window.SIB_CFG={"mode": "static"};</script>
+<script src="../assets/sib-app.js?v=711e47a2f8" defer></script>
+</body>
+</html>
