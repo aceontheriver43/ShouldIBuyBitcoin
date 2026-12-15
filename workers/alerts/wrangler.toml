@@ -1,0 +1,18 @@
+# Serwer powiadomień Premium – Cloudflare Workers (plan darmowy) + D1 (darmowa baza SQLite).
+# Ten plik uzupełnia i wdraża automat GitHub Actions (.github/workflows/deploy-alerts.yml).
+name = "sib-alerts"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/2 * * * *"]   # co 2 minuty sprawdza cenę BTC
+
+[vars]
+ALLOWED_ORIGINS = "https://aceontheriver43.github.io,http://localhost:8765"
+SITE_URL = "https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sib-alerts"
+database_id = "00000000-0000-0000-0000-000000000000"

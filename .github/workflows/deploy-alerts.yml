@@ -1,0 +1,78 @@
+# Wdraża serwer powiadomień Premium (e-mail + push) na Cloudflare Workers – plan darmowy.
+# Działa sam po dodaniu sekretów w GitHubie (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID  – wymagane (push w przeglądarce)
+#   BREVO_API_KEY, MAIL_FROM                     – opcjonalne (powiadomienia e-mail)
+# Bez sekretów zadanie kończy się na zielono i niczego nie zmienia.
+name: Serwer powiadomień
+on:
+  push:
+    branches: [main]
+    paths: ["workers/alerts/**", ".github/workflows/deploy-alerts.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: alerts-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+      MAIL_FROM: ${{ secrets.MAIL_FROM }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Testy szyfrowania powiadomień
+        run: node --test workers/alerts/test/webpush.test.mjs
+      - name: Sprawdź sekrety
+        id: chk
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::notice::Brak sekretów CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID – serwer powiadomień nie jest wdrażany. Strona działa bez niego (alarmy tylko przy otwartej karcie)."
+            echo "go=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Baza D1, sekrety i wdrożenie
+        if: steps.chk.outputs.go == '1'
+        working-directory: workers/alerts
+        run: |
+          set -euo pipefail
+          npm i -g wrangler@4 >/dev/null 2>&1
+          dbid() { wrangler d1 list --json | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const x=JSON.parse(d).find(b=>b.name==="sib-alerts");process.stdout.write(x?x.uuid:"")})'; }
+          ID="$(dbid)"
+          if [[ -z "$ID" ]]; then wrangler d1 create sib-alerts; ID="$(dbid)"; fi
+          sed -i "s/^database_id = .*/database_id = \"$ID\"/" wrangler.toml
+          wrangler d1 execute sib-alerts --remote --file schema.sql --yes
+          VARS=()
+          if [[ -n "$MAIL_FROM" ]]; then VARS+=(--var "MAIL_FROM:$MAIL_FROM"); fi
+          wrangler deploy "${VARS[@]}" | tee deploy.log
+          URL="$(grep -oE 'https://sib-alerts\.[a-z0-9-]+\.workers\.dev' deploy.log | head -1)"
+          if [[ -z "$URL" ]]; then echo "::error::Nie znalazłem adresu workers.dev. Otwórz raz panel Cloudflare → Workers & Pages, żeby utworzyć subdomenę, i uruchom zadanie ponownie."; exit 1; fi
+          SECRETS="$(wrangler secret list --format json || echo '[]')"
+          if ! grep -q '"VAPID_JWK"' <<<"$SECRETS"; then
+            node --input-type=module -e 'import { newVapidJwk } from "./webpush.js"; process.stdout.write(JSON.stringify(await newVapidJwk()));' | wrangler secret put VAPID_JWK
+          fi
+          if [[ -n "$BREVO_API_KEY" ]]; then printf '%s' "$BREVO_API_KEY" | wrangler secret put BREVO_API_KEY; fi
+          echo "URL=$URL" >> "$GITHUB_ENV"
+      - name: Zapisz adres serwera na stronie
+        if: steps.chk.outputs.go == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '{"api": "%s", "updated": "%s"}\n' "$URL" "$(date -u +%Y-%m-%dT%H:%MZ)" > nowa/data/push_config.json.new
+          if [[ -f nowa/data/push_config.json ]] && grep -q "\"$URL\"" nowa/data/push_config.json; then
+            echo "Adres bez zmian"; rm nowa/data/push_config.json.new; exit 0
+          fi
+          mv nowa/data/push_config.json.new nowa/data/push_config.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nowa/data/push_config.json
+          git commit -m "Adres serwera powiadomień"
+          git pull --rebase origin main && git push
+          gh workflow run update-and-deploy.yml --ref main

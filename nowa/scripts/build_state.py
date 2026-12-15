@@ -337,7 +337,7 @@ def parse(xml):
         title = (e.findtext("a:title", "", NS) or "").strip()
         items.append({"id": vid, "title": title, "published": e.findtext("a:published", "", NS),
                       "url": url, "short": "/shorts/" in url,
-                      "desc": clean_desc(e.findtext("m:group/m:description", "", NS)),
+                      "desc": "",  # opisów filmów nie publikujemy (cudze teksty, często z reklamami giełd)
                       "levels": levels_in(title)})
     return (root.findtext("a:title", "", NS) or "").strip(), items
 

@@ -654,7 +654,9 @@ def build(get=None):
                     continue
                 it = {"id": hashlib.sha1(e["link"].encode()).hexdigest()[:12], "s": sid, "t": e["title"], "u": e["link"],
                       "p": iso(d), "ts": int(d.timestamp()), "l": src["lang"]}
-                if src.get("excerpt", True):
+                # Prawo pokrewne wydawców prasy (art. 99[5]+ pr. aut., dyrektywa DSM art. 15): od wydawców tylko tytuł i link.
+                # Fragment opisu pokazujemy wyłącznie dla źródeł urzędowych albo po jawnym "excerpt": true (np. za zgodą wydawcy).
+                if src.get("excerpt", src.get("type") == "official"):
                     ex = excerpt(e["desc"])
                     if ex and ex.lower() != e["title"].lower():
                         it["d"] = ex

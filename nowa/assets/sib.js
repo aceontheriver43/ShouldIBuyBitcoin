@@ -354,8 +354,8 @@
     var o = S.scores.o, r = S.scores.r, v = verdict(o, r, m), pm = mkt().price;
     $("#sib-verdict").innerHTML = '<div class="sib-v-gauges"><div class="sib-vg">' + '<div class="sib-k">' + term("opportunityScore", pick("Atrakcyjność (Opportunity)", "Opportunity")) + "</div>" + semi(o.score, "opp") + '<div class="sib-vg-n">' + (o.score == null ? "—" : o.score) + "<small>/100</small></div><span class=\"sib-pill opp\">" + lvlWord(o.score) + "</span></div>" +
       '<div class="sib-vg"><div class="sib-k">' + term("riskScore", pick("Ryzyko (Risk)", "Risk")) + "</div>" + semi(r.score, "risk") + '<div class="sib-vg-n">' + (r.score == null ? "—" : r.score) + "<small>/100</small></div><span class=\"sib-pill risk\">" + lvlWord(r.score, true) + "</span></div></div>" +
-      '<div class="sib-v-txt"><div class="sib-k">' + pick("Wniosek na dziś", "Today's takeaway") + '</div><p class="sib-v-head">' + esc(v.head) + '</p><ul class="sib-v-list"><li class="pro"><b>' + pick("Za atrakcyjnością:", "Attractive:") + "</b> " + esc(v.pro) + '</li><li class="con"><b>' + pick("Ostrożnie:", "Caution:") + "</b> " + esc(v.con) + "</li></ul>" +
-      '<p class="sib-small">' + t("updated") + ": " + (pm ? ago(pm.at) : "—") + " · " + pick("wyniki 0–100 to nie prawdopodobieństwo zysku", "0–100 scores are not a probability of profit") + " · v" + esc(ENGINE) + ' · <a href="#rynek">' + pick("Jak liczymy?", "How is it calculated?") + "</a></p></div>";
+      '<div class="sib-v-txt"><div class="sib-k">' + pick("Odczyt modelu na dziś", "Model reading today") + '</div><p class="sib-v-head">' + esc(v.head) + '</p><ul class="sib-v-list"><li class="pro"><b>' + pick("Za atrakcyjnością:", "Attractive:") + "</b> " + esc(v.pro) + '</li><li class="con"><b>' + pick("Ostrożnie:", "Caution:") + "</b> " + esc(v.con) + "</li></ul>" +
+      '<p class="sib-small">' + t("updated") + ": " + (pm ? ago(pm.at) : "—") + " · " + pick("wyniki 0–100 to nie prawdopodobieństwo zysku ani rekomendacja", "0–100 scores are not a probability of profit or a recommendation") + " · v" + esc(ENGINE) + ' · <a href="#rynek">' + pick("Jak liczymy?", "How is it calculated?") + '</a> · <a href="prawne/nota-prawna.html">' + pick("Nota prawna", "Legal notice") + "</a></p></div>";
   }
   /* pięć kluczowych odczytów */
   function renderKeys(m) {
@@ -840,11 +840,18 @@
   }
   function vidItem(v) {
     var isNew = v.first_seen && (Date.now() - new Date(v.first_seen)) < 2 * DAY && (Date.now() - new Date(v.published)) < 3 * DAY;
-    return '<div class="sib-vid">' + (S.st.thumbs ? '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" tabindex="-1"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg"></a>' : '<a class="sib-play" href="' + esc(v.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">▶</a>') +
+    var pv = {}; try { pv = JSON.parse(localStorage.getItem("sib:privacy")) || {}; } catch (e) {}
+    var yt = /^[\w-]{11}$/.test(String(v.id || "")) && /youtube\.com/.test(String(v.url || "")) ? v.id : "";
+    var data = yt ? ' data-yt="' + esc(yt) + '" data-yt-title="' + esc(v.title) + '" data-yt-author="' + esc(v.author) + '" data-yt-url="' + esc(v.url) + '"' + (v.short ? ' data-yt-short="1"' : "") : "";
+    var lbl = pick("Odtwórz na stronie: ", "Play on this page: ") + esc(v.title);
+    var thumb = !yt ? '<a class="sib-play" href="' + esc(v.url) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">▶</a>'
+      : (S.st.thumbs && pv.thumbs !== false) ? '<button type="button" class="sib-vthumb"' + data + ' aria-label="' + lbl + '"><img loading="lazy" decoding="async" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'" src="https://i.ytimg.com/vi/' + esc(yt) + '/mqdefault.jpg"><span class="sib-vplay" aria-hidden="true">▶</span></button>'
+      : '<button type="button" class="sib-play"' + data + ' aria-label="' + lbl + '">▶</button>';
+    return '<div class="sib-vid">' + thumb +
       '<div><div class="sib-small"><b>' + esc(v.author) + "</b> · " + ago(v.published) + (v.short ? ' · <span class="sib-tag">short</span>' : "") + (isNew ? ' · <span class="sib-tag sib-tag-or">' + pick("nowy", "new") + "</span>" : "") + "</div>" +
-      '<a class="sib-vt" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + "</a>" +
+      (yt ? '<button type="button" class="sib-vt sib-vt-btn"' + data + ">" + esc(v.title) + "</button>" : '<a class="sib-vt" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + "</a>") +
       (v.levels && v.levels.length ? '<div class="sib-small">' + pick("Poziomy cen w tytule: ", "Price levels in title: ") + v.levels.map(function (l) { return "$" + nf(l); }).join(", ") + "</div>" : "") +
-      (v.desc ? '<div class="sib-small sib-desc">' + pick("Opis autora: ", "Author's description: ") + esc(v.desc) + "</div>" : "") + "</div></div>";
+      '<div class="sib-small"><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + pick("Otwórz na YouTube ↗", "Open on YouTube ↗") + "</a></div></div></div>";
   }
   var trf = "mine";
   function trackRecord() {

@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/sib.css?v=bd8560f5f8">
+<link rel="stylesheet" href="../assets/sib-extra.css?v=1">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
 <body class="sib-full">
@@ -63,6 +64,7 @@
 <section class="sib-sec" id="plan-dca">
 	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">01</span><span data-en="Premium · try it now">Premium · wypróbuj już teraz</span></p><h2 class="sib-h2" data-en="DCA plan: your buying levels">Plan DCA: Twoje poziomy zakupu</h2><p class="sib-lead" data-en="Enter the prices at which you plan to buy and how much. We compare them with the current Bitcoin price and show how far each level is. In the app you will also get a notification when a level is reached.">Wpisz ceny, przy których planujesz kupić, i kwoty. Porównamy je z aktualną ceną Bitcoina i pokażemy, ile brakuje do każdego poziomu. W aplikacji dostaniesz też powiadomienie, gdy poziom zostanie osiągnięty.</p></div>
 	<div class="dca" id="dca"><p class="sib-muted" data-en="Loading the current price…">Wczytuję aktualną cenę…</p></div>
+	<div class="sib-card" id="sib-alerts"></div>
 	<p class="sib-small ap-note" data-en="Simulation only. Levels and amounts are yours, not our recommendation. Saved only in this browser.">To tylko symulacja. Poziomy i kwoty są Twoje, nie są naszą rekomendacją. Zapisują się wyłącznie w tej przeglądarce.</p>
 </section>
 
@@ -138,6 +140,7 @@
 		</fieldset>
 		<div class="sib-wl-row"><label class="sib-sr" for="ap-email">E-mail</label><input id="ap-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="twoj@email.pl"><button type="submit" class="sib-btn" data-en="Join the list">Zapisz mnie</button></div>
 		<label class="sib-cb"><input type="checkbox" name="consent" value="1" required> <span data-en="I agree to receive one e-mail about the app launch. I can unsubscribe at any time.">Zgadzam się na wiadomość e-mail o starcie aplikacji. Mogę wypisać się w każdej chwili.</span></label>
+		<p class="sib-small"><a href="../prawne/prywatnosc.html" data-en="Privacy policy">Polityka prywatności</a> · <a href="../prawne/regulamin.html" data-en="Terms">Regulamin</a></p>
 		<p class="sib-small" data-en="Signing up is free and is not a newsletter subscription. Answers to the questions are optional.">Zapis jest darmowy i nie jest subskrypcją newslettera. Odpowiedzi na pytania są dobrowolne.</p>
 		<p class="sib-msg" id="ap-msg" role="status" aria-live="polite"></p>
 	</form>
@@ -154,8 +157,12 @@
 	<p class="sib-row-btns ap-back"><a class="sib-btn sib-ghost" href="../#start" data-en="← Back to the website">← Wróć na stronę główną</a></p>
 </section>
 </main>
-<footer class="sib-foot"><div class="sib-foot-brand"><img src="../assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div><p class="sib-disc" data-en="Educational material. Not investment, tax or legal advice. Crypto-assets carry a high risk of losing money. Prices and features of the app are plans, not an offer.">Materiał edukacyjny. Nie jest poradą inwestycyjną, podatkową ani prawną. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków. Ceny i funkcje aplikacji to plany, a nie oferta.</p></footer></div>
+<footer class="sib-foot"><div class="sib-foot-brand"><img src="../assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div><p class="sib-disc" data-en="Educational material. Not investment, tax or legal advice. Crypto-assets carry a high risk of losing money. Prices and features of the app are plans, not an offer.">Materiał edukacyjny. Nie jest poradą inwestycyjną, podatkową ani prawną. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków. Ceny i funkcje aplikacji to plany, a nie oferta.</p>	<nav class="sib-legal-links" aria-label="Informacje prawne"><a href="../prawne/nota-prawna.html">Nota prawna i ryzyko</a><a href="../prawne/regulamin.html">Regulamin</a><a href="../prawne/prywatnosc.html">Polityka prywatności (RODO)</a><a href="../prawne/cookies.html">Cookies</a><button type="button" class="sib-link" data-privacy-open>Ustawienia prywatności</button></nav>
+	<p class="sib-risk"><b>Ryzyko:</b> kurs bitcoina jest bardzo zmienny i możesz stracić całość wpłaconych pieniędzy. Kryptoaktywa nie są objęte gwarancjami BFG ani systemem rekompensat. Treści są edukacyjne: nie są doradztwem inwestycyjnym, doradztwem w zakresie kryptoaktywów (MiCA) ani rekomendacją. Strona nie ma reklam ani linków afiliacyjnych.</p>
+</footer></div>
 <script>window.SIB_CFG={"mode": "static"};</script>
-<script src="../assets/sib-app.js?v=f855d99855" defer></script>
+<script src="../assets/sib-app.js?v=86307d5e45" defer></script>
+<script src="../assets/sib-extra.js?v=1" defer></script>
+<script src="../assets/sib-alerts.js?v=1" defer></script>
 </body>
 </html>

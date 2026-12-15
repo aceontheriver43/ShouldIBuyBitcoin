@@ -49,7 +49,7 @@
   /* ---------- symulator planu DCA (podgląd funkcji Premium) ---------- */
   var DKEY = "sib:app:dca", D = { cur: U.cur || "PLN", levels: null }, MK = null;
   try { var dd = JSON.parse(localStorage.getItem(DKEY)); if (dd && Array.isArray(dd.levels)) D = dd; } catch (e) {}
-  function dsave() { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {} }
+  function dsave() { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {} try { window.dispatchEvent(new CustomEvent("sib:dca")); } catch (e) {} }
   function rate(cur) { var f = (MK && MK.fx) || { USD: 4, EUR: 4.3 }; return cur === "USD" ? 1 : cur === "PLN" ? f.USD : f.USD / f.EUR; }
   function priceCur() { return MK && MK.price && MK.price.usd ? MK.price.usd * rate(D.cur) : null; }
   function loc() { return L === "en" ? "en-US" : "pl-PL"; }
