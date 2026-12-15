@@ -1376,3 +1376,107 @@
   $("#sib-install-btn").addEventListener("click", function () { if (!deferred) return; deferred.prompt(); deferred = null; $("#sib-install-btn").hidden = true; });
   if (CFG.pwa && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register(CFG.sw, { scope: "/" }).catch(function () {});
 })();
+
+/* ===== Animowane tło: jedna moneta, horyzont i wschód słońca =====
+   Czyste CSS 3D + SVG, bez bibliotek i bez WebGL (działa wszędzie, 0 zł, brak licencji do sprawdzania).
+   Stan sceny wynika WYŁĄCZNIE z pozycji scrolla: w dół słońce wschodzi, w górę zachodzi.
+   requestAnimationFrame działa tylko, gdy scroll się zmienia – po zatrzymaniu scrolla scena też stoi. */
+(function () {
+  var root = document.getElementById("sib-app"); if (!root || !root.querySelector("#start")) return;
+  var KEY = "sib:fx", RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lite = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2 || (navigator.connection && navigator.connection.saveData);
+  var on = (function () { try { return localStorage.getItem(KEY) !== "off"; } catch (e) { return true; } })();
+  var IDS = ["start", "rynek", "cykle", "sygnaly", "makro", "eksperci", "aktualnosci", "akademia", "portfel", "zapis"];
+  /* klatki kluczowe: cx/cy położenie (vw/vh), cs skala, rx/ry obrót, sun 0–1 wschód, glow poświata,
+     hz szerokość horyzontu, arcs łuki cykli, op widoczność monety, sh refleks, lx strona światła, veil przyciemnienie pod tekstem */
+  var K = {
+    start:       { cx: 33,  cy: 73, cs: 1.05,   rx: 14, ry: -26, sun: .04, glow: .3,  hz: 1,   arcs: 0,   op: 1,   sh: 0,   lx: 1,  veil: 0 },
+    rynek:       { cx: 30,  cy: 40, cs: .78,  rx: 8,  ry: 24,  sun: .14, glow: .42, hz: 1,   arcs: .1,  op: .5,  sh: .25, lx: 1,  veil: .2 },
+    cykle:       { cx: 30,  cy: 36, cs: .72,  rx: 10, ry: 70,  sun: .32, glow: .55, hz: 1,   arcs: .9,  op: .45, sh: .4,  lx: .6, veil: .2 },
+    sygnaly:     { cx: -30, cy: 40, cs: .74,  rx: -6, ry: 118, sun: .42, glow: .6,  hz: 1.1, arcs: .45, op: .48, sh: .55, lx: -1, veil: .2 },
+    makro:       { cx: 0,   cy: 30, cs: .46,  rx: 4,  ry: 165, sun: .48, glow: .38, hz: 1.7, arcs: .25, op: .3,  sh: .6,  lx: -.4, veil: .3 },
+    eksperci:    { cx: 38,  cy: 50, cs: .58,  rx: 6,  ry: 200, sun: .54, glow: .3,  hz: 1.4, arcs: .1,  op: .26, sh: .65, lx: .4, veil: .35 },
+    aktualnosci: { cx: 38,  cy: 52, cs: .58,  rx: 4,  ry: 225, sun: .58, glow: .3,  hz: 1.4, arcs: .1,  op: .26, sh: .7,  lx: .6, veil: .35 },
+    akademia:    { cx: -34, cy: 44, cs: .72,  rx: 10, ry: 290, sun: .68, glow: .5,  hz: 1.2, arcs: .2,  op: .45, sh: 1,   lx: 1,  veil: .2 },
+    portfel:     { cx: 36,  cy: 56, cs: .5,   rx: 6,  ry: 330, sun: .74, glow: .28, hz: 1.2, arcs: 0,   op: .14, sh: .8,  lx: 1,  veil: .4 },
+    zapis:       { cx: 0,   cy: 64, cs: .75, rx: 0,  ry: 360, sun: 1,   glow: .95, hz: 1,   arcs: .3,  op: .95,  sh: .5,  lx: 1,  veil: .1 }
+  };
+  var PROPS = ["cx", "cy", "cs", "rx", "ry", "sun", "glow", "hz", "arcs", "op", "sh", "lx", "veil"];
+  var fx, secs = [], tops = [], cur = -1, target = 0, raf = 0, mobile = false;
+
+  function build() {
+    fx = document.createElement("div"); fx.className = "sib-fx fx-start" + (lite ? " fx-lite" : ""); fx.setAttribute("aria-hidden", "true");
+    var base = (window.SIB_CFG && SIB_CFG.assets) || (document.querySelector('link[href*="sib.css"]') ? document.querySelector('link[href*="sib.css"]').href.replace(/sib\.css.*$/, "") : "assets/");
+    var n = lite ? 6 : (innerWidth < 700 ? 9 : 14), edges = "";
+    for (var i = 0; i < n; i++) edges += '<i class="fx-e" style="transform:translateZ(calc(var(--d) * ' + (-0.042 + 0.084 * i / (n - 1)).toFixed(4) + '))"></i>';
+    var arcs = ""; for (var j = 1; j <= 8; j++) arcs += '<circle cx="50" cy="50" r="' + (8 + j * 5.2).toFixed(1) + '"/>';
+    var dots = ""; if (!lite) for (var d = 0; d < 18; d++) dots += '<i style="left:' + ((d * 53) % 97 + 1.5) + "%;top:" + ((d * 37) % 64 + 6) + "%;opacity:" + (0.15 + (d % 5) * 0.07).toFixed(2) + '"></i>';
+    fx.innerHTML = '<div class="fx-sky"></div><svg class="fx-arcs" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">' + arcs + '</svg><div class="fx-dots">' + dots + '</div><div class="fx-sun"></div>' +
+      '<div class="fx-coin"><div class="fx-intro"><div class="fx-c">' + edges +
+      '<div class="fx-f"><img src="' + base + 'coin-glyph.png" alt="" decoding="async"></div>' +
+      '<div class="fx-b"><svg viewBox="0 0 64 64"><path fill="none" stroke="#FF8A47" stroke-width="1.6" stroke-linejoin="round" d="M24 10h4v6h4v-6h4v6.3c6 .9 10 4 10 9 0 3.3-1.8 5.6-4.6 6.7 4 1.1 6.6 3.9 6.6 7.8 0 6-4.8 9.2-12 9.6V56h-4v-6.6h-4V56h-4v-6.6h-8v-4h4V18.6h-4v-4h8z M28 22v9h7c3 0 5-1.6 5-4.5S38 22 35 22z M28 35.4V45h8c3.6 0 5.8-1.8 5.8-4.8S39.6 35.4 36 35.4z"/></svg></div>' +
+      '</div></div></div><div class="fx-horizon"></div><div class="fx-veil"></div>';
+    root.insertBefore(fx, root.querySelector(".sib-main"));
+    root.classList.add("sib-fx-on");
+    setTimeout(function () { if (fx) fx.classList.remove("fx-start"); }, 2000);
+  }
+  function measure() {
+    mobile = innerWidth < 700;
+    secs = IDS.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight), y0 = scrollY;
+    tops = secs.map(function (s) { return s.getBoundingClientRect().top + y0 - innerHeight * 0.5; });
+    tops[0] = 0;
+    /* ostatnie sekcje mogą nie dojechać do góry ekranu – dociskamy je do końca strony, by finał był osiągalny */
+    for (var i = tops.length - 1; i > 0; i--) tops[i] = Math.min(tops[i], max - (tops.length - 1 - i) * 2);
+    for (var k = 1; k < tops.length; k++) if (tops[k] <= tops[k - 1]) tops[k] = tops[k - 1] + 1;
+  }
+  function progress() {
+    var y = scrollY;
+    if (y <= tops[0]) return 0;
+    for (var i = 0; i < tops.length - 1; i++) if (y < tops[i + 1]) return i + (y - tops[i]) / (tops[i + 1] - tops[i]);
+    return tops.length - 1;
+  }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function apply(f) {
+    var i = Math.max(0, Math.min(secs.length - 1, Math.floor(f))), j = Math.min(secs.length - 1, i + 1), t = ease(f - i);
+    var a = K[secs[i].id] || K.start, b = K[secs[j].id] || a, st = fx.style;
+    PROPS.forEach(function (p) {
+      var v = a[p] + (b[p] - a[p]) * t;
+      if (mobile) { if (p === "cx") v *= 0.32; if (p === "cy") v += 16 * Math.max(0, 1 - f); if (p === "op" && f > 0.6 && f < secs.length - 1.4) v *= 0.7; if (p === "cy" && f > 0.6 && f < secs.length - 1.4) v = Math.max(v, 30); if (p === "cs") v *= 0.9; if (p === "cy") v += (44 - v) * Math.max(0, f - (secs.length - 2)); }
+      st.setProperty("--" + p, v.toFixed(4));
+    });
+    st.setProperty("--k", (f / (secs.length - 1)).toFixed(4));
+  }
+  function frame() {
+    raf = 0; if (!fx) return;
+    cur = cur < 0 ? target : cur + (target - cur) * 0.2; /* krótkie wygładzenie, potem stop */
+    if (Math.abs(target - cur) < 0.0015) cur = target;
+    apply(cur);
+    if (cur !== target) raf = requestAnimationFrame(frame);
+  }
+  function onScroll() { if (!fx || RM) return; target = progress(); if (!raf) raf = requestAnimationFrame(frame); }
+  function start() {
+    build(); measure();
+    if (RM) { fx.classList.remove("fx-start"); apply(0); return; } /* ograniczony ruch: statyczna kompozycja */
+    target = progress(); cur = target; apply(cur);
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", function () { measure(); onScroll(); });
+    if ("ResizeObserver" in window) { var to; new ResizeObserver(function () { clearTimeout(to); to = setTimeout(function () { measure(); onScroll(); }, 150); }).observe(root.querySelector(".sib-main")); }
+    document.addEventListener("visibilitychange", function () { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } });
+  }
+  function stop() { if (fx) fx.remove(); fx = null; root.classList.remove("sib-fx-on"); removeEventListener("scroll", onScroll); }
+  /* przełącznik w stopce: „Animowane tło: wyłącz/włącz” (zapamiętany w przeglądarce) */
+  function label() {
+    var b = root.querySelector("[data-fx-toggle]"); if (!b) return;
+    var en = root.getAttribute("data-lang") === "en";
+    b.textContent = on ? (en ? "Turn off animated background" : "Wyłącz animowane tło") : (en ? "Turn on animated background" : "Włącz animowane tło");
+  }
+  root.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-fx-toggle]")) return;
+    on = !on; try { localStorage.setItem(KEY, on ? "on" : "off"); } catch (x) {}
+    if (on) start(); else stop(); label();
+  });
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ["data-lang"] });
+  label();
+  if (on) start();
+})();
