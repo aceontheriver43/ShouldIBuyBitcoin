@@ -31,7 +31,7 @@
   /* ================= tłumaczenia ================= */
   var TR = {
     pl: {
-      tagline: "Mniej szumu. Mądrzejsze decyzje.", skip: "Przejdź do treści", nav_start: "Start", nav_market: "Rynek", nav_pf: "Mój portfel", nav_cycles: "Cykle i historia", nav_experts: "Moi eksperci", nav_macro: "Makro", nav_academy: "Akademia", nav_sim: "Symulator", nav_app: "Aplikacja",
+      tagline: "Mniej szumu. Mądrzejsze decyzje.", skip: "Przejdź do treści", nav_start: "Start", nav_market: "Rynek", nav_pf: "Mój portfel", nav_cycles: "Cykle i historia", nav_experts: "Moi eksperci", nav_macro: "Makro", nav_academy: "Akademia", nav_sim: "Symulator", nav_app: "Aplikacja Premium",
       loading: "Ładowanie danych…", guide_open: "Krótki samouczek (1 min)", guide_again: "Samouczek od nowa", disc: "Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.",
       market_h: "Rynek", market_em: "prostymi słowami", details: "Pokaż szczegóły", pf_h: "Mój", pf_em: "portfel", pf_lead: "Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer i nie mamy kont.",
       cyc_h: "Cykle", cyc_em: "i historia", cyc_lead: "Jak wyglądały poprzednie hossy i bessy. Kilka cykli to mała próba, więc historia nie musi się powtórzyć.",
@@ -54,7 +54,7 @@
       lang_btn: "EN"
     },
     en: {
-      tagline: "Less noise. Smarter decisions.", skip: "Skip to content", nav_start: "Start", nav_market: "Market", nav_pf: "My portfolio", nav_cycles: "Cycles & history", nav_experts: "My experts", nav_macro: "Macro", nav_academy: "Academy", nav_sim: "Simulator", nav_app: "App",
+      tagline: "Less noise. Smarter decisions.", skip: "Skip to content", nav_start: "Start", nav_market: "Market", nav_pf: "My portfolio", nav_cycles: "Cycles & history", nav_experts: "My experts", nav_macro: "Macro", nav_academy: "Academy", nav_sim: "Simulator", nav_app: "Premium app",
       loading: "Loading data…", guide_open: "Quick tour (1 min)", guide_again: "Restart the tour", disc: "Educational material. Not investment advice or a recommendation. Crypto-assets carry a high risk of losing money.",
       market_h: "Market", market_em: "in plain words", details: "Show details", pf_h: "My", pf_em: "portfolio", pf_lead: "Data is stored only in this browser. We do not send it to a server and there are no accounts.",
       cyc_h: "Cycles", cyc_em: "and history", cyc_lead: "How past bull and bear markets looked. A few cycles are a small sample, so history may not repeat.",
@@ -78,7 +78,7 @@
     }
   };
   Object.assign(TR.pl, {
-    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_news: "Aktualności", menu: "Menu", app_more: "Zobacz, co będzie w aplikacji →", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja",
+    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_news: "Aktualności", menu: "Menu", app_more: "Zobacz, co będzie w aplikacji →", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja Premium",
     s1_label: "Gdzie jesteśmy w cyklu?", s2_label: "Rynek", s3_label: "Historia", s4_label: "Sygnalizatory", s5_label: "Makro", s6_label: "Twoje źródła", sn_label: "Aktualności i bezpieczeństwo", news_h: "Bądź na bieżąco", news_lead: "Najważniejsze informacje o Bitcoinie, gospodarce i bezpieczeństwie Twoich kryptowalut", s7_label: "Edukacja", s8_label: "Tylko w Twojej przeglądarce", s9_label: "Aplikacja mobilna",
     guide_open: "Pierwszy raz? Poznaj Bitcoin", hero_app: "Aplikacja mobilna – zapisz się na listę →",
     market_h: "Aktualna sytuacja Bitcoina", market_lead: "Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.",
@@ -91,7 +91,7 @@
     foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem."
   });
   Object.assign(TR.en, {
-    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", menu: "Menu", app_more: "See what the app will offer →", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "App",
+    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", menu: "Menu", app_more: "See what the app will offer →", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "Premium app",
     s1_label: "Where are we in the cycle?", s2_label: "Market", s3_label: "History", s4_label: "Signals", s5_label: "Macro", s6_label: "Your sources", sn_label: "News & security", news_h: "Stay up to date", news_lead: "The most important news on Bitcoin, the economy and the security of your crypto", s7_label: "Learn", s8_label: "Only in your browser", s9_label: "Mobile app",
     guide_open: "First time? Meet Bitcoin", hero_app: "Mobile app – join the waitlist →",
     market_h: "Bitcoin right now", market_lead: "The five most important readings in plain words. Every underlined term is clickable.",

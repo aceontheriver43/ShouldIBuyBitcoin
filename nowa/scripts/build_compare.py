@@ -97,6 +97,7 @@ def spx_series():
             vals = {r["Date"][:7]: float(r["Open"]) for r in rows if r.get("Date") and r.get("Open") not in (None, "", "N/D")}
             if len(vals) > 100:
                 return vals, url
+            print("S&P 500 – nieoczekiwana odpowiedź", url, body[:120], file=sys.stderr)
         except Exception as e:
             print("S&P 500 – błąd", url, type(e).__name__, e, file=sys.stderr)
     return None, None
