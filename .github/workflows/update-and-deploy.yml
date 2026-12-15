@@ -35,6 +35,8 @@ jobs:
       - name: Nowa wersja – dane do symulatora „co by było gdyby” (NBP, S&P 500)
         run: python3 nowa/scripts/build_compare.py
         timeout-minutes: 10
+      - name: Nowa wersja – raport tygodniowy (niedziela od 8:00 czasu PL, bez AI)
+        run: python3 nowa/scripts/build_report.py
       - name: Zapisz zmiany
         run: |
           if [[ -n "$(git status --porcelain data/ nowa/data/)" ]]; then

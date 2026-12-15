@@ -287,34 +287,43 @@
   }
 
   /* ---------- 5. raport tygodniowy ---------- */
+  var REP_SEL = 0;
   function dReport() {
     var el = root.querySelector("#d-report"); if (!el) return;
-    Promise.all([getJ(DATA + "history.json").catch(function () { return null; }), getJ(DATA + "news.json").catch(function () { return null; }), getJ((CFG.state || "../data/state.json")).catch(function () { return null; })]).then(function (r) {
-      var H = r[0], N = r[1], S = r[2] || {}, p = priceCur();
-      var c = H && H.c ? H.c : [], now = p && MK && MK.price ? MK.price.usd : c[c.length - 1], wk = c.length > 7 ? c[c.length - 8] : null, ch = now && wk ? (now / wk - 1) * 100 : null;
-      var ath = MK && MK.ath ? MK.ath.value : null, dd = ath && now ? (now / ath - 1) * 100 : null, fng = MK && MK.fng ? MK.fng : null, fngWk = fng && fng.hist && fng.hist.length > 7 ? fng.hist[fng.hist.length - 8][1] : null;
-      var since = Date.now() - 7 * 864e5, names = {}; (S.experts || []).forEach(function (e) { names[e.key] = e.name; });
-      var rec = (S.experts || []).filter(function (e) { return e.recommended; }).map(function (e) { return e.key; });
-      var vids = ((S.feeds && S.feeds.videos) || []).filter(function (v) { return rec.indexOf(v.channel) >= 0 && Date.parse(v.published) > since && !v.short; }).slice(0, 3);
-      var news = ((N && N.items) || []).filter(function (x) { return Date.parse(x.p) > since && x.y !== "spons" && (x.n || 1) >= 2; }).sort(function (a, b) { return (b.n || 1) - (a.n || 1) || Date.parse(b.p) - Date.parse(a.p); });
-      var seen = {}, top = []; news.forEach(function (x) { if (!seen[x.k] && top.length < 3) { seen[x.k] = 1; top.push(x); } });
-      var srcName = {}; ((N && N.sources) || []).forEach(function (s) { srcName[s.id] = s.name; });
-      var alerts = ((N && N.alerts) || []).filter(function (a) { return a.status === "active"; });
+    Promise.all([getJ(DATA + "reports.json").catch(function () { return null; })]).then(function (r) {
+      var all = (r[0] && r[0].reports) || [];
+      if (!all.length) { el.innerHTML = '<p class="sib-muted">' + T2("Pierwszy raport pojawi się w niedzielę o 8:00.", "The first report will appear on Sunday at 8:00.") + "</p>"; return; }
+      var R = all[Math.min(REP_SEL, all.length - 1)], E = L === "en", p = priceCur();
+      var usd = function (x) { return x == null ? "—" : "$" + fmt(x); };
+      var PH = { bear: ["Bessa", "Bear market"], accum: ["Akumulacja", "Accumulation"], bull: ["Hossa", "Bull market"], dist: ["Dystrybucja", "Distribution"], mixed: ["Niejednoznaczna", "Unclear"] };
+      var ph = function (k) { return k && PH[k] ? PH[k][E ? 1 : 0] : "—"; };
+      var Z = { low: T2("nisko", "low"), mid: T2("w środku", "middle"), high: T2("wysoko", "high"), below: T2("cena poniżej", "price below"), above: T2("cena powyżej", "price above") };
       var lv = (D.levels || []).map(function (x) { return x.p * rate(D.cur) / rate(x.c || D.cur); }), hit = p ? lv.filter(function (v) { return p <= v; }) : [];
       var near = p ? lv.filter(function (v) { return v < p; }).sort(function (a, b) { return b - a; })[0] : null;
-      var d0 = new Date(since), d1 = new Date();
-      var act = hit.length ? T2("Tak: " + hit.length + " z Twoich poziomów zakupu jest osiągniętych – zgodnie z Twoim planem to czas na zakup.", "Yes: " + hit.length + " of your buying levels are reached – according to your plan it is time to buy.") : T2("Nie. Żaden z Twoich poziomów nie został osiągnięty" + (near ? " – najbliższy jest " + fmt((p - near) / p * 100, 1) + "% niżej." : "."), "No. None of your levels has been reached" + (near ? " – the nearest is " + fmt((p - near) / p * 100, 1) + "% lower." : "."));
-      el.innerHTML = '<article class="rep"><header class="rep-h"><img src="' + (CFG.assets || "../assets/") + 'logo.png" width="28" height="28" alt=""><div><b>' + T2("Raport tygodniowy", "Weekly report") + "</b><small>" + d0.toLocaleDateString(loc(), { day: "numeric", month: "short" }) + " – " + d1.toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }) + "</small></div></header>" +
-        '<div class="rep-act' + (hit.length ? " on" : "") + '"><small>' + T2("Czy muszę coś zrobić?", "Do I need to do anything?") + "</small><p>" + esc(act) + "</p></div>" +
-        '<div class="rep-kpi"><div><small>' + T2("Cena BTC", "BTC price") + "</small><b>" + money(p) + '</b><span class="' + (ch >= 0 ? "up" : "dn") + '">' + pct(ch) + T2(" w tydzień", " this week") + "</span></div><div><small>" + T2("Od szczytu (ATH)", "From the peak (ATH)") + "</small><b>" + pct(dd) + "</b></div><div><small>Fear &amp; Greed</small><b>" + (fng ? fng.value : "—") + "</b><span>" + (fngWk != null ? T2("tydzień temu: ", "a week ago: ") + fngWk : "") + "</span></div></div>" +
-        "<h4>" + T2("Najważniejsze wiadomości tygodnia", "Top news of the week") + "</h4>" + (top.length ? "<ul class=\"rep-l\">" + top.map(function (x) { return '<li><a href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(x.t) + "</a><small>" + esc(srcName[x.s] || x.s) + " · " + T2("źródła: ", "sources: ") + x.n + "</small></li>"; }).join("") + "</ul>" : '<p class="sib-muted">—</p>') +
-        "<h4>" + T2("Bezpieczeństwo", "Security") + "</h4><p>" + (alerts.length ? T2("Aktywne alerty z oficjalnych źródeł: ", "Active alerts from official sources: ") + alerts.length : T2("Brak aktywnych alertów z oficjalnych źródeł.", "No active alerts from official sources.")) + "</p>" +
-        "<h4>" + T2("Nowe filmy polecanych ekspertów", "New videos from suggested experts") + "</h4>" + (vids.length ? "<ul class=\"rep-l\">" + vids.map(function (v) { return '<li><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + "</a><small>" + esc(names[v.channel] || "") + "</small></li>"; }).join("") + "</ul>" : '<p class="sib-muted">' + T2("Brak nowych filmów w tym tygodniu.", "No new videos this week.") + "</p>") +
-        '<p class="sib-small">' + T2("Raport opisuje dane i Twój plan. Nie jest poradą inwestycyjną.", "The report describes data and your plan. It is not investment advice.") + "</p></article>";
+      var act = !lv.length ? T2("Nie masz jeszcze planu. Dodaj poziomy w „Planie DCA” powyżej, a raport pokaże, jak cena ma się do Twoich poziomów.", "You have no plan yet. Add levels in the DCA plan above and the report will compare the price with them.")
+        : hit.length ? T2("Tak: " + hit.length + " z Twoich poziomów zakupu jest osiągniętych – zgodnie z Twoim planem to czas na zakup.", "Yes: " + hit.length + " of your buying levels are reached – according to your plan it is time to buy.")
+        : T2("Nie. Żaden z Twoich poziomów nie został osiągnięty" + (near ? " – najbliższy jest " + fmt((p - near) / p * 100, 1) + "% niżej." : "."), "No. None of your levels has been reached" + (near ? " – the nearest is " + fmt((p - near) / p * 100, 1) + "% lower." : "."));
+      var li = function (arr, f) { return arr && arr.length ? '<ul class="rep-l">' + arr.map(f).join("") + "</ul>" : '<p class="sib-muted">' + T2("Brak w tym tygodniu.", "None this week.") + "</p>"; };
+      var a = function (u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(t) + "</a>"; };
+      var sigs = R.signals || {};
+      el.innerHTML = '<article class="rep"><header class="rep-h"><img src="' + (CFG.assets || "../assets/") + 'logo.png" width="28" height="28" alt=""><div><b>' + T2("Raport tygodniowy", "Weekly report") + "</b><small>" + dfmt2(R.from) + " – " + dfmt2(R.to) + " · " + T2("wygenerowany automatycznie ", "generated automatically ") + dfmt2(R.generated) + "</small></div>" +
+        (all.length > 1 ? '<label class="rep-arch"><span class="sib-sr">' + T2("Archiwum", "Archive") + '</span><select data-rep-sel>' + all.map(function (x, i) { return '<option value="' + i + '"' + (x === R ? " selected" : "") + ">" + esc(x.id) + "</option>"; }).join("") + "</select></label>" : "") + "</header>" +
+        '<ul class="rep-sum">' + ((R.summary || {})[E ? "en" : "pl"] || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+        '<div class="rep-act' + (hit.length ? " on" : "") + '"><small>' + T2("Czy muszę coś zrobić? (Twój plan, cena dziś: ", "Do I need to do anything? (your plan, price today: ") + money(p) + ")</small><p>" + esc(act) + "</p></div>" +
+        '<div class="rep-kpi"><div><small>' + T2("Cena BTC", "BTC price") + "</small><b>" + usd(R.price.usd) + '</b><span class="' + (R.price.chg >= 0 ? "up" : "dn") + '">' + pct(R.price.chg) + T2(" w tydzień", " this week") + "</span></div><div><small>" + T2("Od szczytu (ATH)", "From the peak (ATH)") + "</small><b>" + pct(R.price.dd == null ? null : -R.price.dd) + "</b></div><div><small>Fear &amp; Greed</small><b>" + (R.fng.now == null ? "—" : R.fng.now) + "</b><span>" + (R.fng.week_ago != null ? T2("tydzień temu: ", "a week ago: ") + R.fng.week_ago : "") + "</span></div></div>" +
+        "<h4>" + T2("Faza rynku", "Market phase") + "</h4><p>" + esc(ph(R.phase)) + (R.phase_prev ? (R.phase_prev === R.phase ? T2(" (bez zmian)", " (unchanged)") : T2(" (poprzednio: ", " (previously: ") + esc(ph(R.phase_prev)) + ")") : "") + "</p>" +
+        "<h4>" + T2("Wskaźniki i progi", "Indicators and thresholds") + "</h4>" + (R.crossed && R.crossed.length ? '<p class="rep-x">' + T2("Przekroczone progi w tym tygodniu: ", "Thresholds crossed this week: ") + R.crossed.map(function (c) { return esc(E ? c.en : c.pl) + ": " + Z[c.from] + " → " + Z[c.to]; }).join("; ") + "</p>" : "") +
+        '<ul class="rep-l rep-sig">' + Object.keys(sigs).filter(function (k) { return sigs[k].z; }).map(function (k) { var s = sigs[k]; return "<li><span>" + esc(E ? s.en : s.pl) + "</span><small>" + (k === "mvrv" || k === "fng" ? fmt(s.v, k === "mvrv" ? 2 : 0) + " · " : usd(s.v) + " · ") + Z[s.z] + "</small></li>"; }).join("") + "</ul>" +
+        "<h4>" + T2("Eksperci", "Experts") + "</h4>" + (R.expert_changes && R.expert_changes.length ? li(R.expert_changes, function (c) { return "<li><span><b>" + esc(c.name) + "</b>: " + esc(c.from) + " → " + esc(c.to) + "</span><small>" + (c.bottom ? esc(c.bottom) + " · " : "") + esc(c.date) + (c.src ? " · " + a(c.src, T2("źródło", "source")) : "") + "</small></li>"; }) : '<p class="sib-muted">' + T2("Nikt z opisanych ekspertów nie zmienił zdania w tym tygodniu.", "None of the described experts changed their view this week.") + "</p>") +
+        (R.video_levels && R.video_levels.length ? '<p class="sib-small">' + T2("Poziomy cen w tytułach nowych filmów:", "Price levels in new video titles:") + "</p>" + li(R.video_levels, function (v) { return "<li>" + a(v.u, v.t) + "<small>" + esc(v.a) + " · " + v.l.map(function (x) { return "$" + fmt(x); }).join(", ") + " · " + esc(v.d) + "</small></li>"; }) : "") +
+        "<h4>" + T2("Bezpieczeństwo", "Security") + "</h4><p>" + (R.alerts && R.alerts.length ? T2("Aktywne alerty z oficjalnych źródeł: ", "Active alerts from official sources: ") + R.alerts.length : T2("Brak aktywnych alertów z oficjalnych źródeł.", "No active alerts from official sources.")) + "</p>" +
+        (R.sec_top && R.sec_top.length ? '<p class="sib-small">' + T2("Najczęściej opisywane tematy bezpieczeństwa:", "Most covered security stories:") + "</p>" + li(R.sec_top, function (x) { return "<li>" + a(x.u, x.t) + "<small>" + esc(x.s) + " · " + T2("źródła: ", "sources: ") + x.n + "</small></li>"; }) : "") +
+        "<h4>" + T2("Najważniejsze wiadomości tygodnia", "Top news of the week") + "</h4>" + li(R.news, function (x) { return "<li>" + a(x.u, x.t) + "<small>" + esc(x.s) + " · " + T2("źródła: ", "sources: ") + x.n + "</small></li>"; }) +
+        "<h4>" + T2("Nowe filmy polecanych ekspertów", "New videos from suggested experts") + "</h4>" + li(R.videos, function (v) { return "<li>" + a(v.u, v.t) + "<small>" + esc(v.a) + " · " + esc(v.d) + "</small></li>"; }) +
+        '<p class="sib-small">' + T2("Raport tworzy się sam w każdą niedzielę o 8:00 (czas polski) z jawnych reguł, bez AI. Opisuje dane i Twój plan – nie jest poradą inwestycyjną.", "The report builds itself every Sunday at 8:00 (Polish time) from open rules, without AI. It describes data and your plan – it is not investment advice.") + "</p></article>";
     });
   }
-
-  /* ---------- 6. trafność ekspertów (makieta) ---------- */
+  function dfmt2(s) { var d = new Date(s); return isNaN(d) ? esc(s || "") : d.toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); }
   function dExperts() {
     var el = root.querySelector("#d-experts"); if (!el) return;
     var rows = [["A", 42, 9, 4, 5], ["B", 31, 6, 4, 2], ["C", 18, 5, 1, 4], ["D", 25, 3, 2, 1]];
@@ -388,6 +397,7 @@
   });
   root.addEventListener("change", function (e) {
     var t = e.target;
+    if (t.matches("[data-rep-sel]")) { REP_SEL = +t.value || 0; dReport(); return; }
     if (t.dataset.wi === "log") { WI.log = t.checked; LSset("sib:app:whatif", WI); dWhatif(); return; }
     if (t.dataset.wi) { WI[t.dataset.wi] = t.dataset.wi === "start" || t.dataset.wi === "mode" ? t.value : num(t.value) || 0; LSset("sib:app:whatif", WI); dWhatif(); return; }
     if (t.hasAttribute("data-exbtc")) { EX.btc = num(t.value) || 0; LSset("sib:app:exit", EX); dExit(); return; }
@@ -403,5 +413,6 @@
   });
   var dsec = root.querySelector("#dema");
   if (dsec && "IntersectionObserver" in window) { var dio = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { dio.disconnect(); renderDemo(DEMO.tab); } }, { rootMargin: "600px 0px" }); dio.observe(dsec); } else renderDemo(DEMO.tab);
+  if (location.hash === "#raport") setTimeout(function () { showDemo("report", true); }, 300);
   apply();
 })();

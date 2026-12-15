@@ -1212,6 +1212,17 @@
       '<p><label class="sib-check"><input type="checkbox" data-nspons ' + (n.spons ? "checked" : "") + "> " + pick("Pokazuj materiały sponsorowane (oznaczone)", "Show sponsored content (labelled)") + "</label></p></div></details></div>";
     el.innerHTML = '<div class="sib-nalerts"><h3 class="sib-h3">' + pick("Alerty bezpieczeństwa", "Security alerts") + "</h3>" + nAlerts() + "</div>" + bar + (NW.srcOpen ? nSources() : "") + '<div class="sib-nbody">' + body + "</div>" + foot;
   }
+  /* Raport tygodniowy: skrót na stronie głównej (pełny raport na podstronie Premium) */
+  function loadReport() {
+    var el = $("#sib-rep-mini"); if (!el) return Promise.resolve();
+    var url = CFG.report || (STATIC ? "data/reports.json" : api("report"));
+    return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var R = d && d.reports && d.reports[0]; if (!R) { el.innerHTML = ""; return; }
+      var more = STATIC ? "aplikacja/#raport" : CFG.app_url ? CFG.app_url + "#raport" : "";
+      el.innerHTML = '<div class="sib-card sib-rep-card"><div><p class="sib-eyebrow">' + pick("Raport tygodniowy", "Weekly report") + " · " + dfmt(R.to) + "</p><ul>" + ((R.summary || {})[L() === "en" ? "en" : "pl"] || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" +
+        (more ? '<a class="sib-btn sib-ghost" href="' + esc(more) + '">' + pick("Cały raport →", "Full report →") + "</a>" : "") + "</div>";
+    }).catch(function () { el.innerHTML = ""; });
+  }
   async function loadNews() {
     if (NW.loading) return; NW.loading = true;
     var url = CFG.news || (STATIC ? "data/news.json" : api("news"));
@@ -1298,7 +1309,7 @@
 
   /* ================= render ================= */
   function renderAll() {
-    applyLang();
+    applyLang(); if ($("#sib-rep-mini .sib-rep-card")) loadReport();
     $("[data-set-cur]").value = U.cur;
     if (!S.st) return;
     var m = metrics();
@@ -1353,8 +1364,8 @@
     (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { ensureCyc(); });
     loadCustom().then(function () { if (U.custom.length && S.st) renderExperts(); });
     var nsec = document.getElementById("aktualnosci");
-    if (nsec && "IntersectionObserver" in window) { var nio = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { nio.disconnect(); loadNews().then(nLoadCustom); } }, { rootMargin: "1200px 0px" }); nio.observe(nsec); }
-    else loadNews().then(nLoadCustom);
+    if (nsec && "IntersectionObserver" in window) { var nio = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { nio.disconnect(); loadReport(); loadNews().then(nLoadCustom); } }, { rootMargin: "1200px 0px" }); nio.observe(nsec); }
+    else { loadReport(); loadNews().then(nLoadCustom); }
   });
   setInterval(function () { if (document.visibilityState === "visible" && NW.d) loadNews(); }, 10 * 60 * 1000);
   setInterval(function () { if (document.visibilityState === "visible") load(); }, 5 * 60 * 1000);

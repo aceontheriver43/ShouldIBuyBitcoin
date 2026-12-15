@@ -728,3 +728,10 @@ html{scroll-behavior:smooth}
 .push-ic{background:url(logo.png) center/cover no-repeat;font-size:0;color:transparent;border-radius:8px}
 .ap-ph-push b{display:flex;align-items:center;gap:6px}.ap-ph-push b img{border-radius:4px}
 .sib-brand img{border-radius:8px}
+/* ===== raport tygodniowy (prawdziwy, z archiwum) ===== */
+.rep-h>div{flex:1;min-width:0}.rep-arch select{background:var(--card);color:var(--tx);border:1px solid var(--line2);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px}
+.rep-sum{margin:0 0 14px;padding-left:18px;display:grid;gap:4px}.rep-sum li{color:var(--tx)}
+.rep-sig li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.rep-sig span{font-weight:600}
+.rep-x{background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.35);border-radius:10px;padding:8px 12px}
+.sib-rep-card{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.sib-rep-card ul{margin:6px 0 0;padding-left:18px;color:var(--mu)}.sib-rep-card b{font-family:var(--hd)}
