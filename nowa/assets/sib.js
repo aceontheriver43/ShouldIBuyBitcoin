@@ -78,7 +78,7 @@
     }
   };
   Object.assign(TR.pl, {
-    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_news: "Aktualności", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja",
+    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_news: "Aktualności", menu: "Menu", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja",
     s1_label: "Gdzie jesteśmy w cyklu?", s2_label: "Rynek", s3_label: "Historia", s4_label: "Sygnalizatory", s5_label: "Makro", s6_label: "Twoje źródła", sn_label: "Aktualności i bezpieczeństwo", news_h: "Bądź na bieżąco", news_lead: "Najważniejsze informacje o Bitcoinie, gospodarce i bezpieczeństwie Twoich kryptowalut", s7_label: "Edukacja", s8_label: "Tylko w Twojej przeglądarce", s9_label: "Aplikacja mobilna",
     guide_open: "Pierwszy raz? Poznaj Bitcoin", hero_app: "Aplikacja mobilna – zapisz się na listę →",
     market_h: "Aktualna sytuacja Bitcoina", market_lead: "Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.",
@@ -91,7 +91,7 @@
     foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem."
   });
   Object.assign(TR.en, {
-    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "App",
+    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", menu: "Menu", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "App",
     s1_label: "Where are we in the cycle?", s2_label: "Market", s3_label: "History", s4_label: "Signals", s5_label: "Macro", s6_label: "Your sources", sn_label: "News & security", news_h: "Stay up to date", news_lead: "The most important news on Bitcoin, the economy and the security of your crypto", s7_label: "Learn", s8_label: "Only in your browser", s9_label: "Mobile app",
     guide_open: "First time? Meet Bitcoin", hero_app: "Mobile app – join the waitlist →",
     market_h: "Bitcoin right now", market_lead: "The five most important readings in plain words. Every underlined term is clickable.",
@@ -1293,6 +1293,8 @@
   function events() {
     root.addEventListener("click", function (e) {
       var tb = e.target.closest("[data-term]"); if (tb) { e.preventDefault(); openTerm(tb.dataset.term); return; }
+      var mb = e.target.closest("[data-menu]"); if (mb) { var top = root.querySelector(".sib-top"), op = !top.classList.contains("sib-nav-open"); top.classList.toggle("sib-nav-open", op); mb.setAttribute("aria-expanded", op); return; }
+      if (e.target.closest(".sib-nav a")) { var tp = root.querySelector(".sib-top"); if (tp.classList.contains("sib-nav-open")) { tp.classList.remove("sib-nav-open"); $("[data-menu]").setAttribute("aria-expanded", "false"); } }
       if (e.target.closest("[data-guide]")) { e.preventDefault(); openGuide(); return; }
       if (e.target.closest("[data-close]") || e.target.classList.contains("sib-modal")) { var md = e.target.closest(".sib-modal"); if (md && md.id === "sib-term") closeModal("#sib-term"); return; }
       var hx = e.target.closest("[data-hint-x]"); if (hx) { U.hints[hx.dataset.hintX] = 1; saveU(); showHints(); return; }

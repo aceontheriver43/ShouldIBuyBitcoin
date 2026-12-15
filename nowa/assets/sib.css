@@ -514,3 +514,32 @@ html{scroll-behavior:smooth}
 @media (max-width:640px){.sib-nbar-r .sib-btn{padding-left:10px;padding-right:10px}.sib-nbar2 .sib-seg button{padding:7px 12px}}
 .sib-nsrc-act .sib-btn{min-height:34px;padding:6px 14px;font-size:13.5px}
 .sib .sib-nfolbtn{color:var(--or2)!important;border-color:rgba(255,112,41,.55)!important}
+/* ===== MENU: wszystkie pozycje widoczne ===== */
+.sib-menu-btn{display:none}
+@media (min-width:1181px){
+.sib-top-in{max-width:1640px;padding:10px 24px;gap:14px}
+.sib-nav{justify-content:safe center;overflow:visible;gap:2px}
+.sib-nav a{padding:8px 11px;font-size:14px}
+.sib-nav a.sib-nav-cta{margin-left:8px}
+}
+@media (min-width:1181px) and (max-width:1699px){.sib-live{display:none}}
+@media (min-width:1181px) and (max-width:1320px){.sib-brand span{display:none}.sib-nav a{padding:8px 9px}}
+@media (min-width:641px) and (max-width:1180px){
+.sib-nav{flex-wrap:wrap;overflow:visible;justify-content:center;row-gap:4px;margin:0;padding:0 0 4px}
+.sib-nav a{padding:7px 12px;min-height:36px}
+.sib-sec{scroll-margin-top:150px}
+}
+@media (max-width:640px){
+.sib-menu-btn{display:inline-flex;align-items:center;gap:8px;order:2;margin-left:auto;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);border-radius:999px;padding:0 14px;min-height:40px;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.sib-burger{display:inline-grid;gap:3px}.sib-burger i{display:block;width:15px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.sib-nav-open .sib-burger i:nth-child(1){transform:translateY(5px) rotate(45deg)}.sib-nav-open .sib-burger i:nth-child(2){opacity:0}.sib-nav-open .sib-burger i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.sib-prefs{order:3;margin-left:0}
+.sib-top-in{flex-wrap:wrap;row-gap:0}
+.sib-nav{display:none;order:4;flex-basis:100%;margin:0;padding:10px 0 6px;overflow:visible;grid-template-columns:1fr 1fr;gap:6px}
+.sib-nav-open .sib-nav{display:grid}
+.sib-nav a{justify-content:center;background:var(--bg2);border:1px solid var(--line);min-height:44px;font-size:14.5px}
+.sib-nav a.sib-nav-cta{margin-left:0;grid-column:1 / -1;border-color:var(--or)}
+.sib-sec{scroll-margin-top:72px}
+}
+@media (max-width:440px){.sib-live{display:none}}
+@media (max-width:640px){.sib-menu-btn{order:4;margin-left:0}.sib-prefs{order:3;margin-left:auto}.sib-nav{order:5}}
