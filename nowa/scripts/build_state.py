@@ -7,6 +7,7 @@ plik, który czyta strona. Bez kluczy API, bez płatnych usług.
 Przy błędzie źródła zostają ostatnie poprawne dane (z datą), a status = błąd.
 """
 import datetime as dt
+import html as htmlmod
 import json
 import os
 import re
@@ -305,7 +306,7 @@ def clean_desc(text, limit=260):
     return j[: limit - 1] + "…" if len(j) > limit else j
 
 
-LEVEL_RE = re.compile(r"(?<![\w.,])\$?\s?(\d{1,3}(?:[  .,]\d{3})+|\d{2,3}(?:[.,]\d)?\s?[kK])\s?(?:\$|USD|usd)?(?![\w%])")
+LEVEL_RE = re.compile(r"(?<![\w.,])\$?\s?(\d{1,3}(?:[  .,]\d{3})+|\d{2,3}(?:[.,]\d)?\s?[kK])\s?(?:\$|USD|usd)?(?![\w%])(?!\s?(?:coins?|monet|osób|subs|views|wyświetl))", re.I)
 
 
 def levels_in(title):
@@ -387,6 +388,54 @@ def refresh_feeds(prev, experts):
     return {"updated": t, "channels": chs, "videos": out}
 
 
+
+ABOUT_RE = (re.compile(r'<meta name="description" content="([^"]{20,2000})"'),
+            re.compile(r'<meta property="og:description" content="([^"]{20,2000})"'))
+
+
+def about_text(html_src):
+    """Opis kanału – słowa autora z jego strony YouTube (bez linków i reklam)."""
+    for rx in ABOUT_RE:
+        m = rx.search(html_src)
+        if m:
+            return clean_desc(re.sub(r"(?<=[.!?])\s+", "\n", htmlmod.unescape(m.group(1))), 400)
+    return ""
+
+
+def fetch_about(experts, max_fetch=15):
+    """Opis kanału każdego eksperta z ID kanału. Pamięć podręczna data/about.json (udane 14 dni, nieudane 3 dni)."""
+    path = os.path.join(DATA, "about.json")
+    res, n = load(path, {}), 0
+    for ex in experts:
+        cid = ex.get("channel_id")
+        if not cid or not re.match(r"^UC[\w-]{22}$", cid):
+            continue
+        prev = res.get(cid, {})
+        age = (now() - dt.datetime.fromisoformat(prev["checked"])).days if prev.get("checked") else 999
+        if age < (14 if prev.get("desc") else 3) or n >= max_fetch:
+            continue
+        n += 1
+        rec = {"checked": iso(now()), "desc": "", "error": ""}
+        try:
+            rec["desc"] = about_text(get("https://www.youtube.com/channel/" + cid + "/about", 3_000_000).decode("utf-8", "replace"))
+            if not rec["desc"]:
+                rec["error"] = "Brak opisu kanału"
+        except Exception as e:  # noqa: BLE001
+            rec["error"] = str(e)[:200]
+            rec["desc"] = prev.get("desc", "")
+        res[cid] = rec
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    out = []
+    for ex in experts:
+        ex = dict(ex)
+        r = res.get(ex.get("channel_id") or "", {})
+        if r.get("desc"):
+            ex["channel_desc"], ex["channel_desc_date"] = r["desc"], r["checked"][:10]
+        out.append(ex)
+    return out
+
+
 def main():
     site = load(os.path.join(DATA, "site.json"), {})
     static = load(os.path.join(DATA, "static.json"), {})
@@ -396,7 +445,7 @@ def main():
     market = refresh_chain(market)
     hist = refresh_history(market.setdefault("status", {}))
     res = resolve_handles(site.get("experts", []))
-    all_ex = with_resolved(site.get("experts", []), res)
+    all_ex = fetch_about(with_resolved(site.get("experts", []), res))
     feeds = refresh_feeds(old.get("feeds", {}), all_ex)
     experts = [{k: v for k, v in e.items() if k != "enabled"} for e in all_ex if e.get("enabled") is not False]
     pub = public_market(market)

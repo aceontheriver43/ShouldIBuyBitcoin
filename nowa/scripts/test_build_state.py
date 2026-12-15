@@ -42,6 +42,8 @@ def fake_get(fail=()):
             return b"928000"
         if "difficulty-adjustment" in url:
             return json.dumps({"timeAvg": 598000}).encode()
+        if "/about" in url:
+            return '<meta name="description" content="Analizy rynku Bitcoina &amp; edukacja. Subskrybuj kanał! Zobacz https://x.y">'.encode()
         if "youtube.com/@" in url:
             return b'<link rel="canonical" href="https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv">'
         if "youtube.com" in url:
@@ -85,6 +87,8 @@ class T(unittest.TestCase):
                 self.assertEqual(cb["channel_id"], "")
                 self.assertNotIn("handle_alt", cb)
                 self.assertEqual(s["feeds"]["channels"]["tk"]["status"], "auto")
+                tk = [e for e in s["experts"] if e["key"] == "tk"][0]
+                self.assertEqual(tk["channel_desc"], "Analizy rynku Bitcoina & edukacja.")
                 ids = [v["id"] for v in s["feeds"]["videos"]]
                 self.assertEqual(ids.count("abcDEF12345"), 1)  # bez duplikatów
                 self.assertNotIn("bad id!", ids)
