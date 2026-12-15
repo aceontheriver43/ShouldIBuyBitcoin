@@ -397,12 +397,14 @@ def about_text(html_src):
     """Opis kanału – słowa autora z jego strony YouTube (bez linków i reklam)."""
     for rx in ABOUT_RE:
         m = rx.search(html_src)
-        if m:
-            return clean_desc(re.sub(r"(?<=[.!?])\s+", "\n", htmlmod.unescape(m.group(1))), 400)
+        if m and "Share your videos with friends" not in m.group(1):
+            txt = htmlmod.unescape(m.group(1))
+            txt = "\n".join(x for x in re.split(r"(?<=[.!?])\s+|\n", txt) if not re.search(r"t\.me/|telegram|whatsapp|@\w|scam|wallets? &|\bad(s|vert)", x, re.I))
+            return clean_desc(txt, 400)
     return ""
 
 
-def fetch_about(experts, max_fetch=15):
+def fetch_about(experts, max_fetch=30):
     """Opis kanału każdego eksperta z ID kanału. Pamięć podręczna data/about.json (udane 14 dni, nieudane 3 dni)."""
     path = os.path.join(DATA, "about.json")
     res, n = load(path, {}), 0
