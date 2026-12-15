@@ -78,8 +78,8 @@
     }
   };
   Object.assign(TR.pl, {
-    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja",
-    s1_label: "Gdzie jesteśmy w cyklu?", s2_label: "Rynek", s3_label: "Historia", s4_label: "Sygnalizatory", s5_label: "Makro", s6_label: "Twoje źródła", s7_label: "Edukacja", s8_label: "Tylko w Twojej przeglądarce", s9_label: "Aplikacja mobilna",
+    nav_start: "Start", nav_market: "Rynek", nav_cycles: "Cykle", nav_signals: "Dołek czy szczyt", nav_macro: "Gospodarka", nav_experts: "Eksperci", nav_news: "Aktualności", nav_academy: "Edukacja", nav_pf: "Portfel", nav_app: "Aplikacja",
+    s1_label: "Gdzie jesteśmy w cyklu?", s2_label: "Rynek", s3_label: "Historia", s4_label: "Sygnalizatory", s5_label: "Makro", s6_label: "Twoje źródła", sn_label: "Aktualności i bezpieczeństwo", news_h: "Bądź na bieżąco", news_lead: "Najważniejsze informacje o Bitcoinie, gospodarce i bezpieczeństwie Twoich kryptowalut", s7_label: "Edukacja", s8_label: "Tylko w Twojej przeglądarce", s9_label: "Aplikacja mobilna",
     guide_open: "Pierwszy raz? Poznaj Bitcoin", hero_app: "Aplikacja mobilna – zapisz się na listę →",
     market_h: "Aktualna sytuacja Bitcoina", market_lead: "Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.",
     cyc_h: "Cykle Bitcoina – porównanie historyczne", cyc_lead: "Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba – historia nie musi się powtórzyć.",
@@ -91,8 +91,8 @@
     foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem."
   });
   Object.assign(TR.en, {
-    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "App",
-    s1_label: "Where are we in the cycle?", s2_label: "Market", s3_label: "History", s4_label: "Signals", s5_label: "Macro", s6_label: "Your sources", s7_label: "Learn", s8_label: "Only in your browser", s9_label: "Mobile app",
+    nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "App",
+    s1_label: "Where are we in the cycle?", s2_label: "Market", s3_label: "History", s4_label: "Signals", s5_label: "Macro", s6_label: "Your sources", sn_label: "News & security", news_h: "Stay up to date", news_lead: "The most important news on Bitcoin, the economy and the security of your crypto", s7_label: "Learn", s8_label: "Only in your browser", s9_label: "Mobile app",
     guide_open: "First time? Meet Bitcoin", hero_app: "Mobile app – join the waitlist →",
     market_h: "Bitcoin right now", market_lead: "The five most important readings in plain words. Every underlined term is clickable.",
     cyc_h: "Bitcoin cycles – historical comparison", cyc_lead: "Real daily prices of past cycles overlaid on the current one. A few cycles are a small sample – history need not repeat.",
@@ -1087,6 +1087,196 @@
     el.hidden = false;
   }
 
+  /* ================= aktualności i bezpieczeństwo ================= */
+  /* Dane: news.json budowany co godzinę (GitHub Actions / cron hostingu) z publicznych kanałów RSS wydawców.
+     Pokazujemy tylko nagłówek, wydawcę, datę, krótki opis i link do oryginału. Preferencje wyłącznie w localStorage. */
+  var NW = { d: null, err: false, loading: false, shown: 6, cat: "all", view: "feed", custom: {}, srcOpen: false };
+  var NCAT = [["all", "Wszystkie", "All"], ["mkt", "Bitcoin i rynek", "Bitcoin & market"], ["sec", "Bezpieczeństwo", "Security"], ["macro", "Gospodarka i makroekonomia", "Economy & macro"], ["reg", "Regulacje", "Regulation"], ["tech", "Technologia", "Technology"], ["inst", "Adopcja instytucjonalna", "Institutional adoption"], ["edu", "Edukacja", "Education"]];
+  var NTYPE = { analysis: ["Analiza", "Analysis"], opinion: ["Opinia", "Opinion"], spons: ["Sponsorowane", "Sponsored"] };
+  var NGRP = [["main", "Główne serwisy zagraniczne", "Main international outlets"], ["extra", "Dodatkowe serwisy zagraniczne", "More international outlets"], ["pl", "Serwisy polskie", "Polish outlets"], ["sec", "Bezpieczeństwo i komunikaty oficjalne", "Security & official notices"], ["custom", "Twoje kanały RSS", "Your RSS feeds"]];
+  var NST = { active: ["Aktywny", "Active"], resolved: ["Rozwiązany", "Resolved"], unconfirmed: ["Niepotwierdzony", "Unconfirmed"] };
+  function nu() { if (!U.news || typeof U.news !== "object") U.news = {}; var n = U.news; n.pref = n.pref || []; n.saved = n.saved || []; n.custom = n.custom || []; n.lang = n.lang || "all"; n.sort = n.sort || "imp"; return n; }
+  function nSrc() { return (NW.d && NW.d.sources) || []; }
+  function nSrcMap() { var m = {}; nSrc().forEach(function (s) { m[s.id] = s; }); nu().custom.forEach(function (c) { m["c:" + c.id] = { id: "c:" + c.id, name: c.title || c.host, site: c.url, lang: "?", group: "custom" }; }); return m; }
+  function nFollow() { var n = nu(); return n.fol || nSrc().filter(function (s) { return s.default; }).map(function (s) { return s.id; }); }
+  function nWhen(iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(loc(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  function nScore(it) {
+    var w = it.w || {}, age = Math.max(0, (Date.now() - Date.parse(it.p)) / 3600e3);
+    var c = { fresh: Math.round(30 * Math.pow(0.5, age / 12)), btc: w.btc || 0, src: w.src || 0, sec: w.sec || 0, cov: Math.min(10, 4 * ((it.n || 1) - 1)), typ: w.typ || 0, pref: nu().pref.indexOf(it.s) >= 0 ? 10 : 0 };
+    c.total = Math.max(0, c.fresh + c.btc + c.src + c.sec + c.cov + c.typ + c.pref);
+    return c;
+  }
+  function nCustomItems() { var out = []; nu().custom.forEach(function (c) { var f = NW.custom[c.id]; if (f && f.items) out = out.concat(f.items); }); return out; }
+  function nVisible() {
+    var n = nu(), fol = nFollow(), lang = n.lang;
+    var all = ((NW.d && NW.d.items) || []).filter(function (it) { return fol.indexOf(it.s) >= 0; }).concat(nCustomItems());
+    all = all.filter(function (it) { return (lang === "all" || it.l === lang) && (NW.cat === "all" || it.c === NW.cat) && (n.spons || it.y !== "spons"); });
+    /* ten sam temat u kilku wydawców → jedna karta (najważniejsza), pozostałe jako „opisały też” */
+    var groups = {}, order = [];
+    all.forEach(function (it) { it._s = nScore(it); var k = it.k || it.id; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(it); });
+    var list = order.map(function (k) { var g = groups[k].sort(function (a, b) { return b._s.total - a._s.total; }); var top = g[0]; top._also = g.slice(1); return top; });
+    list.sort(n.sort === "date" ? function (a, b) { return Date.parse(b.p) - Date.parse(a.p); } : function (a, b) { return b._s.total - a._s.total || Date.parse(b.p) - Date.parse(a.p); });
+    return list;
+  }
+  function nIsSaved(id) { return nu().saved.some(function (x) { return x.id === id; }); }
+  function nCard(it, i, sm) {
+    var s = sm[it.s] || { name: it.sn || it.s }, sc = it._s || nScore(it), cat = NCAT.filter(function (c) { return c[0] === it.c; })[0] || NCAT[1], ty = NTYPE[it.y];
+    var saved = nIsSaved(it.id), lab = function (a) { return a[L() === "en" ? 2 : 1]; };
+    var why = pick("świeżość ", "recency ") + sc.fresh + " · " + pick("związek z Bitcoinem ", "Bitcoin relevance ") + sc.btc + " · " + pick("typ źródła ", "source type ") + sc.src + " · " + pick("bezpieczeństwo ", "security ") + sc.sec + " · " + pick("niezależne źródła ", "independent sources ") + sc.cov + (sc.typ ? " · " + pick("rodzaj treści ", "content type ") + sc.typ : "") + (sc.pref ? " · " + pick("Twoje preferencje ", "your preferences ") + sc.pref : "");
+    return '<article class="sib-nc' + (it.c === "sec" ? " sib-nc-sec" : "") + '" style="--i:' + (i % 6) + '">' +
+      '<div class="sib-nc-top"><span class="sib-nc-pub"><i aria-hidden="true">' + esc((s.name || "?").charAt(0)) + "</i>" + esc(s.name) + '</span><span class="sib-tag">' + esc(String(it.l || "").toUpperCase()) + "</span></div>" +
+      '<h3 class="sib-nc-t"><a href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(it.t) + "</a></h3>" +
+      '<div class="sib-small"><time datetime="' + esc(it.p) + '">' + esc(nWhen(it.p)) + "</time> · " + ago(it.p) + (it.old ? " · " + pick("z ostatniego udanego pobrania", "from last successful fetch") : "") + "</div>" +
+      (it.d ? '<p class="sib-nc-d">' + esc(it.d) + "</p>" : "") +
+      '<div class="sib-nc-tags"><span class="sib-tag sib-cat-' + esc(it.c) + '">' + esc(lab(cat)) + "</span>" + (ty ? '<span class="sib-tag sib-ty-' + it.y + '">' + esc(ty[L() === "en" ? 1 : 0]) + "</span>" : "") + ((it.n || 1) > 1 ? '<span class="sib-tag" title="' + esc(pick("Liczba wydawców, którzy opisali to samo zdarzenie. To waga tematu, nie dowód prawdziwości.", "Number of publishers covering the same event. It shows weight, not proof of truth.")) + '">' + pick("źródła: ", "sources: ") + it.n + "</span>" : "") + "</div>" +
+      (it._also && it._also.length ? '<div class="sib-small sib-nc-also">' + pick("Opisali też: ", "Also covered by: ") + it._also.slice(0, 4).map(function (a) { return '<a href="' + esc(a.u) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc((sm[a.s] || {}).name || a.s) + "</a>"; }).join(", ") + "</div>" : "") +
+      '<div class="sib-nc-act"><a class="sib-btn sib-btn-sm" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer nofollow">' + pick("Czytaj artykuł", "Read article") + ' <span aria-hidden="true">↗</span></a>' +
+      '<button type="button" class="sib-icon sib-nsave' + (saved ? " on" : "") + '" data-nsave="' + esc(it.id) + '" aria-pressed="' + saved + '" aria-label="' + (saved ? pick("Usuń z zapisanych", "Remove from saved") : pick("Zapisz na później", "Save for later")) + '" title="' + (saved ? pick("Usuń z zapisanych", "Remove from saved") : pick("Zapisz na później", "Save for later")) + '">' + (saved ? "★" : "☆") + "</button>" +
+      (sm ? '<details class="sib-nc-why"><summary>' + pick("Ważność ", "Importance ") + sc.total + "</summary><p>" + esc(why) + "</p></details>" : "") + "</div></article>";
+  }
+  function nAlerts() {
+    var a = ((NW.d && NW.d.alerts) || []).filter(function (x) { return x.status === "active" || x.status === "unconfirmed" || (Date.now() - Date.parse(x.updated || x.published)) < 45 * DAY; });
+    var rank = { active: 0, unconfirmed: 1, resolved: 2 };
+    a.sort(function (x, y) { return rank[x.status] - rank[y.status] || Date.parse(y.updated || y.published) - Date.parse(x.updated || x.published); });
+    var safe = '<p class="sib-nal-safe">' + pick("Nigdy nie prosimy o seed phrase (frazę odzyskiwania), klucze prywatne ani dane logowania do giełdy – i nikt uczciwy o to nie prosi. Listę podmiotów, przed którymi ostrzega KNF, znajdziesz ", "We never ask for your seed phrase, private keys or exchange login – and no honest party does. Warnings issued by the Polish regulator (KNF) are ") + '<a href="https://www.knf.gov.pl/dla_konsumenta/ostrzezenia_publiczne" target="_blank" rel="noopener noreferrer">' + pick("na stronie KNF", "on the KNF site") + "</a>" + pick(", a podejrzane strony i SMS-y zgłaszaj na ", "; report suspicious sites and texts at ") + '<a href="https://incydent.cert.pl" target="_blank" rel="noopener noreferrer">incydent.cert.pl</a>.</p>';
+    var full = function (x) {
+      return '<div class="sib-nal sib-nal-' + esc(x.status) + '" role="note"><div class="sib-nal-h"><span class="sib-nal-st">' + esc((NST[x.status] || NST.unconfirmed)[L() === "en" ? 1 : 0]) + "</span><b>" + esc(x.title) + "</b></div>" +
+        '<dl class="sib-nal-dl"><dt>' + pick("Opublikowano", "Published") + "</dt><dd>" + esc(dfmt(x.published)) + (x.updated && x.updated !== x.published ? " · " + pick("aktualizacja ", "updated ") + esc(dfmt(x.updated)) : "") + "</dd>" +
+        "<dt>" + pick("Kogo dotyczy", "Who is affected") + "</dt><dd>" + esc(L() === "en" ? x.who_en : x.who_pl) + "</dd>" +
+        "<dt>" + pick("Bezpieczne działania (wg źródła)", "Safe actions (per source)") + "</dt><dd>" + esc(L() === "en" ? x.do_en : x.do_pl) + "</dd>" +
+        "<dt>" + pick("Źródło oficjalne", "Official source") + '</dt><dd><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.src_name || pick("komunikat", "notice")) + " ↗</a></dd></dl></div>";
+    };
+    var open = a.filter(function (x) { return x.status !== "resolved"; }), done = a.filter(function (x) { return x.status === "resolved"; });
+    var doneHtml = done.length ? '<details class="sib-nal-done"><summary>' + pick("Rozwiązane w ostatnich 45 dniach", "Resolved in the last 45 days") + " (" + done.length + ")</summary>" + done.map(full).join("") + "</details>" : "";
+    if (!open.length) return '<div class="sib-nal sib-nal-none"><div class="sib-nal-h"><span class="sib-nal-dot" aria-hidden="true"></span><b>' + pick("Brak aktywnych alertów z oficjalnych źródeł", "No active alerts from official sources") + "</b></div>" + safe + doneHtml + "</div>";
+    return '<div class="sib-nal-list">' + open.slice(0, 3).map(full).join("") + "</div>" + doneHtml + safe;
+  }
+  function nSources() {
+    var fol = nFollow(), n = nu(), all = nSrc();
+    var tag = function (s) { return s.status === "ok" ? ["auto", pick("automatycznie (RSS)", "automatic (RSS)")] : s.status === "link" ? ["link", pick("tylko odnośnik", "link only")] : s.status === "robots" ? ["link", pick("tylko odnośnik – wydawca nie zezwala", "link only – publisher disallows")] : s.auto ? ["error", pick("chwilowy błąd – pokazujemy ostatnie dane", "temporary error – showing last data")] : ["error", pick("kanał RSS nie działa – tylko odnośnik", "RSS not working – link only")]; };
+    var row = function (s) {
+      var on = fol.indexOf(s.id) >= 0, pr = n.pref.indexOf(s.id) >= 0, st = tag(s), can = s.status !== "link" && !(s.status !== "ok" && !s.auto);
+      return '<li class="sib-nsrc' + (on ? " on" : "") + '"><div><b>' + esc(s.name) + '</b> <span class="sib-tag">' + esc(String(s.lang).toUpperCase()) + '</span> <span class="sib-tag sib-s-' + st[0] + '">' + esc(st[1]) + "</span>" + (s.last_ok && s.status !== "ok" && s.status !== "link" ? ' <span class="sib-small">' + pick("ostatnio: ", "last: ") + ago(s.last_ok) + "</span>" : "") + '<div class="sib-small"><a href="' + esc(s.site) + '" target="_blank" rel="noopener noreferrer">' + esc(String(s.site).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + " ↗</a></div></div>" +
+        '<div class="sib-nsrc-act">' + (can ? '<button type="button" class="sib-icon' + (pr ? " on" : "") + '" data-npref="' + esc(s.id) + '" aria-pressed="' + pr + '" title="' + pick("Preferowane: wyżej w kolejności „Najważniejsze”", "Preferred: ranked higher in “Most important”") + '" aria-label="' + pick("Preferowane źródło ", "Preferred source ") + esc(s.name) + '">' + (pr ? "♥" : "♡") + '</button><button type="button" class="sib-btn sib-btn-sm sib-ghost' + (on ? "" : " sib-nfolbtn") + '" data-nfol="' + esc(s.id) + '">' + (on ? pick("Usuń", "Remove") : pick("Obserwuj", "Follow")) + "</button>" : "") + "</div></li>";
+    };
+    var html = NGRP.slice(0, 4).map(function (g) { var l = all.filter(function (s) { return s.group === g[0]; }); return l.length ? '<div class="sib-ngrp"><h4>' + esc(g[L() === "en" ? 2 : 1]) + '</h4><ul class="sib-nsrc-l">' + l.map(row).join("") + "</ul></div>" : ""; }).join("");
+    var cust = n.custom.map(function (c) { var f = NW.custom[c.id] || {}, st = f.items ? ["auto", pick("działa w tej przeglądarce", "works in this browser")] : f.err ? ["link", pick("tylko odnośnik", "link only")] : ["pending", pick("sprawdzam…", "checking…")]; return '<li class="sib-nsrc on"><div><b>' + esc(c.title || c.host) + '</b> <span class="sib-tag sib-s-' + st[0] + '">' + esc(st[1]) + '</span><div class="sib-small"><a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(c.host) + " ↗</a>" + (f.err ? " · " + esc(f.err) : "") + '</div></div><div class="sib-nsrc-act"><button type="button" class="sib-btn sib-btn-sm sib-ghost" data-nrmc="' + esc(c.id) + '">' + pick("Usuń", "Remove") + "</button></div></li>"; }).join("");
+    return '<div class="sib-card sib-nsrc-panel" id="sib-nsrc-panel"><div class="sib-row-btns sib-nsrc-top"><h3 class="sib-h3">' + pick("Twoje źródła", "Your sources") + " (" + fol.length + ')</h3><button type="button" class="sib-link" data-nreset>' + pick("Przywróć domyślne", "Restore defaults") + "</button></div>" +
+      '<p class="sib-small">' + pick("„Obserwuj” dodaje wydawcę do listy, „Usuń” go ukrywa, ♡ oznacza źródło preferowane (wyżej w kolejności „Najważniejsze”). Źródła „tylko odnośnik” nie mają działającego darmowego kanału RSS albo wydawca nie pozwala go pobierać – możesz je otworzyć na ich stronie. Ustawienia zapisują się tylko w tej przeglądarce.", "“Follow” adds a publisher, “Remove” hides it, ♡ marks a preferred source (ranked higher in “Most important”). “Link only” sources have no working free RSS feed or the publisher does not allow fetching – open them on their site. Settings are stored only in this browser.") + "</p>" + html +
+      '<div class="sib-ngrp"><h4>' + pick("Twoje kanały RSS", "Your RSS feeds") + "</h4>" + (cust ? '<ul class="sib-nsrc-l">' + cust + "</ul>" : "") +
+      '<form id="sib-nadd" class="sib-wl-row" novalidate><input name="u" type="url" inputmode="url" placeholder="https://przyklad.pl/feed/" aria-label="' + pick("Adres kanału RSS", "RSS feed address") + '"><button class="sib-btn" type="submit">' + pick("Dodaj RSS", "Add RSS") + '</button></form><p class="sib-msg" id="sib-naddmsg" role="status"></p>' +
+      '<p class="sib-small">' + pick("Kanał odczytuje Twoja przeglądarka – tylko adresy https, bez adresów lokalnych i prywatnych, do 2 MB, z tekstu usuwamy wszelki kod HTML. Część wydawców blokuje odczyt z przeglądarki – wtedy zapisujemy sam odnośnik.", "Your browser reads the feed – https only, no local or private addresses, up to 2 MB, all HTML is stripped from text. Some publishers block reading from a browser – then we save the link only.") + "</p></div></div>";
+  }
+  function renderNews() {
+    var el = $("#sib-news"); if (!el) return;
+    if (!NW.d) { el.innerHTML = NW.err ? '<p class="sib-warn">' + pick("Nie udało się wczytać aktualności. Spróbuj odświeżyć stronę za chwilę.", "Could not load news. Try refreshing in a moment.") + "</p>" : '<div class="sib-ngrid">' + [0, 1, 2].map(function () { return '<div class="sib-nc sib-nc-skel" aria-hidden="true"></div>'; }).join("") + "</div>"; return; }
+    var n = nu(), sm = nSrcMap(), d = NW.d;
+    var upd = d.updated ? Date.parse(d.updated) : 0, stale = !upd || Date.now() - upd > 3 * 3600e3;
+    var seg = function (key, opts, cur) { return '<div class="sib-seg" role="group">' + opts.map(function (o) { return '<button type="button" data-' + key + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '" class="' + (cur === o[0] ? "on" : "") + '">' + esc(o[1]) + "</button>"; }).join("") + "</div>"; };
+    var bar = '<div class="sib-nbar"><div class="sib-chips sib-ncats" role="group" aria-label="' + pick("Kategorie", "Categories") + '">' + NCAT.map(function (c) { return '<button type="button" class="sib-chip' + (NW.cat === c[0] && NW.view === "feed" ? " on" : "") + '" data-ncat="' + c[0] + '" aria-pressed="' + (NW.cat === c[0]) + '">' + esc(c[L() === "en" ? 2 : 1]) + "</button>"; }).join("") + "</div>" +
+      '<div class="sib-nbar2">' + seg("nlang", [["all", pick("PL + EN", "PL + EN")], ["pl", pick("Polskie", "Polish")], ["en", pick("Angielskie", "English")]], n.lang) + seg("nsort", [["imp", pick("Najważniejsze", "Most important")], ["date", pick("Najnowsze", "Newest")]], n.sort) +
+      '<span class="sib-nbar-r"><button type="button" class="sib-btn sib-btn-sm' + (NW.view === "saved" ? "" : " sib-ghost") + '" data-nview="saved" aria-pressed="' + (NW.view === "saved") + '">★ ' + pick("Zapisane", "Saved") + " (" + n.saved.length + ')</button><button type="button" class="sib-btn sib-btn-sm' + (NW.srcOpen ? "" : " sib-ghost") + '" data-nsrc aria-expanded="' + NW.srcOpen + '" aria-controls="sib-nsrc-panel">' + pick("Źródła", "Sources") + " (" + nFollow().length + ")</button></span></div></div>";
+    var body;
+    if (NW.view === "saved") {
+      body = '<div class="sib-row-btns"><h3 class="sib-h3">' + pick("Zapisane na później", "Saved for later") + '</h3><button type="button" class="sib-link" data-nview="feed">← ' + pick("Wróć do aktualności", "Back to news") + "</button></div>" +
+        (n.saved.length ? '<div class="sib-ngrid">' + n.saved.map(function (x, i) { return nCard(x, i, sm); }).join("") + "</div>" : '<p class="sib-muted">' + pick("Nic jeszcze nie zapisano. Kliknij ☆ przy artykule, aby wrócić do niego później. Zapisane zostają tylko w tej przeglądarce.", "Nothing saved yet. Click ☆ on an article to come back to it later. Saved items stay only in this browser.") + "</p>");
+    } else {
+      var list = nVisible(), shown = list.slice(0, NW.shown);
+      body = (list.length ? '<div class="sib-ngrid">' + shown.map(function (x, i) { return nCard(x, i, sm); }).join("") + "</div>" : '<p class="sib-muted sib-nempty">' + (nFollow().length || n.custom.length ? pick("Brak artykułów dla tego wyboru w ostatnich " + (d.window_days || 14) + " dniach. Zmień kategorię lub język albo dodaj źródła.", "No articles for this selection in the last " + (d.window_days || 14) + " days. Change category or language, or add sources.") : pick("Nie obserwujesz żadnego źródła. Otwórz „Źródła” i wybierz wydawców.", "You follow no sources. Open “Sources” and pick publishers.")) + "</p>") +
+        (list.length > NW.shown ? '<div class="sib-nmore"><button type="button" class="sib-btn sib-ghost" data-nmore>' + pick("Pokaż więcej", "Show more") + " (" + (list.length - NW.shown) + ")</button></div>" : "");
+    }
+    var nAuto = nSrc().filter(function (s) { return s.status === "ok"; }).length, nLink = nSrc().filter(function (s) { return s.status === "link" || s.status === "robots"; }).length;
+    var foot = '<div class="sib-nfoot"><p class="sib-small' + (stale ? " sib-nstale" : "") + '">' + pick("Ostatnia udana aktualizacja: ", "Last successful update: ") + (upd ? esc(nWhen(d.updated)) + " (" + ago(d.updated) + ")" : "—") + (stale ? " · <b>" + pick("dane mogą być nieaktualne – pokazujemy ostatnie poprawnie pobrane wiadomości", "data may be stale – showing the last successfully fetched news") + "</b>" : "") + " · " + pick("źródła automatyczne: ", "automatic sources: ") + nAuto + pick(", tylko odnośnik: ", ", link only: ") + nLink + ".</p>" +
+      '<details class="sib-more"><summary>' + pick("Jak wybieramy i układamy wiadomości?", "How do we pick and rank news?") + '</summary><div class="sib-card sib-plain">' + pick(
+        "<p><b>Ważność</b> to suma punktów, bez płatnego AI: świeżość (do 30 pkt, po 12 godzinach połowa), bezpośredni związek z Bitcoinem (20 pkt, gdy jest w tytule), typ źródła (komunikat oficjalny 15, źródło techniczne 12, główne media 10, pozostałe 4–8), znaczenie dla bezpieczeństwa (do 15), liczba niezależnych wydawców opisujących to samo zdarzenie (do 10) oraz Twoje preferowane źródła (+10). Materiały sponsorowane −40, opinie −5. Przy każdej karcie możesz rozwinąć „Ważność”, aby zobaczyć wyliczenie.</p><p>Liczba publikacji pokazuje wagę tematu, <b>nie jest dowodem prawdziwości</b>. Oddzielamy wiadomości, analizy, opinie i treści sponsorowane (te ostatnie domyślnie ukryte). Odrzucamy wiadomości o altcoinach, memecoinach i NFT. Nagłówki <b>nie zmieniają</b> automatycznie wskaźników Opportunity i Risk na tej stronie.</p><p>Alerty bezpieczeństwa tworzymy tylko z komunikatów źródeł oficjalnych (Bitcoin Core, CERT Polska) lub po ręcznej weryfikacji – nigdy na podstawie samych słów „hack” czy „atak” w nagłówku.</p><p>Pokazujemy wyłącznie nagłówek, datę, wydawcę, krótki opis z kanału RSS i link do oryginału. Nie kopiujemy artykułów ani zdjęć. Dane odświeżają się co godzinę.</p>",
+        "<p><b>Importance</b> is a sum of points, no paid AI: recency (up to 30, halved after 12 hours), direct Bitcoin relevance (20 when in the title), source type (official notice 15, technical source 12, main outlets 10, others 4–8), security relevance (up to 15), number of independent publishers covering the same event (up to 10) and your preferred sources (+10). Sponsored content −40, opinion −5. Expand “Importance” on any card to see the breakdown.</p><p>The number of publications shows how big a story is, <b>not whether it is true</b>. We separate news, analysis, opinion and sponsored content (the latter hidden by default). Altcoin, memecoin and NFT news is filtered out. Headlines <b>never</b> change the Opportunity or Risk scores on this site automatically.</p><p>Security alerts come only from official notices (Bitcoin Core, CERT Polska) or manual verification – never from words like “hack” or “attack” in a headline.</p><p>We show only the headline, date, publisher, a short RSS description and a link to the original. We do not copy articles or photos. Data refreshes every hour.</p>") +
+      '<p><label class="sib-check"><input type="checkbox" data-nspons ' + (n.spons ? "checked" : "") + "> " + pick("Pokazuj materiały sponsorowane (oznaczone)", "Show sponsored content (labelled)") + "</label></p></div></details></div>";
+    el.innerHTML = '<div class="sib-nalerts"><h3 class="sib-h3">' + pick("Alerty bezpieczeństwa", "Security alerts") + "</h3>" + nAlerts() + "</div>" + bar + (NW.srcOpen ? nSources() : "") + '<div class="sib-nbody">' + body + "</div>" + foot;
+  }
+  async function loadNews() {
+    if (NW.loading) return; NW.loading = true;
+    var url = CFG.news || (STATIC ? "data/news.json" : api("news"));
+    try { NW.d = await getJSON(url + (url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Math.floor(Date.now() / 6e5), 15000); NW.err = false; try { localStorage.setItem("sib:news:cache", JSON.stringify(NW.d)); } catch (e) {} }
+    catch (e) { if (!NW.d) { try { NW.d = JSON.parse(localStorage.getItem("sib:news:cache")); } catch (er) {} } NW.err = !NW.d; }
+    NW.loading = false; renderNews();
+  }
+  /* ---------- własne kanały RSS (odczyt w przeglądarce, bez serwera) ---------- */
+  function nUrlOk(raw) {
+    var u; try { u = new URL(String(raw || "").trim()); } catch (e) { return null; }
+    if (u.protocol !== "https:" || u.username || u.password || (u.port && u.port !== "443")) return null;
+    var h = u.hostname.toLowerCase().replace(/\.$/, "");
+    if (!h || h === "localhost" || /\.(localhost|local|internal|lan|home|arpa)$/.test(h) || h.indexOf(".") < 0) return null;
+    if (/^\[|:/.test(h)) return null; /* adresy IPv6 */
+    var m = h.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+    if (m) { var a = +m[1], b = +m[2]; if (a === 10 || a === 127 || a === 0 || a >= 224 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127)) return null; }
+    else if (/^[\d.]+$/.test(h)) return null;
+    u.hash = ""; return u;
+  }
+  function nPlain(s) { if (!s) return ""; var d = new DOMParser().parseFromString(String(s), "text/html"); var t = (d.body && d.body.textContent || "").replace(/\s+/g, " ").replace(/^[▶►•\s]+/, "").trim(); return t.length > 200 ? t.slice(0, 200).replace(/\s+\S*$/, "") + "…" : t; }
+  async function nFetchCustom(c) {
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
+    try {
+      var r = await fetch(c.url, { signal: ctl && ctl.signal, credentials: "omit", referrerPolicy: "no-referrer", redirect: "follow" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (r.url && !nUrlOk(r.url)) throw new Error(pick("niedozwolone przekierowanie", "redirect not allowed"));
+      if (+r.headers.get("content-length") > 2e6) throw new Error(pick("plik większy niż 2 MB", "file larger than 2 MB"));
+      var txt = await r.text(); if (txt.length > 2e6) throw new Error(pick("plik większy niż 2 MB", "file larger than 2 MB"));
+      if (/<!ENTITY/i.test(txt.slice(0, 20000))) throw new Error(pick("niedozwolona treść kanału", "feed content not allowed"));
+      var x = new DOMParser().parseFromString(txt, "application/xml");
+      if (x.querySelector("parsererror")) throw new Error(pick("to nie jest kanał RSS/Atom", "not an RSS/Atom feed"));
+      var ttl = x.querySelector("channel > title, feed > title"); if (ttl && !c.title) { c.title = ttl.textContent.trim().slice(0, 80); saveU(); }
+      var items = Array.prototype.slice.call(x.querySelectorAll("item, entry")).slice(0, 20).map(function (n) {
+        var g = function (sel) { var e = n.querySelector(sel); return e ? e.textContent.trim() : ""; };
+        var ln = n.querySelector("link[href]"); var href = ln ? ln.getAttribute("href") : g("link");
+        var u = nUrlOk(href) || (/^http:\/\//.test(href) ? null : null); if (!u) return null;
+        var title = g("title").replace(/\s+/g, " ").slice(0, 300), dt = Date.parse(g("pubDate") || g("published") || g("updated") || g("date")) || Date.now(), full = title + " " + g("description");
+        var cat = /hack|scam|phishing|oszust|exploit|wyłudz|kradzie|stolen|vulnerab|luka|quantum|kwantow/i.test(full) ? "sec" : /\bfed\b|inflac|inflation|stopy|rates|recesj|recession/i.test(full) ? "macro" : /regulac|regulat|\bsec\b|mica|knf|ustaw/i.test(full) ? "reg" : "mkt";
+        return { id: "c" + c.id + ":" + u.href.length + ":" + title.length + ":" + dt, s: "c:" + c.id, t: title, u: u.href, p: new Date(Math.min(dt, Date.now())).toISOString(), l: /[ąćęłńóśźż]/i.test(full) ? "pl" : "en", d: nPlain(g("description") || g("summary")), c: cat, y: "news", n: 1, w: { btc: /bitcoin|btc/i.test(title) ? 20 : 0, src: 6, sec: 0, typ: 0 } };
+      }).filter(function (v) { return v && v.t; });
+      NW.custom[c.id] = { items: items };
+    } catch (e) {
+      NW.custom[c.id] = { err: e && e.name === "TypeError" ? pick("wydawca nie pozwala na odczyt z przeglądarki (CORS)", "publisher blocks reading from a browser (CORS)") : e && e.name === "AbortError" ? pick("przekroczony czas", "timed out") : String(e && e.message || e).slice(0, 120) };
+    } finally { clearTimeout(tm); }
+  }
+  function nLoadCustom() { return Promise.all(nu().custom.map(nFetchCustom)).then(renderNews); }
+  function nSaveToggle(id) {
+    var n = nu(), i = -1; n.saved.forEach(function (x, k) { if (x.id === id) i = k; });
+    if (i >= 0) { n.saved.splice(i, 1); saveU(); renderNews(); toast(pick("Usunięto z zapisanych", "Removed from saved")); return; }
+    var it = ((NW.d && NW.d.items) || []).concat(nCustomItems()).filter(function (x) { return x.id === id; })[0]; if (!it) return;
+    var sm = nSrcMap();
+    n.saved.unshift({ id: it.id, s: it.s, sn: (sm[it.s] || {}).name, t: it.t, u: it.u, p: it.p, l: it.l, c: it.c, y: it.y, d: it.d });
+    n.saved = n.saved.slice(0, 100); saveU(); renderNews(); toast(pick("Zapisano na później – znajdziesz w „Zapisane”", "Saved – find it under “Saved”"));
+  }
+  function newsEvents() {
+    var el = $("#sib-news"); if (!el) return;
+    var anim = function () { var g = $(".sib-ngrid", el); if (g && !REDUCED) { g.classList.remove("sib-nanim"); void g.offsetWidth; g.classList.add("sib-nanim"); } };
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return; var n = nu(), ds = b.dataset;
+      if (ds.ncat) { NW.cat = ds.ncat; NW.view = "feed"; NW.shown = 6; renderNews(); anim(); return; }
+      if (ds.nlang) { n.lang = ds.nlang; NW.shown = 6; saveU(); renderNews(); anim(); return; }
+      if (ds.nsort) { n.sort = ds.nsort; saveU(); renderNews(); anim(); return; }
+      if (ds.nview) { NW.view = NW.view === ds.nview && ds.nview === "saved" ? "feed" : ds.nview; renderNews(); anim(); return; }
+      if (b.hasAttribute("data-nsrc")) { NW.srcOpen = !NW.srcOpen; renderNews(); if (NW.srcOpen) { var pnl = $("#sib-nsrc-panel"); if (pnl) pnl.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" }); } return; }
+      if (b.hasAttribute("data-nmore")) { var from = NW.shown; NW.shown += 6; renderNews(); var cards = $$(".sib-ngrid .sib-nc", el); if (cards[from]) { var a = cards[from].querySelector("a"); if (a) a.focus({ preventScroll: true }); } return; }
+      if (ds.nsave) { nSaveToggle(ds.nsave); return; }
+      if (ds.nfol) { var f = nFollow().slice(), i = f.indexOf(ds.nfol); if (i >= 0) f.splice(i, 1); else f.push(ds.nfol); n.fol = f; saveU(); renderNews(); var nm = (nSrcMap()[ds.nfol] || {}).name; toast(i >= 0 ? pick("Usunięto źródło: ", "Removed source: ") + nm : pick("Obserwujesz: ", "Following: ") + nm); var again = el.querySelector('[data-nfol="' + ds.nfol + '"]'); if (again) again.focus(); return; }
+      if (ds.npref) { var j = n.pref.indexOf(ds.npref); if (j >= 0) n.pref.splice(j, 1); else { n.pref.push(ds.npref); var ff = nFollow(); if (ff.indexOf(ds.npref) < 0) n.fol = ff.concat([ds.npref]); } saveU(); renderNews(); var ag = el.querySelector('[data-npref="' + ds.npref + '"]'); if (ag) ag.focus(); return; }
+      if (b.hasAttribute("data-nreset")) { delete n.fol; n.pref = []; saveU(); renderNews(); toast(pick("Przywrócono domyślne źródła", "Default sources restored")); return; }
+      if (ds.nrmc) { n.custom = n.custom.filter(function (c) { return c.id !== ds.nrmc; }); delete NW.custom[ds.nrmc]; saveU(); renderNews(); return; }
+    });
+    el.addEventListener("change", function (e) { if (e.target.hasAttribute("data-nspons")) { nu().spons = e.target.checked; saveU(); renderNews(); } });
+    el.addEventListener("submit", function (e) {
+      if (e.target.id !== "sib-nadd") return; e.preventDefault();
+      var n = nu(), raw = e.target.elements.u.value, u = nUrlOk(raw), msg = $("#sib-naddmsg");
+      if (!u) { say(msg, pick("Podaj pełny adres https kanału RSS (np. https://przyklad.pl/feed/). Adresy lokalne, prywatne i http są zablokowane.", "Enter a full https RSS address (e.g. https://example.com/feed/). Local, private and http addresses are blocked."), "err"); return; }
+      if (n.custom.some(function (c) { return c.url === u.href; })) { say(msg, pick("Ten kanał już jest na liście.", "This feed is already on your list."), "err"); return; }
+      if (n.custom.length >= 10) { say(msg, pick("Maksymalnie 10 własnych kanałów.", "Up to 10 custom feeds."), "err"); return; }
+      var c = { id: Date.now().toString(36), url: u.href, host: u.hostname.replace(/^www\./, "") }; n.custom.push(c); saveU(); renderNews();
+      say($("#sib-naddmsg"), pick("Sprawdzam kanał…", "Checking feed…"));
+      nFetchCustom(c).then(function () { renderNews(); var f = NW.custom[c.id]; say($("#sib-naddmsg"), f.items ? pick("Dodano. Wpisów: ", "Added. Items: ") + f.items.length : pick("Zapisano jako odnośnik: ", "Saved as a link: ") + f.err, f.items ? "ok" : ""); });
+    });
+  }
+
   /* ================= render ================= */
   function renderAll() {
     applyLang();
@@ -1096,7 +1286,7 @@
     S.scores = { o: score("opp", m), r: score("risk", m) };
     renderTop(); renderHero(m); renderKeys(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
     if (CYC.hist && window.Chart) renderCycleChart(); else if (!CYC.loading && (CYC.err || !CFG.history)) renderCycleChart();
-    renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); showHints();
+    renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); renderNews(); showHints();
     var st = mkt().status || {};
     $("#sib-data-info").textContent = pick("Cena: ", "Price: ") + (mkt().price ? ago(mkt().price.at) : "—") + " · " + pick("filmy: ", "videos: ") + (S.st.feeds.updated ? ago(S.st.feeds.updated) : "—") + " · " + pick("wskaźniki ręczne: stan z dat przy odczytach", "manual indicators: as of the dates shown") + (S.offline ? " · " + pick("TRYB OFFLINE – dane mogą być nieaktualne", "OFFLINE – data may be stale") : "");
   }
@@ -1116,7 +1306,7 @@
     root.addEventListener("input", function (e) { if (e.target.id === "sib-exq") { exQ = e.target.value; var ps = e.target.selectionStart; renderExperts(); var qi = $("#sib-exq"); qi.focus(); qi.setSelectionRange(ps, ps); return; } if (e.target.id === "sib-acq") { acQ = e.target.value; var pos = e.target.selectionStart; renderAcademy(); var i = $("#sib-acq"); i.focus(); i.setSelectionRange(pos, pos); } });
     $("[data-set-cur]").addEventListener("change", function (e) { U.cur = e.target.value; saveU(); renderAll(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (!$("#sib-term").hidden) closeModal("#sib-term"); else if (!$("#sib-guide").hidden) closeGuide(false); } });
-    pfEvents(); expEvents(); wlEvents(); guideEvents(); setupNav(); setupReveal();
+    pfEvents(); expEvents(); newsEvents(); wlEvents(); guideEvents(); setupNav(); setupReveal();
   }
 
   /* ================= start ================= */
@@ -1141,7 +1331,11 @@
     setTimeout(showFirst, 3500);
     (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { ensureCyc(); });
     loadCustom().then(function () { if (U.custom.length && S.st) renderExperts(); });
+    var nsec = document.getElementById("aktualnosci");
+    if (nsec && "IntersectionObserver" in window) { var nio = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { nio.disconnect(); loadNews().then(nLoadCustom); } }, { rootMargin: "1200px 0px" }); nio.observe(nsec); }
+    else loadNews().then(nLoadCustom);
   });
+  setInterval(function () { if (document.visibilityState === "visible" && NW.d) loadNews(); }, 10 * 60 * 1000);
   setInterval(function () { if (document.visibilityState === "visible") load(); }, 5 * 60 * 1000);
 
   /* PWA */

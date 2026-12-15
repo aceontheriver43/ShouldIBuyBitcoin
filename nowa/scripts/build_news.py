@@ -181,7 +181,10 @@ def robots_ok(url, cache, get=None):
     if not ent or time.time() - ent.get("t", 0) > 7 * 86400:
         try:
             st, body, _ = get(base + "/robots.txt")
-            ent = {"t": time.time(), "txt": (body or b"").decode("utf-8", "replace")[:200000]}
+            lines = (body or b"").decode("utf-8", "replace")[:500000].splitlines()
+            keep = [l.split("#", 1)[0].strip() for l in lines]
+            keep = [l for l in keep if l.lower().startswith(("user-agent", "allow", "disallow"))]
+            ent = {"t": time.time(), "txt": "\n".join(keep)[:50000]}
         except urllib.error.HTTPError as e:
             # RFC 9309: 4xx = brak ograniczeń, 5xx = traktuj jak zakaz (spróbujemy przy następnym uruchomieniu)
             if e.code >= 500:
@@ -240,7 +243,7 @@ BOILER = re.compile(r"(The post .{1,250}? appeared first on .{2,80}\.?$|Artykuł
 
 
 def excerpt(s, n=EXCERPT):
-    s = BOILER.sub("", clean_text(s)).strip()
+    s = BOILER.sub("", clean_text(s)).strip().lstrip("▶►•· ").strip()
     if len(s) <= n:
         return s
     cut = s[:n].rsplit(" ", 1)[0].rstrip(",;:-–")
@@ -371,7 +374,7 @@ CATS = [
     ("sec", rx([r"hack", r"exploit", r"phishing", r"scam", r"oszust", r"wyłudz", r"drainer", r"vulnerab", r"cve-", r"podatnoś", r"\bluk[aię]", r"malware",
                 r"stolen", r"kradzie", r"skradzion", r"theft", r"breach", r"wyciek", r"fake (exchange|app|wallet)", r"fałszyw", r"ransomware", r"quantum",
                 r"kwantow", r"seed phrase", r"private key", r"klucz(e|y)? prywatn", r"security", r"bezpiecze", r"deepfake", r"advisory", r"disclosure",
-                r"rug ?pull", r"ponzi", r"pig butchering", r"social engineering", r"socjotechni", r"cryptograph", r"kryptograf"])),
+                r"rug ?pull", r"ponzi", r"zabezpiecz", r"złama", r"break(s|ing)? (bitcoin|encryption|cryptography)", r"crack", r"post-quantum", r"pig butchering", r"social engineering", r"socjotechni", r"cryptograph", r"kryptograf"])),
     ("reg", rx([r"\bsec\b", r"regulat", r"regulac", r"mica\b", r"knf\b", r"cftc", r"legislat", r"ustaw", r"\blaw\b", r"prawo", r"\btax", r"podat(ek|k|ow)",
                 r"\bban\b", r"zakaz", r"court", r"\bsąd", r"esma", r"compliance", r"licen[cs]", r"sanction", r"sankcj", r"\bbill\b", r"senate", r"senat",
                 r"congress", r"kongres", r"lawmaker", r"parlament", r"sejm", r"prezydent", r"president trump", r"white house", r"biał(y|ego) dom"])),
@@ -409,10 +412,9 @@ def topic_ok(src, title, desc, cats):
         return True
     if mode == "crypto":
         return bool(CRYPTO.search(full))
-    btc_title = bool(BTC.search(t))
-    if ALT.search(title) and not btc_title:
+    if ALT.search(title) and not BTC.search(title):
         return False             # altcoiny, memecoiny, NFT – poza tematem strony
-    if btc_title or BTC.search(desc):
+    if BTC.search(t) or BTC.search(desc):
         return True
     return bool(MACRO_REG_SEC.search(title)) and not ALT.search(desc[:200])
 
@@ -497,7 +499,7 @@ def cluster(items):
             if len(a) < 3 or len(b) < 3 or items[i]["l"] != items[j]["l"]:
                 continue
             inter = len(a & b)
-            if inter >= 3 and inter / len(a | b) >= 0.45:
+            if inter >= 3 and (inter / len(a | b) >= 0.4 or inter / min(len(a), len(b)) >= 0.6):
                 parent[find(j)] = find(i)
     groups = {}
     for i in range(len(items)):
@@ -534,7 +536,8 @@ def auto_alerts(items, srcmap, t_now):
         s = it["s"]
         age = (t_now - it["ts"]) / 86400
         if s == "bitcoincore" and CORE_ALERT.search(it["t"]) and age <= ALERT_DAYS:
-            st = "resolved" if re.search(r"disclosure", it["t"], re.I) else "active"
+            # Bitcoin Core ujawnia podatności dopiero po wydaniu poprawionej wersji → „rozwiązany (poprawka dostępna)”
+            st = "resolved"
         elif s == "certpl" and it["c"] == "sec" and CRYPTO.search(it["t"] + " " + it.get("d", "")) and age <= 30:
             st = "active"
         else:

@@ -1,0 +1,5 @@
+{
+ "_info": "Ręczne alerty bezpieczeństwa (prowadzi właściciel strony). Dodawaj tylko zdarzenia potwierdzone komunikatem oficjalnym lub wiarygodnego źródła technicznego. status: active (aktywny), resolved (rozwiązany), unconfirmed (niepotwierdzony). Status active wymaga official: true i linku do komunikatu oficjalnego – inaczej strona pokaże go jako niepotwierdzony. Nigdy nie wpisuj tu próśb o seed phrase, klucze ani dane logowania.",
+ "_przyklad": {"title": "Nazwa zagrożenia", "source": "Nazwa źródła oficjalnego", "url": "https://adres-komunikatu", "official": true, "status": "active", "published": "2026-12-15", "updated": "2026-12-15", "who_pl": "Kogo dotyczy", "do_pl": "Bezpieczne działania zalecane przez źródło", "who_en": "Who is affected", "do_en": "Safe actions recommended by the source"},
+ "alerts": []
+}

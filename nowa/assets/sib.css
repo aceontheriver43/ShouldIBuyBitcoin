@@ -407,7 +407,7 @@ html{scroll-behavior:smooth}
 @media (max-width:760px){.sib-cta-bottom .sib-cta-card{grid-template-columns:1fr;padding:22px}.sib-phone{display:none}}
 
 /* toast, pierwsza wizyta, oprowadzanie */
-.sib-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:99998;background:#18181B;border:1px solid rgba(74,222,128,.45);color:var(--tx);padding:12px 18px;border-radius:14px;font-size:14.5px;max-width:min(92vw,520px);box-shadow:0 20px 50px rgba(0,0,0,.5);transition:opacity .25s,transform .25s}
+.sib-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:99998;background:#18181B;border:1px solid rgba(74,222,128,.45);color:var(--tx);padding:12px 18px;border-radius:14px;font-size:14.5px;max-width:min(92vw,520px);box-shadow:0 20px 50px rgba(0,0,0,.5);transition:opacity .25s,transform .25s;pointer-events:none}
 .sib-toast.on{opacity:1;transform:translate(-50%,0)}
 .sib-firstvisit,.sib-tour{position:fixed;right:20px;bottom:20px;z-index:99990;max-width:380px;background:rgba(20,20,22,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,112,41,.45);border-radius:18px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55);font-size:14.5px}
 .sib-firstvisit p,.sib-tour p{margin:6px 0 10px;color:#D4D4D8}
@@ -432,3 +432,85 @@ html{scroll-behavior:smooth}
 .sib [hidden]{display:none!important}
 @media (min-width:1181px) and (max-width:1499px){.sib-live{display:none}.sib-nav a{padding:8px 10px}}
 .sib .sib-semi{max-width:170px}
+/* ===== AKTUALNOŚCI I BEZPIECZEŃSTWO ===== */
+.sib-nalerts{margin-bottom:28px}
+.sib-nalerts .sib-h3{margin:0 0 12px}
+.sib-nal-list{display:grid;gap:12px}
+.sib-nal{background:var(--card);border:1px solid var(--line2);border-left:4px solid var(--mu);border-radius:14px;padding:16px 18px}
+.sib-nal-active{border-left-color:var(--red);background:linear-gradient(90deg,rgba(239,68,68,.08),var(--card) 40%)}
+.sib-nal-unconfirmed{border-left-color:var(--amber)}
+.sib-nal-resolved{border-left-color:var(--green)}
+.sib-nal-none{border-left-color:var(--green)}
+.sib-nal-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sib-nal-h b{font-family:var(--hd),Inter,sans-serif;font-size:16px;line-height:1.35}
+.sib-nal-st{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:999px;padding:2px 9px;background:rgba(161,161,170,.15);color:var(--tx);white-space:nowrap}
+.sib-nal-active .sib-nal-st{background:rgba(239,68,68,.18);color:#FCA5A5}
+.sib-nal-resolved .sib-nal-st{background:rgba(34,197,94,.14);color:#86EFAC}
+.sib-nal-unconfirmed .sib-nal-st{background:rgba(245,158,11,.16);color:#FCD34D}
+.sib-nal-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.15);flex:0 0 auto;align-self:center}
+.sib-nal-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0;font-size:14px}
+.sib-nal-dl dt{color:var(--mu)}.sib-nal-dl dd{margin:0}
+.sib-nal-safe{font-size:13.5px;color:var(--mu);margin:10px 0 0;line-height:1.5}
+.sib-nbar{position:relative;margin-bottom:18px}
+.sib-ncats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:10px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.sib-ncats::-webkit-scrollbar{display:none}
+.sib-ncats .sib-chip{flex:0 0 auto;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.sib-nbar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sib-nbar2 .sib-seg{margin:0}
+.sib-nbar-r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.sib-ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sib-nc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color .2s,transform .2s}
+.sib-nc:hover{border-color:var(--line2);transform:translateY(-2px)}
+.sib-nc-sec{border-top:2px solid rgba(255,112,41,.55)}
+.sib-nc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mu)}
+.sib-nc-pub{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--tx);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sib-nc-pub i{font-style:normal;width:24px;height:24px;border-radius:7px;background:rgba(255,112,41,.14);color:var(--or2);display:grid;place-items:center;font-size:12px;font-weight:800;flex:0 0 auto}
+.sib-nc-t{font-family:var(--hd),Inter,sans-serif;font-size:17px;line-height:1.35;margin:2px 0 0;font-weight:700;letter-spacing:-.01em}
+.sib-nc-t a{color:var(--tx)!important;text-decoration:none!important}
+.sib-nc-t a:hover{color:var(--or2)!important}
+.sib-nc-d{font-size:14px;color:var(--mu);margin:0;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sib-nc-tags .sib-tag:first-child{margin-left:0}
+.sib-cat-sec{border-color:rgba(255,112,41,.6);color:var(--or2)}
+.sib-ty-spons{border-color:var(--amber);color:var(--amber)}
+.sib-ty-opinion,.sib-ty-analysis{border-color:var(--blue);color:var(--blue)}
+.sib-nc-also a{color:var(--mu)!important}
+.sib-nc-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.sib-nc-act .sib-btn{text-decoration:none!important}
+.sib-nsave{font-size:17px;line-height:1;color:var(--mu);width:38px;height:38px}
+.sib-nsave.on{color:var(--or);border-color:var(--or)}
+.sib-nc-why{margin-left:auto;font-size:12.5px;color:var(--mu)}
+.sib-nc-why summary{cursor:pointer;list-style:none;padding:4px 0}
+.sib-nc-why summary::-webkit-details-marker{display:none}
+.sib-nc-why summary::after{content:" ▾"}
+.sib-nc-why p{margin:6px 0 0;flex-basis:100%}
+.sib-nc-why[open]{flex-basis:100%;margin-left:0}
+.sib-nc-skel{min-height:210px;background:linear-gradient(100deg,var(--card) 30%,#1c1c20 50%,var(--card) 70%);background-size:300% 100%;animation:sib-skel 1.4s linear infinite}
+@keyframes sib-skel{from{background-position:100% 0}to{background-position:0 0}}
+.sib-nmore{text-align:center;margin-top:20px}
+.sib-nanim .sib-nc{animation:sib-nin .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes sib-nin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sib-nfoot{margin-top:22px}
+.sib-nstale{color:var(--amber)!important}
+.sib-nsrc-panel{margin:0 0 20px}
+.sib-nsrc-top{justify-content:space-between;align-items:center}
+.sib-nsrc-top .sib-h3{margin:0}
+.sib-ngrp h4{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:18px 0 8px}
+.sib-nsrc-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sib-nsrc{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.sib-nsrc.on{border-color:rgba(255,112,41,.45)}
+.sib-nsrc>div:first-child{min-width:0}
+.sib-nsrc .sib-tag{margin-left:2px}
+.sib-nsrc-act{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.sib-nsrc-act .sib-icon.on{color:var(--or);border-color:var(--or)}
+.sib-check{display:flex;gap:8px;align-items:center;cursor:pointer}
+@media (max-width:1000px){.sib-ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sib-ngrid{grid-template-columns:1fr}.sib-nsrc-l{grid-template-columns:1fr}.sib-nbar-r{margin-left:0;width:100%}.sib-nbar-r .sib-btn{flex:1}.sib-nal-dl{grid-template-columns:1fr;gap:2px}.sib-nal-dl dd{margin-bottom:6px}.sib-nbar2 .sib-seg{max-width:100%;overflow-x:auto}.sib-nc{padding:16px}.sib-nc-t{font-size:16.5px}}
+@media (prefers-reduced-motion:reduce){.sib-nanim .sib-nc,.sib-nc-skel{animation:none}.sib-nc:hover{transform:none}}
+.sib-nal-done{margin-top:10px}
+.sib-nal-done summary{cursor:pointer;color:var(--mu);font-size:14px;padding:4px 0}
+.sib-nal-done .sib-nal{margin-top:10px}
+.sib-nal-none .sib-nal-done .sib-nal{background:var(--bg)}
+.sib-nbar-r .sib-btn{white-space:nowrap}
+@media (max-width:640px){.sib-nbar-r .sib-btn{padding-left:10px;padding-right:10px}.sib-nbar2 .sib-seg button{padding:7px 12px}}
+.sib-nsrc-act .sib-btn{min-height:34px;padding:6px 14px;font-size:13.5px}
+.sib .sib-nfolbtn{color:var(--or2)!important;border-color:rgba(255,112,41,.55)!important}

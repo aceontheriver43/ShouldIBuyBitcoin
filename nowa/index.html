@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/sib.css?v=2.0.0">
+<link rel="stylesheet" href="assets/sib.css?v=2.1.0">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
 <body class="sib-full">
@@ -28,6 +28,7 @@
 			<a href="#sygnaly" data-i18n="nav_signals">Dołek czy szczyt</a>
 			<a href="#makro" data-i18n="nav_macro">Gospodarka</a>
 			<a href="#eksperci" data-i18n="nav_experts">Eksperci</a>
+			<a href="#aktualnosci" data-i18n="nav_news">Aktualności</a>
 			<a href="#akademia" data-i18n="nav_academy">Edukacja</a>
 			<a href="#portfel" data-i18n="nav_pf">Portfel</a>
 			<a href="#zapis" class="sib-nav-cta" data-i18n="nav_app">Aplikacja</a>
@@ -95,20 +96,25 @@
 	<div id="sib-experts"></div>
 </section>
 
+<section id="aktualnosci" class="sib-sec sib-news-sec">
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">07</span><span data-i18n="sn_label">Aktualności i bezpieczeństwo</span></p><h2 class="sib-h2" data-i18n="news_h">Bądź na bieżąco</h2><p class="sib-lead" data-i18n="news_lead">Najważniejsze informacje o Bitcoinie, gospodarce i bezpieczeństwie Twoich kryptowalut</p></div>
+	<div id="sib-news"></div>
+</section>
+
 <section id="akademia" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">07</span><span data-i18n="s7_label">Edukacja</span></p><h2 class="sib-h2" data-i18n="ac_h">Zrozum Bitcoin</h2><p class="sib-lead" data-i18n="ac_lead">Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia.</p></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">08</span><span data-i18n="s7_label">Edukacja</span></p><h2 class="sib-h2" data-i18n="ac_h">Zrozum Bitcoin</h2><p class="sib-lead" data-i18n="ac_lead">Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia.</p></div>
 	<div id="sib-academy"></div>
 	<div id="faq"></div>
 </section>
 
 <section id="portfel" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">08</span><span data-i18n="s8_label">Tylko w Twojej przeglądarce</span></p><h2 class="sib-h2" data-i18n="pf_h">Mój portfel</h2><p class="sib-lead" data-i18n="pf_lead">Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer i nie mamy kont.</p></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">09</span><span data-i18n="s8_label">Tylko w Twojej przeglądarce</span></p><h2 class="sib-h2" data-i18n="pf_h">Mój portfel</h2><p class="sib-lead" data-i18n="pf_lead">Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer i nie mamy kont.</p></div>
 	<div class="sib-hint" data-hint="portfel" hidden></div>
 	<div id="sib-pf"></div>
 </section>
 
 <section id="zapis" class="sib-sec sib-cta-bottom">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">09</span><span data-i18n="s9_label">Aplikacja mobilna</span></p></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">10</span><span data-i18n="s9_label">Aplikacja mobilna</span></p></div>
 	<div class="sib-card sib-cta-card">
 		<div class="sib-cta-txt">
 			<h2 class="sib-h2" data-t="cta">Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.</h2>
@@ -165,7 +171,7 @@
 </div>
 </div>
 
-<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "", "pwa": false, "version": "2.0.0-github", "engine": "0.2.0-experimental"};</script>
-<script src="assets/sib.js?v=2.0.0" defer></script>
+<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "", "pwa": false, "version": "2.1.0-github", "news": "data/news.json", "engine": "0.2.0-experimental"};</script>
+<script src="assets/sib.js?v=2.1.0" defer></script>
 </body>
 </html>
