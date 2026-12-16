@@ -1,63 +1,67 @@
 {
- "updated": "2026-12-16T05:54:42+00:00",
+ "updated": "2026-12-16T07:17:26+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "t21",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 5,
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-16T05:54:42+00:00"
+   "checked": "2026-12-16T07:17:26+00:00"
   }
  ],
  "videos": [
@@ -108,7 +112,7 @@
    "updated": "2026-12-15T17:30:30+00:00",
    "url": "https://www.youtube.com/watch?v=1uCPi3BNpLY",
    "short": false,
-   "views": 6128,
+   "views": 15918,
    "thumb": "https://i2.ytimg.com/vi/1uCPi3BNpLY/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami narodzin AGI? Tempo rozwoju sztucznej inteligencji zaczyna przekraczać najśmielsze oczekiwania. Premiera GPT 6.3 od OpenAI, kolejne przełomy w matematyce, imponujące możliw…",
    "levels": [],
@@ -306,7 +310,7 @@
    "updated": "2026-12-15T07:35:40+00:00",
    "url": "https://www.youtube.com/shorts/hoXDZYdExMk",
    "short": true,
-   "views": 3838,
+   "views": 3878,
    "thumb": "https://i1.ytimg.com/vi/hoXDZYdExMk/hqdefault.jpg",
    "desc": "Cyberbezpieczeństwo może być jednym z największych beneficjentów rozwoju sztucznej inteligencji. AI ułatwia przeprowadzanie cyberataków, a rozwój komputerów kwantowych wymusza prace nad nowymi metodami szyfrowania. To szansa dla spółek zajmujących się ochroną…",
    "levels": [],
@@ -396,7 +400,7 @@
    "updated": "2026-12-14T17:22:42+00:00",
    "url": "https://www.youtube.com/shorts/EWY5upajk8s",
    "short": true,
-   "views": 3400,
+   "views": 3419,
    "thumb": "https://i2.ytimg.com/vi/EWY5upajk8s/hqdefault.jpg",
    "desc": "Czy dostęp do dwóch podstawowych zasobów – prądu i wody może zahamować rozwój sztucznej inteligencji? Dynamiczny rozwój centrów danych stawia przed gospodarką coraz większe wyzwania: - Rosnące zapotrzebowanie na energię elektryczną. - Przestarzała infrastrukt…",
    "levels": [],
@@ -414,7 +418,7 @@
    "updated": "2026-12-14T08:24:31+00:00",
    "url": "https://www.youtube.com/shorts/Ln1uWQW57FI",
    "short": true,
-   "views": 4636,
+   "views": 4643,
    "thumb": "https://i1.ytimg.com/vi/Ln1uWQW57FI/hqdefault.jpg",
    "desc": "Obejrzyj całą rozmowę na kanale YouTube Zyskowna Strona i poznaj szerszy kontekst wydarzeń, które kształtują dziś rynki finansowe. W najnowszym odcinku przyglądamy się obecnej sytuacji na rynkach finansowych i rozmawiamy m.in. o: - Potencjalnej bańce spekulac…",
    "levels": [],
@@ -432,7 +436,7 @@
    "updated": "2026-12-14T06:41:38+00:00",
    "url": "https://www.youtube.com/shorts/Hq-NLduK3-k",
    "short": true,
-   "views": 3883,
+   "views": 3895,
    "thumb": "https://i1.ytimg.com/vi/Hq-NLduK3-k/hqdefault.jpg",
    "desc": "Negatywne nastroje na rynku nie zawsze oznaczają pogorszenie fundamentów przedsiębiorstw. Czy inwestorzy dostrzegają realne zagrożenie, czy po prostu ulegają emocjom? Poznaj perspektywę Karola Natonika w tym temacie. Całą rozmowę odsłuchasz na kanale YouTube …",
    "levels": [],
@@ -504,7 +508,7 @@
    "updated": "2026-12-13T21:10:06+00:00",
    "url": "https://www.youtube.com/shorts/_FGI0O31p4c",
    "short": true,
-   "views": 7579,
+   "views": 7581,
    "thumb": "https://i4.ytimg.com/vi/_FGI0O31p4c/hqdefault.jpg",
    "desc": "Złoto po silnych spadkach. Czy nadal warto mieć je w portfelu? Ostatnie miesiące wystawiły cierpliwość wielu inwestorów na próbę. Nawet osoby, które kupowały złoto już po pierwszych przecenach, mogą obecnie obserwować straty w swoich portfelach. W takich mome…",
    "levels": [],
@@ -540,7 +544,7 @@
    "updated": "2026-12-13T21:04:49+00:00",
    "url": "https://www.youtube.com/watch?v=lkpWP_qE078",
    "short": false,
-   "views": 50282,
+   "views": 50424,
    "thumb": "https://i1.ytimg.com/vi/lkpWP_qE078/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin jest naprawdę zagrożony? Czy sztuczna inteligencja może złamać kryptografię, na której opiera się bezpieczeństwo kryptowalut? A może jesteśmy świadkami kolejnej fali FUD-u, napędzanej przez n…",
    "levels": [],
@@ -576,7 +580,7 @@
    "updated": "2026-12-11T08:23:18+00:00",
    "url": "https://www.youtube.com/watch?v=Swg6X0xRFlM",
    "short": false,
-   "views": 6121,
+   "views": 6133,
    "thumb": "https://i4.ytimg.com/vi/Swg6X0xRFlM/hqdefault.jpg",
    "desc": "-- W dzisiejszym materiale pokażemy, jak założyć konto w Interactive Brokers. Cały proces krok po kroku - od rozpoczęcia rejestracji, przez wypełnienie formularza, aż po utworzenie konta. --",
    "levels": [],
@@ -630,7 +634,7 @@
    "updated": "2026-12-13T21:11:02+00:00",
    "url": "https://www.youtube.com/shorts/UQ1Kuvwqdoc",
    "short": true,
-   "views": 3584,
+   "views": 3585,
    "thumb": "https://i2.ytimg.com/vi/UQ1Kuvwqdoc/hqdefault.jpg",
    "desc": "Nadchodzi deficyt uranu, a spółki uranowe notują silne spadki. Czy rynek stwarza właśnie okazję inwestycyjną? W kolejnych latach możemy mieć do czynienia z niedoborem uranu. Jednocześnie Stany Zjednoczone dążą do uniezależnienia się od zagranicznych dostawców…",
    "levels": [],
@@ -648,7 +652,7 @@
    "updated": "2026-12-13T21:08:21+00:00",
    "url": "https://www.youtube.com/shorts/YKJx4KbN4PA",
    "short": true,
-   "views": 4687,
+   "views": 4696,
    "thumb": "https://i2.ytimg.com/vi/YKJx4KbN4PA/hqdefault.jpg",
    "desc": "Co zrobisz, gdy po silnych wzrostach złoto będzie stanowiło aż 40% Twojego portfela? Sprzedasz fizyczne sztabki i monety u dealera, czy może w kilka sekund zmniejszysz ekspozycję poprzez sprzedaż ETF-u? Jak widać, dywersyfikacja ma znaczenie również w obrębie…",
    "levels": [],
@@ -740,7 +744,7 @@
    "updated": "2026-12-12T23:03:10+00:00",
    "url": "https://www.youtube.com/shorts/LiM-XQzrqNk",
    "short": true,
-   "views": 12613,
+   "views": 12616,
    "thumb": "https://i1.ytimg.com/vi/LiM-XQzrqNk/hqdefault.jpg",
    "desc": "Czy państwowe fundusze majątkowe odegrają istotną rolę w kolejnym etapie rozwoju rynku kryptowalut? 370 miliardów dolarów – tyle kapitału mogłoby potencjalnie trafić na rynek kryptowalut z państwowych funduszy majątkowych (Sovereign Wealth Funds). W pełnym na…",
    "levels": [],
@@ -1010,7 +1014,7 @@
    "updated": "2026-12-06T21:08:29+00:00",
    "url": "https://www.youtube.com/watch?v=_dNsLLbwsYU",
    "short": false,
-   "views": 66359,
+   "views": 66382,
    "thumb": "https://i4.ytimg.com/vi/_dNsLLbwsYU/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin został złamany przez sztuczną inteligencję? Czy dynamiczny rozwój AI może zagrozić bezpieczeństwu kryptowalut i fundamentom, na których opiera się cały rynek? W dzisiejszym odcinku analizuję …",
    "levels": [],
@@ -1136,7 +1140,7 @@
    "updated": "2026-12-01T22:55:23+00:00",
    "url": "https://www.youtube.com/watch?v=Y7sse9XlZj8",
    "short": false,
-   "views": 83470,
+   "views": 83499,
    "thumb": "https://i2.ytimg.com/vi/Y7sse9XlZj8/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin znajduje się w kluczowym momencie swojego cyklu? Czy obecny strach na rynku kryptowalut przypomina sytuację z 2023 roku, a historia może się powtórzyć? Jednocześnie rozwój sztucznej inteligen…",
    "levels": [],
@@ -1244,7 +1248,7 @@
    "updated": "2026-11-26T22:07:55+00:00",
    "url": "https://www.youtube.com/watch?v=nutw6kJ75RQ",
    "short": false,
-   "views": 42970,
+   "views": 42976,
    "thumb": "https://i3.ytimg.com/vi/nutw6kJ75RQ/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami początku ery superinteligencji? Sztuczna inteligencja zaczyna osiągać 100% w niektórych benchmarkach, pomaga rozwiązywać największe zagadki matematyczne ludzkości, a Google…",
    "levels": [],
@@ -1298,7 +1302,7 @@
    "updated": "2026-11-25T12:01:45+00:00",
    "url": "https://www.youtube.com/watch?v=KP7Lkm5sZPs",
    "short": false,
-   "views": 42978,
+   "views": 43024,
    "thumb": "https://i4.ytimg.com/vi/KP7Lkm5sZPs/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: AI zmienia internet, a giganci technologiczni zaczynają reagować! Czy sztuczna inteligencja zmieni internet nie do poznania? Dlaczego agenci AI są blokowani przed robieniem zakupów? Czy Adobe i tradycyjni deweloperzy gier mają powody do…",
    "levels": [],
@@ -1370,7 +1374,7 @@
    "updated": "2026-11-25T12:02:22+00:00",
    "url": "https://www.youtube.com/watch?v=gV6gbE-4UHU",
    "short": false,
-   "views": 42466,
+   "views": 42468,
    "thumb": "https://i4.ytimg.com/vi/gV6gbE-4UHU/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: Bitcoin znalazł się na jednym z najważniejszych poziomów technicznych dla dalszego przebiegu hossy! Czy BTC zdoła obronić kluczowe wsparcie i rozpocząć kolejne odbicie, czy czeka nas pogłębienie spadków? W dzisiejszej analizie rynku kry…",
    "levels": [],
@@ -1478,7 +1482,7 @@
    "updated": "2026-11-25T12:02:35+00:00",
    "url": "https://www.youtube.com/watch?v=HlTtRcXCeAE",
    "short": false,
-   "views": 37463,
+   "views": 37465,
    "thumb": "https://i1.ytimg.com/vi/HlTtRcXCeAE/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: 🚨 BINANCE ZHAKOWANE! 6,3 MILIARDA DOLARÓW! Rynek kryptowalut mierzy się z jednym z największych kryzysów bezpieczeństwa w swojej historii. Największa giełda kryptowalut na świecie padła ofiarą gigantycznego cyberataku. Jak to możliwe, ż…",
    "levels": [],
