@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-16T13:20:53+00:00",
+ "generated": "2026-12-16T16:45:30+00:00",
  "sources": [
   {
    "id": "price",
    "label": "Cena BTC (alternative.me)",
    "group": "market",
-   "last_ok": "2026-12-16T12:44:30+00:00",
-   "age_days": 0.03,
+   "last_ok": "2026-12-16T16:44:08+00:00",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true,
    "error": null
@@ -15,8 +15,8 @@
    "id": "fng",
    "label": "Fear & Greed (alternative.me)",
    "group": "market",
-   "last_ok": "2026-12-16T12:44:30+00:00",
-   "age_days": 0.03,
+   "last_ok": "2026-12-16T16:44:08+00:00",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true,
    "error": null
@@ -25,8 +25,8 @@
    "id": "fx",
    "label": "Kursy walut (NBP)",
    "group": "market",
-   "last_ok": "2026-12-16T12:44:31+00:00",
-   "age_days": 0.03,
+   "last_ok": "2026-12-16T16:44:08+00:00",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true,
    "error": null
@@ -35,8 +35,8 @@
    "id": "chain",
    "label": "Wysokość bloku (mempool.space)",
    "group": "market",
-   "last_ok": "2026-12-16T12:44:32+00:00",
-   "age_days": 0.03,
+   "last_ok": "2026-12-16T16:44:09+00:00",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true,
    "error": null
@@ -45,8 +45,8 @@
    "id": "history",
    "label": "Historia cen dziennych (Bitstamp)",
    "group": "market",
-   "last_ok": "2026-12-16T12:44:32+00:00",
-   "age_days": 0.03,
+   "last_ok": "2026-12-16T16:44:10+00:00",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true,
    "error": null
@@ -56,57 +56,37 @@
    "label": "Puell Multiple",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.56,
+   "age_days": 1.7,
    "fresh": true,
    "ok": true,
-   "source": "#metodologia"
-  },
-  {
-   "id": "ma200w",
-   "label": "Średnia 200 tygodni (USD)",
-   "group": "manual",
-   "last_ok": "2026-12-11",
-   "age_days": 5.56,
-   "fresh": true,
-   "ok": true,
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
-  },
-  {
-   "id": "ma200d",
-   "label": "Średnia 200 dni (USD)",
-   "group": "manual",
-   "last_ok": "2026-12-13",
-   "age_days": 3.56,
-   "fresh": true,
-   "ok": true,
-   "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
+   "source": "metodologia/"
   },
   {
    "id": "fedTrend",
    "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.56,
+   "age_days": 1.7,
    "fresh": true,
    "ok": true,
-   "source": "https://fred.stlouisfed.org/series/DFEDTARU"
+   "source": "https://www.newyorkfed.org/markets/reference-rates/effr"
   },
   {
    "id": "cpi",
    "label": "Inflacja CPI r/r w USA (%)",
-   "group": "manual",
-   "last_ok": "2026-12-10",
-   "age_days": 6.56,
+   "group": "auto",
+   "last_ok": "2026-11-01",
+   "age_days": 45.7,
    "fresh": true,
    "ok": true,
-   "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
+   "source": "https://www.bls.gov/cpi/"
   },
   {
    "id": "strategyAvgCost",
    "label": "Strategy: średni koszt BTC (USD)",
    "group": "manual",
    "last_ok": "2026-12-06",
-   "age_days": 10.56,
+   "age_days": 10.7,
    "fresh": true,
    "ok": true,
    "source": "https://www.strategy.com/purchases"
@@ -115,8 +95,8 @@
    "id": "videos",
    "label": "Filmy ekspertów (YouTube RSS)",
    "group": "content",
-   "last_ok": "2026-12-16T12:44:32+00:00",
-   "age_days": 0.03,
+   "last_ok": "2026-12-16T16:44:10+00:00",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true
   },
@@ -124,8 +104,8 @@
    "id": "news",
    "label": "Aktualności (RSS wydawców)",
    "group": "content",
-   "last_ok": "2026-12-16T12:45:04Z",
-   "age_days": 0.02,
+   "last_ok": "2026-12-16T16:44:25Z",
+   "age_days": 0.0,
    "fresh": true,
    "ok": true
   }
