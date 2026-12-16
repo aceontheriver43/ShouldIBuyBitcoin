@@ -136,3 +136,8 @@ html.sv-lock{overflow:hidden}
 @media (max-width:900px){.ap-prices{grid-template-columns:1fr}}
 .ux-price-prem:not(.ux-price-year){border-bottom:1px solid var(--line)}
 .sv-q3{margin:16px 0 8px;font-weight:600;font-size:15px}
+/* faza rynku w czasie (metodologia 1.1) */
+.rh-clock{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.rh-clock h4{font-size:14px;margin:12px 0 4px}
+.rh-clock ul{margin:0 0 8px;padding-left:18px}
+@media (max-width:520px){.rh-chg{grid-template-columns:repeat(2,minmax(0,1fr))}}

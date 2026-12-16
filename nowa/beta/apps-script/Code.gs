@@ -220,9 +220,12 @@ function saveEvent_(b) {
   return { ok: true, status: 'saved' };
 }
 
+/** Identyfikator arkusza listy oczekujących: CONFIG albo właściwość skryptu (ustawia ją setupWaitlist – bez ID w repozytorium). */
+function wlId_() { return CONFIG.WAITLIST_SHEET_ID || PropertiesService.getScriptProperties().getProperty('WAITLIST_SHEET_ID') || ''; }
+
 /** Lista oczekujących w OSOBNYM arkuszu. Nie zapisujemy identyfikatora ankiety ani niczego, co łączy e-mail z odpowiedziami. */
 function saveWaitlist_(b) {
-  if (!CONFIG.WAITLIST_SHEET_ID) return { ok: false, error: 'waitlist_disabled' };
+  var wl = wlId_(); if (!wl) return { ok: false, error: 'waitlist_disabled' };
   var email = validateEmail(b.email);
   if (!email) return { ok: false, error: 'bad_email' };
   if (b.consent !== true) return { ok: false, error: 'no_consent' };
@@ -230,7 +233,7 @@ function saveWaitlist_(b) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { ok: false, error: 'busy' };
   try {
-    var ss = SpreadsheetApp.openById(CONFIG.WAITLIST_SHEET_ID), sh = ss.getSheetByName(SH.W) || ss.insertSheet(SH.W);
+    var ss = SpreadsheetApp.openById(wl), sh = ss.getSheetByName(SH.W) || ss.insertSheet(SH.W);
     if (sh.getLastRow() === 0) { sh.appendRow(['Data zapisu', 'E-mail', 'Język', 'Treść zgody', 'Źródło (utm_source)', 'Status']); sh.setFrozenRows(1); }
     if (sh.getLastRow() > 1 && sh.getRange(2, 2, sh.getLastRow() - 1, 1).createTextFinder(email).matchEntireCell(true).findNext()) return { ok: true, status: 'already' };
     var consentText = cleanText(b.consentText, 400) || 'Zgoda na powiadomienie o starcie aplikacji mobilnej';
@@ -372,6 +375,17 @@ function addTestRow() {
   console.log('Dodano wiersz testowy ' + id);
 }
 /** Usuwa wiersze z Wersją ankiety = TEST oraz odpowiadające im sugestie i odpowiedzi ze źródłem „test”. */
+/** Uruchom RAZ, aby włączyć listę oczekujących: tworzy OSOBNY prywatny arkusz na Twoim Dysku i zapamiętuje jego ID. */
+function setupWaitlist() {
+  var id = wlId_();
+  var ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('SIB – lista oczekujących (prywatne)');
+  var sh = ss.getSheetByName(SH.W) || ss.insertSheet(SH.W);
+  if (sh.getLastRow() === 0) { sh.appendRow(['Data zapisu', 'E-mail', 'Język', 'Treść zgody', 'Źródło (utm_source)', 'Status']); sh.setFrozenRows(1); }
+  var first = ss.getSheets()[0]; if (first.getName() !== SH.W && first.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(first);
+  PropertiesService.getScriptProperties().setProperty('WAITLIST_SHEET_ID', ss.getId());
+  console.log('Lista oczekujących gotowa: ' + ss.getUrl() + ' (arkusz prywatny – nie udostępniaj go).');
+}
+
 function deleteTestRows() {
   var r = sheet_(SH.R), g = sheet_(SH.G), ids = {}, n = 0;
   var vals = r.getLastRow() > 1 ? r.getRange(2, 1, r.getLastRow() - 1, COLS.length).getValues() : [];
@@ -380,5 +394,8 @@ function deleteTestRows() {
   for (var j = gv.length - 1; j >= 0; j--) if (ids[gv[j][0]]) g.deleteRow(j + 2);
   var a = sheet_(SH.A), av = a.getLastRow() > 1 ? a.getRange(2, 3, a.getLastRow() - 1, 1).getValues() : [];
   for (var k = av.length - 1; k >= 0; k--) if (av[k][0] === 'test') a.deleteRow(k + 2);
-  console.log('Usunięto ankiet testowych: ' + n);
+  var wl = wlId_(), m = 0;
+  if (wl) { var w = SpreadsheetApp.openById(wl).getSheetByName(SH.W); var wv = w && w.getLastRow() > 1 ? w.getRange(2, 5, w.getLastRow() - 1, 1).getValues() : [];
+    for (var q = wv.length - 1; q >= 0; q--) if (wv[q][0] === 'test') { w.deleteRow(q + 2); m++; } }
+  console.log('Usunięto ankiet testowych: ' + n + ', testowych zapisów na listę: ' + m);
 }

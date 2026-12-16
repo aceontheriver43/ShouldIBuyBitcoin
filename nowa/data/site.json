@@ -819,20 +819,6 @@
    "source": "metodologia/"
   },
   {
-   "id": "ma200w",
-   "label": "Średnia 200 tygodni (USD)",
-   "value": null,
-   "date": "",
-   "source": "https://www.bitstamp.net/api/"
-  },
-  {
-   "id": "ma200d",
-   "label": "Średnia 200 dni (USD)",
-   "value": null,
-   "date": "",
-   "source": "https://www.bitstamp.net/api/"
-  },
-  {
    "id": "fedTrend",
    "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
    "value": null,

@@ -160,9 +160,55 @@
       var fg = get("fng"); if (fg != null) mk.fng = { value: fg, at: iso };
       var ml = []; ["puell"].forEach(function (k) { var x = get(k); if (x != null) ml.push({ id: k, value: x, date: iso }); });
       var r = s.evalAt({ market: mk, metrics: ml }, t + 12 * 3600e3);
-      out.push({ t: t, d: iso, o: r.o.score, c: r.o.completeness, p: v });
+      out.push({ t: t, d: iso, o: r.o.score, c: r.o.completeness, p: v, ph: r.phase });
     }
     return out;
+  }
+  /* fazy potwierdzone: zmiana liczy się dopiero po CONFIRM dniach z rzędu w nowej fazie (dzienne reguły przeskakują przy progach) */
+  var CONFIRM = 14;
+  function phaseRuns(H) {
+    if (!H || !H.length) return [];
+    var runs = [{ d: H[0].d, t: H[0].t, ph: H[0].ph }], cand = null, n = 0, cs = null;
+    for (var i = 1; i < H.length; i++) {
+      var ph = H[i].ph, cur = runs[runs.length - 1].ph;
+      if (ph === cur) { cand = null; n = 0; continue; }
+      if (ph === cand) n++; else { cand = ph; n = 1; cs = H[i]; }
+      if (n >= CONFIRM) { runs.push({ d: cs.d, t: cs.t, ph: cand }); cand = null; n = 0; }
+    }
+    return runs;
+  }
+  function clockHtml(H) {
+    var s = S(), PH = s.PH, ix = s.L() === "en" ? 1 : 0, live = s.evalAt(null), m = live.m, runs = phaseRuns(H);
+    if (!runs.length) return "";
+    var cur = runs[runs.length - 1], prev = runs.length > 1 ? runs[runs.length - 2] : null;
+    var days = Math.floor((Date.now() - cur.t) / DAY), nm = function (k) { return PH[k] ? PH[k][0][ix] : "—"; };
+    var dd = m.drawdownPct && m.drawdownPct.value, dsa = m.daysSinceAth && m.daysSinceAth.value, p = m.price && m.price.value, ath = p && dd != null ? p / (1 - dd / 100) : null;
+    var fg = m.fearGreed && m.fearGreed.value, pu = m.puell && m.puell.value, usd = function (v) { return s.money(v, "USD"); }, w = [];
+    if (dd == null) w.push(s.pick("Brak aktualnej ceny lub szczytu – nie da się ocenić fazy.", "No current price or ATH – the phase cannot be assessed."));
+    else if (dd >= 40) {
+      w.push(s.pick("Cena powyżej ", "Price above ") + usd(ath * 0.6) + s.pick(" (spadek mniejszy niż 40%) → Niejednoznaczna.", " (drawdown under 40%) → Unclear."));
+      if (dsa != null && dsa < 365) w.push(s.pick("Akumulacja możliwa najwcześniej " + s.dfmt(new Date(Date.now() + (365 - dsa) * DAY).toISOString().slice(0, 10)) + " (365 dni od szczytu), jeśli F&G ≤ 25 lub Puell ≤ 0,6.", "Accumulation possible from " + s.dfmt(new Date(Date.now() + (365 - dsa) * DAY).toISOString().slice(0, 10)) + " (365 days after the top) if F&G ≤ 25 or Puell ≤ 0.6."));
+      else if (live.phase === "accum") w.push(s.pick("F&G powyżej 25 i Puell powyżej 0,6 jednocześnie → Bessa. Teraz: F&G ", "F&G above 25 and Puell above 0.6 at the same time → Bear market. Now: F&G ") + (fg == null ? "—" : s.nf(fg)) + ", Puell " + (pu == null ? "—" : s.nf(pu, 2)) + ".");
+      else w.push(s.pick("F&G ≤ 25 lub Puell ≤ 0,6 → Akumulacja. Teraz: F&G ", "F&G ≤ 25 or Puell ≤ 0.6 → Accumulation. Now: F&G ") + (fg == null ? "—" : s.nf(fg)) + ", Puell " + (pu == null ? "—" : s.nf(pu, 2)) + ".");
+    } else if (dd >= 20) {
+      w.push(s.pick("Cena powyżej ", "Price above ") + usd(ath * 0.8) + s.pick(" → Hossa; poniżej ", " → Bull market; below ") + usd(ath * 0.6) + s.pick(" → Bessa.", " → Bear market."));
+    } else {
+      w.push(s.pick("Cena poniżej ", "Price below ") + usd(ath * 0.8) + s.pick(" (spadek ≥ 20%) → Niejednoznaczna.", " (drawdown ≥ 20%) → Unclear."));
+      w.push(s.pick("Cena najwyżej 10% pod szczytem i ≥ 3 z 5 warunków przegrzania → Dystrybucja.", "Price within 10% of the top and ≥ 3 of 5 overheating conditions → Distribution."));
+    }
+    var list = runs.slice(-8).reverse().map(function (r, i, a) {
+      var len = i === 0 ? days : Math.max(1, Math.round((a[i - 1].t - r.t) / DAY));
+      return "<tr><td>" + s.dfmt(r.d) + "</td><td>" + s.esc(nm(r.ph)) + "</td><td>" + s.nf(len) + (i === 0 ? s.pick(" (trwa)", " (ongoing)") : "") + "</td></tr>";
+    }).join("");
+    return '<div class="rh-clock"><h3 class="sib-h3">' + s.pick("Faza rynku w czasie", "Market phase over time") + "</h3>" +
+      '<div class="rh-chg"><div><b>' + s.esc(nm(live.phase)) + "</b><span>" + s.pick("dziś (szacunek dzienny)", "today (daily estimate)") + "</span></div>" +
+      "<div><b>" + s.esc(nm(cur.ph)) + "</b><span>" + s.pick("faza potwierdzona od ", "confirmed since ") + s.dfmt(cur.d) + "</span></div>" +
+      "<div><b>" + s.nf(days) + "</b><span>" + s.pick("dni w tej fazie", "days in this phase") + "</span></div>" +
+      "<div><b>" + (prev ? s.esc(nm(prev.ph)) : "—") + "</b><span>" + s.pick("poprzednia faza", "previous phase") + "</span></div></div>" +
+      '<p class="sib-small">' + s.pick("Kompletność danych dziś: ", "Data completeness today: ") + s.nf(live.o.completeness * 100, 0) + "%. " + s.pick("Fazę uznajemy za zmienioną dopiero po " + CONFIRM + " dniach z rzędu w nowej fazie.", "A phase change counts only after " + CONFIRM + " days in a row in the new phase.") + "</p>" +
+      "<h4>" + s.pick("Co mogłoby zmienić fazę", "What could change the phase") + '</h4><ul class="sib-small">' + w.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" +
+      '<details class="sib-more"><summary>' + s.pick("Historia faz od 2018 r.", "Phase history since 2018") + '</summary><div class="sib-scroll"><table class="sib-table"><thead><tr><th>' + s.pick("Od", "From") + "</th><th>" + s.pick("Faza", "Phase") + "</th><th>" + s.pick("Dni", "Days") + "</th></tr></thead><tbody>" + list + "</tbody></table></div>" +
+      '<p class="sib-small">' + s.pick("Przeliczone według metodologii 1.1 z danych dostępnych danego dnia, nie zapisane w przeszłości. ", "Recalculated with methodology 1.1 from data available each day, not recorded at the time. ") + '<a href="metodologia/">' + s.pick("Jak liczymy?", "How is it calculated?") + "</a></p></details></div>";
   }
   function changeAt(arr, key, days) {
     if (!arr || arr.length < 2) return null;
@@ -184,6 +230,7 @@
       '<div class="rh-tabs" role="group" aria-label="' + s.pick("Zakres", "Range") + '">' + [[90, "90D"], [365, s.pick("1 rok", "1Y")], [1460, s.pick("4 lata", "4Y")], [0, s.pick("Od 2018", "Since 2018")]].map(function (x) { return '<button type="button" data-rh="' + x[0] + '" aria-pressed="' + (X.range === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
       '<div class="rh-box"><canvas id="rh-canvas" role="img" aria-label="' + s.esc(s.pick("Wykres historii wyniku atrakcyjności wyceny; ostatni odczyt ", "Chart of the valuation appeal score; latest ") + (last.o == null ? "—" : last.o) + '/100"') + '></canvas></div>' +
       '<p class="sib-small">' + s.pick("Wynik ryzyka (stopy Fed, inflacja, trend ceny, Strategy) nie ma wiarygodnej historii – część jego danych wpisujemy ręcznie. Zapisujemy go codziennie od ", "The risk score (Fed rates, inflation, price trend, Strategy) has no reliable history – part of its data is entered manually. We record it daily since ") + (snaps[0] ? s.dfmt(snaps[0].d) : "—") + s.pick("; zebrane odczyty: ", "; readings so far: ") + rs.filter(function (x) { return x.r != null; }).length + ". " + s.pick("Wynik nie jest prawdopodobieństwem wzrostu ani sygnałem kupna.", "The score is not a probability of a rise or a buy signal.") + "</p>";
+    el.insertAdjacentHTML("beforeend", clockHtml(H));
     drawChart(H, rs);
   }
   function drawChart(H, rs) {
