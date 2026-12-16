@@ -179,7 +179,7 @@
         return { inv: inv, val: vals[vals.length - 1], vals: vals };
       }
       var dep = (function () { var b = 0, inv = 0, vals = []; for (var i = si; i <= last; i++) { if (i > si) b *= 1 + r; if (WI.mode === "dca" || i === si) { b += A; inv += A; } vals.push(b); } return { inv: inv, val: vals[vals.length - 1], vals: vals }; })();
-      var res = [["btc", "Bitcoin", "#FF7029", run(px.btc)], ["spx", "S&P 500", "#7fb4ff", run(px.spx)], ["gold", T2("Złoto", "Gold"), "#f5c15a", run(px.gold)], ["dep", T2("Lokata ", "Deposit ") + fmt(WI.rate, 1) + "%", "#A1A1AA", dep]];
+      var res = [["btc", "Bitcoin", "#FF7029", run(px.btc)]].concat(C.status && C.status.spx && C.status.spx.ok ? [["spx", "S&P 500", "#7fb4ff", run(px.spx)]] : []).concat([["gold", T2("Złoto", "Gold"), "#f5c15a", run(px.gold)], ["dep", T2("Lokata ", "Deposit ") + fmt(WI.rate, 1) + "%", "#A1A1AA", dep]]);
       var invLine = []; for (var i = si, c = 0; i <= last; i++) { if (WI.mode === "dca" || i === si) c += A; invLine.push(c); }
       var opts = ms.slice(0, last).map(function (m) { return '<option value="' + m + '"' + (m === ms[si] ? " selected" : "") + ">" + monthName(m) + "</option>"; }).reverse().join("");
       el.innerHTML = '<div class="wi-form"><label><span>' + T2("Start", "Start") + '</span><select data-wi="start">' + opts + '</select></label>' +

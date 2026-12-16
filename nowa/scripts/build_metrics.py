@@ -191,7 +191,20 @@ def puell_own(out, errors):
                         "note": "Szacunek własny: cena Bitstamp × nagroda za blok × 144 bloki / średnia z 365 dni"}
 
 
-def macro(out, errors):
+def due(cache, key, hours):
+    """BLS API v1 bez klucza ma limit 25 zapytań/dzień – makro pobieramy najwyżej co `hours` godzin."""
+    t = (cache.get("checked") or {}).get(key)
+    try:
+        return not t or (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(t)).total_seconds() > hours * 3600
+    except ValueError:
+        return True
+
+
+def macro(out, errors, cache=None):
+    cache = cache if cache is not None else {}
+    if not due(cache, "macro", 6):
+        return
+    cache.setdefault("checked", {})["macro"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     try:
         cpi = bls_cpi(get(BLS))
         y = yoy(cpi)
@@ -230,7 +243,7 @@ def main():
     fresh, errors = {}, {}
     puell_own(fresh, errors)  # liczone lokalnie, działa też w trybie --offline
     if "--offline" not in sys.argv:
-        macro(fresh, errors)
+        macro(fresh, errors, cache)
     cache.setdefault("metrics", {}).update(fresh)  # błąd źródła = zostaje poprzedni poprawny odczyt
     for k in REMOVED:  # metodologia 1.1: nie przechowujemy i nie publikujemy danych bez licencji
         cache["metrics"].pop(k, None)

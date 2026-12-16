@@ -79,6 +79,12 @@ class T(unittest.TestCase):
         self.assertEqual(out["fedTrend"]["value"], -1)
         self.assertEqual(out["cpi"]["value"], 3.7)  # ręczny nowszy zostaje
 
+    def test_macro_throttle(self):
+        now = dt.datetime.now(dt.timezone.utc)
+        self.assertTrue(bm.due({}, "macro", 6))
+        self.assertFalse(bm.due({"checked": {"macro": now.isoformat()}}, "macro", 6))
+        self.assertTrue(bm.due({"checked": {"macro": (now - dt.timedelta(hours=7)).isoformat()}}, "macro", 6))
+
     def test_merge_drops_unlicensed(self):
         st = {"metrics": [{"id": i, "value": 1, "date": "2026-12-01", "source": "x"} for i in ("mvrv", "nupl", "hySpread", "etfFlow13d", "cpi")]}
         ids = [m["id"] for m in bm.merge(st, {"metrics": {}})["metrics"]]
