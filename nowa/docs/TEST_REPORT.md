@@ -1,0 +1,41 @@
+# Raport z testów – gałąź `beta-p0`
+
+Data: 16 grudnia 2026. Rozróżniam testy **wykonane przeze mnie** od tych, które **musi wykonać właściciel** (prawdziwe konto Google, prawdziwe urządzenia).
+
+## Wykonane
+
+### Testy jednostkowe
+- Python (`nowa/scripts/test_*.py`): wszystkie zielone, w tym 7 nowych dla `build_daily.py` i 2 nowe dla historii w `build_metrics.py` (Puell bez zaglądania w przyszłość, układ kolumnowy).
+- Node (`nowa/beta/tests/apps_script.test.mjs`): 6 z 6 zielonych – poprawny wiersz, odrzucanie błędnych danych, ochrona przed formułami, UTM, klasyfikacja komentarzy, walidacja e‑mail.
+- CI na gałęzi: przebiegi 49789698839 i 49790062077 zakończone sukcesem.
+
+### Ankieta end-to-end (Chrome headless, prawdziwy `Code.gs` w atrapie Apps Script)
+37 z 38 kontroli zaliczonych. Jedna niezaliczona była błędem samego testu (zła długość wiersza nagłówka), zrzut arkusza potwierdził poprawne dane. Sprawdzone m.in.:
+- zaproszenie po 30 s aktywności, nie przy ukrytej karcie; po 80% przewinięcia;
+- „Dalej” zablokowane bez odpowiedzi, limit 3 wyborów, „Żadna” wyklucza inne;
+- „Wstecz” zachowuje odpowiedzi, Esc zamyka, ponowne otwarcie wraca do kroku;
+- „Dziękujemy” dopiero po `ok:true`; błąd 500 i brak sieci pokazują komunikat i zachowują odpowiedzi;
+- duplikat → `duplicate`, drugie WTP → `already`, za duży ładunek → odrzucony, honeypot → bez zapisu, GET nie zwraca danych;
+- „Może później” = następna wizyta, „Zamknij” = 7 dni, po wysłaniu brak kolejnych zaproszeń;
+- bez adresu endpointu brak automatycznego zaproszenia;
+- na telefonie zaproszenie małe, na dole, nie zasłania treści.
+
+### Regresja
+pl-PL i en-US × 1440×900, 768×1024, 360×640 × `/nowa/`, `/nowa/aplikacja/`, polityka prywatności, cookies: 0 błędów JS, 0 nieudanych żądań, 0 poziomego przewijania.
+
+### Lighthouse 12 (emulacja telefonu, lokalny serwer bez kompresji)
+Wydajność 70, Dostępność 100, Dobre praktyki 100, SEO 66 (`noindex` celowo). FCP 2,7 s, LCP 6,2 s, TBT 190 ms, CLS 0,011. Na GitHub Pages z kompresją wynik może być inny – nie mierzyłem.
+
+### Historia oceny
+Rekonstrukcja od 2018-02-01: m.in. 2018-12-15 → 98, 2021-04-14 → 7, 2021-11-10 → 22, 2022-11-21 → 95, 2025-10-06 (ATH) → 32. Ocena na żywo 94, rekonstrukcja z dnia poprzedniego 93.
+
+## Do wykonania przez właściciela
+
+1. Prawdziwy Apps Script i arkusz według `BETA_SURVEY_SETUP.md`, krok „test końcowy”.
+2. Safari na iPhonie, Chrome na Androidzie, Firefox i Edge na komputerze (nie miałem tych przeglądarek).
+3. Czytnik ekranu (VoiceOver lub NVDA) – przejście przez ankietę.
+4. Okno prywatne: czy bez zgody nie wychodzą żadne zdarzenia statystyk.
+5. Pomiar Lighthouse na adresie github.io po publikacji.
+
+## Ograniczenia
+Sieć w moim środowisku blokowała część API (Coin Metrics, alternative.me), więc dane historyczne pobrał workflow CI. Nie testowałem wtyczki WordPress ani prawdziwych limitów Google.

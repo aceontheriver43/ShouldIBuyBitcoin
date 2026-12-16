@@ -1,0 +1,336 @@
+{
+ "_info": "Kalendarz wydarzeń z oficjalnych źródeł (Fed, BLS). Daty przepisane ręcznie 16.12.2026 – przy zmianie harmonogramu popraw plik. Halving liczy strona z wysokości bloku.",
+ "verified": "2026-12-16",
+ "why": {
+  "fomc": [
+   "Decyzja o stopach procentowych wpływa na koszt pieniądza i płynność. Nie przesądza o kierunku ceny BTC.",
+   "Rate decisions affect the cost of money and liquidity. They don't determine BTC's direction."
+  ],
+  "cpi": [
+   "Inflacja wpływa na oczekiwania co do stóp Fed. Reakcja rynku bywa krótkotrwała i w obie strony.",
+   "Inflation shapes expectations for Fed rates. Market reactions are often brief and go both ways."
+  ],
+  "jobs": [
+   "Dane z rynku pracy wpływają na ocenę ryzyka recesji i decyzje Fed.",
+   "Jobs data affect recession-risk views and Fed decisions."
+  ],
+  "halving": [
+   "Zmniejszenie nowej podaży o połowę. Historycznie poprzedzało hossy, ale próba to tylko 4 cykle.",
+   "New supply is cut in half. Historically it preceded bull runs, but the sample is only 4 cycles."
+  ]
+ },
+ "events": [
+  {
+   "date": "2027-01-08",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za grudzień 2026)",
+   "title_en": "US jobs report (December 2026)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (grudzień 2026)",
+   "title_en": "US CPI inflation (December 2026)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-01-27",
+   "start": "2027-01-26",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 26–27.",
+   "note_en": "Meeting 26–27.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-02-05",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za styczeń 2027)",
+   "title_en": "US jobs report (January 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-02-11",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (styczeń 2027)",
+   "title_en": "US CPI inflation (January 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-03-05",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za luty 2027)",
+   "title_en": "US jobs report (February 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-03-10",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (luty 2027)",
+   "title_en": "US CPI inflation (February 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-03-17",
+   "start": "2027-03-16",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 16–17. Z nowymi projekcjami gospodarczymi (SEP).",
+   "note_en": "Meeting 16–17. With a Summary of Economic Projections (SEP).",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-04-02",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za marzec 2027)",
+   "title_en": "US jobs report (March 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-04-13",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (marzec 2027)",
+   "title_en": "US CPI inflation (March 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-04-28",
+   "start": "2027-04-27",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 27–28.",
+   "note_en": "Meeting 27–28.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-05-07",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za kwiecień 2027)",
+   "title_en": "US jobs report (April 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-05-12",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (kwiecień 2027)",
+   "title_en": "US CPI inflation (April 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-06-04",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za maj 2027)",
+   "title_en": "US jobs report (May 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-06-09",
+   "start": "2027-06-08",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 08–09. Z nowymi projekcjami gospodarczymi (SEP).",
+   "note_en": "Meeting 08–09. With a Summary of Economic Projections (SEP).",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-06-10",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (maj 2027)",
+   "title_en": "US CPI inflation (May 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-07-02",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za czerwiec 2027)",
+   "title_en": "US jobs report (June 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-07-14",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (czerwiec 2027)",
+   "title_en": "US CPI inflation (June 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-07-28",
+   "start": "2027-07-27",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 27–28.",
+   "note_en": "Meeting 27–28.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-08-06",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za lipiec 2027)",
+   "title_en": "US jobs report (July 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-08-11",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (lipiec 2027)",
+   "title_en": "US CPI inflation (July 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-09-03",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za sierpień 2027)",
+   "title_en": "US jobs report (August 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-09-14",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (sierpień 2027)",
+   "title_en": "US CPI inflation (August 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-09-15",
+   "start": "2027-09-14",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 14–15. Z nowymi projekcjami gospodarczymi (SEP).",
+   "note_en": "Meeting 14–15. With a Summary of Economic Projections (SEP).",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-10-08",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za wrzesień 2027)",
+   "title_en": "US jobs report (September 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-10-14",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (wrzesień 2027)",
+   "title_en": "US CPI inflation (September 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-10-27",
+   "start": "2027-10-26",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 26–27.",
+   "note_en": "Meeting 26–27.",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-11-05",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za październik 2027)",
+   "title_en": "US jobs report (October 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-11-10",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (październik 2027)",
+   "title_en": "US CPI inflation (October 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  },
+  {
+   "date": "2027-11-17",
+   "start": "2027-11-16",
+   "time": null,
+   "tz": "America/New_York",
+   "type": "fomc",
+   "title_pl": "Posiedzenie Fed (FOMC): decyzja o stopach",
+   "title_en": "Fed (FOMC) meeting: rate decision",
+   "note_pl": "Posiedzenie 16–17. Z nowymi projekcjami gospodarczymi (SEP).",
+   "note_en": "Meeting 16–17. With a Summary of Economic Projections (SEP).",
+   "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+   "date": "2027-12-03",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "jobs",
+   "title_pl": "Rynek pracy w USA (raport za listopad 2027)",
+   "title_en": "US jobs report (November 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/empsit.htm"
+  },
+  {
+   "date": "2027-12-10",
+   "time": "08:30",
+   "tz": "America/New_York",
+   "type": "cpi",
+   "title_pl": "Inflacja CPI w USA (listopad 2027)",
+   "title_en": "US CPI inflation (November 2027)",
+   "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
+  }
+ ]
+}

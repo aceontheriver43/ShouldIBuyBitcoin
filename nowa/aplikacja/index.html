@@ -14,11 +14,12 @@
 <link rel="stylesheet" href="../assets/sib.css?v=bd8560f5f8">
 <link rel="stylesheet" href="../assets/sib-extra.css?v=1">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=4">
+<link rel="stylesheet" href="../assets/sib-beta.css?v=1">
 <link rel="manifest" href="../manifest.webmanifest">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
 <body class="sib-full">
-<div class="sib-preview">Wersja podglądowa na GitHubie. Zapisy na listę oczekujących ruszą po przeniesieniu na WordPress.</div>
+<div class="sib-preview"><span class="sv-beta">BETA</span><span>Wersja testowa przed premierą. Zapisy na listę oczekujących ruszą po uruchomieniu zapisu.</span><button type="button" data-feedback>Przekaż swoją opinię</button></div>
 <div class="sib" id="sib-app" data-lang="pl"><header class="sib-top">
 	<div class="sib-top-in">
 		<a class="sib-brand" href="../#start" aria-label="Should I Buy Bitcoin? – start"><img decoding="async" src="../assets/logo.png" width="34" height="34" alt=""><span>Should I Buy <b>Bitcoin?</b></span></a>
@@ -113,7 +114,7 @@
 	</div>
 	<div class="ap-prices">
 		<div class="sib-card ap-price"><h3 data-en="Website and app">Strona i aplikacja</h3><p class="ap-amt">0 zł</p><p class="sib-muted" data-en="Forever. No account required on the website.">Zawsze. Na stronie bez zakładania konta.</p></div>
-		<div class="sib-card ap-price ap-price-prem"><h3>Premium</h3><p class="ap-amt" data-en="approx. 19–29 zł &lt;small&gt;/ month&lt;/small&gt;">ok. 19–29 zł <small>/ mies.</small></p><p class="sib-muted" data-en="or approx. 199 zł / year · 7 days free trial">lub ok. 199 zł / rok · 7 dni za darmo</p><p class="sib-small" data-en="Planned price, not final. We will set it based on answers from the waitlist.">Cena planowana, nie ostateczna. Ustalimy ją na podstawie odpowiedzi z listy oczekujących.</p></div>
+		<div class="sib-card ap-price ap-price-prem"><h3>Premium</h3><p class="ap-amt" data-en="29.90 zł &lt;small&gt;/ month&lt;/small&gt;">29,90 zł <small>/ mies.</small></p><p class="sib-muted" data-en="or approx. 199 zł / year · 7 days free trial">lub ok. 199 zł / rok · 7 dni za darmo</p><p class="sib-small" data-en="Planned price, not final. We will set it based on answers from the waitlist.">Cena planowana, nie ostateczna. Ustalimy ją na podstawie odpowiedzi z listy oczekujących.</p></div>
 	</div>
 </section>
 
@@ -168,9 +169,10 @@
 	<button type="button" class="ux-sticky-x" data-ux-close aria-label="Zamknij">×</button>
 </div>
 </div>
-<script>window.SIB_CFG={"mode": "static", "wlApi": ""};</script>
+<script>window.SIB_CFG={"mode": "static", "wlApi": "", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "version": "2.2.0-beta", "feedback": {"endpoint": "", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": false}};</script>
+<script src="../assets/sib-survey.js?v=1" defer></script>
 <script src="../assets/sib-app.js?v=3a" defer></script>
-<script src="../assets/sib-extra.js?v=1" defer></script>
+<script src="../assets/sib-extra.js?v=2" defer></script>
 <script src="../assets/sib-alerts.js?v=3a" defer></script>
 <script src="../assets/sib-ux.js?v=3" defer></script>
 </body>

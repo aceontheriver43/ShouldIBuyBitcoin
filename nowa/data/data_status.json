@@ -1,0 +1,215 @@
+{
+ "generated": "2026-12-16T11:52:42+00:00",
+ "sources": [
+  {
+   "id": "price",
+   "label": "Cena BTC (alternative.me)",
+   "group": "market",
+   "last_ok": "2026-12-16T11:52:01+00:00",
+   "age_days": 0.0,
+   "fresh": true,
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "fng",
+   "label": "Fear & Greed (alternative.me)",
+   "group": "market",
+   "last_ok": "2026-12-16T11:52:02+00:00",
+   "age_days": 0.0,
+   "fresh": true,
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "fx",
+   "label": "Kursy walut (NBP)",
+   "group": "market",
+   "last_ok": "2026-12-16T11:52:02+00:00",
+   "age_days": 0.0,
+   "fresh": true,
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "chain",
+   "label": "Wysokość bloku (mempool.space)",
+   "group": "market",
+   "last_ok": "2026-12-16T11:52:03+00:00",
+   "age_days": 0.0,
+   "fresh": true,
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "history",
+   "label": "Historia cen dziennych (Bitstamp)",
+   "group": "market",
+   "last_ok": "2026-12-16T11:52:04+00:00",
+   "age_days": 0.0,
+   "fresh": true,
+   "ok": true,
+   "error": null
+  },
+  {
+   "id": "mvrv",
+   "label": "MVRV",
+   "group": "auto",
+   "last_ok": "2026-12-15",
+   "age_days": 1.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://coinmetrics.io/community-network-data/"
+  },
+  {
+   "id": "mvrvz",
+   "label": "MVRV Z-Score",
+   "group": "auto",
+   "last_ok": "2026-12-15",
+   "age_days": 1.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://coinmetrics.io/community-network-data/"
+  },
+  {
+   "id": "nupl",
+   "label": "NUPL",
+   "group": "auto",
+   "last_ok": "2026-12-15",
+   "age_days": 1.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://coinmetrics.io/community-network-data/"
+  },
+  {
+   "id": "realizedPrice",
+   "label": "Realized Price (USD)",
+   "group": "auto",
+   "last_ok": "2026-12-15",
+   "age_days": 1.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://coinmetrics.io/community-network-data/"
+  },
+  {
+   "id": "puell",
+   "label": "Puell Multiple",
+   "group": "auto",
+   "last_ok": "2026-12-15",
+   "age_days": 1.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://coinmetrics.io/community-network-data/"
+  },
+  {
+   "id": "ma200w",
+   "label": "Średnia 200 tygodni (USD)",
+   "group": "manual",
+   "last_ok": "2026-12-11",
+   "age_days": 5.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
+  },
+  {
+   "id": "ma200d",
+   "label": "Średnia 200 dni (USD)",
+   "group": "manual",
+   "last_ok": "2026-12-13",
+   "age_days": 3.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
+  },
+  {
+   "id": "fedTrend",
+   "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
+   "group": "auto",
+   "last_ok": "2026-12-15",
+   "age_days": 1.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://fred.stlouisfed.org/series/DFEDTARU"
+  },
+  {
+   "id": "cpi",
+   "label": "Inflacja CPI r/r w USA (%)",
+   "group": "manual",
+   "last_ok": "2026-12-10",
+   "age_days": 6.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
+  },
+  {
+   "id": "hySpread",
+   "label": "Spread obligacji High Yield (pb)",
+   "group": "auto",
+   "last_ok": "2026-12-14",
+   "age_days": 2.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+  },
+  {
+   "id": "etfFlow13d",
+   "label": "Przepływy ETF BTC, 13 sesji (mln USD)",
+   "group": "manual",
+   "last_ok": "2026-12-11",
+   "age_days": 5.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://farside.co.uk/btc/"
+  },
+  {
+   "id": "oiChange",
+   "label": "Zmiana Open Interest (%)",
+   "group": "manual",
+   "last_ok": "2026-12-10",
+   "age_days": 6.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://www.coinglass.com/"
+  },
+  {
+   "id": "funding",
+   "label": "Funding rate (%)",
+   "group": "manual",
+   "last_ok": "2026-12-12",
+   "age_days": 4.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://www.coinglass.com/"
+  },
+  {
+   "id": "strategyAvgCost",
+   "label": "Strategy: średni koszt BTC (USD)",
+   "group": "manual",
+   "last_ok": "2026-12-06",
+   "age_days": 10.49,
+   "fresh": true,
+   "ok": true,
+   "source": "https://www.strategy.com/purchases"
+  },
+  {
+   "id": "videos",
+   "label": "Filmy ekspertów (YouTube RSS)",
+   "group": "content",
+   "last_ok": "2026-12-16T11:52:04+00:00",
+   "age_days": 0.0,
+   "fresh": true,
+   "ok": true
+  },
+  {
+   "id": "news",
+   "label": "Aktualności (RSS wydawców)",
+   "group": "content",
+   "last_ok": "2026-12-16T11:02:25Z",
+   "age_days": 0.03,
+   "fresh": true,
+   "ok": true
+  }
+ ],
+ "auto_errors": {},
+ "stale": []
+}

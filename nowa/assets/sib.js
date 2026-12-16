@@ -40,7 +40,7 @@
       ac_h: "Akademia", ac_em: "bez żargonu", sim_h: "Symulator", sim_em: "„co jeśli”", sim_lead: "Policz zakupy w częściach, prowizje, kurs walut, hipotetyczny podatek i roczny zwrot (CAGR). Pokazujemy też scenariusze straty.",
       wl_email: "Adres e-mail", wl_ph: "twoj@email.pl", wl_btn: "Zapisz mnie", privacy: "Polityka prywatności", wl_info: "Jeden wymagany adres e-mail. Bez karty, konta i danych inwestycyjnych. Napiszemy wyłącznie o starcie aplikacji.",
       inst_h: "Dodaj stronę do ekranu telefonu", inst_txt: "Android (Chrome): menu ⋮ → Zainstaluj aplikację. iPhone (Safari): Udostępnij → Do ekranu początkowego.", inst_btn: "Zainstaluj teraz",
-      foot_src: "Dane: alternative.me (cena, Fear & Greed), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem.",
+      foot_src: "Dane: alternative.me (cena, Fear & Greed), NBP (kursy walut), YouTube RSS (filmy). Coin Metrics Community (MVRV, NUPL, Puell – automatycznie), FRED (makro – automatycznie). Przepływy ETF, dźwignia i Strategy wpisywane ręcznie, zawsze z datą i źródłem.",
       skip_btn: "Pomiń", back: "Wstecz", next: "Dalej", done: "Gotowe",
       wl_sending: "Wysyłam…", wl_bad: "Podaj poprawny adres e-mail.", wl_consent: "Zaznacz zgodę, abyśmy mogli napisać o starcie aplikacji.", wl_fail: "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.",
       msg_confirmed: "Dziękujemy! Adres potwierdzony. Jesteś na liście oczekujących.", msg_already: "Ten adres był już potwierdzony.", msg_expired: "Link wygasł. Zapisz się ponownie, wyślemy nowy.", msg_invalid: "Link jest nieprawidłowy.", msg_removed: "Twój adres został usunięty z listy.", msg_saved: "Dziękujemy! Sprawdź skrzynkę e-mail.",
@@ -63,7 +63,7 @@
       ac_h: "Academy", ac_em: "without jargon", sim_h: "Simulator", sim_em: "“what if”", sim_lead: "Model buying in parts, fees, FX, hypothetical tax and annual return (CAGR). Loss scenarios included.",
       wl_email: "E-mail address", wl_ph: "you@email.com", wl_btn: "Join the waitlist", privacy: "Privacy policy", wl_info: "One required e-mail address. No card, account or investment data. We will only write about the app launch.",
       inst_h: "Add this site to your phone", inst_txt: "Android (Chrome): menu ⋮ → Install app. iPhone (Safari): Share → Add to Home Screen.", inst_btn: "Install now",
-      foot_src: "Data: alternative.me (price, Fear & Greed), NBP (FX rates), YouTube RSS (videos). On-chain and macro readings are entered manually, always with a date and source.",
+      foot_src: "Data: alternative.me (price, Fear & Greed), NBP (FX rates), YouTube RSS (videos). Coin Metrics Community (MVRV, NUPL, Puell – automatic), FRED (macro – automatic). ETF flows, leverage and Strategy are entered manually, always with a date and source.",
       skip_btn: "Skip", back: "Back", next: "Next", done: "Done",
       wl_sending: "Sending…", wl_bad: "Please enter a valid e-mail address.", wl_consent: "Please tick the consent box.", wl_fail: "Sending failed. Check your connection and try again.",
       msg_confirmed: "Thank you! Your address is confirmed. You are on the waitlist.", msg_already: "This address was already confirmed.", msg_expired: "The link has expired. Sign up again and we will send a new one.", msg_invalid: "The link is invalid.", msg_removed: "Your address has been removed from the list.", msg_saved: "Thank you! Check your inbox.",
@@ -88,7 +88,7 @@
     ex_h: "Moi eksperci", ex_lead: "Sam wybierasz, kogo obserwujesz. Najnowsze filmy obserwowanych są na górze. Lista to propozycje, nie ranking jakości.",
     ac_h: "Zrozum Bitcoin", ac_lead: "Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia.",
     pf_h: "Mój portfel", wl_info: "Jeden wymagany adres e-mail. Bez karty, konta i płatności. Napiszemy wyłącznie o starcie aplikacji.",
-    foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem."
+    foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Coin Metrics Community (MVRV, NUPL, Puell – automatycznie), FRED (makro – automatycznie). Przepływy ETF, dźwignia i Strategy wpisywane ręcznie, zawsze z datą i źródłem."
   });
   Object.assign(TR.en, {
     nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", menu: "Menu", app_more: "See what the app will offer →", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "Premium app",
@@ -101,7 +101,7 @@
     ex_h: "My experts", ex_lead: "You choose whom to follow. The newest videos from people you follow come first. The list is a suggestion, not a quality ranking.",
     ac_h: "Understand Bitcoin", ac_lead: "Key terms without jargon: definition, how to read it, an example and the limits.",
     pf_h: "My portfolio", wl_info: "One required e-mail address. No card, account or payment. We will only write about the app launch.",
-    foot_src: "Data: alternative.me (price, Fear & Greed), Bitstamp (daily price history), mempool.space (block height), NBP (FX rates), YouTube RSS (videos). On-chain and macro metrics are entered manually, always with a date and source."
+    foot_src: "Data: alternative.me (price, Fear & Greed), Bitstamp (daily price history), mempool.space (block height), NBP (FX rates), YouTube RSS (videos). Coin Metrics Community (MVRV, NUPL, Puell – automatic), FRED (macro – automatic). ETF flows, leverage and Strategy are entered manually, always with a date and source."
   });
   var L = function () { return U.lang === "en" ? "en" : "pl"; };
   var t = function (k) { return (TR[L()][k] != null ? TR[L()][k] : TR.pl[k]) || k; };
@@ -135,7 +135,7 @@
   function priceUsd() { var p = mkt().price; return p && p.usd ? p.usd : null; }
   function priceStale() { var p = mkt().price; return !p || (Date.now() - new Date(p.at)) > 3 * 3600e3; }
   function athObj() { return mkt().ath || (S.stat && S.stat.ath) || null; }
-  function manual(id) { var m = ((S.st && S.st.metrics) || []).filter(function (x) { return x.id === id; })[0]; return m && m.value != null && m.value !== "" ? { value: +m.value, date: m.date, source: m.source, label: m.label } : null; }
+  function manual(id, list) { var m = (list || (S.st && S.st.metrics) || []).filter(function (x) { return x.id === id; })[0]; return m && m.value != null && m.value !== "" ? { value: +m.value, date: m.date, source: m.source, label: m.label } : null; }
 
   /* ================= silnik wyników (bez AI) ================= */
   var ENGINE = CFG.engine || "0.2.0-experimental", MIN_COMPLETENESS = 0.6;
@@ -162,11 +162,17 @@
     fedTrend: ["Kierunek stóp Fed", "Fed rate direction"], cpi: ["Inflacja CPI (USA)", "CPI inflation (US)"], hySpread: ["Spread obligacji HY", "High-yield spread"], etfFlow13d: ["Przepływy ETF (13 sesji)", "ETF flows (13 sessions)"], oiChange: ["Zmiana Open Interest", "Open interest change"], funding: ["Funding rate", "Funding rate"], vs200d: ["Cena vs średnia 200D", "Price vs 200D average"], strategyUnderwater: ["Strategy: cena vs średni koszt", "Strategy: price vs average cost"]
   };
   var CTERM = { mvrv: "mvrv", puell: "puell", drawdown: "drawdown", daysSinceAth: "ath", fearGreed: "fearGreed", vs200w: "ma200", fedTrend: "liquidity", cpi: "liquidity", hySpread: "cycle18", etfFlow13d: "etf", oiChange: "openInterest", funding: "funding", vs200d: "ma200", strategyUnderwater: "etf" };
+  /* zegar silnika: domyślnie teraz; przy liczeniu historii ustawiany na datę migawki (brak look-ahead) */
+  var ASOF = null, NOW = function () { return ASOF || Date.now(); };
+  function evalAt(src, asOf) { ASOF = asOf || null; try { var m = metrics(src); return { m: m, o: score("opp", m), r: score("risk", m), phase: phase2(m) }; } finally { ASOF = null; } }
   var clamp = function (x) { return Math.min(100, Math.max(0, x)); };
   var normalize = function (x, a0, a100) { return a0 === a100 ? 0 : clamp((x - a0) / (a100 - a0) * 100); };
-  function metrics() {
-    var m = {}, p = priceUsd(), pm = mkt().price, ath = athObj(), today = new Date().toISOString().slice(0, 10);
-    ["mvrv", "mvrvz", "nupl", "realizedPrice", "puell", "ma200w", "ma200d", "fedTrend", "cpi", "hySpread", "etfFlow13d", "oiChange", "funding", "strategyAvgCost"].forEach(function (k) { var x = manual(k); if (x) m[k] = x; });
+  /* metrics(src): src = migawka { market, metrics } z data/daily.json (historia) – ta sama metodologia co na żywo */
+  function metrics(src) {
+    var MK = src ? (src.market || {}) : ((S.st && S.st.market) || {}), ML = src ? (src.metrics || []) : null;
+    var mkt = function () { return MK; }, priceUsd = function () { return MK.price && MK.price.usd ? MK.price.usd : null; }, athObj = function () { return MK.ath || (!src && S.stat && S.stat.ath) || null; };
+    var m = {}, p = priceUsd(), pm = mkt().price, ath = athObj(), today = new Date(NOW()).toISOString().slice(0, 10);
+    ["mvrv", "mvrvz", "nupl", "realizedPrice", "puell", "ma200w", "ma200d", "fedTrend", "cpi", "hySpread", "etfFlow13d", "oiChange", "funding", "strategyAvgCost"].forEach(function (k) { var x = manual(k, ML); if (x) m[k] = x; });
     if (mkt().ma200d_own) m.ma200d = { value: mkt().ma200d_own.value, date: mkt().ma200d_own.date, source: pick("obliczenie z historii cen", "computed from price history") };
     ["ma200d", "ma200w"].forEach(function (k) { var a = mkt()[k]; if (a && a.value > 0 && (!m[k] || a.date >= m[k].date)) m[k] = { value: a.value, date: a.date, source: pick("obliczenie z cen dziennych (Bitstamp)", "computed from daily prices (Bitstamp)") }; });
     var fg = mkt().fng; if (fg && fg.value != null) m.fearGreed = { value: +fg.value, date: fg.at, source: "alternative.me" };
@@ -183,7 +189,7 @@
     return m;
   }
   function score(kind, m) {
-    var defs = kind === "opp" ? OPP : RISK, tot = 0, ok = 0, acc = 0, now = Date.now();
+    var defs = kind === "opp" ? OPP : RISK, tot = 0, ok = 0, acc = 0, now = NOW();
     var comps = defs.map(function (d) {
       tot += d.w; var x = m[d.m];
       if (!x || !isFinite(x.value)) return { id: d.id, w: d.w, raw: null, pts: null, st: "missing" };
@@ -208,7 +214,7 @@
   var HALVINGS = ["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20"];
   function cond(m, key, test, maxAge) {
     var x = m[key]; if (!x || !isFinite(x.value)) return { st: "unknown" };
-    if ((Date.now() - Date.parse(x.date)) / DAY > (maxAge || 30)) return { st: "unknown", stale: true, v: x.value, date: x.date };
+    if ((NOW() - Date.parse(x.date)) / DAY > (maxAge || 30)) return { st: "unknown", stale: true, v: x.value, date: x.date };
     return { st: test(x.value), v: x.value, date: x.date, src: x.source };
   }
   var lvl = function (v, met, near, dir) { return dir < 0 ? (v <= met ? "met" : v <= near ? "near" : "notmet") : (v >= met ? "met" : v >= near ? "near" : "notmet"); };
@@ -227,7 +233,7 @@
     ];
   }
   function topConds(m) {
-    var hd = HALVINGS[HALVINGS.length - 1], since = Math.floor((Date.now() - Date.parse(hd)) / DAY);
+    var hd = HALVINGS[HALVINGS.length - 1], since = Math.floor((NOW() - Date.parse(hd)) / DAY);
     return [
       { term: "ath", n: ["Cena przy szczycie (≤ 5% od ATH)", "Price near the top (≤ 5% from ATH)"], hist: ["warunek konieczny szczytu", "a prerequisite for a top"], r: cond(m, "drawdownPct", function (v) { return lvl(v, 5, 15, -1); }, 3), f: function (v) { return "−" + nf(v, 0) + "%"; } },
       { term: "fearGreed", n: ["Skrajna chciwość (F&G ≥ 85)", "Extreme greed (F&G ≥ 85)"], hist: ["typowe przy szczytach 2017 i 2021", "typical at the 2017 and 2021 tops"], r: cond(m, "fearGreed", function (v) { return lvl(v, 85, 75, 1); }, 3), f: function (v) { return nf(v); } },
@@ -1083,6 +1089,15 @@
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return say(msg, t("wl_bad"), "warn");
         if (!f.elements.consent.checked) return say(msg, t("wl_consent"), "warn");
         if (STATIC && CFG.wlApi) return wlRemote(f, em, msg, btn);
+        if (STATIC && window.SIB_FEEDBACK && SIB_FEEDBACK.waitlist) {
+          btn.disabled = true; say(msg, t("wl_sending"), "");
+          var ct = (f.querySelector("[data-t=consent]") || {}).textContent || "";
+          return SIB_FEEDBACK.send("waitlist", { email: em, consent: true, consentText: ct.trim().slice(0, 400), hp: f.elements.website.value }).then(function (j) {
+            if (!j || j.ok !== true) throw { code: (j && j.error) || "bad_response" };
+            say(msg, j.status === "already" ? pick("Ten adres jest już na liście. Dziękujemy!", "This address is already on the list. Thank you!") : pick("Zapisano. Napiszemy tylko o starcie aplikacji.", "Saved. We will only write about the app launch."), "ok"); f.reset(); f.elements.lang.value = L();
+            SIB_FEEDBACK.track("waitlist_ok");
+          }).catch(function (e2) { say(msg, e2 && e2.code === "bad_email" ? t("wl_bad") : t("wl_fail"), "warn"); }).then(function () { btn.disabled = false; });
+        }
         if (STATIC) return say(msg, pick("To wersja podglądowa strony. Zapisy ruszą po instalacji na WordPressie – Twój adres nie został nigdzie wysłany ani zapisany.", "This is a preview version. Sign-ups will open after the WordPress launch – your address was not sent or stored anywhere."), "warn");
         btn.disabled = true; say(msg, t("wl_sending"), "");
         try {
@@ -1176,7 +1191,7 @@
     var tx = S.st && S.st.texts;
     if (tx) $$("[data-t]").forEach(function (el) { var v = tx[el.dataset.t]; if (v) el.textContent = v[L()] || v.pl; });
     $$("[data-lang-field]").forEach(function (el) { el.value = L(); });
-    $("[data-set-lang]").textContent = t("lang_btn");
+    $("[data-set-lang]").textContent = t("lang_btn"); $("[data-set-lang]").setAttribute("aria-label", t("lang_btn") + (L() === "en" ? " – zmień język na polski" : " – switch language to English"));
     saveU();
   }
 
@@ -1429,6 +1444,8 @@
     renderTop(); renderHero(m); renderClock(m); renderKeys(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
     if (CYC.hist && window.Chart) renderCycleChart(); else if (!CYC.loading && (CYC.err || !CFG.history)) renderCycleChart();
     renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); renderNews(); showHints();
+    window.SIB = { S: S, U: U, CFG: CFG, CYC: CYC, metrics: metrics, evalAt: evalAt, PH: PH, CNAME: CNAME, OPP: OPP, RISK: RISK, L: L, pick: pick, money: money, nf: nf, pct: pct, dfmt: dfmt, ago: ago, esc: esc, term: term, getJSON: getJSON, ensureCyc: ensureCyc, halvingInfo: halvingInfo, lvlWord: lvlWord, follow: follow, experts: experts, now: m };
+    try { document.dispatchEvent(new CustomEvent("sib:render")); } catch (e) {}
     var st = mkt().status || {};
     $("#sib-data-info").textContent = pick("Cena: ", "Price: ") + (mkt().price ? ago(mkt().price.at) : "—") + " · " + pick("filmy: ", "videos: ") + (S.st.feeds.updated ? ago(S.st.feeds.updated) : "—") + " · " + pick("wskaźniki ręczne: stan z dat przy odczytach", "manual indicators: as of the dates shown") + (S.offline ? " · " + pick("TRYB OFFLINE – dane mogą być nieaktualne", "OFFLINE – data may be stale") : "");
   }

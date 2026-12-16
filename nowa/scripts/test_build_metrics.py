@@ -21,6 +21,21 @@ class T(unittest.TestCase):
         self.assertIsNone(bm.puell([1] * 100))
         self.assertAlmostEqual(bm.puell([1] * 364 + [2]), 2 / (365 + 1) * 365, places=6)
 
+    def test_puell_series_no_lookahead(self):
+        iss = [("2020-01-%02d" % (i % 28 + 1) if False else (dt.date(2019, 1, 1) + dt.timedelta(days=i)).isoformat(), 1.0) for i in range(400)]
+        iss[-1] = (iss[-1][0], 2.0)
+        ser = bm.puell_series(iss, "2019-12-01")
+        self.assertIsNone(ser[0][1] if ser[0][0] < "2019-12-31" else None)
+        self.assertAlmostEqual(ser[-1][1], round(2 / (366 / 365), 3))
+        # przed upływem 365 dni brak odczytu
+        self.assertIsNone(bm.puell_series(iss[:100], "2019-01-01")[-1][1])
+
+    def test_hist_columns(self):
+        h = bm.hist_columns({"a": [("2020-01-01", 1), ("2020-01-03", 3)], "b": [("2020-01-02", 2)]})
+        self.assertEqual(h["d0"], "2020-01-01")
+        self.assertEqual(h["a"], [1, None, 3])
+        self.assertEqual(h["b"], [None, 2, None])
+
     def test_mvrv_z(self):
         mc = [100.0] * 400 + [200.0]
         mv = [1.0] * 400 + [2.0]

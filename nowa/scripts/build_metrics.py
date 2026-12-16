@@ -23,6 +23,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "data")
 STATE = os.path.join(DATA, "state.json")
 CACHE = os.path.join(DATA, "metrics_auto.json")
+HIST = os.path.join(DATA, "metrics_hist.json")  # dzienne serie do historii wyceny (bez look-ahead)
+HIST_FROM = "2018-02-01"  # od tej daty istnieje też historia Fear & Greed
+HSER = {}
 UA = "ShouldIBuyBitcoin-static/1.0 (+GitHub Actions)"
 CM = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
@@ -71,6 +74,37 @@ def puell(issuance_usd):
         return None
     ma = sum(xs[-365:]) / 365
     return None if ma <= 0 else xs[-1] / ma
+
+
+def puell_series(iss, start):
+    """Puell Multiple dla każdego dnia od `start`: emisja dnia / średnia z 365 dni do tego dnia włącznie (tylko przeszłość)."""
+    vals = [v for _, v in iss]
+    out, run, win = [], 0.0, []
+    for i, (d, v) in enumerate(iss):
+        win.append(v or 0.0)
+        run += v or 0.0
+        if len(win) > 365:
+            run -= win.pop(0)
+        if d >= start:
+            ok = len(win) == 365 and v is not None and run > 0
+            out.append((d, round(v / (run / 365), 3) if ok else None))
+    return out
+
+
+def hist_columns(series_map):
+    """{nazwa: [(data, wartość)]} -> {"d0": pierwsza data, nazwa: [wartości dzień po dniu]}; brak dnia = null."""
+    days = sorted({d for ser in series_map.values() for d, _ in ser})
+    if not days:
+        return None
+    d0 = dt.date.fromisoformat(days[0])
+    n = (dt.date.fromisoformat(days[-1]) - d0).days + 1
+    out = {"d0": days[0], "d1": days[-1]}
+    for k, ser in series_map.items():
+        col = [None] * n
+        for d, v in ser:
+            col[(dt.date.fromisoformat(d) - d0).days] = v
+        out[k] = col
+    return out
 
 
 def yoy(series):
@@ -138,6 +172,7 @@ def onchain(out, errors):
         errors["coinmetrics"] = str(e)[:200]
         return
     dm, ds = dict(mc), dict(sp)
+    HSER["mvrv"] = [(d, round(v, 4) if v else None) for d, v in mv if d >= HIST_FROM]
     common = [d for d, v in mv if v and dm.get(d)]
     if not common:
         errors["coinmetrics"] = "brak wspólnych dat"
@@ -160,6 +195,7 @@ def onchain(out, errors):
     try:
         iss = cm_series("IssTotUSD")
         p = puell([v for _, v in iss])
+        HSER["puell"] = puell_series(iss, HIST_FROM)
         if p is not None:
             out["puell"] = {"value": round(p, 2), "date": iss[-1][0], "source": "https://coinmetrics.io/community-network-data/", "note": src}
     except Exception as e:  # noqa: BLE001
@@ -214,6 +250,16 @@ def main():
         cache["updated"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     with open(CACHE, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=1)
+    if HSER.get("mvrv") and HSER.get("puell"):
+        h = hist_columns(HSER)
+        h.update({"source": "Coin Metrics Community API (CC BY-NC 4.0), obliczenia własne", "updated": cache.get("updated")})
+        old = load(HIST, {})
+        if old.get("fng") and old.get("d0") == h["d0"]:  # kolumnę F&G dopisuje build_daily.py – zachowaj ją
+            n = len(h["mvrv"])
+            h["fng"] = (old["fng"] + [None] * n)[:n]
+            h["fng_source"] = old.get("fng_source")
+        with open(HIST, "w", encoding="utf-8") as f:
+            json.dump(h, f, ensure_ascii=False, separators=(",", ":"))
     state = load(STATE, None)
     if state is not None:
         with open(STATE, "w", encoding="utf-8") as f:
