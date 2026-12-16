@@ -36,6 +36,10 @@ jobs:
       - name: Nowa wersja – aktualności i bezpieczeństwo (RSS)
         run: python3 nowa/scripts/build_news.py
         timeout-minutes: 10
+      - name: Nowa wersja – dzienne migawki, historia Fear & Greed i status danych (podsumowanie „60 sekund”)
+        run: python3 nowa/scripts/build_daily.py
+        timeout-minutes: 3
+        continue-on-error: true
       - name: Nowa wersja – dane do symulatora „co by było gdyby” (NBP, S&P 500)
         run: python3 nowa/scripts/build_compare.py
         timeout-minutes: 10

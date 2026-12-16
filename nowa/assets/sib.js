@@ -1191,7 +1191,7 @@
     var tx = S.st && S.st.texts;
     if (tx) $$("[data-t]").forEach(function (el) { var v = tx[el.dataset.t]; if (v) el.textContent = v[L()] || v.pl; });
     $$("[data-lang-field]").forEach(function (el) { el.value = L(); });
-    $("[data-set-lang]").textContent = t("lang_btn");
+    $("[data-set-lang]").textContent = t("lang_btn"); $("[data-set-lang]").setAttribute("aria-label", t("lang_btn") + (L() === "en" ? " – zmień język na polski" : " – switch language to English"));
     saveU();
   }
 
