@@ -1,22 +1,24 @@
-# Raport końcowy – beta Should I Buy Bitcoin?
+# Raport końcowy – audyt licencji, biznes i beta (16.12.2026)
 
-1. **Gdzie jest praca:** gałąź `beta-p0` w repozytorium. Wersja na żywo (main) nie została zmieniona.
-2. **Audyt produktu:** `PRODUCT_AUDIT.md`, średnia ocena 6,6/10 w 20 obszarach.
-3. **Konkurencja:** `COMPETITOR_ANALYSIS.md`, 31 serwisów z listy + 3 dodatkowe, z rozróżnieniem „sprawdzone” i „tylko z materiałów”.
-4. **Najmocniejsza strona:** jedna zrozumiała ocena po polsku i narzędzia osobiste bez konta.
-5. **Największa słabość:** część danych wpisywana ręcznie i wolne ładowanie na telefonie (LCP 6,2 s lokalnie).
-6. **Ankieta:** gotowa i przetestowana (37/38 kontroli, jedna niezaliczona była błędem testu). Nie działa, dopóki właściciel nie wklei adresu Apps Script.
-7. **Backend ankiety:** `nowa/beta/apps-script/Code.gs`, arkusze ODPOWIEDZI, STATYSTYKI, SUGESTIE, RAPORT (+ ANALITYKA). Publiczny adres tylko przyjmuje dane.
-8. **Instrukcja:** `BETA_SURVEY_SETUP.md`, krok po kroku. Arkusz nie został utworzony – nie mam dostępu do konta Google.
-9. **Bezpieczeństwo ankiety:** walidacja po stronie serwera, ochrona przed formułami, honeypot, limity, deduplikacja, brak IP.
-10. **Twój Bitcoin w 60 sekund:** reguły bez AI, mówi wprost, gdy nic się nie zmieniło.
-11. **Historia oceny:** odtworzona od 2018 bez zaglądania w przyszłość. Ocena ryzyka ma historię dopiero od dziennych migawek (nie zmyślałem wcześniejszej).
-12. **Kalendarz:** FOMC, CPI i raporty o zatrudnieniu na 2027 z federalreserve.gov i bls.gov, w czasie polskim.
-13. **Status danych:** w stopce, pokazuje wiek każdego źródła.
-14. **Statystyki:** własne, bez identyfikatorów, domyślnie wyłączone; włączenie wymaga decyzji i zapisu w polityce prywatności.
-15. **Licencje:** dane Coin Metrics są tylko do użytku niekomercyjnego – ważne przed Premium.
-16. **Formularz w `/aplikacja/`** łączy e‑mail z odpowiedziami. Do rozdzielenia w P1 (dotyczy wtyczki WP).
-17. **Promocja dla 100 osób** pozostaje wyłączona. Nie obiecywałem darmowego Premium.
-18. **Testy:** `TEST_REPORT.md`. Do zrobienia przez właściciela: Safari/iPhone, Android, Firefox, Edge, czytnik ekranu, prawdziwy arkusz.
-19. **Dalsze prace:** `DEVELOPMENT_BACKLOG.md` (P1 proste, P2 tylko za zgodą).
-20. **Następny krok:** właściciel tworzy arkusz i wkleja adres, a po jego zgodzie łączę `beta-p0` z main (publikacja).
+Poprzedni raport (beta P0) jest w historii Git. Ten dotyczy gałęzi `beta-p2`, metodologii 1.1.
+
+1. **Gdzie jest praca:** gałąź `beta-p2`, publikacja na żywo przez połączenie z `main` dopiero po testach.
+2. **Audyt licencji:** `LICENSE_AUDIT.md`, karta dla każdego źródła (17 pól), osobno: dostęp, użycie komercyjne, wyświetlanie, przechowywanie, redystrybucja, wskaźniki pochodne.
+3. **Wyłączone (🔴):** Coin Metrics (MVRV, MVRV Z, NUPL, cena realizowana), Farside (ETF), S&P 500, CoinGecko w alertach, pobieranie stron YouTube. Decyzja właściciela: „Wyłącz od razu”.
+4. **Zastąpione:** Puell liczony samodzielnie (korelacja 0,969 z dawną serią), CPI z BLS, stopa z NY Fed. Wszystko bez abonamentów (zasada „zero subskrypcji”).
+5. **Do decyzji (🟡):** licencja ceny Bitstamp (albo płatne API, ok. 348 USD/rok), zgoda Farside, klucz YouTube Data API, przeniesienie z GitHub Pages przed sprzedażą.
+6. **Cennik:** 29,90 zł/mies. lub 299 zł/rok (24,92 zł/mies., oszczędność 59,80 zł, „Oszczędzasz 17% w skali roku”). Jedno miejsce w kodzie: `sib-pricing.js`. Premium oznaczone jako planowane, płatności wyłączone.
+7. **Promocja 199 zł dla pierwszych 100:** przeanalizowana w `BUSINESS_MODEL.md`, nieopublikowana.
+8. **Metodologia:** strona „Jak liczymy?” (`/metodologia/`) i `METHODOLOGY.md`. Dwie osobne oceny, nigdy przedstawiane jako prawdopodobieństwo. Wersja 1.1 widoczna przy ocenie.
+9. **Backtest:** `METHODOLOGY_BACKTEST.md`. Ocena 75–100: mediana +124% po roku, 97% dni na plus. Ocena 0–39: −7%. Na okresie walidacji korelacja 0,49, na okresie rozwoju −0,06 (uczciwie opisane). Fazy z potwierdzeniem 14 dni: 31 zmian zamiast 242.
+10. **Zegar rynku:** faza od kiedy, ile dni, poprzednia faza, kompletność danych, co mogłoby ją zmienić, historia 8 faz.
+11. **Ankieta:** nowe opcjonalne pytanie o rozliczenie (kolumna S), sprawdzone na żywo.
+12. **Lista oczekujących:** działa, osobny prywatny arkusz, tylko e‑mail i zgoda, bez newslettera. Sprawdzone na żywo, wpisy testowe usunięte.
+13. **UTM i raport z bety:** gotowe linki i struktura raportu w `BETA_SURVEY_SETUP.md` (punkty 21–22). Bez fingerprintingu.
+14. **Model biznesowy:** `BUSINESS_MODEL.md`. 10 000 zł netto miesięcznie to ok. 730–820 płacących klientów przy całym dochodzie dla właściciela, ok. 1 320–1 480 przy 50%. VAT, ZUS, podatek, prowizje, churn i CAC w scenariuszach.
+15. **Konkurencja:** `COMPETITOR_ANALYSIS.md` z częścią biznesową. Ruchu i przychodów konkurencji nie znam i tego nie zgaduję.
+16. **Bezpieczeństwo i prawo:** `SECURITY_AUDIT.md`. Bez kluczy w repo, endpoint tylko do zapisu. 10 kwestii dla prawnika. Dokumenty prawne nie były sprawdzane przez prawnika.
+17. **Przekazanie:** `TECHNICAL_HANDOVER.md` (struktura, workflow, Apps Script, zalecenia).
+18. **Newsletter, Weekly Brief, track record ekspertów, SEO, Premium, PWA:** opisane w `DEVELOPMENT_BACKLOG.md` jako P1/P2. P2 nie uruchomione bez zgody.
+19. **Testy:** `TEST_REPORT.md`. Nie testowałem Safari/iPhone, Androida, Firefoksa, Edge ani czytnika ekranu.
+20. **Ryzyko pozostałe:** historia Git nadal zawiera dawne dane Coin Metrics i Farside (strona ich nie pokazuje). Usunięcie wymaga przepisania historii i zgody właściciela.

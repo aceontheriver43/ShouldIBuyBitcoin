@@ -1,6 +1,32 @@
 # Changelog
 
-## 2.2.0-beta (gałąź `beta-p0`, nieopublikowane)
+## 2.3.0-beta – metodologia 1.1 (gałąź `beta-p2`)
+
+### Dodane
+- Strona „Jak liczymy?” (`/metodologia/`) z wagami, progami, obsługą braków danych, ograniczeniami i historią wersji. Link w stopce i przy ocenie.
+- Numer wersji metodologii w silniku i w dziennych migawkach.
+- „Faza rynku w czasie”: od kiedy trwa potwierdzona faza (14 dni), ile dni, poprzednia faza, kompletność danych, co mogłoby zmienić fazę, ostatnie 8 faz.
+- Cennik w jednym pliku `sib-pricing.js`: 29,90 zł miesięcznie, 299 zł rocznie (oszczędność 59,80 zł, 17%). Premium oznaczone jako planowane, bez płatności.
+- Opcjonalne pytanie o preferowane rozliczenie w ankiecie (kolumna S).
+- Lista oczekujących w osobnym prywatnym arkuszu (`setupWaitlist`), formularz tylko e‑mail i zgoda.
+- Własny Puell Multiple z historii cen i emisji. Makro z BLS (CPI) i NY Fed (stopa), co 6 godzin.
+- Backtest 2015–2026 (`scripts/backtest/`) i model biznesowy (`scripts/model/`).
+- Dokumenty: LICENSE_AUDIT, METHODOLOGY, METHODOLOGY_BACKTEST, BUSINESS_MODEL, SECURITY_AUDIT, TECHNICAL_HANDOVER.
+
+### Usunięte (brak licencji na użycie komercyjne)
+- Coin Metrics: MVRV, MVRV Z, NUPL, cena realizowana.
+- Farside: przepływy ETF.
+- S&P 500 w porównaniu.
+- CoinGecko w alertach cenowych (zastąpione alternative.me + kurs NBP).
+- Pobieranie stron HTML YouTube (opisy kanałów).
+- Wartości ręczne zastąpione automatycznymi (Puell, CPI, stopa Fed); usunięte nieaktualne ręczne średnie 200‑dniowe i 200‑tygodniowe.
+
+### Zmienione
+- Faza „akumulacja” liczona z F&G i Puell zamiast MVRV.
+- Polityka prywatności: ankieta (uzasadniony interes, maks. 12 miesięcy), lista oczekujących (zgoda, maks. 24 miesiące), Google jako podmiot przetwarzający.
+- Nota prawna: aktualna lista źródeł.
+
+## 2.2.0-beta (gałąź `beta-p0`, opublikowane 16.12.2026)
 
 ### Dodane
 - Pasek BETA i przycisk „Przekaż swoją opinię” (strona główna i aplikacja).

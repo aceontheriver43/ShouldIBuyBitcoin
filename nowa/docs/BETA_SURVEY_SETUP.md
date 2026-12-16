@@ -6,7 +6,7 @@ Czas: ok. 20–30 minut. Koszt: 0 zł. Potrzebujesz tylko konta Google.
 Publiczny adres przyjmuje wyłącznie nowe odpowiedzi. Nie ma w nim żadnej funkcji, która oddaje odpowiedzi innym osobom.
 Arkusz widzisz tylko Ty (dopóki sam go komuś nie udostępnisz).
 
-> Nie mam dostępu do Twojego konta Google, więc arkusza **nie utworzyłem**. Wszystko poniżej robisz Ty; cały kod jest gotowy.
+> **Stan na 16.12.2026: wszystko poniżej jest już zrobione i działa.** Arkusz „SIB – ankieta BETA (prywatne)” i arkusz „SIB – lista oczekujących (prywatne)” istnieją, skrypt ma wersję 1.1.0, a adres `/exec` jest wpisany w obu stronach. Instrukcja zostaje na wypadek odtwarzania od zera lub przenosin.
 > Kod serwera: [`nowa/beta/apps-script/Code.gs`](../beta/apps-script/Code.gs).
 
 ---
@@ -49,7 +49,7 @@ Arkusz widzisz tylko Ty (dopóki sam go komuś nie udostępnisz).
 
 ## 8. Skopiuj adres endpointu
 18. Skopiuj **URL aplikacji internetowej** – wygląda jak `https://script.google.com/macros/s/AKfy…/exec`.
-19. Sprawdź go: wklej adres do przeglądarki. Powinieneś zobaczyć tylko: `{"ok":true,"service":"sib-feedback","version":"1.0.0"}`.
+19. Sprawdź go: wklej adres do przeglądarki. Powinieneś zobaczyć tylko: `{"ok":true,"service":"sib-feedback","version":"1.1.0"}`.
 
 ## 9. Dodaj adres do konfiguracji portalu
 20. Na GitHubie otwórz plik `nowa/index.html` → ikona ołówka (Edit).
@@ -63,13 +63,13 @@ Arkusz widzisz tylko Ty (dopóki sam go komuś nie udostępnisz).
 
 Opcjonalnie w tym samym miejscu:
 - `"analytics": true` – włącza **anonimowe statystyki** (liczniki zdarzeń: wyświetlenia zaproszenia, rozpoczęte/ukończone ankiety, wejścia w sekcje). Zbierane są **tylko od osób, które same je włączą** w „Ustawieniach prywatności” w stopce. Przed włączeniem uzupełnij politykę prywatności (patrz punkt „Prywatność” niżej).
-- `"waitlist": true` – zapisy na listę oczekujących przez Apps Script. Wymaga **osobnego** arkusza: utwórz drugi arkusz „SIB – lista oczekujących (prywatne)”, skopiuj jego identyfikator do `CONFIG.WAITLIST_SHEET_ID` w kodzie skryptu i wdroż nową wersję (krok 17 w części „Aktualizacja”). Adresy e-mail nigdy nie trafiają do arkusza ankiety.
+- `"waitlist": true` (włączone) – zapisy na listę oczekujących przez ten sam skrypt, ale do **osobnego** arkusza. Arkusz tworzy funkcja **setupWaitlist** (uruchom ją raz w edytorze). Zakłada „SIB – lista oczekujących (prywatne)” i zapisuje jego identyfikator we właściwościach skryptu, więc nie trafia on do repozytorium. Adresy e-mail nigdy nie trafiają do arkusza ankiety.
 
 ## 10. Wyślij testową ankietę
 25. Otwórz stronę z dopiskiem `?survey=test` na końcu adresu, np. `https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/?survey=test&utm_source=test`.
     Tryb testowy pokazuje zaproszenie po 5 s zamiast po 30 s. `utm_source=test` oznacza odpowiedź jako testową.
 26. Kliknij **Wypełnij ankietę**, odpowiedz na pytania i kliknij **Wyślij opinię** (ankieta odrzuca wysłanie szybsze niż 4 sekundy – to ochrona przed automatami).
-27. „Dziękujemy za Twoją opinię!” pojawi się **dopiero, gdy arkusz potwierdzi zapis**. Odpowiedz też na pytanie o cenę.
+27. „Dziękujemy za Twoją opinię!” pojawi się **dopiero, gdy arkusz potwierdzi zapis**. Odpowiedz też na pytanie o cenę i opcjonalne pytanie o rozliczenie (miesięcznie / rocznie / nie wiem).
 
 ## 11. Sprawdź zapis
 28. W arkuszu, zakładka **ODPOWIEDZI** – nowy wiersz z datą, odpowiedziami, typem urządzenia i źródłem `test`.
@@ -114,9 +114,44 @@ Opcjonalnie w tym samym miejscu:
 | Kod błędu `rate_limited` | Ponad 30 ankiet/min lub 1500/dobę | Normalnie się nie zdarza; jeśli to prawdziwy ruch – podnieś limity w `CONFIG` |
 | Zmiana kodu nie działa | Zapisano kod, ale nie wdrożono nowej wersji | Krok 39 |
 | „Przekroczono limit” w Apps Script | Limity darmowego konta (m.in. łączny czas działania skryptów dziennie) | Przy 100 testerach to nie powinno wystąpić; wyłącz `analytics`, jeśli zdarzeń jest bardzo dużo |
-| Statystyki pokazują #ERROR | Ręcznie zmieniono nagłówki/kolejność kolumn w ODPOWIEDZI | Nie zmieniaj kolumn A–R; w razie potrzeby uruchom `setup` |
+| Statystyki pokazują #ERROR | Ręcznie zmieniono nagłówki/kolejność kolumn w ODPOWIEDZI | Nie zmieniaj kolumn A–S; w razie potrzeby uruchom `setup` |
+
+## 19. Kolumny i zmiany w wersji 1.1.0
+- Kolumna **S (19)** w ODPOWIEDZI: „Preferowane rozliczenie (opcjonalnie)” – Miesięcznie / Rocznie / Nie wiem. Wysyłana razem z odpowiedzią o cenę. Inne wartości serwer odrzuca (`bad_answer`).
+- `setup` przepisuje wiersz nagłówków, więc po aktualizacji kodu uruchom go raz. Odpowiedzi zostają.
+- Poprawka ustawień regionalnych: `setup` przełącza arkusz na ustawienia `en_US`, bo formuły statystyk są zapisane w składni angielskiej i polski arkusz odrzucał je jako błąd.
+- `deleteTestRows` usuwa też wpisy z listy oczekujących oznaczone `utm_source=test`.
+
+## 20. Lista oczekujących
+- Formularz: e‑mail i osobna zgoda. Bez pytań ankiety, bez newslettera.
+- Serwer sprawdza format e‑maila (formuła typu `=HYPERLINK(…)` nie przechodzi walidacji, a każda komórka i tak jest zabezpieczona przed formułami), wymaga zgody i pomija duplikaty bez względu na wielkość liter (`already`).
+- Arkusz ma kolumny: data zapisu, e‑mail, język, treść zgody, źródło (utm_source), status. Przechowywanie maks. 24 miesiące (zapisane w polityce prywatności).
+- Wypisanie: tester pisze e‑mail, Ty usuwasz wiersz. Wysyłki masowej nie ma.
+
+## 21. Linki z oznaczeniem źródła (UTM)
+Przy publikacji linku dodaj parametry, żeby w arkuszu było widać, skąd przyszedł tester. Zapisują się tylko przy wysłaniu ankiety lub zapisu, bez śledzenia wizyt i bez identyfikatorów.
+
+| Gdzie | Link |
+|---|---|
+| Grupa na Facebooku | `…/nowa/?utm_source=facebook&utm_medium=group&utm_campaign=beta1` |
+| YouTube (opis filmu) | `…/nowa/?utm_source=youtube&utm_medium=video&utm_campaign=beta1` |
+| Partner / znajomy twórca | `…/nowa/?utm_source=partner-NAZWA&utm_medium=referral&utm_campaign=beta1` |
+| Wiadomość prywatna | `…/nowa/?utm_source=dm&utm_medium=direct&utm_campaign=beta1` |
+| Twoje testy | `…/nowa/?survey=test&utm_source=test` (usuwane przez `deleteTestRows`) |
+
+## 22. Raport z bety – struktura
+Po 2–4 tygodniach testów raport w zakładce RAPORT plus krótka notatka:
+1. Liczba ankiet i źródła (UTM).
+2. Ocena ogólna i zrozumiałość (rozkład, mediana).
+3. Najczęściej używane i niezrozumiałe sekcje.
+4. Gotowość do zapłaty: rozkład cen i preferowanego rozliczenia (miesięczne vs roczne).
+5. Zapisy na listę oczekujących (liczba, źródła). Nie pokazujemy liczników publicznie.
+6. Najważniejsze sugestie (SUGESTIE, status „Nowe” → decyzja).
+7. Błędy zgłoszone i naprawione.
+8. Decyzje: co do P1, czy cena się utrzymuje, co wyciąć.
 
 ## Prywatność – co uzupełnić przed startem testów
+- **Zrobione 16.12.2026** (do weryfikacji przez prawnika): polityka ma sekcje o ankiecie (uzasadniony interes, maks. 12 miesięcy) i liście oczekujących (zgoda, maks. 24 miesiące), Google jako podmiot przetwarzający. Poniżej pierwotna lista do sprawdzenia:
 - W `nowa/prawne/prywatnosc.html` dopisz sekcję o ankiecie: cel (rozwój portalu), administrator (Twoje dane kontaktowe), odbiorca/podmiot przetwarzający (Google – Apps Script i Sheets), okres przechowywania (proponuję: do końca testów, maks. 12 miesięcy), prawa (dostęp, sprzeciw, usunięcie – o ile da się powiązać odpowiedź z osobą). Taki sam skrót jest w samej ankiecie („Jak przetwarzamy odpowiedzi”).
 - Jeśli włączysz `analytics` lub `waitlist` – opisz je osobno. Lista oczekujących to dane osobowe (e-mail) – wymaga podanej zgody i możliwości wypisania.
 - Treść polityki to decyzja prawna – nie wpisałem jej za Ciebie.

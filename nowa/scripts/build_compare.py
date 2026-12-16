@@ -5,7 +5,7 @@ Miesięczne ceny (pierwszy dzień notowań w miesiącu) od 2014-01:
   * BTC/USD    – z data/history.json (Bitstamp, budowany przez build_state.py)
   * USD/PLN    – NBP, tabela A (api.nbp.pl, oficjalne i bezpłatne)
   * złoto PLN/g – NBP, ceny złota (api.nbp.pl)
-  * S&P 500    – Stooq, indeks ^SPX (miesięcznie, CSV); licencja do potwierdzenia przed komercyjnym startem
+  * S&P 500    – WYŁĄCZONY (SPX_ENABLED = False): brak licencji na dane indeksu; kod Stooq zostaje do ewentualnej licencji
 Lokata nie potrzebuje danych – oprocentowanie ustawia użytkownik w symulatorze.
 Pobieranie przyrostowe; przy błędzie zostają ostatnie poprawne dane. Tylko biblioteka standardowa.
 """
@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 UA = "ShouldIBuyBitcoin/1.0 (+https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/)"
 START = date(2014, 1, 1)
+SPX_ENABLED = False  # patrz docs/LICENSE_AUDIT.md
 
 
 def p(n):
@@ -132,8 +133,12 @@ def build(today=None):
             status[key] = {"ok": False, "src": label, "url": "https://api.nbp.pl/", "error": type(e).__name__}
         prev[key] = have
 
-    spx, url = spx_series()
-    if spx:
+    # Metodologia 1.1: S&P 500 wyłączony – dane indeksu S&P DJI wymagają licencji, regulamin Stooq nie daje prawa do publikacji.
+    spx, url = (spx_series() if SPX_ENABLED else ({}, None))
+    if not SPX_ENABLED:
+        prev["spx_usd"] = {}
+        status["spx"] = {"ok": False, "src": "S&P 500 – wyłączony do czasu uzyskania licencji", "licence": "brak"}
+    elif spx:
         prev["spx_usd"] = spx
         status["spx"] = {"ok": True, "src": "Stooq – indeks S&P 500 (^SPX), otwarcie miesiąca", "url": "https://stooq.com/q/?s=%5Espx", "licence": "do potwierdzenia"}
     else:

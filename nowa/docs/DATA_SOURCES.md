@@ -1,38 +1,35 @@
 # Źródła danych
 
-Stan na 16 grudnia 2026. „Auto” znaczy, że dane pobiera workflow GitHub Actions co godzinę (`update-and-deploy.yml`, cron `17 * * * *`).
+Stan na **16 grudnia 2026** (metodologia 1.1). Licencje i warunki: [LICENSE_AUDIT.md](LICENSE_AUDIT.md). „Auto” = workflow `update-and-deploy.yml` co godzinę (cron `17 * * * *`) i przy każdym pushu na `main`.
 
-| Dane | Źródło | Tryb | Licencja / warunki | Plik |
+| Dane | Źródło | Tryb | Status licencji | Plik |
 |---|---|---|---|---|
-| Cena BTC/USD, zmiana 24h | Bitstamp API | auto | publiczne API | `data/state.json` |
-| Kurs USD/PLN | NBP API | auto | publiczne, bez ograniczeń | `data/state.json` |
-| Fear & Greed | alternative.me | auto | wymagany podpis źródła przy danych | `state.json`, `metrics_hist.json` (kolumna `fng`) |
-| MVRV, NUPL, cena realizowana, Puell, emisja | Coin Metrics Community API | auto | **CC BY-NC 4.0 – bez użytku komercyjnego** | `data/metrics.json`, `metrics_hist.json` |
-| Stopy Fed, spread HY, CPI (seria) | FRED (St. Louis Fed) | auto | publiczne; podpis źródła | `data/metrics.json` |
-| Opłaty, mempool | mempool.space | auto | publiczne API | `state.json` |
-| Historia ceny | dane własne z `history.json` | auto | – | `data/history.json` |
-| Przepływy ETF | ręcznie | **ręczne** | – | `state.json` |
-| Open interest, funding | ręcznie | **ręczne** | – | `state.json` |
-| Strategy (MSTR) | ręcznie | **ręczne** | – | `state.json` |
-| CPI (wartość w ocenie ryzyka) | ręcznie, źródło prasowe | **ręczne** | zalecana zmiana na BLS/FRED | `state.json` |
-| ATH, MA200w | ręcznie + przeliczenie | mieszane | – | `state.json` |
-| Wideo ekspertów | RSS YouTube | auto | tylko tytuł, link, miniatura | `data/experts*.json` |
-| Aktualności | RSS wydawców | auto | tylko tytuł i link | `data/news.json` |
-| Kalendarz | federalreserve.gov, bls.gov | ręcznie raz w roku | dane publiczne | `data/events.json` |
+| Cena BTC/USD, zmiana 24 h, 100 monet | alternative.me ticker | auto | 🟢 | `data/state.json`, `market_cache.json` |
+| Fear & Greed (dziś i historia od 2018) | alternative.me | auto (historia 1×/dzień) | 🟢 podpis obok wartości | `state.json`, `metrics_hist.json` (`fng`) |
+| Historia cen dziennych od 2011 | Bitstamp OHLC | auto | 🟡 | `data/history.json` |
+| ATH, spadek, dni od ATH, średnie 200D/200W | obliczenie własne z `history.json` | auto | jak Bitstamp | `state.json` |
+| Puell Multiple (szacunek) | obliczenie własne: cena × nagroda × 144 / średnia 365 dni | auto | jak Bitstamp | `metrics_auto.json`, `metrics_hist.json` (`puell`) |
+| Wysokość bloku | mempool.space | auto | 🟡 | `state.json` (`chain`) |
+| Kursy USD/EUR/PLN, cena złota | NBP | auto | 🟢 | `state.json`, `compare.json` |
+| CPI-U r/r | BLS API v1 | auto, najwyżej co 6 h | 🟢 | `metrics_auto.json` |
+| Kierunek stóp Fed (EFFR) | NY Fed Markets API | auto, najwyżej co 6 h | 🟢 | `metrics_auto.json` |
+| Średni koszt BTC Strategy | strategy.com | **ręcznie** | 🟢 | `site.json` (`metrics`) |
+| Filmy ekspertów | RSS YouTube | auto | 🟡 | `state.json` (`feeds`) |
+| Aktualności, alerty bezpieczeństwa | RSS ~40 wydawców i instytucji | auto | 🟡 tylko tytuł + link | `news.json` |
+| Kalendarz makro | federalreserve.gov, bls.gov | ręcznie 1×/rok | 🟢 | `events.json` |
+| Symulator „co by było gdyby” | Bitstamp + NBP (złoto, USD) | auto | 🟡/🟢 | `compare.json` |
 
-## Warstwa danych (nowe w beta-p0)
+## Wyłączone w wersji 1.1
 
-- `metrics_hist.json` – dzienne serie MVRV, Puell i F&G od 2018-02-01 w układzie kolumnowym (`d0`, `d1`, tablice wartości). Puell liczony z kroczącego okna 365 dni kończącego się danego dnia, więc bez zaglądania w przyszłość.
-- `daily.json` – jedna migawka na dzień UTC (max 400): surowe wartości i daty, bez wyliczonych ocen. Z tego Brief liczy „co się zmieniło”.
-- `data_status.json` – wiek każdego źródła i próg świeżości. Centrum statusu (stopka „Status danych” albo `#status`) pokazuje: świeże / nieaktualne / błąd.
+Coin Metrics (MVRV, MVRV Z, NUPL, Realized Price), Farside (ETF), FRED/ICE (spread HY), CoinGlass (OI, funding), CoinGecko (alerty), strony HTML youtube.com (ID i opisy kanałów), Stooq (S&P 500), wartości przepisywane z artykułów i serwisów analitycznych. Szczegóły i powody: LICENSE_AUDIT.md.
 
-## Nieaktualne dane
+## Warstwa danych
 
-Silnik pomija wskaźnik, gdy jest starszy niż jego próg, i obniża kompletność. Poniżej 60% kompletności ocena nie jest pokazywana jako pewna. Centrum statusu pokazuje, który element się zestarzał. Brief mówi wprost, gdy nic istotnego się nie zmieniło.
+- `metrics_hist.json` – dzienne serie od 2018-02-01 w układzie kolumnowym (`d0`, `d1`, `puell`, `fng`). Bez zaglądania w przyszłość.
+- `daily.json` – migawka na dzień UTC (maks. 400): surowe wartości z datami i numer metodologii (`methodology`).
+- `data_status.json` – wiek źródeł i progi świeżości → centrum statusu (`#status`).
+- `metrics_auto.json` – pamięć ostatnich poprawnych odczytów automatycznych i znacznik `checked.macro` (ogranicznik zapytań BLS).
 
-## Do zrobienia
+## Nieaktualne i brakujące dane
 
-1. Zastąpić ręczne CPI serią z FRED (dostępna automatycznie).
-2. Przy wersji płatnej: licencja Coin Metrics albo inne źródło on-chain.
-3. Podpis „alternative.me” przy samej wartości F&G, nie tylko w stopce.
-4. Przypomnienie w `data_status.json` o ręcznych polach starszych niż 7 dni (już liczone, warto dodać powiadomienie e‑mail z GitHub Actions).
+Wskaźnik starszy niż jego próg nie wchodzi do wyniku i jest oznaczony „nieaktualne”. Poniżej 60% kompletności wyniku nie pokazujemy. Gdy źródło nie odpowiada, zostaje ostatni poprawny odczyt z jego datą – nigdy wartość wymyślona.

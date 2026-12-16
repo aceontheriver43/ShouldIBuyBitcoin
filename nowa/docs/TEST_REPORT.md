@@ -1,10 +1,45 @@
-# Raport z testów – gałąź `beta-p0`
+# Raport z testów
 
-Data: 16 grudnia 2026. Rozróżniam testy **wykonane przeze mnie** od tych, które **musi wykonać właściciel** (prawdziwe konto Google, prawdziwe urządzenia).
+Rozróżniam testy **wykonane przeze mnie** od tych, które **musi wykonać właściciel** (prawdziwe urządzenia, czytnik ekranu).
 
-## Wykonane
+## Gałąź `beta-p2` – 16 grudnia 2026 (metodologia 1.1)
 
-### Testy jednostkowe
+### Testy automatyczne
+- Python `nowa/scripts/test_*.py`: 32 testy, wszystkie zielone. Nowe: emisja i Puell własny, BLS CPI, NY Fed, trend stóp, usuwanie danych bez licencji ze scalania, limit zapytań makro co 6 h, brak pobierania HTML YouTube, fazy w raporcie bez MVRV.
+- Python `scripts/tests`: zielone.
+- Node `nowa/beta/tests/apps_script.test.mjs`: 6 z 6 zielonych.
+- `node --check` dla wszystkich plików JS: bez błędów.
+- CI na gałęzi (przebieg 49807288511): sukces. Dane pobrane w CI: CPI, stopa Fed, Puell, bez błędów źródeł. 17 kanałów YouTube pominiętych z powodu braku `channel_id` (opisane w `TECHNICAL_HANDOVER.md`).
+
+### Puell własny
+Korelacja z dawną serią Coin Metrics 0,969. Wartości liczone w przeglądarce i na serwerze identyczne na 3 240 dniach (maks. różnica 0).
+
+### Backtest
+Wyniki w `METHODOLOGY_BACKTEST.md` (2015–2026, 4 367 dni, osobny okres rozwoju i walidacji, bez zaglądania w przyszłość).
+
+### Przeglądarka (Chromium, Playwright, lokalny serwer)
+- 5 stron (główna, aplikacja, metodologia, polityka prywatności, nota prawna) × PL/EN × 1280 px i 390 px: 0 błędów JS, 0 poziomego przewijania.
+- Ceny: 29,90 zł, 299 zł, 24,92 zł, 17%, 59,80 zł (PL) i 29.90 zł… (EN).
+- Na stronie nie ma wartości MVRV, NUPL, Farside ani „undefined”/„NaN”. Nazwy MVRV/NUPL zostają tylko w akademii (opis pojęć z dopiskiem o wyłączeniu) i w historii wersji metodologii.
+- Zegar fazy rynku: PL i EN, desktop i telefon, liczba dni zgodna w nagłówku i tabeli.
+- Ankieta z pytaniem o rozliczenie (atrapa serwera): poprawny ładunek `"billing":"yearly"`.
+- Lista oczekujących na obu stronach (atrapa): ostrzeżenie bez zgody, komunikat sukcesu, poprawny ładunek.
+
+### Na żywo (prawdziwy Apps Script 1.1.0, z przeglądarki właściciela)
+- Ankieta: zapis → `saved`; WTP z rozliczeniem → zapis, w arkuszu „Rocznie” w kolumnie S; powtórka → `already`; zła wartość → `bad_answer`.
+- Lista oczekujących: zapis → `saved`; ten sam e‑mail wielkimi literami → `already`; zły e‑mail, formuła, brak zgody → odrzucone; honeypot → bez zapisu.
+- Arkusz listy: tylko właściciel ma dostęp. `deleteTestRows` usunął wpisy testowe z obu arkuszy.
+
+### Nie testowałem
+- Safari na iPhonie, Chrome na Androidzie, Firefox, Edge, czytnik ekranu.
+- CORS alternative.me w alertach cenowych na prawdziwym urządzeniu (moja sieć blokuje to API).
+- Lighthouse po zmianach.
+
+## Gałąź `beta-p0` – 16 grudnia 2026
+
+### Wykonane
+
+#### Testy jednostkowe
 - Python (`nowa/scripts/test_*.py`): wszystkie zielone, w tym 7 nowych dla `build_daily.py` i 2 nowe dla historii w `build_metrics.py` (Puell bez zaglądania w przyszłość, układ kolumnowy).
 - Node (`nowa/beta/tests/apps_script.test.mjs`): 6 z 6 zielonych – poprawny wiersz, odrzucanie błędnych danych, ochrona przed formułami, UTM, klasyfikacja komentarzy, walidacja e‑mail.
 - CI na gałęzi: przebiegi 49789698839 i 49790062077 zakończone sukcesem.

@@ -62,5 +62,28 @@ Legenda: Trudność/Wartość/Monetyzacja: N – niska, Ś – średnia, W – w
 - **Zbędne / do uproszczenia:** w sekcji Makro i „Dołek czy szczyt” jest dużo tabel ręcznych; część z nich powiela informacje z wyników 0–100 – przy testach warto sprawdzić, czy użytkownicy je rozumieją (pytanie 3 ankiety).
 
 ## Ryzyka licencyjne wykryte przy analizie
+> **Aktualizacja 16.12.2026:** dane Coin Metrics zostały wyłączone (metodologia 1.1), Puell liczymy sami. Pełny audyt w `LICENSE_AUDIT.md`.
+
 - **Coin Metrics Community API jest na licencji CC BY-NC 4.0 (niekomercyjnej).** Ten sam zapis podaje Cyclometer. Dziś (bez opłat) to w porządku, ale **przed uruchomieniem płatnego Premium** trzeba: (a) kupić licencję komercyjną, (b) zastąpić źródło (np. liczyć MVRV/Realized Price z własnego węzła – koszt serwera), albo (c) pokazywać dane Coin Metrics wyłącznie w darmowej części i nie używać ich w funkcjach płatnych (do konsultacji prawnej). Szczegóły: [DATA_SOURCES.md](DATA_SOURCES.md).
 - **alternative.me F&G**: użycie komercyjne dozwolone przy podpisie źródła obok danych – podpis jest w brief i w kafelkach.
+
+## Analiza biznesowa konkurencji (dodane 16.12.2026)
+
+Zasada: piszę tylko to, co widać na publicznych stronach. **Ruchu, przychodów, liczby klientów i kosztu pozyskania klienta (CAC) konkurencji nie znam.** Nie mam dostępu do narzędzi typu Similarweb czy Ahrefs, a szacunki z darmowych wersji byłyby zgadywaniem. Takie pola oznaczam „nieznane”.
+
+| Serwis | Model przychodu (widoczny) | Cena wejścia | Pozyskanie (widoczne kanały) | Ruch / SEO / opinie |
+|---|---|---|---|---|
+| Into The Cryptoverse | subskrypcja | 49 USD/mies. | YouTube (kanał autora), newsletter | nieznane |
+| Look Into Bitcoin | freemium → subskrypcja | 29 USD/mies. | darmowe wykresy jako lejek, alerty | nieznane |
+| Bitcoin Counterflow | subskrypcja roczna | 250 USD/rok | X/Twitter, sygnały | nieznane |
+| Portfeo (PL) | subskrypcja | 14 zł/mies. | społeczność Independent Trader | nieznane |
+| Cyclometer, BTC Signal, Risk Observatory | darmowe (napiwki / plan Pro bez ceny) | 0 | treści, polecenia | nieznane |
+| Bitcoin.pl, Cryps, Comparic (PL) | reklamy i afiliacje giełd | 0 dla czytelnika | SEO na poradniki | nieznane |
+| Rozlicz Kryptowaluty, Kryptopity (PL) | jednorazowa opłata za rozliczenie | wg liczby transakcji | sezon PIT, SEO | nieznane |
+
+### Wnioski
+1. **Cena 29,90 zł/mies.** jest poniżej globalnych narzędzi premium (29–109 USD) i powyżej Portfeo (14 zł). Pasuje do produktu „dla posiadacza BTC po polsku”, jeśli Premium da coś, czego nie ma za darmo (alerty, historia, plan).
+2. **Luka rynkowa:** nie znalazłem polskiego, niezależnego narzędzia „gdzie jesteśmy w cyklu” bez reklam i afiliacji. Polskie serwisy zarabiają na poleceniach giełd, co osłabia ich wiarygodność przy ocenie „kupić czy nie”.
+3. **Kanały, które działają u innych:** YouTube autora (ITC), darmowe wykresy jako lejek (Look Into Bitcoin), społeczność (Portfeo). Dla nas najtańsze: współpraca z polskimi twórcami YouTube z katalogu, grupy na Facebooku, SEO na podstrony edukacyjne.
+4. **Ryzyka:** darmowi konkurenci z jawną metodologią obniżają skłonność do płacenia za samą ocenę. Premium musi sprzedawać wygodę (alerty, plan, historia), nie dostęp do liczby.
+5. **Co sprawdzić w becie:** pytanie o cenę i rozliczenie w ankiecie oraz liczbę zapisów na listę oczekujących według źródła UTM. To jedyne twarde dane o popycie, jakie możemy mieć bez wydawania pieniędzy.

@@ -812,95 +812,25 @@
  ],
  "metrics": [
   {
-   "id": "mvrv",
-   "label": "MVRV",
-   "value": 0.91,
-   "date": "2026-12-11",
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
-  },
-  {
-   "id": "mvrvz",
-   "label": "MVRV Z-Score",
-   "value": null,
-   "date": "",
-   "source": "https://www.lookintobitcoin.com/charts/mvrv-zscore/"
-  },
-  {
-   "id": "nupl",
-   "label": "NUPL",
-   "value": null,
-   "date": "",
-   "source": "https://www.lookintobitcoin.com/charts/relative-unrealized-profit--loss/"
-  },
-  {
-   "id": "realizedPrice",
-   "label": "Realized Price (USD)",
-   "value": 51570,
-   "date": "2026-12-11",
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
-  },
-  {
    "id": "puell",
    "label": "Puell Multiple",
-   "value": 0.74,
-   "date": "2026-12-13",
-   "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
-  },
-  {
-   "id": "ma200w",
-   "label": "Średnia 200 tygodni (USD)",
-   "value": 68561,
-   "date": "2026-12-11",
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
-  },
-  {
-   "id": "ma200d",
-   "label": "Średnia 200 dni (USD)",
-   "value": 69896,
-   "date": "2026-12-13",
-   "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
+   "value": null,
+   "date": "",
+   "source": "metodologia/"
   },
   {
    "id": "fedTrend",
    "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
-   "value": 1,
-   "date": "2026-12-10",
-   "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
+   "value": null,
+   "date": "",
+   "source": "https://www.newyorkfed.org/markets/reference-rates/effr"
   },
   {
    "id": "cpi",
    "label": "Inflacja CPI r/r w USA (%)",
-   "value": 3.7,
-   "date": "2026-12-10",
-   "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
-  },
-  {
-   "id": "hySpread",
-   "label": "Spread obligacji High Yield (pb)",
-   "value": 377,
-   "date": "2026-11-25",
-   "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
-  },
-  {
-   "id": "etfFlow13d",
-   "label": "Przepływy ETF BTC, 13 sesji (mln USD)",
-   "value": -2301,
-   "date": "2026-12-11",
-   "source": "https://farside.co.uk/btc/"
-  },
-  {
-   "id": "oiChange",
-   "label": "Zmiana Open Interest (%)",
-   "value": 9.2,
-   "date": "2026-12-10",
-   "source": "https://www.coinglass.com/"
-  },
-  {
-   "id": "funding",
-   "label": "Funding rate (%)",
-   "value": -0.0021,
-   "date": "2026-12-12",
-   "source": "https://www.coinglass.com/"
+   "value": null,
+   "date": "",
+   "source": "https://www.bls.gov/cpi/"
   },
   {
    "id": "strategyAvgCost",
@@ -940,8 +870,8 @@
    "high_en": "Above ~3: large unrealized profit, historically an overheated zone.",
    "example_pl": "MVRV 0,91 przy cenie 48 000 USD oznacza, że średni koszt wynosi ok. 52 700 USD.",
    "example_en": "MVRV 0.91 at 48,000 USD implies an average cost near 52,700 USD.",
-   "limits_pl": "Poniżej 1 nie gwarantuje dna; w 2018 i 2022 MVRV spadało do ~0,7.",
-   "limits_en": "Below 1 does not guarantee a bottom; in 2018 and 2022 it fell to ~0.7."
+   "limits_pl": "Poniżej 1 nie gwarantuje dna; w 2018 i 2022 MVRV spadało do ~0,7. Od metodologii 1.1 (16.12.2026) nie pokazujemy wartości tego wskaźnika i nie liczymy go w wynikach – dane on-chain wymagają licencji komercyjnej. Opis zostaje jako wiedza.",
+   "limits_en": "Below 1 does not guarantee a bottom; in 2018 and 2022 it fell to ~0.7. Since methodology 1.1 (16 Dec 2026) we don't show this metric's value or use it in the scores – the on-chain data needs a commercial licence. The explanation stays for learning."
   },
   {
    "id": "mvrvz",
@@ -956,8 +886,8 @@
    "high_en": "Above ~7: historically near cycle tops.",
    "example_pl": "Odczyt −0,2 to strefa zielona, ale nie skrajna (dołki ok. −0,4).",
    "example_en": "A −0.2 reading is green but not extreme (bottoms near −0.4).",
-   "limits_pl": "Progi szczytów maleją z cyklu na cykl.",
-   "limits_en": "Top thresholds have declined each cycle."
+   "limits_pl": "Progi szczytów maleją z cyklu na cykl. Od metodologii 1.1 (16.12.2026) nie pokazujemy wartości tego wskaźnika i nie liczymy go w wynikach – dane on-chain wymagają licencji komercyjnej. Opis zostaje jako wiedza.",
+   "limits_en": "Top thresholds have declined each cycle. Since methodology 1.1 (16 Dec 2026) we don't show this metric's value or use it in the scores – the on-chain data needs a commercial licence. The explanation stays for learning."
   },
   {
    "id": "realizedPrice",
@@ -972,8 +902,8 @@
    "high_en": "Price far above: large paper gains.",
    "example_pl": "Realized Price 51 570 USD przy cenie 48 000 USD = cena 7% niżej.",
    "example_en": "Realized price 51,570 vs 48,000 price = 7% below.",
-   "limits_pl": "Rynek potrafił zostawać pod nią nawet 300 dni.",
-   "limits_en": "Price has stayed below it for up to ~300 days."
+   "limits_pl": "Rynek potrafił zostawać pod nią nawet 300 dni. Od metodologii 1.1 (16.12.2026) nie pokazujemy wartości tego wskaźnika i nie liczymy go w wynikach – dane on-chain wymagają licencji komercyjnej. Opis zostaje jako wiedza.",
+   "limits_en": "Price has stayed below it for up to ~300 days. Since methodology 1.1 (16 Dec 2026) we don't show this metric's value or use it in the scores – the on-chain data needs a commercial licence. The explanation stays for learning."
   },
   {
    "id": "nupl",
@@ -988,8 +918,8 @@
    "high_en": "Above 0.75: euphoria.",
    "example_pl": "NUPL −0,07: lekko poniżej zera.",
    "example_en": "NUPL −0.07: slightly below zero.",
-   "limits_pl": "To matematycznie ten sam sygnał co MVRV – nie liczymy go drugi raz w score.",
-   "limits_en": "Mathematically the same signal as MVRV – not counted twice in the score."
+   "limits_pl": "To matematycznie ten sam sygnał co MVRV. Od metodologii 1.1 (16.12.2026) nie pokazujemy wartości tego wskaźnika i nie liczymy go w wynikach – dane on-chain wymagają licencji komercyjnej. Opis zostaje jako wiedza.",
+   "limits_en": "Mathematically the same signal as MVRV. Since methodology 1.1 (16 Dec 2026) we don't show this metric's value or use it in the scores – the on-chain data needs a commercial licence. The explanation stays for learning."
   },
   {
    "id": "sopr",

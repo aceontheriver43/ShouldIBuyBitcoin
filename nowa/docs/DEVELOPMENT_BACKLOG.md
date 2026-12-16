@@ -1,59 +1,72 @@
 # Backlog rozwoju
 
-P0 – potrzebne do bety. P1 – proste, poprawiające jakość. P2 – większe zmiany, **tylko po zgodzie właściciela** (nic z P2 nie zostało zaczęte).
+P0 – potrzebne do bety. P1 – proste, poprawiające jakość, bez kosztów. P2 – większe zmiany, **tylko po zgodzie właściciela** (nic z P2 nie zostało zaczęte).
 
-## P0 (zrobione w `beta-p0`)
+## P0 – zrobione
 
+### Gałąź `beta-p0` (opublikowane)
+Ankieta z zapisem do prywatnego arkusza, pasek BETA, status danych, „Twój Bitcoin w 60 sekund”, historia oceny 0–100, kalendarz makro 2027, poprawki dostępności. Cena 29,90 zł.
+
+### Gałąź `beta-p2` (16.12.2026)
 | Zadanie | Kryterium ukończenia | Stan |
 |---|---|---|
-| Ankieta testerów z zapisem do prywatnego arkusza | zaproszenie po 30 s aktywności lub 80% przewinięcia, „Dziękujemy” dopiero po potwierdzeniu | gotowe, czeka na adres Apps Script |
-| Kod Apps Script z walidacją i ochroną | testy jednostkowe zielone, odczyt danych przez GET niemożliwy | gotowe |
-| Pasek BETA i przycisk „Przekaż swoją opinię” | widoczne w PL/EN, na stronie głównej i w aplikacji | gotowe |
-| Status danych | lista źródeł z wiekiem i progiem | gotowe |
-| Twój Bitcoin w 60 sekund | reguły bez AI, komunikat przy braku zmian | gotowe |
-| Historia oceny 0–100 | rekonstrukcja bez zaglądania w przyszłość, zmiany 1/7/30/90 dni | gotowe (ocena okazji; ryzyko dopiero od dziennych migawek) |
-| Kalendarz wydarzeń | oficjalne daty, strefa Europe/Warsaw | gotowe (2027) |
-| Poprawki dostępności i błędów | Lighthouse a11y 100 | gotowe |
+| Audyt licencji i wyłączenie danych bez zgody | każde źródło z kartą w `LICENSE_AUDIT.md`; 🔴 nie są pokazywane | gotowe: Coin Metrics, Farside, S&P 500, CoinGecko w alertach, scraping YouTube wyłączone |
+| Własny Puell zamiast Coin Metrics | korelacja z dawną serią > 0,9 | 0,969 |
+| Makro z BLS i NY Fed (zamiast FRED i wpisów ręcznych) | dane w CI bez błędów | gotowe, limit co 6 h |
+| Cennik w jednym pliku, miesięczny i roczny | zmiana ceny w jednym miejscu | `sib-pricing.js` |
+| Strona „Jak liczymy?” | wagi, progi, braki danych, ograniczenia, wersje | `nowa/metodologia/` |
+| Backtest i wersjonowanie metodologii | okresy dev/walidacja, bez zaglądania w przyszłość | `METHODOLOGY_BACKTEST.md`, wersja 1.1 |
+| Faza rynku w czasie | od kiedy, ile dni, poprzednia faza, co mogłoby ją zmienić, historia | gotowe |
+| Pytanie o rozliczenie w ankiecie | opcjonalne, zapis w kolumnie S | przetestowane na żywo |
+| Lista oczekujących w osobnym arkuszu | bez ankiety, bez newslettera, z osobną zgodą | przetestowane na żywo |
 
-## P1 (proste, do zrobienia po becie)
+## P1 – proste, do zrobienia w trakcie bety
 
-1. Rozdzielić formularz `/aplikacja/`: e‑mail osobno, odpowiedzi ankiety osobno (wymaga zmiany wtyczki WP).
-2. CPI z FRED zamiast ręcznego wpisu.
-3. Strona „Metodologia” z wagami i uzasadnieniem.
-4. Wydajność: odroczyć Chart.js do momentu przewinięcia do wykresu, podzielić sib.js, zmniejszyć `state.json`. Cel: LCP < 2,5 s (do zmierzenia po zmianie).
-5. Eksport/import wszystkich danych użytkownika (plan, portfel, dziennik) jednym plikiem JSON.
-6. Podpis źródła przy wartości F&G.
-7. Market Radar jako jedna lista zmian z warstwy danych (rozbudowa Briefu, bez nowych źródeł).
-8. Automatyczne przypomnienie o ręcznych danych starszych niż 7 dni.
+1. Klucz BLS v2 w GitHub Secrets (limit zapytań).
+2. Klucz YouTube Data API, uzupełnienie `channel_id` dla 17 kanałów.
+3. Content-Security-Policy w `<meta>`, przypięcie akcji GitHub do SHA.
+4. Wydajność na telefonie: odroczyć Chart.js, podzielić `sib.js`. Cel LCP < 2,5 s.
+5. Eksport/import wszystkich danych użytkownika jednym plikiem JSON.
+6. Strona „Niezależność i ujawnienia” (brak afiliacji, brak reklam, kto stoi za portalem).
+7. Mayer Multiple i Pi Cycle jako wskaźniki edukacyjne (liczone z ceny, bez licencji zewnętrznych), poza oceną.
+8. Historia oceny ryzyka – rośnie z dziennych migawek; po 90 dniach pokazać wykres.
 
-## P2 (tylko za zgodą)
+## P2 – tylko za zgodą właściciela
 
-- Time Machine: wybór daty i pokazanie oceny z tamtego dnia. Silnik już to potrafi (`SIB.evalAt`), dla ryzyka brakuje historii ETF i dźwigni sprzed bety, więc pokazywałbym tylko ocenę okazji.
-- Mapa stanowisk ekspertów: tylko z cytatów z datą i linkiem, ręcznie weryfikowanych.
-- Konta użytkowników i synchronizacja (WordPress).
-- Premium i płatności.
-- Aplikacja mobilna (PWA jako pierwszy krok).
-- Podstrony SEO z kalkulatorami.
+| Pomysł | Wartość | Koszt / ryzyko | Uwagi |
+|---|---|---|---|
+| **Weekly Brief + newsletter** | wysoka (powrót użytkowników) | dostawca e‑mail (np. Brevo, darmowy próg), obowiązki RODO | Tylko podwójne potwierdzenie (double opt‑in), osobna zgoda, nie łączyć z ankietą ani listą oczekujących, bez wysyłki masowej przed konfiguracją i akceptacją. Treść: automatyczny raport z `build_report.py` + 2–3 zdania od autora. |
+| **Archiwum trafności ekspertów (track record)** | średnia | ręczna weryfikacja cytatów, ryzyko sporów | Tylko cytat z datą i linkiem, ocena po 6/12 miesiącach według jawnej reguły. Bez rankingu „kto jest głupi”. |
+| Time Machine (ocena z wybranego dnia) | średnia | niski, silnik to umie (`evalAt`) | tylko ocena okazji; ryzyko bez historii |
+| Premium: alerty e‑mail/push przy zmianie fazy | wysoka | serwer powiadomień (Cloudflare, darmowy plan) | `workers/alerts` jest gotowy, brak sekretów |
+| Premium: plan DCA z backtestem i raportem PDF | wysoka | średni | dane cen własne (Bitstamp – licencja do wyjaśnienia) |
+| Synchronizacja między urządzeniami / konta | średnia | konta = dane osobowe, backend | dopiero po hostingu poza GitHub Pages |
+| PWA z powiadomieniami | średnia | niski | pierwszy krok przed aplikacją natywną |
+| Aplikacja natywna | niska na start | 99 USD/rok Apple, 25 USD Google, prowizje sklepów | dopiero gdy PWA potwierdzi popyt |
+| Płatności | – | operator płatności, regulamin, prawo konsumenta | **nie uruchamiać** bez zgody i przeglądu prawnego |
+| Promocja „pierwsze 100 osób – 199 zł/rok” | – | – | przeanalizowana w `BUSINESS_MODEL.md`, **nieopublikowana** |
+| Kalkulator podatku PIT-38 | średnia | ryzyko błędów podatkowych | tylko z wyraźnym zastrzeżeniem |
 
-## Darmowe / Premium – propozycja do decyzji
+## Ocena funkcji Premium
+Premium powinno sprzedawać wygodę, nie dostęp do samej oceny (konkurenci dają oceny za darmo). Kandydaci, od najmocniejszego: alerty przy zmianie fazy i progów, plan DCA z przypomnieniami, pełna historia i Time Machine, raport tygodniowy PDF, synchronizacja. Ocena i faza zostają darmowe. Decyzja po wynikach ankiety (pytania o cenę i rozliczenie).
 
-| Darmowe | Premium (propozycja) |
-|---|---|
-| Ocena 0–100, Brief, status danych, kalendarz | Alerty e‑mail/push przy zmianie oceny |
-| Historia oceny 1 rok | Pełna historia i Time Machine |
-| Plan, portfel, dziennik lokalnie | Synchronizacja między urządzeniami, eksport PDF |
-| Aktualności i eksperci | Filtry i podsumowania tygodniowe |
+## Strategia SEO (po wyjściu z testów)
+Dziś `noindex` jest celowe. Po przeniesieniu na własną domenę: adres kanoniczny, sitemap, podstrony z jednym narzędziem lub wyjaśnieniem, każda z datą aktualizacji i linkiem do metodologii.
 
-Warunek: dane z licencją niekomercyjną (Coin Metrics) nie mogą stać za płatną częścią bez umowy. Ceny nie ustalam.
+| Podstrona | Fraza | Zawartość |
+|---|---|---|
+| `/czy-kupic-bitcoina/` | czy kupić bitcoina | aktualna ocena + wyjaśnienie, bez porady |
+| `/kalkulator-dca-bitcoin/` | kalkulator DCA bitcoin | kalkulator na danych własnych |
+| `/fear-and-greed-index/` | fear and greed index bitcoin | wartość z podpisem alternative.me + historia |
+| `/puell-multiple/` | puell multiple co to | wyjaśnienie i nasz wykres |
+| `/halving-bitcoin-2028/` | halving bitcoin 2028 | odliczanie, wpływ na emisję |
+| `/cykl-bitcoina/` | cykl bitcoina | porównanie cykli |
+| `/metodologia/` | – | już istnieje |
 
-## SEO (po wyjściu z testów)
-
-Teraz `noindex` jest celowe. Po przeniesieniu na shouldibuybitcoin.app: kanoniczny adres na domenę, sitemap, osobne podstrony z treścią pod frazy „czy kupić bitcoina”, „kiedy kupić bitcoin”, „bitcoin MVRV co to”, „kalkulator DCA bitcoin”, „fear and greed index bitcoin”, „halving bitcoin 2028”. Każda podstrona z jednym narzędziem lub wyjaśnieniem, bez kopiowania treści konkurencji.
+Bez kopiowania treści konkurencji. Treści pisane od nowa, z linkami do źródeł pierwotnych.
 
 ## Analityka
-
-Wybrane: własne, minimalne zdarzenia (wejście w sekcję, otwarcie ankiety) do tego samego Apps Script, tylko po zaznaczeniu zgody w ustawieniach prywatności, domyślnie wyłączone (`analytics:false`). Bez identyfikatorów, bez IP, z datą dnia zamiast godziny. Czy włączać i jaki zapis w polityce prywatności – decyzja właściciela. Linki UTM: `?utm_source=facebook&utm_medium=social&utm_campaign=beta1` (zapisywane tylko przy ankiecie).
+Własne, minimalne zdarzenia, domyślnie wyłączone (`analytics:false`), tylko po zgodzie. Bez identyfikatorów, bez IP, bez fingerprintingu. UTM zapisywany tylko przy wysłaniu ankiety lub zapisu (linki w `BETA_SURVEY_SETUP.md`, punkt 21).
 
 ## Architektura pod WordPress
-
-Front wybiera transport w `SIB_CFG.feedback.backend`: `gas` (Apps Script) lub `wp` (`/wp-json/sib/v1/feedback`). Po przejściu na WordPress wystarczy dodać ten endpoint we wtyczce z tą samą walidacją co `Code.gs` i zmienić dwie wartości w konfiguracji.
+Front wybiera transport w `SIB_CFG.feedback.backend`: `gas` (Apps Script) lub `wp` (`/wp-json/sib/v1/feedback`). Po przejściu na WordPress wystarczy endpoint we wtyczce z tą samą walidacją co `Code.gs`.
