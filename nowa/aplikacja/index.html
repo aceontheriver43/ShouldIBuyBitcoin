@@ -14,11 +14,12 @@
 <link rel="stylesheet" href="../assets/sib.css?v=bd8560f5f8">
 <link rel="stylesheet" href="../assets/sib-extra.css?v=1">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=4">
+<link rel="stylesheet" href="../assets/sib-beta.css?v=1">
 <link rel="manifest" href="../manifest.webmanifest">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
 <body class="sib-full">
-<div class="sib-preview">Wersja podglądowa na GitHubie. Zapisy na listę oczekujących ruszą po przeniesieniu na WordPress.</div>
+<div class="sib-preview"><span class="sv-beta">BETA</span><span>Wersja testowa przed premierą. Zapisy na listę oczekujących ruszą po uruchomieniu zapisu.</span><button type="button" data-feedback>Przekaż swoją opinię</button></div>
 <div class="sib" id="sib-app" data-lang="pl"><header class="sib-top">
 	<div class="sib-top-in">
 		<a class="sib-brand" href="../#start" aria-label="Should I Buy Bitcoin? – start"><img decoding="async" src="../assets/logo.png" width="34" height="34" alt=""><span>Should I Buy <b>Bitcoin?</b></span></a>
@@ -168,7 +169,8 @@
 	<button type="button" class="ux-sticky-x" data-ux-close aria-label="Zamknij">×</button>
 </div>
 </div>
-<script>window.SIB_CFG={"mode": "static", "wlApi": ""};</script>
+<script>window.SIB_CFG={"mode": "static", "wlApi": "", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "version": "2.2.0-beta", "feedback": {"endpoint": "", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": false}};</script>
+<script src="../assets/sib-survey.js?v=1" defer></script>
 <script src="../assets/sib-app.js?v=3a" defer></script>
 <script src="../assets/sib-extra.js?v=2" defer></script>
 <script src="../assets/sib-alerts.js?v=3a" defer></script>

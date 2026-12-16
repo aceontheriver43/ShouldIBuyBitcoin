@@ -142,15 +142,24 @@
       '<h2 class="sv-inv-h" id="sv-inv-h">' + T("Pomóż nam stworzyć lepszy portal.", "Help us build a better site.") + "</h2>" +
       '<p class="sv-inv-p" id="sv-inv-p">' + T("Testujesz przedpremierową wersję Should I Buy Bitcoin? Podziel się swoją opinią. To tylko 60 sekund.", "You're testing a pre-release version of Should I Buy Bitcoin? Share your opinion. It only takes 60 seconds.") + "</p>" +
       '<div class="sv-inv-btns"><button type="button" class="sib-btn sib-btn-sm" data-sv="open">' + T("Wypełnij ankietę", "Take the survey") + '</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-sv="later">' + T("Może później", "Maybe later") + "</button></div>";
-    document.body.appendChild(inv);
+    root.appendChild(inv);
     document.body.classList.add("sv-inv-on");
-    requestAnimationFrame(function () { inv.classList.add("on"); });
+    requestAnimationFrame(function () { if (inv) inv.classList.add("on"); });
+    watchOthers();
     track("survey_invite_shown");
+  }
+  /* inne okienka (pierwsza wizyta, samouczek) mają pierwszeństwo: zaproszenie chowa się na ten czas */
+  function watchOthers() {
+    ["sib-first", "sib-tour"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || !window.MutationObserver) return;
+      new MutationObserver(function () { if (inv) inv.classList.toggle("sv-away", !el.hidden); }).observe(el, { attributes: true, attributeFilter: ["hidden"] });
+      if (inv && !el.hidden) inv.classList.add("sv-away");
+    });
   }
   function hideInvite() { if (!inv) return; inv.classList.remove("on"); document.body.classList.remove("sv-inv-on"); var x = inv; inv = null; setTimeout(function () { x.remove(); }, 250); }
 
   /* czas aktywnego korzystania: liczony tylko przy widocznej karcie i aktywności w ostatnich 45 s */
-  var active = 0, lastAct = Date.now(), deepAt = 0, NEED = TEST ? 3 : 30;
+  var active = 0, lastAct = Date.now(), deepAt = 0, NEED = TEST ? 5 : 30;
   ["pointerdown", "keydown", "scroll", "wheel", "touchstart", "mousemove"].forEach(function (ev) { addEventListener(ev, function () { lastAct = Date.now(); }, { passive: true }); });
   var timer = setInterval(function () {
     if (document.visibilityState !== "visible" || Date.now() - lastAct > 45000) return;

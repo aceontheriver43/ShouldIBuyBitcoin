@@ -123,3 +123,4 @@ html.sv-lock{overflow:hidden}
 .sib-foot .sib-link[data-feedback]{color:var(--or2);font-weight:700}
 .sv-fbtn{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px}
 .sib-mb{margin-bottom:18px}
+.sv-invite.sv-away{opacity:0!important;pointer-events:none;transform:translateY(16px)}

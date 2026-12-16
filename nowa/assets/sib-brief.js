@@ -200,7 +200,7 @@
         { label: s.pick("Ryzyko (zapis dzienny)", "Risk (daily record)"), data: rpts, borderColor: "#A1A1AA", borderDash: [5, 4], pointRadius: rpts.length < 30 ? 3 : 0, borderWidth: 1.5, hidden: !rpts.length }
       ] },
       options: { responsive: true, maintainAspectRatio: false, animation: false, parsing: false, interaction: { mode: "nearest", axis: "x", intersect: false },
-        scales: { x: { type: "linear", ticks: { color: "#A1A1AA", maxTicksLimit: 6, callback: function (v) { return new Date(v).toLocaleDateString(en ? "en-GB" : "pl-PL", { month: "short", year: "2-digit" }); } }, grid: { color: "rgba(255,255,255,.05)" } },
+        scales: { x: { type: "linear", min: pts.length ? pts[0].x : undefined, max: pts.length ? Math.max(pts[pts.length - 1].x, rpts.length ? rpts[rpts.length - 1].x : 0) : undefined, ticks: { color: "#A1A1AA", maxTicksLimit: 6, callback: function (v) { return new Date(v).toLocaleDateString(en ? "en-GB" : "pl-PL", { month: "short", year: "2-digit" }); } }, grid: { color: "rgba(255,255,255,.05)" } },
                   y: { min: 0, max: 100, ticks: { color: "#A1A1AA", stepSize: 25 }, grid: { color: "rgba(255,255,255,.06)" } } },
         plugins: { legend: { labels: { color: "#FAFAFA", boxWidth: 14 } },
           tooltip: { callbacks: { title: function (it) { return new Date(it[0].parsed.x).toLocaleDateString(en ? "en-GB" : "pl-PL", { day: "numeric", month: "short", year: "numeric" }); },
