@@ -23,7 +23,9 @@
 }
 @media (max-width:640px){
   .ux-top-cta{order:3;margin-left:auto;padding:6px 12px;font-size:13.5px}
-  .sib-top-in>.sib-prefs{order:3;margin-left:0}
+  .sib-top-in>.sib-prefs{order:3;margin-left:auto}
+  .ux-top-cta~.sib-prefs{margin-left:0}
+  .sib-top-in>.sib-menu-btn{order:9;margin-left:0}   /* hamburger zawsze w prawym górnym rogu */
   .sib-prefs .sib-live{display:none}
   .sib-top-in{gap:8px}
   .sib-prefs select,.sib-prefs .sib-chip{min-height:38px}
