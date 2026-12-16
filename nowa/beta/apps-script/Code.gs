@@ -243,6 +243,7 @@ function setup() {
   if (!ss) throw new Error('Nie znaleziono arkusza. Otwórz edytor z arkusza (Rozszerzenia → Apps Script) albo wpisz SHEET_ID w CONFIG.');
   PropertiesService.getScriptProperties().setProperty('SHEET_ID', ss.getId()); // aplikacja internetowa zawsze trafi do tego arkusza
   ss.setSpreadsheetTimeZone(CONFIG.TIMEZONE);
+  var loc = ss.getSpreadsheetLocale(); if (loc.indexOf('en') !== 0) ss.setSpreadsheetLocale('en_US'); // formuły zapisujemy w składni angielskiej (przecinki); polski arkusz odrzuca je jako błąd analizy
   var r = ss.getSheetByName(SH.R) || ss.insertSheet(SH.R);
   if (r.getLastRow() === 0) r.appendRow(COLS);
   r.setFrozenRows(1); r.getRange(1, 1, 1, COLS.length).setFontWeight('bold').setBackground('#141416').setFontColor('#FF7029');
@@ -265,6 +266,7 @@ function setup() {
   buildStats_(ss); buildReport_(ss);
   var def = ss.getSheetByName('Arkusz1') || ss.getSheetByName('Sheet1');
   if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
+  SpreadsheetApp.flush(); if (ss.getSpreadsheetLocale() !== loc) ss.setSpreadsheetLocale(loc); // przywraca ustawienia regionalne właściciela
   console.log('Gotowe. Zakładki: ' + ss.getSheets().map(function (s) { return s.getName(); }).join(', '));
 }
 
