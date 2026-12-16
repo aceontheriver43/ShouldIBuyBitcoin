@@ -28,6 +28,8 @@
     if (on.length > 3) { e.target.checked = false; msg(L === "en" ? "Pick up to 3 features." : "Wybierz maksymalnie 3 funkcje.", "warn"); }
   });
   var f = root.querySelector("#ap-form");
+  var apStamp = null; /* znacznik z WordPressa pobierany przy pierwszym kliknięciu w formularz (min. 2 s przed wysłaniem) */
+  if (CFG.wlApi && f) f.addEventListener("focusin", function () { if (!apStamp) apStamp = fetch(CFG.wlApi + "stamp", { cache: "no-store" }).then(function (x) { return x.json(); }).catch(function () { apStamp = null; return {}; }); });
   f.addEventListener("submit", async function (e) {
     e.preventDefault();
     var em = f.elements.email.value.trim();
@@ -35,13 +37,16 @@
     if (!f.elements.consent.checked) return msg(L === "en" ? "Tick the consent box to join the list." : "Zaznacz zgodę, aby zapisać się na listę.", "warn");
     var wtp = (f.querySelector('input[name="wtp"]:checked') || {}).value || "";
     var feat = Array.prototype.map.call(f.querySelectorAll('input[name="feat"]:checked'), function (x) { return x.value; });
-    if (CFG.mode === "static" || !CFG.rest) {
+    var api = CFG.wlApi || (CFG.mode !== "static" && CFG.rest) || "";
+    if (!api) {
       try { localStorage.setItem("sib:app:survey", JSON.stringify({ wtp: wtp, feat: feat, t: Date.now() })); } catch (er) {}
       return msg(L === "en" ? "This is a preview version. Sign-ups open after the WordPress launch – your address was not sent or saved anywhere." : "To wersja podglądowa strony. Zapisy ruszą po instalacji na WordPressie – Twój adres nie został nigdzie wysłany ani zapisany.", "ok");
     }
     var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
     try {
-      var r = await fetch(CFG.rest + "subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, consent: true, lang: L, wtp: wtp, feat: feat, src: "app", website: "", stamp: CFG.stamp || "" }) });
+      var stamp = CFG.stamp || "";
+      if (CFG.wlApi) { stamp = await (apStamp || fetch(CFG.wlApi + "stamp", { cache: "no-store" }).then(function (x) { return x.json(); })).then(function (j) { return (j && j.stamp) || ""; }); apStamp = null; }
+      var r = await fetch(api + "subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, consent: true, lang: L, wtp: wtp, feat: feat, src: "app", website: "", stamp: stamp }) });
       var j = await r.json(); msg(j.message || "", r.ok ? "ok" : "warn"); if (r.ok) f.reset();
     } catch (er) { msg(L === "en" ? "Could not send. Try again later." : "Nie udało się wysłać. Spróbuj później.", "warn"); }
     finally { btn.disabled = false; }

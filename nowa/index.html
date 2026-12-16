@@ -7,13 +7,24 @@
 <meta name="description" content="Darmowa strona dla początkujących: szacowana faza rynku Bitcoina, porównanie cykli na prawdziwych danych, eksperci z YouTube, edukacja i lokalny portfel. Materiał edukacyjny, nie porada inwestycyjna.">
 <meta name="theme-color" content="#09090B">
 <meta name="robots" content="noindex">
+<!-- Wersja podglądowa: noindex celowo. Po starcie na własnej domenie usuń noindex i podmień adresy poniżej. -->
+<link rel="canonical" href="https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Should I Buy Bitcoin?">
+<meta property="og:title" content="Czy Bitcoin jest teraz tani? – Should I Buy Bitcoin?">
+<meta property="og:description" content="Faza rynku, spadek od ATH, zegar cyklu i wyniki 0–100 prostym językiem. Darmowe centrum wiedzy o Bitcoinie dla początkujących. Materiał edukacyjny.">
+<meta property="og:url" content="https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/">
+<meta property="og:image" content="https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Should I Buy Bitcoin?","inLanguage":"pl","url":"https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/","description":"Darmowe centrum wiedzy o Bitcoinie dla początkujących: faza rynku, cykle, eksperci i portfel. Materiał edukacyjny, nie porada inwestycyjna."}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/sib.css?v=bd8560f5f8">
 <link rel="stylesheet" href="assets/sib-extra.css?v=1">
-<link rel="stylesheet" href="assets/sib-ux.css?v=2">
+<link rel="stylesheet" href="assets/sib-ux.css?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
@@ -58,7 +69,7 @@
 		<h1 id="sib-h1" data-t="hero_title">Czy Bitcoin jest teraz tani?</h1>
 		<p class="sib-lead" data-t="hero_lead">Zrozum rynek, zanim zainwestujesz.</p>
 		<div class="sib-hero-kpi" id="sib-hero-kpi"><p class="sib-muted" data-i18n="loading">Ładowanie danych…</p></div>
-		<div class="sib-row-btns sib-hero-btns"><button type="button" class="sib-btn" data-guide data-i18n="guide_open">Pierwszy raz? Poznaj Bitcoin</button><a class="sib-btn sib-ghost ux-hero-app" href="aplikacja/"><span class="ux-dot" aria-hidden="true"></span><span data-ux-en="See the Premium app">Zobacz aplikację Premium</span></a></div>
+		<div class="sib-row-btns sib-hero-btns"><button type="button" class="sib-btn" data-guide data-i18n="guide_open">Pierwszy raz? Poznaj Bitcoin</button><a class="sib-btn sib-ghost" href="#rynek" data-ux-en="See the market today">Zobacz dzisiejszy rynek</a></div>
 		<ul class="ux-trust" aria-label="Dlaczego warto"><li data-ux-en="Free, no account">Za darmo, bez konta</li><li data-ux-en="No ads or affiliate links">Bez reklam i linków afiliacyjnych</li><li data-ux-en="Your portfolio stays on your device">Portfel tylko na Twoim urządzeniu</li></ul>
 	</div>
 	<div class="sib-verdict" id="sib-verdict"></div>
@@ -77,32 +88,10 @@
 	<details class="sib-more"><summary data-i18n="details">Pokaż szczegóły</summary><div id="sib-market-details"></div></details>
 </section>
 
-<section id="premium" class="sib-sec ux-band" aria-labelledby="ux-band-h">
-	<div class="ux-band-card">
-		<div class="ux-band-txt">
-			<p class="ux-kicker"><span class="ux-pill">Premium</span> <span data-ux-en="Mobile app · in preparation">Aplikacja mobilna · w przygotowaniu</span></p>
-			<h2 class="sib-h2" id="ux-band-h" data-ux-en="Set your plan once. The app reminds you and does the maths.">Ustal plan raz. Aplikacja przypomni i policzy resztę.</h2>
-			<p class="sib-lead" data-ux-en="Instead of checking charts every day: your own buying levels, an exit plan for the next bull market and PIT-38 in PLN. You set the rules, not us.">Zamiast codziennie sprawdzać wykresy: Twoje poziomy zakupu, plan wyjścia na następną hossę i PIT-38 w złotówkach. Zasady ustalasz Ty, nie my.</p>
-			<ul class="ux-benefits">
-				<li><b data-ux-en="DCA plan with alerts">Plan DCA z alertami</b><span data-ux-en="A notification when the price hits your level.">Powiadomienie, gdy cena dojdzie do Twojego poziomu.</span></li>
-				<li><b data-ux-en="Exit plan">Plan wyjścia</b><span data-ux-en="Sell in parts by your own thresholds, without emotions.">Sprzedaż w częściach według Twoich progów, bez emocji.</span></li>
-				<li><b data-ux-en="PIT-38 in PLN">PIT-38 w PLN</b><span data-ux-en="NBP rates and a yearly summary ready to copy.">Kursy NBP i roczne podsumowanie gotowe do przepisania.</span></li>
-			</ul>
-			<div class="sib-row-btns ux-band-btns"><a class="sib-btn" href="aplikacja/#plan-dca" data-ux-en="Try the DCA plan for free">Wypróbuj plan DCA za darmo</a><a class="sib-btn sib-ghost" href="#zapis" data-ux-en="Join the waitlist">Zapisz się na listę</a></div>
-		</div>
-		<div class="ux-price" aria-label="Cennik">
-			<div class="ux-price-row"><span data-ux-en="Website">Strona</span><b>0 zł</b></div>
-			<div class="ux-price-row"><span data-ux-en="Free app">Aplikacja</span><b>0 zł</b></div>
-			<div class="ux-price-row ux-price-prem"><span>Premium</span><b data-ux-en="approx. 19–29 zł&lt;small&gt;/mo&lt;/small&gt;">ok. 19–29 zł<small>/mies.</small></b></div>
-			<p class="sib-small" data-ux-en="7 days free. Planned price, not final – we will set it with the waitlist. We take no payments today.">7 dni za darmo. Cena planowana, nie ostateczna – ustalimy ją z osobami z listy. Dziś nie pobieramy płatności.</p>
-			<a class="ux-price-link" href="aplikacja/#porownanie" data-ux-en="Compare Free and Premium →">Porównaj wersję darmową i Premium →</a>
-		</div>
-	</div>
-</section>
-
 <section id="cykle" class="sib-sec">
 	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">03</span><span data-i18n="s3_label">Historia</span></p><h2 class="sib-h2" data-i18n="cyc_h">Cykle Bitcoina – porównanie historyczne</h2><p class="sib-lead" data-i18n="cyc_lead">Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba – historia nie musi się powtórzyć.</p></div>
-	<div class="sib-card sib-chartcard" id="sib-cyc-chart"></div>
+	<div class="sib-card ux-clock-card" id="zegar"><div id="sib-clock"></div></div>
+	<div class="sib-card sib-chartcard sib-mt" id="sib-cyc-chart"></div>
 	<div id="sib-cycles"></div>
 </section>
 
@@ -113,7 +102,6 @@
 		<div class="sib-card" id="sib-top-sig"></div>
 	</div>
 	<div id="sib-sig-more"></div>
-	<a class="ux-nudge" href="aplikacja/#plan-dca"><span class="ux-nudge-ico" aria-hidden="true">🔔</span><span><b data-ux-en="Don't want to check this every day?">Nie chcesz sprawdzać tego codziennie?</b> <span data-ux-en="Set your own price levels – Premium will let you know when they are reached.">Ustaw własne poziomy ceny – Premium da znać, gdy zostaną osiągnięte.</span></span><span class="ux-nudge-go" aria-hidden="true">→</span></a>
 </section>
 
 <section id="makro" class="sib-sec">
@@ -147,7 +135,34 @@
 
 <section id="zapis" class="sib-sec sib-cta-bottom">
 	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">10</span><span data-i18n="s9_label">Aplikacja mobilna</span></p></div>
-	<div class="sib-card sib-cta-card">
+	<div class="ux-band-card" aria-labelledby="ux-band-h">
+		<div class="ux-band-txt">
+			<p class="ux-kicker"><span class="ux-pill">Premium</span> <span data-ux-en="In preparation">W przygotowaniu</span></p>
+			<h2 class="sib-h2" id="ux-band-h" data-ux-en="You know the market. Now set your own plan.">Znasz już rynek. Teraz ustal własny plan.</h2>
+			<p class="sib-lead" data-ux-en="Everything from this website stays free. The app adds tools that help you stick to your own rules instead of reacting to headlines. You set the rules, not us.">Wszystko, co widzisz na stronie, zostaje darmowe. Aplikacja doda narzędzia, które pomagają trzymać się własnych zasad zamiast reagować na nagłówki. Zasady ustalasz Ty, nie my.</p>
+			<ul class="ux-benefits">
+				<li><b data-ux-en="Price alerts">Alerty cenowe</b><span data-ux-en="A notification when the price hits your level.">Powiadomienie, gdy cena dojdzie do Twojego poziomu.</span></li>
+				<li><b data-ux-en="DCA buying plan">Plan zakupów DCA</b><span data-ux-en="Your budget and levels, a reminder on purchase day.">Twój budżet i poziomy, przypomnienie w dniu zakupu.</span></li>
+				<li><b data-ux-en="Selling plan">Plan sprzedaży</b><span data-ux-en="Sell in parts by your own thresholds, without emotions.">Sprzedaż w częściach według Twoich progów, bez emocji.</span></li>
+				<li><b data-ux-en="Portfolio">Portfel</b><span data-ux-en="Average cost, result and exchange CSV import.">Średni koszt, wynik i import CSV z giełd.</span></li>
+				<li><b data-ux-en="PIT-38 settlement">Rozliczenie PIT-38</b><span data-ux-en="NBP rates and a yearly summary ready to copy.">Kursy NBP i roczne podsumowanie gotowe do przepisania.</span></li>
+			</ul>
+			<div class="sib-row-btns ux-band-btns"><a class="sib-btn" href="aplikacja/#plan-dca" data-ux-en="Try the DCA plan for free">Wypróbuj plan DCA za darmo</a><a class="sib-btn sib-ghost" href="aplikacja/" data-ux-en="See all features">Zobacz wszystkie funkcje</a></div>
+		</div>
+		<div class="ux-price" aria-label="Cennik">
+			<div class="ux-promo" data-ux-promo hidden>
+				<span class="ux-promo-tag" data-ux-promo-tag></span>
+				<b data-ux-promo-title></b>
+				<span data-ux-promo-text></span>
+			</div>
+			<div class="ux-price-row"><span data-ux-en="Website">Strona</span><b>0 zł</b></div>
+			<div class="ux-price-row"><span data-ux-en="Free app">Aplikacja</span><b>0 zł</b></div>
+			<div class="ux-price-row ux-price-prem"><span>Premium</span><b data-ux-en="approx. 19–29 zł&lt;small&gt;/mo&lt;/small&gt;">ok. 19–29 zł<small>/mies.</small></b></div>
+			<p class="sib-small" data-ux-en="7 days free. Planned price, not final – we will set it with the waitlist. We take no payments today.">7 dni za darmo. Cena planowana, nie ostateczna – ustalimy ją z osobami z listy. Dziś nie pobieramy płatności.</p>
+			<a class="ux-price-link" href="aplikacja/#porownanie" data-ux-en="Compare Free and Premium →">Porównaj wersję darmową i Premium →</a>
+		</div>
+	</div>
+	<div class="sib-card sib-cta-card sib-mt">
 		<div class="sib-cta-txt">
 			<h2 class="sib-h2" data-t="cta">Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.</h2>
 			<ul class="ux-checks"><li data-ux-en="Early access to the app tests">Wcześniejszy dostęp do testów aplikacji</li><li data-ux-en="A say in the Premium price and features">Wpływ na cenę i funkcje Premium</li><li data-ux-en="One e-mail at launch – no newsletter">Jeden e-mail o starcie – bez newslettera</li></ul>
@@ -213,10 +228,10 @@
 </div>
 </div>
 
-<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.1.0-github", "news": "data/news.json", "engine": "0.2.0-experimental"};</script>
-<script src="assets/sib.js?v=8b7639aa77" defer></script>
+<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.1.0-github", "news": "data/news.json", "engine": "0.2.0-experimental", "wlApi": "", "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}};</script>
+<script src="assets/sib.js?v=3a" defer></script>
 <script src="assets/sib-extra.js?v=1" defer></script>
-<script src="assets/sib-alerts.js?v=1" defer></script>
-<script src="assets/sib-ux.js?v=1" defer></script>
+<script src="assets/sib-alerts.js?v=3a" defer></script>
+<script src="assets/sib-ux.js?v=3" defer></script>
 </body>
 </html>

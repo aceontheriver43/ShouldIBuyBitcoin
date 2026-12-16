@@ -314,13 +314,51 @@
     var k = phase2(m), ph = PH[k], hv = halvingInfo(), ath = athObj(), dd = m.drawdownPct, ch = mkt().price.chg24, days = m.daysSinceAth ? m.daysSinceAth.value : null, ix = L() === "en" ? 1 : 0;
     var dayCard;
     if (k === "bull") { var lo = histLow(), dl = lo ? Math.floor((Date.now() - Date.parse(lo.date)) / DAY) : null; dayCard = '<div class="sib-k">' + pick("Dni od odnotowanego minimum", "Days since the recorded low") + '</div><div class="sib-hv">' + (dl != null ? nf(dl) : "—") + '</div><div class="sib-small">' + (lo ? pick("minimum ", "low ") + money(lo.value) + " · " + dfmt(lo.date) + pick(" – to nie jest potwierdzony początek hossy", " – not a confirmed start of a bull run") : "") + "</div>"; }
-    else dayCard = '<div class="sib-k">' + (k === "dist" ? pick("Dzień od szczytu", "Day since the top") : pick("Dzień bessy", "Bear market day")) + '</div><div class="sib-hv">' + (days != null ? nf(days) : "—") + '</div><div class="sib-small">' + pick("liczony od ostatniego ATH", "counted from the last ATH") + (ath ? " · " + dfmt(ath.date) : "") + "</div>";
+    else dayCard = '<div class="sib-k">' + pick("Dni od ATH", "Days since ATH") + '</div><div class="sib-hv">' + (days != null ? nf(days) : "—") + '</div><div class="sib-small">' + (ath ? pick("szczyt ", "top ") + dfmt(ath.date) : "") + "</div>";
+    var sc = S.scores || { o: {}, r: {} }, O = sc.o.score, R = sc.r.score, v = verdict(sc.o, sc.r, m);
+    var bar = function (x, kind) { return '<div class="sib-hbar ' + kind + '" role="img" aria-label="' + (x == null ? pick("brak danych", "no data") : x + "/100") + '"><span style="width:' + (x == null ? 0 : Math.max(2, x)) + '%"></span></div>'; };
+    var na = '<span class="sib-na">' + pick("brak odczytu", "no reading") + "</span>";
     el.innerHTML =
-      '<div class="sib-stat sib-stat-phase sib-ph-' + k + '"><div class="sib-k">' + term("cycle4", pick("Szacowana faza rynku", "Estimated market phase")) + '</div><div class="sib-hv">' + esc(ph[0][ix]) + '</div><div class="sib-small">' + esc(ph[1][ix]) + "</div></div>" +
+      '<div class="sib-stat sib-stat-price"><div class="sib-k">' + t("price") + '</div><div class="sib-hv" data-price>' + money(p) + '</div><div class="sib-small">' + (ch != null ? '<span class="sib-chg ' + (ch >= 0 ? "up" : "dn") + '">' + (ch >= 0 ? "▲ " : "▼ ") + pct(ch, 1) + "</span> " + t("h24") : "") + (priceStale() ? ' <span class="sib-stale">' + t("stale") + "</span>" : "") + " · " + ago(mkt().price.at) + "</div></div>" +
+      '<div class="sib-stat sib-stat-phase sib-ph-' + k + '"><div class="sib-k">' + term("cycle4", pick("Faza rynku (szac.)", "Market phase (est.)")) + '</div><div class="sib-hv">' + esc(ph[0][ix]) + '</div><div class="sib-small"><a href="#zegar">' + pick("Zegar cyklu →", "Cycle clock →") + "</a></div></div>" +
+      '<div class="sib-stat"><div class="sib-k">' + term("drawdown", pick("Spadek od ATH", "From ATH")) + '</div><div class="sib-hv">' + (dd ? "−" + nf(dd.value, 0) + "%" : na) + '</div><div class="sib-small">' + (ath ? "ATH " + money(ath.value) : "") + "</div></div>" +
       '<div class="sib-stat">' + dayCard + "</div>" +
-      '<div class="sib-stat"><div class="sib-k">' + term("halving", pick("Do następnego halvingu", "To the next halving")) + '</div><div class="sib-hv">~' + nf(hv.days) + pick(" dni", " days") + '</div><div class="sib-small">' + pick("szac. ", "est. ") + esc(mon(hv.date)) + " · " + nf(hv.since) + pick(" dni od ostatniego", " days since the last") + "</div></div>" +
-      '<div class="sib-stat"><div class="sib-k">' + t("price") + '</div><div class="sib-hv" data-price>' + money(p) + '</div><div class="sib-small">' + (ch != null ? '<span class="sib-chg ' + (ch >= 0 ? "up" : "dn") + '">' + (ch >= 0 ? "▲ " : "▼ ") + pct(ch, 1) + "</span> " + t("h24") : "") + (dd ? " · " + term("drawdown", "−" + nf(dd.value, 0) + pick("% od ATH", "% from ATH")) : "") + (priceStale() ? ' <span class="sib-stale">' + t("stale") + "</span>" : "") + "</div></div>";
+      '<div class="sib-stat"><div class="sib-k">' + term("halving", pick("Do halvingu", "To halving")) + '</div><div class="sib-hv">~' + nf(hv.days) + pick(" dni", " days") + '</div><div class="sib-small">' + pick("szac. ", "est. ") + esc(mon(hv.date)) + "</div></div>" +
+      '<div class="sib-stat sib-stat-score"><div class="sib-k">' + term("opportunityScore", pick("Atrakcyjność wyceny", "Valuation appeal")) + '</div><div class="sib-hv">' + (O == null ? na : O + "<small>/100</small>") + "</div>" + bar(O, "opp") + '<div class="sib-small">' + lvlWord(O) + "</div></div>" +
+      '<div class="sib-stat sib-stat-score"><div class="sib-k">' + term("riskScore", pick("Ryzyko", "Risk")) + '</div><div class="sib-hv">' + (R == null ? na : R + "<small>/100</small>") + "</div>" + bar(R, "risk") + '<div class="sib-small">' + lvlWord(R, true) + "</div></div>" +
+      '<div class="sib-hero-read"><p><b>' + pick("W skrócie: ", "In short: ") + "</b>" + esc(v.head) + '</p><p class="sib-small">' + pick("Wyniki 0–100 porównują dzisiejsze odczyty z historią. To nie jest prawdopodobieństwo wzrostu ani gwarancja dołka.", "0–100 scores compare today's readings with history. They are not a probability of a rise or a guarantee of a bottom.") + "</p></div>";
     renderVerdict(m);
+  }
+  /* ===== Zegar cyklu: kalendarz 4-letni (dni od halvingu / długość cyklu) + porównanie z fazą z danych ===== */
+  var CLOCK = {
+    seg: [["bull", 0, .30], ["dist", .30, .42], ["bear", .42, .62], ["accum", .62, 1]],
+    peaks: [[371, 1319, "2013"], [526, 1402, "2017"], [548, 1440, "2021"], [534, null, "2025"]],
+    lows: [[777, 1319, "2015"], [889, 1402, "2018"], [924, 1440, "2022"]]
+  };
+  function renderClock(m) {
+    var el = $("#sib-clock"); if (!el) return;
+    var hv = halvingInfo(), len = hv.since + hv.days, f = Math.min(.999, hv.since / len), k = phase2(m), ix = L() === "en" ? 1 : 0;
+    var NM = { bull: ["Hossa", "Bull market"], dist: ["Dystrybucja", "Distribution"], bear: ["Bessa", "Bear market"], accum: ["Akumulacja", "Accumulation"], mixed: ["Sygnały mieszane", "Mixed signals"] };
+    var C = 120, R = 82, pt = function (fr, r) { var a = fr * 2 * Math.PI - Math.PI / 2; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+    var arc = function (a, b, r) { var p0 = pt(a, r), p1 = pt(b, r); return "M" + p0[0].toFixed(2) + " " + p0[1].toFixed(2) + "A" + r + " " + r + " 0 " + (b - a > .5 ? 1 : 0) + " 1 " + p1[0].toFixed(2) + " " + p1[1].toFixed(2); };
+    var cal = CLOCK.seg.filter(function (x) { return f >= x[1] && f < x[2]; })[0] || CLOCK.seg[3];
+    var svg = '<svg viewBox="0 0 240 240" class="ux-clock" role="img" aria-label="' + esc(pick("Zegar cyklu: szacowana pozycja w fazie ", "Cycle clock: estimated position in phase ") + NM[cal[0]][ix]) + '">' +
+      '<circle cx="120" cy="120" r="' + R + '" class="ck-track"/>' +
+      CLOCK.seg.map(function (x) { return '<path d="' + arc(x[1] + .004, x[2] - .004, R) + '" class="ck-seg ck-' + x[0] + (x === cal ? " on" : "") + '"/>'; }).join("") +
+      CLOCK.peaks.map(function (x) { var q = pt(x[0] / (x[1] || len), R + 13); return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6" class="ck-peak"><title>' + pick("szczyt ", "top ") + x[2] + "</title></circle>"; }).join("") +
+      CLOCK.lows.map(function (x) { var q = pt(x[0] / x[1], R - 13); return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.6" class="ck-low"><title>' + pick("dołek ", "bottom ") + x[2] + "</title></circle>"; }).join("") +
+      '<path d="' + arc(Math.max(0, f - .04), Math.min(.999, f + .04), R) + '" class="ck-unc"/>' +
+      (function () { var a = pt(f, R - 24), b = pt(f, R + 4); return '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" class="ck-hand"/><circle cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="7" class="ck-dot"/>'; })() +
+      (function () { var q = pt(0, R + 22); return '<text x="' + q[0] + '" y="' + (q[1] + 4) + '" class="ck-lbl" text-anchor="middle">' + pick("halving", "halving") + "</text>"; })() +
+      '<text x="120" y="112" class="ck-big" text-anchor="middle">' + esc(NM[cal[0]][ix]) + '</text><text x="120" y="134" class="ck-sub" text-anchor="middle">' + pick("dzień ", "day ") + nf(hv.since) + pick(" z ~", " of ~") + nf(len) + "</text></svg>";
+    var legend = CLOCK.seg.map(function (x) { return '<li class="ck-' + x[0] + (x === cal ? " on" : "") + '"><i></i>' + esc(NM[x[0]][ix]) + "</li>"; }).join("");
+    var agree = NM[k] && k === cal[0];
+    el.innerHTML = '<div class="ux-clock-wrap">' + svg + '<div class="ux-clock-txt"><h3 class="sib-h3">' + pick("Zegar cyklu Bitcoina", "Bitcoin cycle clock") + "</h3>" +
+      '<ul class="ux-clock-legend">' + legend + "</ul>" +
+      '<dl class="ux-clock-dl"><dt>' + pick("Kalendarz cyklu", "Cycle calendar") + "</dt><dd>" + esc(NM[cal[0]][ix]) + pick(" – dzień ", " – day ") + nf(hv.since) + pick(" od halvingu (kwiecień 2024)", " since the halving (April 2024)") + "</dd><dt>" + pick("Faza z danych rynkowych", "Phase from market data") + "</dt><dd>" + esc((NM[k] || NM.mixed)[ix]) + "</dd></dl>" +
+      '<p class="sib-plain">' + (agree ? pick("Oba podejścia wskazują to samo miejsce w cyklu. To zgodność z historią, nie zapowiedź ruchu ceny.", "Both approaches point to the same place in the cycle. This matches history; it does not forecast price.") : pick("Kalendarz i dane wskazują różne fazy. Taka rozbieżność oznacza, że obecny cykl może przebiegać inaczej niż poprzednie.", "The calendar and the data disagree. This may mean the current cycle is unfolding differently from past ones.")) + "</p>" +
+      '<details class="sib-why-d"><summary>' + pick("Jak to liczymy i czego nie wiemy", "Method and uncertainty") + "</summary>" +
+      '<p class="sib-small">' + pick("Wskazówka = dni od ostatniego halvingu podzielone przez szacowaną długość cyklu (do następnego halvingu, z aktualnej wysokości bloku). Granice faz to przybliżenie z poprzednich cykli: szczyty wypadały 371–548 dni po halvingu (kropki na zewnątrz), dołki 777–924 dni (kropki wewnątrz). Jasny łuk wokół wskazówki to margines ±4% cyklu (ok. ±2 mies.). Trzy–cztery cykle to bardzo mała próba, a ETF-y i instytucje mogą zmienić rytm rynku. Zegar pomaga zrozumieć cykliczność – nie przewiduje dat ani cen.", "Hand = days since the last halving divided by the estimated cycle length (to the next halving, from the current block height). Phase borders approximate past cycles: tops came 371–548 days after the halving (outer dots), bottoms 777–924 days (inner dots). The light arc around the hand is a ±4% margin (about ±2 months). Three or four cycles are a very small sample, and ETFs and institutions may change the rhythm. The clock helps understand cyclicality – it does not predict dates or prices.") + "</p></details></div></div>";
   }
   function semi(sc, kind) {
     if (sc == null) return '<svg viewBox="0 0 100 56" class="sib-semi off" aria-hidden="true"><path d="M8 50A42 42 0 0 1 92 50" class="bg"/></svg>';
@@ -971,13 +1009,28 @@
     var c = new AbortController(), to = setTimeout(function () { c.abort(); }, ms || 12000);
     try { var r = await fetch(url, { signal: c.signal, credentials: "same-origin" }); var j = await r.json(); if (!r.ok) throw new Error(j && j.message || r.status); return j; } finally { clearTimeout(to); }
   }
+  /* Wersja statyczna (GitHub Pages) zapisująca na liście we wtyczce WordPress: CFG.wlApi = "https://domena/wp-json/sib/v1/" */
+  var wlStamp = null;
+  function wlGetStamp() { if (!wlStamp) wlStamp = fetch(CFG.wlApi + "stamp", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { return j.stamp || ""; }).catch(function () { wlStamp = null; return ""; }); return wlStamp; }
+  async function wlRemote(f, em, msg, btn) {
+    btn.disabled = true; say(msg, t("wl_sending"), "");
+    try {
+      var st = await wlGetStamp();
+      var r = await fetch(CFG.wlApi + "subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, consent: true, lang: L(), website: f.elements.website.value, stamp: st, src: "home" }) });
+      var j = await r.json(); say(msg, j.message || t("wl_fail"), r.ok ? "ok" : "warn");
+      if (r.ok) { f.reset(); f.elements.lang.value = L(); } wlStamp = null;
+    } catch (er) { say(msg, t("wl_fail"), "warn"); }
+    finally { btn.disabled = false; }
+  }
   function wlEvents() {
     $$("[data-wl]").forEach(function (f) {
+      if (STATIC && CFG.wlApi) f.addEventListener("focusin", wlGetStamp, { once: true });
       f.addEventListener("submit", async function (e) {
         e.preventDefault();
         var msg = f.querySelector(".sib-msg"), btn = f.querySelector("button[type=submit]"), em = f.elements.email.value.trim();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return say(msg, t("wl_bad"), "warn");
         if (!f.elements.consent.checked) return say(msg, t("wl_consent"), "warn");
+        if (STATIC && CFG.wlApi) return wlRemote(f, em, msg, btn);
         if (STATIC) return say(msg, pick("To wersja podglądowa strony. Zapisy ruszą po instalacji na WordPressie – Twój adres nie został nigdzie wysłany ani zapisany.", "This is a preview version. Sign-ups will open after the WordPress launch – your address was not sent or stored anywhere."), "warn");
         btn.disabled = true; say(msg, t("wl_sending"), "");
         try {
@@ -1081,7 +1134,7 @@
     if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 || navigator.deviceMemory && navigator.deviceMemory <= 2) root.classList.add("sib-lite");
     var cyc = document.getElementById("cykle");
     if (!("IntersectionObserver" in window)) { ensureCyc(); return; }
-    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { ensureCyc(); o.disconnect(); } }); }, { rootMargin: "800px 0px" }).observe(cyc);
+    new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { ensureCyc(); o.disconnect(); } }); }, { rootMargin: "300px 0px" }).observe(cyc);
     if (REDUCED) return;
     root.classList.add("sib-js");
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.02 });
@@ -1321,7 +1374,7 @@
     if (!S.st) return;
     var m = metrics();
     S.scores = { o: score("opp", m), r: score("risk", m) };
-    renderTop(); renderHero(m); renderKeys(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
+    renderTop(); renderHero(m); renderClock(m); renderKeys(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
     if (CYC.hist && window.Chart) renderCycleChart(); else if (!CYC.loading && (CYC.err || !CFG.history)) renderCycleChart();
     renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); renderNews(); showHints();
     var st = mkt().status || {};
@@ -1398,14 +1451,14 @@
      hz szerokość horyzontu, arcs łuki cykli, op widoczność monety, sh refleks, lx strona światła, veil przyciemnienie pod tekstem */
   var K = {
     start:       { cx: 33,  cy: 73, cs: 1.05,   rx: 14, ry: -26, sun: .04, glow: .3,  hz: 1,   arcs: 0,   op: 1,   sh: 0,   lx: 1,  veil: 0 },
-    rynek:       { cx: 30,  cy: 40, cs: .78,  rx: 8,  ry: 24,  sun: .14, glow: .42, hz: 1,   arcs: .1,  op: .5,  sh: .25, lx: 1,  veil: .2 },
-    cykle:       { cx: 30,  cy: 36, cs: .72,  rx: 10, ry: 70,  sun: .32, glow: .55, hz: 1,   arcs: .9,  op: .45, sh: .4,  lx: .6, veil: .2 },
-    sygnaly:     { cx: -30, cy: 40, cs: .74,  rx: -6, ry: 118, sun: .42, glow: .6,  hz: 1.1, arcs: .45, op: .48, sh: .55, lx: -1, veil: .2 },
+    rynek:       { cx: 30,  cy: 40, cs: .74,  rx: 8,  ry: 24,  sun: .14, glow: .3,  hz: 1,   arcs: .1,  op: .3,  sh: .25, lx: 1,  veil: .32 },
+    cykle:       { cx: 34,  cy: 34, cs: .66,  rx: 10, ry: 70,  sun: .32, glow: .3,  hz: 1,   arcs: .35, op: .2,  sh: .4,  lx: .6, veil: .42 },
+    sygnaly:     { cx: -30, cy: 40, cs: .72,  rx: -6, ry: 118, sun: .42, glow: .45, hz: 1.1, arcs: .3,  op: .36, sh: .55, lx: -1, veil: .28 },
     makro:       { cx: 0,   cy: 30, cs: .46,  rx: 4,  ry: 165, sun: .48, glow: .38, hz: 1.7, arcs: .25, op: .3,  sh: .6,  lx: -.4, veil: .3 },
-    eksperci:    { cx: 38,  cy: 50, cs: .58,  rx: 6,  ry: 200, sun: .54, glow: .3,  hz: 1.4, arcs: .1,  op: .26, sh: .65, lx: .4, veil: .35 },
-    aktualnosci: { cx: 38,  cy: 52, cs: .58,  rx: 4,  ry: 225, sun: .58, glow: .3,  hz: 1.4, arcs: .1,  op: .26, sh: .7,  lx: .6, veil: .35 },
+    eksperci:    { cx: 38,  cy: 50, cs: .58,  rx: 6,  ry: 200, sun: .54, glow: .3,  hz: 1.4, arcs: .1,  op: .24, sh: .65, lx: .4, veil: .38 },
+    aktualnosci: { cx: 40,  cy: 54, cs: .52,  rx: 4,  ry: 225, sun: .58, glow: .18, hz: 1.4, arcs: 0,   op: .12, sh: .7,  lx: .6, veil: .52 },
     akademia:    { cx: -34, cy: 44, cs: .72,  rx: 10, ry: 290, sun: .68, glow: .5,  hz: 1.2, arcs: .2,  op: .45, sh: 1,   lx: 1,  veil: .2 },
-    portfel:     { cx: 36,  cy: 56, cs: .5,   rx: 6,  ry: 330, sun: .74, glow: .28, hz: 1.2, arcs: 0,   op: .14, sh: .8,  lx: 1,  veil: .4 },
+    portfel:     { cx: 38,  cy: 58, cs: .46,  rx: 6,  ry: 330, sun: .74, glow: .16, hz: 1.2, arcs: 0,   op: .1,  sh: .8,  lx: 1,  veil: .55 },
     zapis:       { cx: 0,   cy: 64, cs: .75, rx: 0,  ry: 360, sun: 1,   glow: .95, hz: 1,   arcs: .3,  op: .95,  sh: .5,  lx: 1,  veil: .1 }
   };
   var PROPS = ["cx", "cy", "cs", "rx", "ry", "sun", "glow", "hz", "arcs", "op", "sh", "lx", "veil"];
