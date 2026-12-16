@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-16T14:13:31+00:00",
+ "generated": "2026-12-16T15:03:49+00:00",
  "sources": [
   {
    "id": "price",
    "label": "Cena BTC (alternative.me)",
    "group": "market",
-   "last_ok": "2026-12-16T14:11:51+00:00",
+   "last_ok": "2026-12-16T15:02:24+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -15,7 +15,7 @@
    "id": "fng",
    "label": "Fear & Greed (alternative.me)",
    "group": "market",
-   "last_ok": "2026-12-16T14:11:51+00:00",
+   "last_ok": "2026-12-16T15:02:24+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -25,7 +25,7 @@
    "id": "fx",
    "label": "Kursy walut (NBP)",
    "group": "market",
-   "last_ok": "2026-12-16T14:11:52+00:00",
+   "last_ok": "2026-12-16T15:02:25+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -35,7 +35,7 @@
    "id": "chain",
    "label": "Wysokość bloku (mempool.space)",
    "group": "market",
-   "last_ok": "2026-12-16T14:11:52+00:00",
+   "last_ok": "2026-12-16T15:02:26+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -45,7 +45,7 @@
    "id": "history",
    "label": "Historia cen dziennych (Bitstamp)",
    "group": "market",
-   "last_ok": "2026-12-16T14:11:53+00:00",
+   "last_ok": "2026-12-16T15:02:27+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -56,7 +56,7 @@
    "label": "MVRV",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.59,
+   "age_days": 1.63,
    "fresh": true,
    "ok": true,
    "source": "https://coinmetrics.io/community-network-data/"
@@ -66,7 +66,7 @@
    "label": "MVRV Z-Score",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.59,
+   "age_days": 1.63,
    "fresh": true,
    "ok": true,
    "source": "https://coinmetrics.io/community-network-data/"
@@ -76,7 +76,7 @@
    "label": "NUPL",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.59,
+   "age_days": 1.63,
    "fresh": true,
    "ok": true,
    "source": "https://coinmetrics.io/community-network-data/"
@@ -86,7 +86,7 @@
    "label": "Realized Price (USD)",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.59,
+   "age_days": 1.63,
    "fresh": true,
    "ok": true,
    "source": "https://coinmetrics.io/community-network-data/"
@@ -96,7 +96,7 @@
    "label": "Puell Multiple",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 1.59,
+   "age_days": 1.63,
    "fresh": true,
    "ok": true,
    "source": "https://coinmetrics.io/community-network-data/"
@@ -106,7 +106,7 @@
    "label": "Średnia 200 tygodni (USD)",
    "group": "manual",
    "last_ok": "2026-12-11",
-   "age_days": 5.59,
+   "age_days": 5.63,
    "fresh": true,
    "ok": true,
    "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
@@ -116,7 +116,7 @@
    "label": "Średnia 200 dni (USD)",
    "group": "manual",
    "last_ok": "2026-12-13",
-   "age_days": 3.59,
+   "age_days": 3.63,
    "fresh": true,
    "ok": true,
    "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
@@ -126,7 +126,7 @@
    "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
    "group": "auto",
    "last_ok": "2026-12-16",
-   "age_days": 0.59,
+   "age_days": 0.63,
    "fresh": true,
    "ok": true,
    "source": "https://fred.stlouisfed.org/series/DFEDTARU"
@@ -136,7 +136,7 @@
    "label": "Inflacja CPI r/r w USA (%)",
    "group": "manual",
    "last_ok": "2026-12-10",
-   "age_days": 6.59,
+   "age_days": 6.63,
    "fresh": true,
    "ok": true,
    "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
@@ -146,7 +146,7 @@
    "label": "Spread obligacji High Yield (pb)",
    "group": "auto",
    "last_ok": "2026-12-14",
-   "age_days": 2.59,
+   "age_days": 2.63,
    "fresh": true,
    "ok": true,
    "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
@@ -156,7 +156,7 @@
    "label": "Przepływy ETF BTC, 13 sesji (mln USD)",
    "group": "manual",
    "last_ok": "2026-12-11",
-   "age_days": 5.59,
+   "age_days": 5.63,
    "fresh": true,
    "ok": true,
    "source": "https://farside.co.uk/btc/"
@@ -166,7 +166,7 @@
    "label": "Zmiana Open Interest (%)",
    "group": "manual",
    "last_ok": "2026-12-10",
-   "age_days": 6.59,
+   "age_days": 6.63,
    "fresh": true,
    "ok": true,
    "source": "https://www.coinglass.com/"
@@ -176,7 +176,7 @@
    "label": "Funding rate (%)",
    "group": "manual",
    "last_ok": "2026-12-12",
-   "age_days": 4.59,
+   "age_days": 4.63,
    "fresh": true,
    "ok": true,
    "source": "https://www.coinglass.com/"
@@ -186,7 +186,7 @@
    "label": "Strategy: średni koszt BTC (USD)",
    "group": "manual",
    "last_ok": "2026-12-06",
-   "age_days": 10.59,
+   "age_days": 10.63,
    "fresh": true,
    "ok": true,
    "source": "https://www.strategy.com/purchases"
@@ -195,7 +195,7 @@
    "id": "videos",
    "label": "Filmy ekspertów (YouTube RSS)",
    "group": "content",
-   "last_ok": "2026-12-16T14:11:53+00:00",
+   "last_ok": "2026-12-16T15:02:27+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true
@@ -204,7 +204,7 @@
    "id": "news",
    "label": "Aktualności (RSS wydawców)",
    "group": "content",
-   "last_ok": "2026-12-16T14:12:25Z",
+   "last_ok": "2026-12-16T15:03:09Z",
    "age_days": 0.0,
    "fresh": true,
    "ok": true
