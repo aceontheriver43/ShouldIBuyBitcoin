@@ -44,7 +44,7 @@ Nowe w gałęzi `beta-p0`: pasek BETA, ankieta testerów, „Twój Bitcoin w 60 
 | 17 | Wyróżnik wobec konkurencji | 7 | Polski język, jedna ocena, narzędzia osobiste bez konta. Konkurencja ma więcej wskaźników. |
 | 18 | Gotowość do zbierania opinii | 9 | Ankieta z walidacją po obu stronach, czeka tylko na podłączenie arkusza. |
 | 19 | Gotowość pod WordPress i aplikację | 6 | Wtyczka WP istnieje, warstwa transportu ankiety ma tryb `wp`. Silnik nadal jest jednym dużym plikiem. |
-| 20 | Model biznesowy (Premium) | 4 | Cena na stronie „ok. 19–29 zł” różni się od briefu (29,99). Licencja Coin Metrics NC blokuje płatny użytek bez umowy. |
+| 20 | Model biznesowy (Premium) | 4 | Cena ustalona przez właściciela: 29,90 zł/mies. (16.12.2026). Licencja Coin Metrics NC blokuje płatny użytek bez umowy. |
 
 Średnia: 6,6.
 
