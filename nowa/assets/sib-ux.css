@@ -1,0 +1,140 @@
+/* Should I Buy Bitcoin? – warstwa UX (12.2026): lejek, CTA, czytelność na telefonie, dostępność.
+   Ładowana po sib.css i sib-extra.css. Nie zmienia logiki strony. */
+
+/* ---------- czytelność i dostępność ---------- */
+.sib{--mu2:#8B8B95}                         /* jaśniejszy tekst pomocniczy: kontrast ≥ 4.5:1 na #09090B */
+.sib-disc,.sib-small{color:#9a9aa3}
+.sib :focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:10px}
+.sib-btn{min-height:48px}
+.sib .sib-btn:active{transform:translateY(1px)}
+@media (max-width:700px){
+  .sib-sec{padding-top:56px;padding-bottom:56px}
+  .sib-h2{font-size:clamp(26px,7.2vw,32px);line-height:1.15}
+  .sib-sec-head .sib-lead{font-size:16px;line-height:1.55}
+  .sib-hero>.sib-disc{padding-bottom:40px}
+}
+
+/* ---------- nagłówek: stały przycisk Premium na telefonie i tablecie ---------- */
+.ux-top-cta{display:none}
+@media (max-width:1180px){
+  .ux-top-cta{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;background:var(--or);color:#0B0B0D!important;
+    font-weight:700;font-size:14px;text-decoration:none!important;white-space:nowrap;margin-left:auto;box-shadow:0 6px 22px -10px rgba(255,112,41,.8)}
+  .ux-top-cta+.sib-menu-btn{margin-left:0}
+}
+@media (max-width:640px){
+  .ux-top-cta{order:3;margin-left:auto;padding:6px 12px;font-size:13.5px}
+  .sib-top-in>.sib-prefs{order:3;margin-left:0}
+  .sib-prefs .sib-live{display:none}
+  .sib-top-in{gap:8px}
+  .sib-prefs select,.sib-prefs .sib-chip{min-height:38px}
+}
+
+/* ---------- hero ---------- */
+.ux-hero-app{gap:10px}
+.ux-dot{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(255,112,41,.6);animation:uxPulse 2.4s infinite}
+@keyframes uxPulse{0%{box-shadow:0 0 0 0 rgba(255,112,41,.55)}70%{box-shadow:0 0 0 9px rgba(255,112,41,0)}100%{box-shadow:0 0 0 0 rgba(255,112,41,0)}}
+.ux-trust{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;position:relative;z-index:2}
+.ux-trust li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mu)}
+.ux-trust li::before{content:"";width:16px;height:16px;flex:0 0 auto;border-radius:50%;
+  background:rgba(79,209,165,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%234fd1a5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+@media (max-width:700px){
+  .sib-hero-btns{flex-direction:column;align-items:stretch;gap:10px}
+  .sib-hero-btns .sib-btn{width:100%}
+  .ux-trust{flex-direction:column;gap:6px}
+}
+
+/* ---------- pasek Premium (po sekcji Rynek) ---------- */
+.ux-band{padding-top:40px;padding-bottom:40px}
+.ux-band-card{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:36px;align-items:center;
+  padding:40px;border-radius:24px;border:1px solid rgba(255,112,41,.35);
+  background:radial-gradient(120% 140% at 100% 0%,rgba(255,112,41,.16),rgba(255,112,41,0) 55%),linear-gradient(180deg,#141416,#0F0F12)}
+.ux-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600;margin:0 0 12px}
+.ux-pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--or);color:#0B0B0D;letter-spacing:.04em}
+.ux-band .sib-h2{max-width:22ch}
+.ux-band .sib-lead{margin-top:12px;max-width:58ch;color:var(--mu)}
+.ux-benefits{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ux-benefits li{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:grid;gap:4px}
+.ux-benefits b{font-family:var(--hd);font-size:15.5px;color:var(--tx)}
+.ux-benefits span{font-size:13.5px;color:var(--mu);line-height:1.45}
+.ux-band-btns{margin-top:24px;gap:12px}
+.ux-price{padding:24px;border-radius:18px;background:rgba(9,9,11,.6);border:1px solid var(--line2);display:grid;gap:4px}
+.ux-price-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ux-price-row span{color:var(--mu);font-size:15px}
+.ux-price-row b{font-family:var(--hd);font-size:20px;color:var(--tx);white-space:nowrap}
+.ux-price-row b small{font-size:13px;color:var(--mu);font-weight:500;margin-left:2px}
+.ux-price-prem{border-bottom:0}
+.ux-price-prem span{color:var(--or2);font-weight:700}
+.ux-price-prem b{color:var(--or);font-size:24px}
+.ux-price .sib-small{margin:6px 0 10px}
+.ux-price-link{font-size:14px;font-weight:600}
+@media (max-width:960px){.ux-band-card{grid-template-columns:1fr;gap:24px}.ux-benefits{grid-template-columns:1fr}}
+@media (max-width:700px){.ux-band{padding:24px 16px}.ux-band-card{padding:22px;border-radius:20px}.ux-band-btns{flex-direction:column;align-items:stretch}.ux-band-btns .sib-btn{width:100%}}
+
+/* ---------- podpowiedź w treści (po sygnałach) ---------- */
+.ux-nudge{display:flex;align-items:center;gap:14px;margin:20px 0 0;padding:16px 18px;border-radius:16px;border:1px dashed rgba(255,112,41,.5);
+  background:rgba(255,112,41,.06);color:var(--tx)!important;text-decoration:none!important;font-size:15px;line-height:1.45;transition:background .15s,border-color .15s}
+.ux-nudge:hover{background:rgba(255,112,41,.11);border-color:var(--or)}
+.ux-nudge b{color:var(--tx)}
+.ux-nudge>span:nth-child(2) span{color:var(--mu)}
+.ux-nudge-ico{font-size:20px;flex:0 0 auto}
+.ux-nudge-go{margin-left:auto;color:var(--or);font-size:20px;font-weight:700;flex:0 0 auto}
+
+/* ---------- sekcja zapisu ---------- */
+.ux-checks{list-style:none;padding:0;margin:14px 0 6px;display:grid;gap:8px}
+.ux-checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--tx)}
+.ux-checks li::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#0B0B0D;background:var(--or)}
+.sib-wl-row input[type=email]{min-height:48px}
+#sib-install{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}
+#sib-install>*:not(.ux-inst-ico){grid-column:2}
+.ux-inst-ico{grid-row:1 / span 3}
+.ux-inst-ico img{width:48px;height:48px;border-radius:12px;display:block}
+#sib-install #sib-install-btn{justify-self:start;margin-top:8px}
+
+/* ---------- edukacja: krótsza lista pojęć na start ---------- */
+.sib-terms.ux-clip>.sib-termcard:nth-child(n+9){display:none}
+.ux-more-terms{margin-top:12px}
+@media (max-width:700px){.sib-terms.ux-clip>.sib-termcard:nth-child(n+7){display:none}}
+
+/* ---------- strona aplikacji: poprawki na telefonie ---------- */
+.ap-form fieldset{min-width:0}
+.ap-form .sib-wl-row,.ap-form [class*="row"]{flex-wrap:wrap}
+@media (max-width:640px){
+  .ap-table{min-width:0;font-size:13px}
+  .ap-table th,.ap-table td{padding:10px 6px}
+  .ap-table tbody th{width:44%}
+  .ap-chks{grid-template-columns:1fr}
+  .ap-form input[type=email]{flex:1 1 100%;min-width:0}
+  .ap-form button[type=submit]{width:100%}
+}
+
+/* ---------- przyklejony pasek CTA (telefon) ---------- */
+.ux-sticky{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 10px;border-radius:18px;background:rgba(20,20,22,.94);border:1px solid rgba(255,112,41,.4);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px -12px rgba(0,0,0,.8);
+  transform:translateY(140%);transition:transform .28s ease}
+.ux-sticky.on{transform:none}
+.ux-sticky[hidden]{display:none}
+.ux-sticky-main{display:flex;align-items:center;gap:10px;min-width:0;flex:1;color:var(--tx)!important;text-decoration:none!important}
+.ux-sticky-main img{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.ux-sticky-main span{display:grid;min-width:0}
+.ux-sticky-main b{font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-sticky-main small{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ux-sticky-btn{min-height:42px!important;padding:8px 16px!important;font-size:14px!important;flex:0 0 auto}
+.ux-sticky-x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--mu);font-size:20px;line-height:1;cursor:pointer}
+.ux-sticky-x:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+@media (min-width:761px){.ux-sticky{display:none!important}}
+@media (max-width:760px){.ux-has-sticky .sib-foot{padding-bottom:96px}}
+@media (max-width:430px){
+  .sib-menu-btn{padding:0 11px}
+  .sib-menu-btn [data-i18n="menu"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .sib-prefs select{padding:6px 4px}
+}
+@media (prefers-reduced-motion:reduce){.ux-sticky{transition:none}.ux-dot{animation:none}}
+
+/* ---------- typografia nagłówków i drobne poprawki ---------- */
+.sib h1,.sib .sib-h2,.sib .sib-h3{text-wrap:balance}
+.sib-lead{text-wrap:pretty}
+.sib-hero-btns .sib-btn{font-weight:700}
+.sib-preview{position:relative;z-index:70}
+.ux-more-terms{margin:14px 0 8px}
+#sib-academy .sib-terms+.ux-more-terms+.sib-h3,#sib-academy .sib-h3.sib-mt{margin-top:28px}

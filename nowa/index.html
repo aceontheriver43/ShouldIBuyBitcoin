@@ -13,6 +13,8 @@
 <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/sib.css?v=bd8560f5f8">
 <link rel="stylesheet" href="assets/sib-extra.css?v=1">
+<link rel="stylesheet" href="assets/sib-ux.css?v=1">
+<link rel="manifest" href="manifest.webmanifest">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
 <body class="sib-full">
@@ -22,6 +24,7 @@
 <header class="sib-top">
 	<div class="sib-top-in">
 		<a class="sib-brand" href="#start" aria-label="Should I Buy Bitcoin? – start"><img decoding="async" src="assets/logo.png" width="34" height="34" alt=""><span>Should I Buy <b>Bitcoin?</b></span></a>
+		<a class="ux-top-cta" href="aplikacja/" data-ux-en="Premium">Premium</a>
 		<button type="button" class="sib-menu-btn" aria-expanded="false" aria-controls="sib-nav" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="menu">Menu</span></button>
 		<nav class="sib-nav" id="sib-nav" aria-label="Sekcje">
 			<a href="#start" data-i18n="nav_start">Start</a>
@@ -55,7 +58,8 @@
 		<h1 id="sib-h1" data-t="hero_title">Czy Bitcoin jest teraz tani?</h1>
 		<p class="sib-lead" data-t="hero_lead">Zrozum rynek, zanim zainwestujesz.</p>
 		<div class="sib-hero-kpi" id="sib-hero-kpi"><p class="sib-muted" data-i18n="loading">Ładowanie danych…</p></div>
-		<div class="sib-row-btns sib-hero-btns"><button type="button" class="sib-btn" data-guide data-i18n="guide_open">Pierwszy raz? Poznaj Bitcoin</button><a class="sib-quiet" href="aplikacja/" data-i18n="hero_app">Aplikacja mobilna – zapisz się na listę →</a></div>
+		<div class="sib-row-btns sib-hero-btns"><button type="button" class="sib-btn" data-guide data-i18n="guide_open">Pierwszy raz? Poznaj Bitcoin</button><a class="sib-btn sib-ghost ux-hero-app" href="aplikacja/"><span class="ux-dot" aria-hidden="true"></span><span data-ux-en="See the Premium app">Zobacz aplikację Premium</span></a></div>
+		<ul class="ux-trust" aria-label="Dlaczego warto"><li data-ux-en="Free, no account">Za darmo, bez konta</li><li data-ux-en="No ads or affiliate links">Bez reklam i linków afiliacyjnych</li><li data-ux-en="Your portfolio stays on your device">Portfel tylko na Twoim urządzeniu</li></ul>
 	</div>
 	<div class="sib-verdict" id="sib-verdict"></div>
 	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
@@ -73,6 +77,29 @@
 	<details class="sib-more"><summary data-i18n="details">Pokaż szczegóły</summary><div id="sib-market-details"></div></details>
 </section>
 
+<section id="premium" class="sib-sec ux-band" aria-labelledby="ux-band-h">
+	<div class="ux-band-card">
+		<div class="ux-band-txt">
+			<p class="ux-kicker"><span class="ux-pill">Premium</span> <span data-ux-en="Mobile app · in preparation">Aplikacja mobilna · w przygotowaniu</span></p>
+			<h2 class="sib-h2" id="ux-band-h" data-ux-en="Set your plan once. The app reminds you and does the maths.">Ustal plan raz. Aplikacja przypomni i policzy resztę.</h2>
+			<p class="sib-lead" data-ux-en="Instead of checking charts every day: your own buying levels, an exit plan for the next bull market and PIT-38 in PLN. You set the rules, not us.">Zamiast codziennie sprawdzać wykresy: Twoje poziomy zakupu, plan wyjścia na następną hossę i PIT-38 w złotówkach. Zasady ustalasz Ty, nie my.</p>
+			<ul class="ux-benefits">
+				<li><b data-ux-en="DCA plan with alerts">Plan DCA z alertami</b><span data-ux-en="A notification when the price hits your level.">Powiadomienie, gdy cena dojdzie do Twojego poziomu.</span></li>
+				<li><b data-ux-en="Exit plan">Plan wyjścia</b><span data-ux-en="Sell in parts by your own thresholds, without emotions.">Sprzedaż w częściach według Twoich progów, bez emocji.</span></li>
+				<li><b data-ux-en="PIT-38 in PLN">PIT-38 w PLN</b><span data-ux-en="NBP rates and a yearly summary ready to copy.">Kursy NBP i roczne podsumowanie gotowe do przepisania.</span></li>
+			</ul>
+			<div class="sib-row-btns ux-band-btns"><a class="sib-btn" href="aplikacja/#plan-dca" data-ux-en="Try the DCA plan for free">Wypróbuj plan DCA za darmo</a><a class="sib-btn sib-ghost" href="#zapis" data-ux-en="Join the waitlist">Zapisz się na listę</a></div>
+		</div>
+		<div class="ux-price" aria-label="Cennik">
+			<div class="ux-price-row"><span data-ux-en="Website">Strona</span><b>0 zł</b></div>
+			<div class="ux-price-row"><span data-ux-en="Free app">Aplikacja</span><b>0 zł</b></div>
+			<div class="ux-price-row ux-price-prem"><span>Premium</span><b data-ux-en="approx. 19–29 zł&lt;small&gt;/mo&lt;/small&gt;">ok. 19–29 zł<small>/mies.</small></b></div>
+			<p class="sib-small" data-ux-en="7 days free. Planned price, not final – we will set it with the waitlist. We take no payments today.">7 dni za darmo. Cena planowana, nie ostateczna – ustalimy ją z osobami z listy. Dziś nie pobieramy płatności.</p>
+			<a class="ux-price-link" href="aplikacja/#porownanie" data-ux-en="Compare Free and Premium →">Porównaj wersję darmową i Premium →</a>
+		</div>
+	</div>
+</section>
+
 <section id="cykle" class="sib-sec">
 	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">03</span><span data-i18n="s3_label">Historia</span></p><h2 class="sib-h2" data-i18n="cyc_h">Cykle Bitcoina – porównanie historyczne</h2><p class="sib-lead" data-i18n="cyc_lead">Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba – historia nie musi się powtórzyć.</p></div>
 	<div class="sib-card sib-chartcard" id="sib-cyc-chart"></div>
@@ -86,6 +113,7 @@
 		<div class="sib-card" id="sib-top-sig"></div>
 	</div>
 	<div id="sib-sig-more"></div>
+	<a class="ux-nudge" href="aplikacja/#plan-dca"><span class="ux-nudge-ico" aria-hidden="true">🔔</span><span><b data-ux-en="Don't want to check this every day?">Nie chcesz sprawdzać tego codziennie?</b> <span data-ux-en="Set your own price levels – Premium will let you know when they are reached.">Ustaw własne poziomy ceny – Premium da znać, gdy zostaną osiągnięte.</span></span><span class="ux-nudge-go" aria-hidden="true">→</span></a>
 </section>
 
 <section id="makro" class="sib-sec">
@@ -122,6 +150,7 @@
 	<div class="sib-card sib-cta-card">
 		<div class="sib-cta-txt">
 			<h2 class="sib-h2" data-t="cta">Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.</h2>
+			<ul class="ux-checks"><li data-ux-en="Early access to the app tests">Wcześniejszy dostęp do testów aplikacji</li><li data-ux-en="A say in the Premium price and features">Wpływ na cenę i funkcje Premium</li><li data-ux-en="One e-mail at launch – no newsletter">Jeden e-mail o starcie – bez newslettera</li></ul>
 			<p class="sib-muted" data-i18n="wl_info">Jeden wymagany adres e-mail. Bez karty, konta i płatności. Napiszemy wyłącznie o starcie aplikacji.</p><p><a class="sib-btn sib-ghost sib-btn-sm" href="aplikacja/" data-i18n="app_more">Zobacz, co będzie w aplikacji →</a></p>
 				<form class="sib-wl" method="post" action="#zapis" data-wl novalidate>
 		<input type="hidden" name="stamp" value="">
@@ -144,6 +173,7 @@
 		<div class="sib-phone" aria-hidden="true"><div class="sib-phone-in"><img decoding="async" src="assets/logo.png" alt="" width="72" height="72"></div></div>
 	</div>
 	<div class="sib-card sib-mt" id="sib-install">
+		<span class="ux-inst-ico" aria-hidden="true"><img src="assets/icon-192.png" alt="" width="48" height="48"></span>
 		<h3 class="sib-h3" data-i18n="inst_h">Dodaj stronę do ekranu telefonu</h3>
 		<p class="sib-muted" data-i18n="inst_txt">Android (Chrome): menu ⋮ → Zainstaluj aplikację. iPhone (Safari): Udostępnij → Do ekranu początkowego.</p>
 		<button type="button" class="sib-btn" id="sib-install-btn" hidden data-i18n="inst_btn">Zainstaluj teraz</button>
@@ -162,6 +192,11 @@
 	<p class="sib-risk"><b>Ryzyko:</b> kurs bitcoina jest bardzo zmienny i możesz stracić całość wpłaconych pieniędzy. Kryptoaktywa nie są objęte gwarancjami BFG ani systemem rekompensat. Treści są edukacyjne: nie są doradztwem inwestycyjnym, doradztwem w zakresie kryptoaktywów (MiCA) ani rekomendacją. Strona nie ma reklam ani linków afiliacyjnych.</p>
 </footer>
 
+<div class="ux-sticky" id="ux-sticky" hidden>
+	<a class="ux-sticky-main" href="#zapis"><img src="assets/logo.png" alt="" width="34" height="34"><span><b data-ux-en="Premium app">Aplikacja Premium</b><small data-ux-en="DCA plan · alerts · PIT-38">Plan DCA · alerty · PIT-38</small></span></a>
+	<a class="sib-btn ux-sticky-btn" href="#zapis" data-ux-en="Join">Zapisz się</a>
+	<button type="button" class="ux-sticky-x" data-ux-close aria-label="Zamknij">×</button>
+</div>
 <div class="sib-toast" id="sib-toast" role="status" aria-live="polite" hidden></div>
 <div class="sib-firstvisit" id="sib-first" hidden></div>
 <div class="sib-tour" id="sib-tour" hidden role="dialog" aria-live="polite"></div>
@@ -182,5 +217,6 @@
 <script src="assets/sib.js?v=8b7639aa77" defer></script>
 <script src="assets/sib-extra.js?v=1" defer></script>
 <script src="assets/sib-alerts.js?v=1" defer></script>
+<script src="assets/sib-ux.js?v=1" defer></script>
 </body>
 </html>
