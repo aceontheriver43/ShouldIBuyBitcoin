@@ -30,9 +30,13 @@ Wyniki w `METHODOLOGY_BACKTEST.md` (2015–2026, 4 367 dni, osobny okres rozwoju
 - Lista oczekujących: zapis → `saved`; ten sam e‑mail wielkimi literami → `already`; zły e‑mail, formuła, brak zgody → odrzucone; honeypot → bez zapisu.
 - Arkusz listy: tylko właściciel ma dostęp. `deleteTestRows` usunął wpisy testowe z obu arkuszy.
 
+### Po publikacji (github.io, przeglądarka właściciela)
+- Strona na żywo: ceny 29,90 / 299 / 24,92 zł / 17%, link do metodologii, `/metodologia/` odpowiada 200, zegar fazy się wyświetla, brak wartości MVRV i Farside, brak „NaN”.
+- `metrics_auto.json` po przebudowie na żywo: tylko puell, cpi, fedTrend.
+- API cen alternative.me (alerty) odpowiada z poprawnym CORS.
+
 ### Nie testowałem
 - Safari na iPhonie, Chrome na Androidzie, Firefox, Edge, czytnik ekranu.
-- CORS alternative.me w alertach cenowych na prawdziwym urządzeniu (moja sieć blokuje to API).
 - Lighthouse po zmianach.
 
 ## Gałąź `beta-p0` – 16 grudnia 2026
