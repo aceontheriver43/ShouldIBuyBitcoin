@@ -70,8 +70,12 @@ class T(unittest.TestCase):
                 with open(src, encoding="utf-8") as f, open(os.path.join(d, name), "w", encoding="utf-8") as o:
                     o.write(f.read())
             with mock.patch.object(b, "DATA", d), mock.patch.object(b, "STATE", os.path.join(d, "state.json")):
-                with mock.patch.object(b, "get", fake_get()):
+                seen = []
+                fg = fake_get()
+                with mock.patch.object(b, "get", lambda u, *a, **k: (seen.append(u), fg(u, *a, **k))[1]):
                     b.main()
+                html = [u for u in seen if "youtube.com" in u and "/feeds/" not in u]
+                self.assertEqual(html, [])  # regulamin YouTube: tylko RSS, bez stron HTML
                 s = json.load(open(os.path.join(d, "state.json"), encoding="utf-8"))
                 self.assertEqual(s["market"]["price"]["usd"], 46740.0)
                 self.assertEqual(s["market"]["fx"]["USD"], 4.13)
@@ -88,7 +92,7 @@ class T(unittest.TestCase):
                 self.assertNotIn("handle_alt", cb)
                 self.assertEqual(s["feeds"]["channels"]["tk"]["status"], "auto")
                 tk = [e for e in s["experts"] if e["key"] == "tk"][0]
-                self.assertEqual(tk["channel_desc"], "Analizy rynku Bitcoina & edukacja.")
+                self.assertNotIn("channel_desc", tk)  # 1.1: bez pobierania stron /about z youtube.com
                 ids = [v["id"] for v in s["feeds"]["videos"]]
                 self.assertEqual(ids.count("abcDEF12345"), 1)  # bez duplikatów
                 self.assertNotIn("bad id!", ids)

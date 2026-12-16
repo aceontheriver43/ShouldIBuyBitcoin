@@ -31,13 +31,13 @@ class T(unittest.TestCase):
         t = dt.datetime(2026, 12, 20, 7, 17, tzinfo=U)
         st = {"market": {"price": {"usd": 50000}, "ath": {"value": 126000, "date": "2025-10-06"}, "fng": {"value": 30, "hist": [["d", 10]] * 8},
                          "ma200w": {"value": 60000}},
-              "metrics": [{"id": "mvrv", "value": 1.2}],
+              "metrics": [{"id": "puell", "value": 1.2}],
               "experts": [{"key": "tk", "name": "TK", "recommended": True, "stance_label": "Kupuje", "stance_bottom": "41k"}],
               "feeds": {"videos": [{"title": "BTC $45K?", "url": "u", "published": "2026-12-19T10:00:00+00:00", "channel": "tk", "levels": [45000]}]}}
-        prev = {"id": "2026-W50", "phase": "bear", "signals": {"fng": {"z": "low"}, "mvrv": {"z": "low"}}, "stances": {"tk": {"l": "Czeka", "b": "38k"}}}
+        prev = {"id": "2026-W50", "phase": "bear", "signals": {"fng": {"z": "low"}, "puell": {"z": "low"}}, "stances": {"tk": {"l": "Czeka", "b": "38k"}}}
         rep = r.build(t, st, {"c": [40000] * 10}, {"items": []}, prev)
         self.assertEqual(rep["phase"], "bear")
-        self.assertEqual({c["id"] for c in rep["crossed"]}, {"fng", "mvrv"})
+        self.assertEqual({c["id"] for c in rep["crossed"]}, {"fng", "puell"})
         self.assertEqual(rep["expert_changes"][0]["to"], "Kupuje")
         self.assertEqual(rep["video_levels"][0]["l"], [45000])
         self.assertAlmostEqual(rep["price"]["chg"], 25.0)

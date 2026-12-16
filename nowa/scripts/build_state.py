@@ -239,35 +239,16 @@ def candidates(ex):
 
 
 def resolve_handles(experts):
-    """Dla ekspertów z @nazwą bez ID kanału: odczytuje ID ze strony kanału, sprawdza RSS i zgodność nazwy.
-    Wynik w data/resolved.json (udane sprawdzenie ważne 30 dni, nieudane 3 dni)."""
+    """Dla ekspertów z @nazwą bez ID kanału zwraca ID z pamięci data/resolved.json.
+    Od metodologii 1.1 NIE pobieramy stron youtube.com (regulamin YouTube zabrania automatycznego dostępu
+    poza API i RSS). Nowy kanał = wpisz channel_id w site.json ręcznie albo użyj YouTube Data API (klucz)."""
     RESOLVED = os.path.join(DATA, "resolved.json")
     res = load(RESOLVED, {})
     for ex in experts:
         if ex.get("channel_id"):
             continue
-        for h in candidates(ex):
-            prev = res.get(h, {})
-            fresh = prev.get("checked") and (now() - dt.datetime.fromisoformat(prev["checked"])).days < (30 if prev.get("id") else 3)
-            if not fresh:
-                rec = {"checked": iso(now()), "id": "", "title": "", "error": ""}
-                try:
-                    html = get("https://www.youtube.com/" + h, 3_000_000).decode("utf-8", "replace")
-                    m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', html)
-                         or re.search(r'"externalId":"(UC[\w-]{22})"', html)
-                         or re.search(r'"channelId":"(UC[\w-]{22})"', html))
-                    if not m:
-                        raise ValueError("Nie znaleziono ID kanału")
-                    title, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + m.group(1)))
-                    rec.update({"id": m.group(1), "title": title, "videos": len(items)})
-                except Exception as e:  # noqa: BLE001
-                    rec["error"] = str(e)[:200]
-                res[h] = prev = rec
-                print(f"[kanał] {ex.get('name')} {h} → {rec.get('id') or 'BRAK'} „{rec.get('title', '')}” {rec.get('error', '')}")
-            if prev.get("id") and name_match(ex.get("name"), prev.get("title")):
-                break
-    with open(RESOLVED, "w", encoding="utf-8") as f:
-        json.dump(res, f, ensure_ascii=False, indent=1)
+        if not any(res.get(h, {}).get("id") for h in candidates(ex)):
+            print(f"[kanał] {ex.get('name')}: brak channel_id – uzupełnij ręcznie w site.json")
     return res
 
 
@@ -393,51 +374,6 @@ ABOUT_RE = (re.compile(r'<meta name="description" content="([^"]{20,2000})"'),
             re.compile(r'<meta property="og:description" content="([^"]{20,2000})"'))
 
 
-def about_text(html_src):
-    """Opis kanału – słowa autora z jego strony YouTube (bez linków i reklam)."""
-    for rx in ABOUT_RE:
-        m = rx.search(html_src)
-        if m and "Share your videos with friends" not in m.group(1):
-            txt = htmlmod.unescape(m.group(1))
-            txt = "\n".join(x for x in re.split(r"(?<=[.!?])\s+|\n", txt) if not re.search(r"t\.me/|telegram|whatsapp|@\w|scam|wallets? &|\bad(s|vert)", x, re.I))
-            return clean_desc(txt, 400)
-    return ""
-
-
-def fetch_about(experts, max_fetch=30):
-    """Opis kanału każdego eksperta z ID kanału. Pamięć podręczna data/about.json (udane 14 dni, nieudane 3 dni)."""
-    path = os.path.join(DATA, "about.json")
-    res, n = load(path, {}), 0
-    for ex in experts:
-        cid = ex.get("channel_id")
-        if not cid or not re.match(r"^UC[\w-]{22}$", cid):
-            continue
-        prev = res.get(cid, {})
-        age = (now() - dt.datetime.fromisoformat(prev["checked"])).days if prev.get("checked") else 999
-        if age < (14 if prev.get("desc") else 3) or n >= max_fetch:
-            continue
-        n += 1
-        rec = {"checked": iso(now()), "desc": "", "error": ""}
-        try:
-            rec["desc"] = about_text(get("https://www.youtube.com/channel/" + cid + "/about", 3_000_000).decode("utf-8", "replace"))
-            if not rec["desc"]:
-                rec["error"] = "Brak opisu kanału"
-        except Exception as e:  # noqa: BLE001
-            rec["error"] = str(e)[:200]
-            rec["desc"] = prev.get("desc", "")
-        res[cid] = rec
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(res, f, ensure_ascii=False, indent=1)
-    out = []
-    for ex in experts:
-        ex = dict(ex)
-        r = res.get(ex.get("channel_id") or "", {})
-        if r.get("desc"):
-            ex["channel_desc"], ex["channel_desc_date"] = r["desc"], r["checked"][:10]
-        out.append(ex)
-    return out
-
-
 def main():
     site = load(os.path.join(DATA, "site.json"), {})
     static = load(os.path.join(DATA, "static.json"), {})
@@ -447,7 +383,7 @@ def main():
     market = refresh_chain(market)
     hist = refresh_history(market.setdefault("status", {}))
     res = resolve_handles(site.get("experts", []))
-    all_ex = fetch_about(with_resolved(site.get("experts", []), res))
+    all_ex = with_resolved(site.get("experts", []), res)
     feeds = refresh_feeds(old.get("feeds", {}), all_ex)
     experts = [{k: v for k, v in e.items() if k != "enabled"} for e in all_ex if e.get("enabled") is not False]
     pub = public_market(market)

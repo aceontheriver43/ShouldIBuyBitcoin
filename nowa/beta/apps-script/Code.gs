@@ -1,6 +1,6 @@
 /**
  * Should I Buy Bitcoin? – zapis ankiety BETA (i opcjonalnie listy oczekujących) w PRYWATNYM arkuszu Google.
- * Wersja skryptu: 1.0.0 (2026-12-16)
+ * Wersja skryptu: 1.1.0 (2026-12-16)
  *
  * Jak to działa:
  *   strona (GitHub Pages) --POST JSON--> ta aplikacja internetowa Apps Script --> prywatny Google Sheets
@@ -28,7 +28,7 @@ var CONFIG = {
   ANALYTICS: true,                  // false = serwer ignoruje anonimowe zdarzenia statystyk
   TIMEZONE: 'Europe/Warsaw'
 };
-var SCRIPT_VERSION = '1.0.0';
+var SCRIPT_VERSION = '1.1.0';
 
 /* ---------------- słowniki odpowiedzi (kod wysyłany przez stronę → etykieta w arkuszu) ---------------- */
 var Q = {
@@ -51,6 +51,7 @@ var Q = {
   },
   featuresExclusive: ['none'],
   wtp: { lt20: 'Tak, do 19,99 zł miesięcznie', '20_30': 'Tak, od 20 do 29,99 zł miesięcznie', '30_50': 'Tak, od 30 do 49,99 zł miesięcznie', gt50: 'Tak, również powyżej 49,99 zł miesięcznie', depends: 'Zależy od funkcjonalności', free_only: 'Interesuje mnie wyłącznie darmowa wersja', unknown: 'Jeszcze nie wiem' },
+  billing: { monthly: 'Miesięcznie', yearly: 'Rocznie', unsure: 'Nie wiem / nie dotyczy' },
   device: { mobile: 'Telefon', tablet: 'Tablet', desktop: 'Komputer' },
   lang: { pl: 'pl', en: 'en' },
   events: ['visit', 'survey_invite_shown', 'survey_open', 'survey_start', 'survey_submit_ok', 'survey_submit_err', 'survey_later', 'survey_close',
@@ -61,7 +62,7 @@ var Q = {
 var COLS = ['ID zgłoszenia', 'Data i godzina', 'Wersja ankiety', 'Wersja portalu', 'Ogólna ocena', 'Ocena (5 = bardzo dobrze)',
   'Najbardziej wartościowe sekcje', 'Zrozumiałość informacji', 'Deklarowana częstotliwość', 'Oczekiwane funkcje',
   'Gotowość do zapłaty (opcjonalnie)', 'Komentarz', 'Typ urządzenia', 'Źródło (utm_source)', 'Medium (utm_medium)',
-  'Kampania (utm_campaign)', 'Język', 'Czas wypełniania (s)'];
+  'Kampania (utm_campaign)', 'Język', 'Czas wypełniania (s)', 'Preferowane rozliczenie (opcjonalnie)'];
 var SH = { R: 'ODPOWIEDZI', S: 'STATYSTYKI', G: 'SUGESTIE', P: 'RAPORT', A: 'ANALITYKA', W: 'LISTA' };
 
 /* ================= czyste funkcje (testowane w nowa/beta/tests – bez dostępu do Google) ================= */
@@ -194,6 +195,7 @@ function saveSurvey_(b) {
 function saveWtp_(b) {
   if (!isId(b.id)) return { ok: false, error: 'bad_id' };
   var k = pickOne(Q.wtp, b.wtp); if (!k) return { ok: false, error: 'bad_answer' };
+  var bl = b.billing ? pickOne(Q.billing, b.billing) : ''; if (b.billing && !bl) return { ok: false, error: 'bad_answer' };
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return { ok: false, error: 'busy' };
   try {
@@ -203,6 +205,7 @@ function saveWtp_(b) {
     if (cur) return { ok: true, status: 'already', id: b.id };
     if (!(created instanceof Date) || Date.now() - created.getTime() > CONFIG.WTP_WINDOW_H * 3600e3) return { ok: false, error: 'expired' };
     sh.getRange(r, 11).setValue(cell(Q.wtp[k]));
+    if (bl) sh.getRange(r, 19).setValue(cell(Q.billing[bl]));
     return { ok: true, status: 'saved', id: b.id };
   } finally { lock.releaseLock(); }
 }
@@ -245,7 +248,7 @@ function setup() {
   ss.setSpreadsheetTimeZone(CONFIG.TIMEZONE);
   var loc = ss.getSpreadsheetLocale(); if (loc.indexOf('en') !== 0) ss.setSpreadsheetLocale('en_US'); // formuły zapisujemy w składni angielskiej (przecinki); polski arkusz odrzuca je jako błąd analizy
   var r = ss.getSheetByName(SH.R) || ss.insertSheet(SH.R);
-  if (r.getLastRow() === 0) r.appendRow(COLS);
+  if (r.getLastRow() === 0) r.appendRow(COLS); else r.getRange(1, 1, 1, COLS.length).setValues([COLS]); // nagłówki zawsze aktualne (nowe kolumny dopisują się na końcu)
   r.setFrozenRows(1); r.getRange(1, 1, 1, COLS.length).setFontWeight('bold').setBackground('#141416').setFontColor('#FF7029');
   r.getRange('B:B').setNumberFormat('yyyy-mm-dd hh:mm'); r.setColumnWidth(7, 280); r.setColumnWidth(10, 320); r.setColumnWidth(12, 360);
   var g = ss.getSheetByName(SH.G) || ss.insertSheet(SH.G);
@@ -313,6 +316,7 @@ function buildStats_(ss) {
   T.freq = table('Deklarowana częstotliwość korzystania', 'I', Q.freq, false);
   T.features = table('Oczekiwane dodatkowe funkcje (maks. 3)', 'J', Q.features, true);
   T.wtp = table('Akceptowalna cena Premium (pytanie dodatkowe, odsetek odpowiadających na nie)', 'K', Q.wtp, false);
+  T.billing = table('Preferowane rozliczenie Premium (pytanie dodatkowe o cenę, odsetek odpowiadających na nie)', 'S', Q.billing, false);
 
   put(row, 1, 'Porównanie urządzeń').setFontWeight('bold').setFontColor('#FF7029');
   ['Urządzenie', 'Ankiety', 'Średnia ocena', '% pozytywnych', '% „codziennie / kilka razy w tyg.”'].forEach(function (h, i) { put(row + 1, i + 1, h).setFontWeight('bold'); });

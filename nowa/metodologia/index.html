@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak liczymy? Metodologia 1.1 – Should I Buy Bitcoin?</title>
+<meta name="description" content="Jawne reguły wyników „Atrakcyjność historyczna” i „Ryzyko”, fazy rynku, źródła danych, wagi, ograniczenia i wyniki testu na historii 2015–2026.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/sib.css?v=bd8560f5f8">
+<link rel="stylesheet" href="../assets/sib-extra.css?v=1">
+<style>
+.sib-doc .mt-wrap{overflow-x:auto}
+.sib-doc .mt td,.sib-doc .mt th{vertical-align:top}
+.sib-doc .mt-ver{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--line,#333);font-size:13px}
+</style>
+</head>
+<body class="sib-full">
+<div class="sib" id="sib-app" data-lang="pl">
+<header class="sib-top"><div class="sib-top-in"><a class="sib-brand" href="../#start"><img src="../assets/logo.png" width="34" height="34" alt=""><span>Should I Buy <b>Bitcoin?</b></span></a></div></header>
+<main class="sib-doc">
+<h1>Jak liczymy?</h1>
+<p class="sib-muted"><span class="mt-ver">Metodologia 1.1</span> obowiązuje od 16.12.2026. Ta strona opisuje wszystkie reguły, według których strona liczy wyniki 0–100, fazę rynku i zegar cyklu. Nic tu nie jest ukryte ani liczone przez AI.</p>
+
+<div class="sib-risk"><b>Najważniejsze.</b> Wyniki 0–100 to nie prawdopodobieństwo zysku, nie prognoza ceny i nie rekomendacja kupna ani sprzedaży. Pokazują tylko, jak dzisiejsze odczyty wypadają na tle historii bitcoina. Historia obejmuje 3–4 cykle, czyli bardzo małą próbę.</div>
+
+<h2>1. Co pokazujemy</h2>
+<ul>
+<li><b>Atrakcyjność historyczna (0–100).</b> Jak tanio wygląda bitcoin na tle swoich dawnych cykli. 100 oznacza odczyty podobne do dawnych dołków, 0 podobne do dawnych szczytów.</li>
+<li><b>Ryzyko (0–100).</b> Jak silny jest wiatr w oczy z gospodarki i trendu ceny: stopy Fed, inflacja, cena wobec średniej 200 dni, sytuacja największego firmowego posiadacza BTC. 100 oznacza dużo czynników ryzyka naraz.</li>
+<li><b>Szacowana faza rynku.</b> Jedna z pięciu nazw (Bessa, Akumulacja, Hossa, Dystrybucja, Niejednoznaczna) z prostych, jawnych reguł opisanych niżej.</li>
+<li><b>Zegar cyklu.</b> Liczba dni od ostatniego halvingu podzielona przez szacowaną długość cyklu. Pomaga zrozumieć cykliczność, nie przewiduje dat.</li>
+</ul>
+<p>Dwa wyniki celowo nie są sumowane. Mogą być jednocześnie wysokie: bitcoin bywa tani właśnie wtedy, gdy otoczenie jest najtrudniejsze.</p>
+
+<h2>2. Wynik „Atrakcyjność historyczna”</h2>
+<div class="mt-wrap"><table class="mt">
+<tr><th>Wskaźnik</th><th>Definicja i wzór</th><th>Źródło</th><th>Waga</th><th>0 pkt przy</th><th>100 pkt przy</th><th>Ważny do</th></tr>
+<tr><td>Spadek od szczytu</td><td>(1 − cena / najwyższa cena w historii) × 100%</td><td>cena: alternative.me; szczyt: historia Bitstamp</td><td>20</td><td>0%</td><td>80%</td><td>2 dni</td></tr>
+<tr><td>Fear &amp; Greed</td><td>indeks nastrojów 0–100 publikowany przez alternative.me</td><td>alternative.me</td><td>15,4</td><td>90</td><td>10</td><td>3 dni</td></tr>
+<tr><td>Puell Multiple (szacunek)</td><td>dzienna emisja w USD / średnia z 365 dni; emisja = cena zamknięcia × nagroda za blok × 144 bloki</td><td>obliczenie własne z cen Bitstamp i harmonogramu halvingów</td><td>13,9</td><td>4,0</td><td>0,4</td><td>14 dni</td></tr>
+<tr><td>Dni od szczytu</td><td>liczba dni od dnia najwyższej ceny</td><td>obliczenie własne</td><td>10,8</td><td>0</td><td>370</td><td>2 dni</td></tr>
+<tr><td>Cena vs średnia 200 tygodni</td><td>(cena / średnia z 1400 dziennych zamknięć − 1) × 100%</td><td>obliczenie własne z cen Bitstamp</td><td>7,6</td><td>+150%</td><td>−30%</td><td>14 dni</td></tr>
+</table></div>
+<p class="sib-small">Puell Multiple liczymy sami, bo nie mamy licencji na komercyjne dane on-chain. Zakładamy teoretyczne 144 bloki dziennie, a nie faktyczną liczbę bloków, i pomijamy opłaty transakcyjne. Dlatego to szacunek. Na latach 2018–2026 jego przebieg jest bardzo zbliżony do wersji liczonej z faktycznej emisji (korelacja 0,97), ale pojedyncze dni mogą się różnić o kilkanaście procent.</p>
+
+<h2>3. Wynik „Ryzyko”</h2>
+<div class="mt-wrap"><table class="mt">
+<tr><th>Wskaźnik</th><th>Definicja</th><th>Źródło</th><th>Waga</th><th>0 pkt przy</th><th>100 pkt przy</th><th>Ważny do</th></tr>
+<tr><td>Kierunek stóp Fed</td><td>zmiana stopy EFFR w ciągu 90 dni: podwyżki (+1), bez zmian (0), obniżki (−1); próg 0,15 pp, żeby dzienne wahania nie udawały decyzji Fed</td><td>Federal Reserve Bank of New York</td><td>16</td><td>obniżki</td><td>podwyżki</td><td>60 dni</td></tr>
+<tr><td>Inflacja CPI w USA</td><td>zmiana CPI-U rok do roku</td><td>U.S. Bureau of Labor Statistics</td><td>12</td><td>2%</td><td>5%</td><td>45 dni</td></tr>
+<tr><td>Cena vs średnia 200 dni</td><td>(cena / średnia z 200 dziennych zamknięć − 1) × 100%</td><td>obliczenie własne</td><td>10</td><td>+20%</td><td>−40%</td><td>14 dni</td></tr>
+<tr><td>Strategy: cena vs średni koszt</td><td>(1 − cena / średni koszt BTC spółki Strategy) × 100%</td><td>strategy.com, wpisywane ręcznie</td><td>10</td><td>−50%</td><td>+30%</td><td>30 dni</td></tr>
+</table></div>
+<p class="sib-small">W wersji 1.1 wynik ryzyka ma tylko cztery wejścia. Przepływy ETF, spread obligacji high yield, open interest i funding usunęliśmy, bo nie mamy licencji na publikację tych danych. Przez to wynik ryzyka jest uboższy niż w wersji 1.0 i mocniej zależy od trendu ceny.</p>
+
+<h2>4. Jak z odczytu robimy punkty</h2>
+<p>Każdy odczyt przeliczamy liniowo na 0–100 między dwoma progami z tabel. Wartości poza progami przycinamy do 0 albo 100. Wynik to średnia ważona punktów, ale tylko z tych wskaźników, które mają aktualny odczyt. Wagi brakujących wskaźników nie przechodzą na pozostałe w ukryty sposób: strona zawsze pokazuje, jaki procent wag był dostępny.</p>
+<ul>
+<li><b>Brak danych.</b> Wskaźnik bez odczytu nie jest liczony jako zero.</li>
+<li><b>Nieaktualne dane.</b> Odczyt starszy niż „ważny do” nie wchodzi do wyniku i jest oznaczony jako nieaktualny.</li>
+<li><b>Za mało danych.</b> Jeśli dostępne wskaźniki mają mniej niż 60% sumy wag, wyniku nie pokazujemy wcale.</li>
+<li><b>Częstotliwość.</b> Cena odświeża się co kilka minut w przeglądarce, dane serwerowe co godzinę. CPI zmienia się raz w miesiącu, EFFR codziennie w dni robocze.</li>
+</ul>
+
+<h2>5. Skąd te wagi</h2>
+<p>Wagi ustaliliśmy ręcznie w wersji 1.0, na podstawie tego, które wskaźniki najczęściej towarzyszyły dawnym dołkom i szczytom. Nie były dopasowywane do danych przez optymalizację, żeby uniknąć „dopasowania do historii”. W wersji 1.1 nie zmieniliśmy wag pozostałych wskaźników. Test wrażliwości pokazuje, że zmiana dowolnej wagi o ±20% przesuwa wynik średnio o mniej niż 1 punkt, a najwyżej o 4 punkty.</p>
+
+<h2>6. Szacowana faza rynku</h2>
+<div class="mt-wrap"><table class="mt">
+<tr><th>Faza</th><th>Reguła</th></tr>
+<tr><td>Hossa</td><td>cena mniej niż 20% pod szczytem</td></tr>
+<tr><td>Dystrybucja</td><td>cena najwyżej 10% pod szczytem i co najmniej 3 z 5 warunków przegrzania (cena przy szczycie, Fear &amp; Greed ≥ 85, Puell ≥ 3,5, cena ≥ 3,5 × średnia 200 tygodni, 365–550 dni po halvingu)</td></tr>
+<tr><td>Niejednoznaczna</td><td>spadek 20–40% od szczytu albo za mało danych</td></tr>
+<tr><td>Akumulacja</td><td>spadek co najmniej 40%, ponad 365 dni od szczytu i Fear &amp; Greed ≤ 25 lub Puell ≤ 0,6</td></tr>
+<tr><td>Bessa</td><td>pozostałe przypadki ze spadkiem co najmniej 40%</td></tr>
+</table></div>
+<p>Faza liczona dzień po dniu potrafi przeskakiwać tam i z powrotem, gdy odczyt jest blisko progu. W teście na latach 2015–2026 dzienne reguły dały 242 zmiany fazy. Gdy liczymy zmianę dopiero po 14 dniach w nowej fazie, zostaje 31 zmian. Dlatego w historii faz pokazujemy fazy potwierdzone (co najmniej 14 dni), a dzisiejszą fazę zawsze jako szacunek.</p>
+
+<h2>7. Czy dwa wyniki mierzą różne rzeczy</h2>
+<p>Częściowo. „Atrakcyjność” opiera się na głębokości i długości spadku, nastrojach i przychodach górników. „Ryzyko” opiera się na polityce pieniężnej, inflacji i krótszym trendzie ceny. Oba wyniki zawierają jednak składniki liczone z ceny, więc nie są w pełni niezależne. Nie mamy wiarygodnej historii wyniku ryzyka (część danych nie ma darmowej historii), dlatego nie możemy jeszcze policzyć, jak bardzo są ze sobą powiązane. Zapisujemy go codziennie od grudnia 2026.</p>
+
+<h2>8. Test na historii (2015–2026)</h2>
+<p>Każdy dzień od 1.01.2015 policzyliśmy tym samym silnikiem co na żywo, tylko z danych dostępnych tamtego dnia (bez zaglądania w przyszłość). Wynik ryzyka nie ma historii, więc test dotyczy tylko „Atrakcyjności”. Fear &amp; Greed istnieje od lutego 2018, wcześniejsze dni liczą się bez niego.</p>
+<div class="mt-wrap"><table class="mt">
+<tr><th>Wynik danego dnia</th><th>Dni</th><th>Cena 365 dni później: mediana</th><th>…wyżej niż w dniu odczytu</th></tr>
+<tr><td>75–100</td><td>1 259</td><td>+124%</td><td>97% dni</td></tr>
+<tr><td>60–74</td><td>924</td><td>+117%</td><td>88% dni</td></tr>
+<tr><td>40–59</td><td>786</td><td>−13%</td><td>46% dni</td></tr>
+<tr><td>0–39</td><td>1 033</td><td>−7%</td><td>46% dni</td></tr>
+</table></div>
+<p>Jak to czytać, a czego z tego nie wnioskować:</p>
+<ul>
+<li><b>Wysoki wynik przychodził za wcześnie.</b> W 2018 r. wynik przekroczył 75 w sierpniu, a cena spadła potem jeszcze o 48% do grudnia. W 2022 r. przekroczył 75 w maju, a cena spadła jeszcze o 48% do listopada. W marcu 2020 r. wynik był wysoki już od września 2019, a krach covidowy zabrał kolejne 43%.</li>
+<li><b>Niski wynik nie oznaczał szczytu.</b> Od lutego 2017 r. wynik był poniżej 25 prawie przez cały rok, a cena wzrosła w tym czasie ok. 16 razy. Tak samo od końca 2020 r. do kwietnia 2021 r.</li>
+<li><b>Mała próba.</b> Dni nakładają się na siebie, więc 1 259 dni to w praktyce kilka niezależnych epizodów. To za mało na wnioski statystyczne.</li>
+<li><b>Okres rozwojowy i walidacyjny.</b> W latach 2015–2019 związek wyniku z ceną rok później był praktycznie zerowy (korelacja −0,06), w latach 2020–2026 umiarkowany (0,49). Wynik nie działał tak samo w każdym cyklu.</li>
+</ul>
+<p>Pełny opis testu, w tym wrażliwość na wagi i brakujące dane, jest w dokumentacji projektu (<code>docs/METHODOLOGY_BACKTEST.md</code>).</p>
+
+<h2>9. Ograniczenia</h2>
+<ul>
+<li>Trzy–cztery cykle to bardzo mała próba. ETF-y i duże instytucje mogą zmienić rytm rynku.</li>
+<li>Progi „dawnych dołków i szczytów” znamy dopiero po fakcie. Kolejny cykl może mieć płytsze albo głębsze wartości.</li>
+<li>Puell Multiple to szacunek, a dane makro są z USA i pojawiają się z opóźnieniem.</li>
+<li>Historia wyników jest <b>przeliczona</b> według metodologii 1.1, a nie zapisana w przeszłości. Codzienne zapisy prowadzimy od grudnia 2026 i każdy z nich ma numer metodologii.</li>
+<li>Strona nie zna Twojej sytuacji finansowej. Decyzje podejmujesz sam, na własne ryzyko.</li>
+</ul>
+
+<h2>10. Historia wersji</h2>
+<div class="mt-wrap"><table class="mt">
+<tr><th>Wersja</th><th>Od</th><th>Co się zmieniło i dlaczego</th></tr>
+<tr><td>1.1</td><td>16.12.2026</td><td>Usunięte MVRV, MVRV Z-Score, NUPL i Realized Price (licencja Coin Metrics CC BY-NC 4.0 nie pozwala na użytek komercyjny), przepływy ETF (Farside, wszystkie prawa zastrzeżone), spread high yield (ICE BofA zabrania publikacji), open interest i funding (dane z serwisu konkurencji). Puell Multiple liczony samodzielnie. CPI z BLS i stopy z NY Fed zamiast FRED. W fazie rynku MVRV zastąpiony przez Puell Multiple. Historia faz pokazuje fazy potwierdzone po 14 dniach.</td></tr>
+<tr><td>1.0</td><td>do 15.12.2026</td><td>Pierwsza wersja: 6 wskaźników atrakcyjności (z MVRV o wadze 32,3) i 8 wskaźników ryzyka.</td></tr>
+</table></div>
+<p class="sib-small">Każda zmiana wag, progów albo listy wskaźników dostaje nowy numer wersji i wpis w tej tabeli. Drobne poprawki opisów nie zmieniają numeru.</p>
+
+<p class="sib-mt"><a class="sib-btn sib-ghost" href="../#start">← Wróć na stronę</a> <a class="sib-btn sib-ghost" href="../prawne/nota-prawna.html">Nota prawna</a></p>
+</main>
+</div>
+<script src="../assets/sib-extra.js?v=2" defer></script>
+</body>
+</html>

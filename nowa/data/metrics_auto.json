@@ -1,51 +1,12 @@
 {
  "metrics": {
-  "mvrv": {
-   "value": 0.875,
-   "date": "2026-12-15",
-   "source": "https://coinmetrics.io/community-network-data/",
-   "note": "Coin Metrics Community API (obliczenia własne)"
-  },
-  "realizedPrice": {
-   "value": 50675,
-   "date": "2026-12-15",
-   "source": "https://coinmetrics.io/community-network-data/",
-   "note": "Coin Metrics Community API (obliczenia własne)"
-  },
-  "nupl": {
-   "value": -0.143,
-   "date": "2026-12-15",
-   "source": "https://coinmetrics.io/community-network-data/",
-   "note": "Coin Metrics Community API (obliczenia własne)"
-  },
-  "mvrvz": {
-   "value": -0.21,
-   "date": "2026-12-15",
-   "source": "https://coinmetrics.io/community-network-data/",
-   "note": "Coin Metrics Community API (obliczenia własne)"
-  },
   "puell": {
-   "value": 0.58,
+   "value": 0.61,
    "date": "2026-12-15",
-   "source": "https://coinmetrics.io/community-network-data/",
-   "note": "Coin Metrics Community API (obliczenia własne)"
-  },
-  "hySpread": {
-   "value": 385,
-   "date": "2026-12-14",
-   "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
-  },
-  "cpi": {
-   "value": 3.7,
-   "date": "2026-11-01",
-   "source": "https://fred.stlouisfed.org/series/CPIAUCSL"
-  },
-  "fedTrend": {
-   "value": 1,
-   "date": "2026-12-15",
-   "source": "https://fred.stlouisfed.org/series/DFEDTARU"
+   "source": "metodologia/",
+   "note": "Szacunek własny: cena Bitstamp × nagroda za blok × 144 bloki / średnia z 365 dni"
   }
  },
  "errors": {},
- "updated": "2026-12-16T12:45:04+00:00"
+ "updated": "2026-12-16T13:25:11+00:00"
 }

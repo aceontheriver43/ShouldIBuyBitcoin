@@ -8,14 +8,17 @@ import build_metrics as bm  # noqa: E402
 
 
 class T(unittest.TestCase):
-    def test_realized_price(self):
-        # kapitalizacja 1000, MVRV 2 -> kapitalizacja zrealizowana 500, podaż 10 -> 50
-        self.assertAlmostEqual(bm.realized_price(1000, 2, 10), 50)
-        self.assertIsNone(bm.realized_price(1000, 0, 10))
+    def test_subsidy_schedule(self):
+        self.assertEqual(bm.subsidy("2012-11-27"), 50.0)
+        self.assertEqual(bm.subsidy("2012-11-28"), 25.0)
+        self.assertEqual(bm.subsidy("2020-05-11"), 6.25)
+        self.assertEqual(bm.subsidy("2026-12-16"), 3.125)
 
-    def test_nupl(self):
-        self.assertAlmostEqual(bm.nupl(2), 0.5)
-        self.assertAlmostEqual(bm.nupl(0.8), -0.25)
+    def test_issuance_from_prices(self):
+        iss = bm.issuance_from_prices("2024-04-19", [100.0, None, 100.0])
+        self.assertEqual(iss[0], ("2024-04-19", 100.0 * 6.25 * 144))
+        self.assertIsNone(iss[1][1])
+        self.assertEqual(iss[2], ("2024-04-21", 100.0 * 3.125 * 144))
 
     def test_puell_needs_year(self):
         self.assertIsNone(bm.puell([1] * 100))
@@ -36,12 +39,25 @@ class T(unittest.TestCase):
         self.assertEqual(h["a"], [1, None, 3])
         self.assertEqual(h["b"], [None, 2, None])
 
-    def test_mvrv_z(self):
-        mc = [100.0] * 400 + [200.0]
-        mv = [1.0] * 400 + [2.0]
-        z = bm.mvrv_z(mc, mv)
-        self.assertGreater(z, 0)
-        self.assertIsNone(bm.mvrv_z([1] * 10, [1] * 10))
+    def test_bls_cpi(self):
+        j = {"status": "REQUEST_SUCCEEDED", "Results": {"series": [{"data": [
+            {"year": "2026", "period": "M02", "value": "103.0"}, {"year": "2026", "period": "M13", "value": "1"},
+            {"year": "2026", "period": "M01", "value": "102.0"}]}]}}
+        s = bm.bls_cpi(__import__("json").dumps(j))
+        self.assertEqual([d for d, _ in s], [dt.date(2026, 1, 1), dt.date(2026, 2, 1)])
+        self.assertEqual(s[-1][1], 103.0)
+
+    def test_nyfed_effr(self):
+        j = {"refRates": [{"effectiveDate": "2026-12-15", "percentRate": 3.64}, {"effectiveDate": "2026-12-12", "percentRate": 3.65}]}
+        s = bm.nyfed_effr(__import__("json").dumps(j))
+        self.assertEqual(s[0][0], dt.date(2026, 12, 12))
+        self.assertEqual(s[-1][1], 3.64)
+
+    def test_rate_trend(self):
+        up = [(dt.date(2026, 1, 1) + dt.timedelta(days=i), 3.0 + (0.5 if i > 60 else 0)) for i in range(120)]
+        self.assertEqual(bm.rate_trend(up), 1)
+        flat = [(dt.date(2026, 1, 1) + dt.timedelta(days=i), 3.0) for i in range(120)]
+        self.assertEqual(bm.rate_trend(flat), 0)
 
     def test_yoy_and_trend(self):
         s = [(dt.date(2025, m, 1), 100.0) for m in range(1, 13)] + [(dt.date(2026, 1, 1), 103.0)]
@@ -51,17 +67,22 @@ class T(unittest.TestCase):
         self.assertEqual(bm.trend([(dt.date(2026, 1, 1), 4.0), (dt.date(2026, 6, 1), 3.75)]), -1)
 
     def test_merge_prefers_newer(self):
-        st = {"metrics": [{"id": "mvrv", "value": 0.9, "date": "2026-12-11", "source": "x"},
-                          {"id": "nupl", "value": None, "date": "", "source": "y"},
+        st = {"metrics": [{"id": "puell", "value": 0.9, "date": "2026-12-11", "source": "x"},
+                          {"id": "fedTrend", "value": None, "date": "", "source": "y"},
                           {"id": "cpi", "value": 3.7, "date": "2026-12-20", "source": "z"}]}
-        cache = {"metrics": {"mvrv": {"value": 0.88, "date": "2026-12-15", "source": "cm"},
-                             "nupl": {"value": -0.1, "date": "2026-12-15", "source": "cm"},
-                             "cpi": {"value": 3.5, "date": "2026-11-01", "source": "fred"}}}
+        cache = {"metrics": {"puell": {"value": 0.6, "date": "2026-12-15", "source": "own"},
+                             "fedTrend": {"value": -1, "date": "2026-12-15", "source": "nyfed"},
+                             "cpi": {"value": 3.5, "date": "2026-11-01", "source": "bls"}}}
         out = {m["id"]: m for m in bm.merge(st, cache)["metrics"]}
-        self.assertEqual(out["mvrv"]["value"], 0.88)
-        self.assertTrue(out["mvrv"]["auto"])
-        self.assertEqual(out["nupl"]["value"], -0.1)
+        self.assertEqual(out["puell"]["value"], 0.6)
+        self.assertTrue(out["puell"]["auto"])
+        self.assertEqual(out["fedTrend"]["value"], -1)
         self.assertEqual(out["cpi"]["value"], 3.7)  # ręczny nowszy zostaje
+
+    def test_merge_drops_unlicensed(self):
+        st = {"metrics": [{"id": i, "value": 1, "date": "2026-12-01", "source": "x"} for i in ("mvrv", "nupl", "hySpread", "etfFlow13d", "cpi")]}
+        ids = [m["id"] for m in bm.merge(st, {"metrics": {}})["metrics"]]
+        self.assertEqual(ids, ["cpi"])
 
 
 if __name__ == "__main__":

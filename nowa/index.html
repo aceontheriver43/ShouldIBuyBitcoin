@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/sib.css?v=bd8560f5f8">
 <link rel="stylesheet" href="assets/sib-extra.css?v=1">
 <link rel="stylesheet" href="assets/sib-ux.css?v=4">
-<link rel="stylesheet" href="assets/sib-beta.css?v=1">
+<link rel="stylesheet" href="assets/sib-beta.css?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
@@ -161,8 +161,9 @@
 			</div>
 			<div class="ux-price-row"><span data-ux-en="Website">Strona</span><b>0 zł</b></div>
 			<div class="ux-price-row"><span data-ux-en="Free app">Aplikacja</span><b>0 zł</b></div>
-			<div class="ux-price-row ux-price-prem"><span>Premium</span><b data-ux-en="29.90 zł&lt;small&gt;/mo&lt;/small&gt;">29,90 zł<small>/mies.</small></b></div>
-			<p class="sib-small" data-ux-en="7 days free. Planned price, not final – we will set it with the waitlist. We take no payments today.">7 dni za darmo. Cena planowana, nie ostateczna – ustalimy ją z osobami z listy. Dziś nie pobieramy płatności.</p>
+			<div class="ux-price-row ux-price-prem"><span data-ux-en="Premium monthly">Premium miesięczne</span><b data-ux-en="&lt;span data-price=&quot;monthly&quot;&gt;29.90 zł&lt;/span&gt;&lt;small&gt;/mo&lt;/small&gt;"><span data-price="monthly">29,90 zł</span><small>/mies.</small></b></div>
+			<div class="ux-price-row ux-price-prem ux-price-year"><span data-ux-en="Premium yearly &lt;em class=&quot;ux-save&quot;&gt;You save &lt;span data-price=&quot;savingPct&quot;&gt;17%&lt;/span&gt; a year&lt;/em&gt;">Premium roczne <em class="ux-save">Oszczędzasz <span data-price="savingPct">17%</span> w skali roku</em></span><b data-ux-en="&lt;span data-price=&quot;yearly&quot;&gt;299 zł&lt;/span&gt;&lt;small&gt;/yr&lt;/small&gt;"><span data-price="yearly">299 zł</span><small>/rok</small></b></div>
+			<p class="sib-small" data-ux-en="Planned pricing – Premium is not on sale yet and we take no payments. The yearly plan works out to &lt;span data-price=&quot;yearlyMonthly&quot;&gt;24.92 zł&lt;/span&gt; a month.">Cennik planowany – Premium nie jest jeszcze w sprzedaży i nie pobieramy płatności. Pakiet roczny to średnio <span data-price="yearlyMonthly">24,92 zł</span> miesięcznie.</p>
 			<a class="ux-price-link" href="aplikacja/#porownanie" data-ux-en="Compare Free and Premium →">Porównaj wersję darmową i Premium →</a>
 		</div>
 	</div>
@@ -208,7 +209,7 @@
 	<p><button type="button" class="sib-btn sib-ghost sib-btn-sm sv-fbtn" data-feedback id="sv-foot">Przekaż swoją opinię</button></p>
 	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
 	<noscript><p>Ta strona do pokazania danych potrzebuje JavaScript. Formularz zapisu działa także bez niego.</p></noscript>
-	<nav class="sib-legal-links" aria-label="Informacje prawne"><a href="prawne/nota-prawna.html">Nota prawna i ryzyko</a><a href="prawne/regulamin.html">Regulamin</a><a href="prawne/prywatnosc.html">Polityka prywatności (RODO)</a><a href="prawne/cookies.html">Cookies</a><button type="button" class="sib-link" data-privacy-open>Ustawienia prywatności</button></nav>
+	<nav class="sib-legal-links" aria-label="Informacje prawne"><a href="metodologia/">Jak liczymy? (metodologia)</a><a href="prawne/nota-prawna.html">Nota prawna i ryzyko</a><a href="prawne/regulamin.html">Regulamin</a><a href="prawne/prywatnosc.html">Polityka prywatności (RODO)</a><a href="prawne/cookies.html">Cookies</a><button type="button" class="sib-link" data-privacy-open>Ustawienia prywatności</button></nav>
 	<p class="sib-risk"><b>Ryzyko:</b> kurs bitcoina jest bardzo zmienny i możesz stracić całość wpłaconych pieniędzy. Kryptoaktywa nie są objęte gwarancjami BFG ani systemem rekompensat. Treści są edukacyjne: nie są doradztwem inwestycyjnym, doradztwem w zakresie kryptoaktywów (MiCA) ani rekomendacją. Strona nie ma reklam ani linków afiliacyjnych.</p>
 </footer>
 
@@ -233,12 +234,13 @@
 </div>
 </div>
 
-<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.2.0-beta", "news": "data/news.json", "engine": "0.2.0-experimental", "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": false}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}};</script>
-<script src="assets/sib-survey.js?v=2" defer></script>
-<script src="assets/sib.js?v=4" defer></script>
-<script src="assets/sib-brief.js?v=1" defer></script>
+<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.1.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.2.0-beta", "news": "data/news.json", "engine": "0.2.0-experimental", "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": false}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}};</script>
+<script src="assets/sib-pricing.js?v=1" defer></script>
+<script src="assets/sib-survey.js?v=3" defer></script>
+<script src="assets/sib.js?v=5" defer></script>
+<script src="assets/sib-brief.js?v=2" defer></script>
 <script src="assets/sib-extra.js?v=2" defer></script>
-<script src="assets/sib-alerts.js?v=3a" defer></script>
+<script src="assets/sib-alerts.js?v=4" defer></script>
 <script src="assets/sib-ux.js?v=3" defer></script>
 </body>
 </html>

@@ -2,21 +2,19 @@
 """Automatyczne wskaźniki on-chain i makro z darmowych źródeł bez kluczy API.
 
 Źródła:
-  * Coin Metrics Community API (bezpłatne, bez klucza): kapitalizacja, MVRV, podaż, emisja w USD
-    -> MVRV, Realized Price, NUPL, MVRV Z-Score, Puell Multiple
-  * FRED (fredgraph.csv, bez klucza): spread High Yield, CPI r/r, górna granica stóp Fed
+  * Puell Multiple: obliczenie własne z data/history.json (cena) i harmonogramu emisji BTC (bez zewnętrznego API).
+    Metodologia 1.1: Coin Metrics (CC BY-NC 4.0) wyłączone – MVRV, NUPL, Realized Price i MVRV Z nie są publikowane.
+  * BLS Public Data API v1 (domena publiczna, bez klucza): CPI-U r/r (seria CUUR0000SA0)
+  * New York Fed Markets API (licencja „personal or business purposes”, z podpisem): EFFR → kierunek stóp Fed
+  Metodologia 1.1: bez spreadu ICE BofA HY (FRED/ICE zabrania publikacji) i bez FRED (użytek komercyjny wymaga zgody).
 Wynik: data/metrics_auto.json (pamięć ostatnich poprawnych odczytów) i scalenie z data/state.json.
 Zasada: jeśli źródło nie odpowie, zostaje ostatni poprawny odczyt z jego datą. Nic nie jest zmyślane;
 strona sama oznacza odczyt jako nieaktualny, gdy jest za stary.
 """
-import csv
 import datetime as dt
-import io
 import json
-import math
 import os
 import sys
-import urllib.parse
 import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -27,8 +25,10 @@ HIST = os.path.join(DATA, "metrics_hist.json")  # dzienne serie do historii wyce
 HIST_FROM = "2018-02-01"  # od tej daty istnieje też historia Fear & Greed
 HSER = {}
 UA = "ShouldIBuyBitcoin-static/1.0 (+GitHub Actions)"
-CM = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
-FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
+HISTORY = os.path.join(DATA, "history.json")
+BLS = "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0"
+NYFED = "https://markets.newyorkfed.org/api/rates/unsecured/effr/last/200.json"
+REMOVED = ("hySpread", "oiChange", "funding", "mvrv", "mvrvz", "nupl", "realizedPrice", "etfFlow13d")  # metodologia 1.1 – usunięte z powodów licencyjnych
 
 
 def get(url, timeout=30):
@@ -46,26 +46,26 @@ def load(path, default):
 
 
 # ---------------- obliczenia (testowane w test_build_metrics.py) ----------------
-def realized_price(mcap, mvrv, supply):
-    if not (mcap and mvrv and supply) or mvrv <= 0 or supply <= 0:
-        return None
-    return mcap / mvrv / supply
+HALVINGS = (("2012-11-28", 25.0), ("2016-07-09", 12.5), ("2020-05-11", 6.25), ("2024-04-20", 3.125), ("2028-04-15", 1.5625))
 
 
-def nupl(mvrv):
-    return None if not mvrv or mvrv <= 0 else 1 - 1 / mvrv
+def subsidy(day):
+    """Nagroda za blok obowiązująca danego dnia (daty halvingów; 2028 to szacunek, aktualizowany przy zbliżaniu się)."""
+    r = 50.0
+    for d, v in HALVINGS:
+        if day >= d:
+            r = v
+    return r
 
 
-def mvrv_z(mcaps, mvrvs):
-    """(kapitalizacja - kapitalizacja zrealizowana) / odchylenie standardowe kapitalizacji z całej historii."""
-    pairs = [(m, v) for m, v in zip(mcaps, mvrvs) if m and v and v > 0]
-    if len(pairs) < 365:
-        return None
-    xs = [m for m, _ in pairs]
-    mean = sum(xs) / len(xs)
-    sd = math.sqrt(sum((x - mean) ** 2 for x in xs) / len(xs))
-    m, v = pairs[-1]
-    return None if sd <= 0 else (m - m / v) / sd
+def issuance_from_prices(d0, closes):
+    """Szacowana dzienna emisja w USD = cena zamknięcia × nagroda za blok × 144 bloki (teoretycznie 1 blok / 10 min)."""
+    start = dt.date.fromisoformat(d0)
+    out = []
+    for i, c in enumerate(closes):
+        d = (start + dt.timedelta(days=i)).isoformat()
+        out.append((d, c * subsidy(d) * 144 if c else None))
+    return out
 
 
 def puell(issuance_usd):
@@ -130,104 +130,91 @@ def trend(series, days=90):
 
 
 # ---------------- pobieranie ----------------
-def cm_series(metric):
-    """Cała dzienna historia jednej metryki BTC z Coin Metrics Community (stronicowanie)."""
-    q = {"assets": "btc", "metrics": metric, "frequency": "1d", "page_size": "10000", "start_time": "2010-07-18"}
-    url = CM + "?" + urllib.parse.urlencode(q)
-    out = []
-    for _ in range(5):
-        j = json.loads(get(url))
-        for row in j.get("data", []):
-            v = row.get(metric)
-            out.append((row["time"][:10], float(v) if v not in (None, "") else None))
-        url = j.get("next_page_url")
-        if not url:
-            break
-    if not out:
-        raise ValueError("pusta odpowiedź " + metric)
-    return out
-
-
-def fred(series_id):
-    txt = get(FRED + series_id)
+def bls_cpi(payload):
+    """Odpowiedź BLS API -> [(date, value)] miesięczne, rosnąco (bez średnich rocznych M13)."""
+    j = json.loads(payload) if isinstance(payload, str) else payload
+    if j.get("status") != "REQUEST_SUCCEEDED":
+        raise ValueError("BLS: " + str(j.get("message"))[:150])
     rows = []
-    for r in csv.reader(io.StringIO(txt)):
-        if len(r) < 2 or r[0].lower() in ("date", "observation_date"):
+    for r in j["Results"]["series"][0]["data"]:
+        per = r.get("period", "")
+        if not per.startswith("M") or per == "M13":
             continue
         try:
-            rows.append((dt.date.fromisoformat(r[0]), float(r[1])))
-        except ValueError:
-            continue  # "." = brak odczytu w FRED
+            rows.append((dt.date(int(r["year"]), int(per[1:]), 1), float(r["value"])))
+        except (ValueError, KeyError):
+            continue
+    rows.sort()
     if not rows:
-        raise ValueError("brak danych " + series_id)
+        raise ValueError("BLS: brak danych")
     return rows
 
 
-def onchain(out, errors):
-    try:
-        mc = cm_series("CapMrktCurUSD")
-        mv = cm_series("CapMVRVCur")
-        sp = cm_series("SplyCur")
-    except Exception as e:  # noqa: BLE001 – każdy błąd źródła = zostaje poprzedni odczyt
-        errors["coinmetrics"] = str(e)[:200]
+def nyfed_effr(payload):
+    """Odpowiedź NY Fed Markets API -> [(date, EFFR %)] rosnąco."""
+    j = json.loads(payload) if isinstance(payload, str) else payload
+    rows = []
+    for r in j.get("refRates", []):
+        try:
+            rows.append((dt.date.fromisoformat(r["effectiveDate"]), float(r["percentRate"])))
+        except (ValueError, KeyError, TypeError):
+            continue
+    rows.sort()
+    if not rows:
+        raise ValueError("NY Fed: brak danych")
+    return rows
+
+
+def rate_trend(series, days=90, tol=0.15):
+    """Kierunek stóp z EFFR: dzienne wahania EFFR (1–2 pb) to nie decyzja Fed, więc próg tol = 0,15 pp."""
+    if not series:
+        return None
+    d_last, v_last = series[-1]
+    past = [v for d, v in series if d <= d_last - dt.timedelta(days=days)]
+    if not past:
+        return None
+    v0 = past[-1]
+    return 1 if v_last > v0 + tol else -1 if v_last < v0 - tol else 0
+
+
+def puell_own(out, errors):
+    """Puell Multiple liczony wyłącznie z własnej historii cen (history.json) i harmonogramu emisji – bez Coin Metrics."""
+    h = load(HISTORY, None)
+    if not h or not h.get("c"):
+        errors["puell"] = "brak history.json"
         return
-    dm, ds = dict(mc), dict(sp)
-    HSER["mvrv"] = [(d, round(v, 4) if v else None) for d, v in mv if d >= HIST_FROM]
-    common = [d for d, v in mv if v and dm.get(d)]
-    if not common:
-        errors["coinmetrics"] = "brak wspólnych dat"
-        return
-    d = common[-1]
-    src = "Coin Metrics Community API (obliczenia własne)"
-    mvrv = dict(mv)[d]
-    out["mvrv"] = {"value": round(mvrv, 3), "date": d, "source": "https://coinmetrics.io/community-network-data/", "note": src}
-    rp = realized_price(dm[d], mvrv, ds.get(d))
-    if rp:
-        out["realizedPrice"] = {"value": round(rp), "date": d, "source": "https://coinmetrics.io/community-network-data/", "note": src}
-    n = nupl(mvrv)
-    if n is not None:
-        out["nupl"] = {"value": round(n, 3), "date": d, "source": "https://coinmetrics.io/community-network-data/", "note": src}
-    dmv = dict(mv)
-    dates = [x for x, _ in mc if x <= d]
-    z = mvrv_z([dm[x] for x in dates], [dmv.get(x) for x in dates])
-    if z is not None:
-        out["mvrvz"] = {"value": round(z, 2), "date": d, "source": "https://coinmetrics.io/community-network-data/", "note": src}
-    try:
-        iss = cm_series("IssTotUSD")
-        p = puell([v for _, v in iss])
-        HSER["puell"] = puell_series(iss, HIST_FROM)
-        if p is not None:
-            out["puell"] = {"value": round(p, 2), "date": iss[-1][0], "source": "https://coinmetrics.io/community-network-data/", "note": src}
-    except Exception as e:  # noqa: BLE001
-        errors["coinmetrics_puell"] = str(e)[:200]
+    iss = issuance_from_prices(h["d0"], h["c"])
+    p = puell([v for _, v in iss])
+    HSER["puell"] = puell_series(iss, HIST_FROM)
+    if p is not None:
+        out["puell"] = {"value": round(p, 2), "date": iss[-1][0], "source": "metodologia/",
+                        "note": "Szacunek własny: cena Bitstamp × nagroda za blok × 144 bloki / średnia z 365 dni"}
 
 
 def macro(out, errors):
     try:
-        hy = fred("BAMLH0A0HYM2")
-        d, v = hy[-1]
-        out["hySpread"] = {"value": round(v * 100), "date": d.isoformat(), "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"}
-    except Exception as e:  # noqa: BLE001
-        errors["fred_hy"] = str(e)[:200]
-    try:
-        cpi = fred("CPIAUCSL")
+        cpi = bls_cpi(get(BLS))
         y = yoy(cpi)
         if y is not None:
-            out["cpi"] = {"value": round(y, 1), "date": cpi[-1][0].isoformat(), "source": "https://fred.stlouisfed.org/series/CPIAUCSL"}
+            # data = pierwszy dzień miesiąca, którego dotyczy odczyt (publikacja ok. 2 tygodnie później)
+            out["cpi"] = {"value": round(y, 1), "date": cpi[-1][0].isoformat(), "source": "https://www.bls.gov/cpi/",
+                          "note": "U.S. Bureau of Labor Statistics, CPI-U (CUUR0000SA0), r/r"}
     except Exception as e:  # noqa: BLE001
-        errors["fred_cpi"] = str(e)[:200]
+        errors["bls_cpi"] = str(e)[:200]
     try:
-        ff = fred("DFEDTARU")
-        tr = trend(ff)
+        ff = nyfed_effr(get(NYFED))
+        tr = rate_trend(ff)
         if tr is not None:
-            out["fedTrend"] = {"value": tr, "date": ff[-1][0].isoformat(), "source": "https://fred.stlouisfed.org/series/DFEDTARU"}
+            out["fedTrend"] = {"value": tr, "date": ff[-1][0].isoformat(), "source": "https://www.newyorkfed.org/markets/reference-rates/effr",
+                               "note": "Content from the New York Fed subject to the Terms of Use at newyorkfed.org (EFFR)"}
     except Exception as e:  # noqa: BLE001
-        errors["fred_fed"] = str(e)[:200]
+        errors["nyfed_effr"] = str(e)[:200]
 
 
 def merge(state, cache):
     """Odczyt automatyczny zastępuje ręczny tylko, gdy jest nowszy albo ręcznego brak."""
     auto = cache.get("metrics", {})
+    state["metrics"] = [m for m in state.get("metrics", []) if m.get("id") not in REMOVED]
     for m in state.get("metrics", []):
         a = auto.get(m.get("id"))
         if not a:
@@ -241,21 +228,25 @@ def merge(state, cache):
 def main():
     cache = load(CACHE, {"metrics": {}})
     fresh, errors = {}, {}
+    puell_own(fresh, errors)  # liczone lokalnie, działa też w trybie --offline
     if "--offline" not in sys.argv:
-        onchain(fresh, errors)
         macro(fresh, errors)
     cache.setdefault("metrics", {}).update(fresh)  # błąd źródła = zostaje poprzedni poprawny odczyt
+    for k in REMOVED:  # metodologia 1.1: nie przechowujemy i nie publikujemy danych bez licencji
+        cache["metrics"].pop(k, None)
+    for k in [k for k, v in cache["metrics"].items() if "fred.stlouisfed.org" in str(v.get("source", ""))]:
+        cache["metrics"].pop(k)  # stare odczyty z FRED (użytek komercyjny wymaga zgody) – czekamy na BLS / NY Fed
     cache["errors"] = errors
     if fresh:
         cache["updated"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
     with open(CACHE, "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, indent=1)
-    if HSER.get("mvrv") and HSER.get("puell"):
+    if HSER.get("puell"):
         h = hist_columns(HSER)
-        h.update({"source": "Coin Metrics Community API (CC BY-NC 4.0), obliczenia własne", "updated": cache.get("updated")})
+        h.update({"source": "Puell: obliczenia własne z cen Bitstamp i harmonogramu emisji (metodologia 1.1)", "updated": cache.get("updated")})
         old = load(HIST, {})
         if old.get("fng") and old.get("d0") == h["d0"]:  # kolumnę F&G dopisuje build_daily.py – zachowaj ją
-            n = len(h["mvrv"])
+            n = len(h["puell"])
             h["fng"] = (old["fng"] + [None] * n)[:n]
             h["fng_source"] = old.get("fng_source")
         with open(HIST, "w", encoding="utf-8") as f:

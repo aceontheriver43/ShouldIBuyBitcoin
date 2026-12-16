@@ -36,11 +36,11 @@
       market_h: "Rynek", market_em: "prostymi słowami", details: "Pokaż szczegóły", pf_h: "Mój", pf_em: "portfel", pf_lead: "Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer i nie mamy kont.",
       cyc_h: "Cykle", cyc_em: "i historia", cyc_lead: "Jak wyglądały poprzednie hossy i bessy. Kilka cykli to mała próba, więc historia nie musi się powtórzyć.",
       ex_h: "Moi", ex_em: "eksperci", ex_lead: "Sam wybierasz, kogo obserwujesz. Pokazujemy najnowsze filmy i opisane ręcznie stanowiska z datą i linkiem. Opinie nie wpływają na wyniki matematyczne.",
-      mac_h: "Makro", mac_em: "i cykl 18-letni", mac_lead: "Stopy procentowe, inflacja, kredyt i przepływy ETF. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
+      mac_h: "Makro", mac_em: "i cykl 18-letni", mac_lead: "Stopy procentowe i inflacja. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
       ac_h: "Akademia", ac_em: "bez żargonu", sim_h: "Symulator", sim_em: "„co jeśli”", sim_lead: "Policz zakupy w częściach, prowizje, kurs walut, hipotetyczny podatek i roczny zwrot (CAGR). Pokazujemy też scenariusze straty.",
       wl_email: "Adres e-mail", wl_ph: "twoj@email.pl", wl_btn: "Zapisz mnie", privacy: "Polityka prywatności", wl_info: "Jeden wymagany adres e-mail. Bez karty, konta i danych inwestycyjnych. Napiszemy wyłącznie o starcie aplikacji.",
       inst_h: "Dodaj stronę do ekranu telefonu", inst_txt: "Android (Chrome): menu ⋮ → Zainstaluj aplikację. iPhone (Safari): Udostępnij → Do ekranu początkowego.", inst_btn: "Zainstaluj teraz",
-      foot_src: "Dane: alternative.me (cena, Fear & Greed), NBP (kursy walut), YouTube RSS (filmy). Coin Metrics Community (MVRV, NUPL, Puell – automatycznie), FRED (makro – automatycznie). Przepływy ETF, dźwignia i Strategy wpisywane ręcznie, zawsze z datą i źródłem.",
+      foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy), BLS (inflacja CPI), New York Fed (stopa EFFR; content from the New York Fed subject to the Terms of Use at newyorkfed.org). Puell Multiple i średnie kroczące liczymy sami z historii cen. Średni koszt Strategy wpisujemy ręcznie z datą i źródłem (strategy.com).",
       skip_btn: "Pomiń", back: "Wstecz", next: "Dalej", done: "Gotowe",
       wl_sending: "Wysyłam…", wl_bad: "Podaj poprawny adres e-mail.", wl_consent: "Zaznacz zgodę, abyśmy mogli napisać o starcie aplikacji.", wl_fail: "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.",
       msg_confirmed: "Dziękujemy! Adres potwierdzony. Jesteś na liście oczekujących.", msg_already: "Ten adres był już potwierdzony.", msg_expired: "Link wygasł. Zapisz się ponownie, wyślemy nowy.", msg_invalid: "Link jest nieprawidłowy.", msg_removed: "Twój adres został usunięty z listy.", msg_saved: "Dziękujemy! Sprawdź skrzynkę e-mail.",
@@ -59,11 +59,11 @@
       market_h: "Market", market_em: "in plain words", details: "Show details", pf_h: "My", pf_em: "portfolio", pf_lead: "Data is stored only in this browser. We do not send it to a server and there are no accounts.",
       cyc_h: "Cycles", cyc_em: "and history", cyc_lead: "How past bull and bear markets looked. A few cycles are a small sample, so history may not repeat.",
       ex_h: "My", ex_em: "experts", ex_lead: "You choose whom to follow. We show the latest videos and hand-written stances with a date and link. Opinions do not affect the mathematical scores.",
-      mac_h: "Macro", mac_em: "and the 18-year cycle", mac_lead: "Interest rates, inflation, credit and ETF flows. The 18-year cycle is a hypothesis, not a crisis calendar.",
+      mac_h: "Macro", mac_em: "and the 18-year cycle", mac_lead: "Interest rates and inflation. The 18-year cycle is a hypothesis, not a crisis calendar.",
       ac_h: "Academy", ac_em: "without jargon", sim_h: "Simulator", sim_em: "“what if”", sim_lead: "Model buying in parts, fees, FX, hypothetical tax and annual return (CAGR). Loss scenarios included.",
       wl_email: "E-mail address", wl_ph: "you@email.com", wl_btn: "Join the waitlist", privacy: "Privacy policy", wl_info: "One required e-mail address. No card, account or investment data. We will only write about the app launch.",
       inst_h: "Add this site to your phone", inst_txt: "Android (Chrome): menu ⋮ → Install app. iPhone (Safari): Share → Add to Home Screen.", inst_btn: "Install now",
-      foot_src: "Data: alternative.me (price, Fear & Greed), NBP (FX rates), YouTube RSS (videos). Coin Metrics Community (MVRV, NUPL, Puell – automatic), FRED (macro – automatic). ETF flows, leverage and Strategy are entered manually, always with a date and source.",
+      foot_src: "Data: alternative.me (price, Fear & Greed), Bitstamp (daily price history), mempool.space (block height), NBP (FX rates), YouTube RSS (videos), BLS (CPI inflation), New York Fed (EFFR rate; content from the New York Fed subject to the Terms of Use at newyorkfed.org). We compute Puell Multiple and moving averages ourselves from price history. Strategy average cost is entered manually with a date and source (strategy.com).",
       skip_btn: "Skip", back: "Back", next: "Next", done: "Done",
       wl_sending: "Sending…", wl_bad: "Please enter a valid e-mail address.", wl_consent: "Please tick the consent box.", wl_fail: "Sending failed. Check your connection and try again.",
       msg_confirmed: "Thank you! Your address is confirmed. You are on the waitlist.", msg_already: "This address was already confirmed.", msg_expired: "The link has expired. Sign up again and we will send a new one.", msg_invalid: "The link is invalid.", msg_removed: "Your address has been removed from the list.", msg_saved: "Thank you! Check your inbox.",
@@ -84,11 +84,11 @@
     market_h: "Aktualna sytuacja Bitcoina", market_lead: "Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.",
     cyc_h: "Cykle Bitcoina – porównanie historyczne", cyc_lead: "Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba – historia nie musi się powtórzyć.",
     sig_h: "Dołek czy szczyt?", sig_lead: "Które warunki z dawnych dołków i szczytów są dziś spełnione, a których nie da się sprawdzić bez danych.",
-    mac_h: "Gospodarka i cykl 18-letni", mac_lead: "Stopy procentowe, inflacja, kredyt i przepływy ETF. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
+    mac_h: "Gospodarka i cykl 18-letni", mac_lead: "Stopy procentowe i inflacja. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
     ex_h: "Moi eksperci", ex_lead: "Sam wybierasz, kogo obserwujesz. Najnowsze filmy obserwowanych są na górze. Lista to propozycje, nie ranking jakości.",
     ac_h: "Zrozum Bitcoin", ac_lead: "Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia.",
     pf_h: "Mój portfel", wl_info: "Jeden wymagany adres e-mail. Bez karty, konta i płatności. Napiszemy wyłącznie o starcie aplikacji.",
-    foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Coin Metrics Community (MVRV, NUPL, Puell – automatycznie), FRED (makro – automatycznie). Przepływy ETF, dźwignia i Strategy wpisywane ręcznie, zawsze z datą i źródłem."
+    foot_src: "Dane: alternative.me (cena, Fear & Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy), BLS (inflacja CPI), New York Fed (stopa EFFR; content from the New York Fed subject to the Terms of Use at newyorkfed.org). Puell Multiple i średnie kroczące liczymy sami z historii cen. Średni koszt Strategy wpisujemy ręcznie z datą i źródłem (strategy.com)."
   });
   Object.assign(TR.en, {
     nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", menu: "Menu", app_more: "See what the app will offer →", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "Premium app",
@@ -97,11 +97,11 @@
     market_h: "Bitcoin right now", market_lead: "The five most important readings in plain words. Every underlined term is clickable.",
     cyc_h: "Bitcoin cycles – historical comparison", cyc_lead: "Real daily prices of past cycles overlaid on the current one. A few cycles are a small sample – history need not repeat.",
     sig_h: "Bottom or top?", sig_lead: "Which conditions from past bottoms and tops are met today, and which cannot be checked without data.",
-    mac_h: "Economy and the 18-year cycle", mac_lead: "Interest rates, inflation, credit and ETF flows. The 18-year cycle is a hypothesis, not a crisis calendar.",
+    mac_h: "Economy and the 18-year cycle", mac_lead: "Interest rates and inflation. The 18-year cycle is a hypothesis, not a crisis calendar.",
     ex_h: "My experts", ex_lead: "You choose whom to follow. The newest videos from people you follow come first. The list is a suggestion, not a quality ranking.",
     ac_h: "Understand Bitcoin", ac_lead: "Key terms without jargon: definition, how to read it, an example and the limits.",
     pf_h: "My portfolio", wl_info: "One required e-mail address. No card, account or payment. We will only write about the app launch.",
-    foot_src: "Data: alternative.me (price, Fear & Greed), Bitstamp (daily price history), mempool.space (block height), NBP (FX rates), YouTube RSS (videos). Coin Metrics Community (MVRV, NUPL, Puell – automatic), FRED (macro – automatic). ETF flows, leverage and Strategy are entered manually, always with a date and source."
+    foot_src: "Data: alternative.me (price, Fear & Greed), Bitstamp (daily price history), mempool.space (block height), NBP (FX rates), YouTube RSS (videos), BLS (CPI inflation), New York Fed (EFFR rate; content from the New York Fed subject to the Terms of Use at newyorkfed.org). We compute Puell Multiple and moving averages ourselves from price history. Strategy average cost is entered manually with a date and source (strategy.com)."
   });
   var L = function () { return U.lang === "en" ? "en" : "pl"; };
   var t = function (k) { return (TR[L()][k] != null ? TR[L()][k] : TR.pl[k]) || k; };
@@ -139,6 +139,15 @@
 
   /* ================= silnik wyników (bez AI) ================= */
   var ENGINE = CFG.engine || "0.2.0-experimental", MIN_COMPLETENESS = 0.6;
+  /* Metodologia 1.1 (16.12.2026): usunięte wejścia bez licencji na publikację komercyjną:
+       mvrv, mvrvz, nupl, realizedPrice – Coin Metrics Community (CC BY-NC 4.0), decyzja właściciela 16.12.2026,
+       etfFlow13d – Farside Investors („all rights reserved”), hySpread – ICE BofA przez FRED („reproduction prohibited”),
+       oiChange i funding – wartości przepisywane z CoinGlass (konkurencja).
+     Puell Multiple liczymy sami: cena Bitstamp × nagroda za blok × 144 bloki / średnia z 365 dni (szacunek).
+     Wagi pozostałych wskaźników się nie zmieniają; wynik dzieli się przez sumę wag dostępnych wejść. Szczegóły: docs/METHODOLOGY.md */
+  var METHODOLOGY = "1.1";
+  var LIC_RED = ["mvrv", "mvrvz", "nupl", "realizedPrice", "etfFlow13d", "hySpread", "oiChange", "funding"];
+  var licOk = function (id) { return LIC_RED.indexOf(id) < 0; };
   var OPP = [
     { id: "mvrv", w: 32.3, m: "mvrv", age: 14, a0: 3.5, a100: 0.7 },
     { id: "puell", w: 13.9, m: "puell", age: 14, a0: 4.0, a100: 0.4 },
@@ -157,6 +166,7 @@
     { id: "vs200d", w: 10, m: "priceVs200dPct", age: 14, a0: 20, a100: -40 },
     { id: "strategyUnderwater", w: 10, m: "strategyUnderwaterPct", age: 30, a0: -50, a100: 30 }
   ];
+  OPP = OPP.filter(function (d) { return licOk(d.id); }); RISK = RISK.filter(function (d) { return licOk(d.id); });
   var CNAME = {
     mvrv: ["MVRV", "MVRV"], puell: ["Puell Multiple", "Puell Multiple"], drawdown: ["Spadek od ATH", "Drawdown from ATH"], daysSinceAth: ["Dni od ATH", "Days since ATH"], fearGreed: ["Fear & Greed", "Fear & Greed"], vs200w: ["Cena vs średnia 200W", "Price vs 200W average"],
     fedTrend: ["Kierunek stóp Fed", "Fed rate direction"], cpi: ["Inflacja CPI (USA)", "CPI inflation (US)"], hySpread: ["Spread obligacji HY", "High-yield spread"], etfFlow13d: ["Przepływy ETF (13 sesji)", "ETF flows (13 sessions)"], oiChange: ["Zmiana Open Interest", "Open interest change"], funding: ["Funding rate", "Funding rate"], vs200d: ["Cena vs średnia 200D", "Price vs 200D average"], strategyUnderwater: ["Strategy: cena vs średni koszt", "Strategy: price vs average cost"]
@@ -172,7 +182,7 @@
     var MK = src ? (src.market || {}) : ((S.st && S.st.market) || {}), ML = src ? (src.metrics || []) : null;
     var mkt = function () { return MK; }, priceUsd = function () { return MK.price && MK.price.usd ? MK.price.usd : null; }, athObj = function () { return MK.ath || (!src && S.stat && S.stat.ath) || null; };
     var m = {}, p = priceUsd(), pm = mkt().price, ath = athObj(), today = new Date(NOW()).toISOString().slice(0, 10);
-    ["mvrv", "mvrvz", "nupl", "realizedPrice", "puell", "ma200w", "ma200d", "fedTrend", "cpi", "hySpread", "etfFlow13d", "oiChange", "funding", "strategyAvgCost"].forEach(function (k) { var x = manual(k, ML); if (x) m[k] = x; });
+    ["puell", "ma200w", "ma200d", "fedTrend", "cpi", "strategyAvgCost"].forEach(function (k) { var x = manual(k, ML); if (x) m[k] = x; });
     if (mkt().ma200d_own) m.ma200d = { value: mkt().ma200d_own.value, date: mkt().ma200d_own.date, source: pick("obliczenie z historii cen", "computed from price history") };
     ["ma200d", "ma200w"].forEach(function (k) { var a = mkt()[k]; if (a && a.value > 0 && (!m[k] || a.date >= m[k].date)) m[k] = { value: a.value, date: a.date, source: pick("obliczenie z cen dziennych (Bitstamp)", "computed from daily prices (Bitstamp)") }; });
     var fg = mkt().fng; if (fg && fg.value != null) m.fearGreed = { value: +fg.value, date: fg.at, source: "alternative.me" };
@@ -200,15 +210,6 @@
     var c = tot ? ok / tot : 0;
     return { kind: kind, version: ENGINE, score: c < MIN_COMPLETENESS ? null : Math.round(acc / ok), completeness: c, comps: comps };
   }
-  function phase(m) {
-    var dd = m.drawdownPct && m.drawdownPct.value, days = m.daysSinceAth && m.daysSinceAth.value, mv = m.mvrv && m.mvrv.value;
-    if (dd == null) return null;
-    if (dd < 10 && mv != null && mv > 3) return ["euforia", "euphoria"];
-    if (dd < 20) return ["hossa lub okolice szczytu", "bull market or near the top"];
-    if (dd < 40) return ["korekta", "correction"];
-    if (dd >= 60 && days >= 300) return ["późna bessa", "late bear market"];
-    return ["bessa", "bear market"];
-  }
 
   /* ---------- listy warunków dołka i szczytu (jawne progi) ---------- */
   var HALVINGS = ["2012-11-28", "2016-07-09", "2020-05-11", "2024-04-20"];
@@ -219,7 +220,7 @@
   }
   var lvl = function (v, met, near, dir) { return dir < 0 ? (v <= met ? "met" : v <= near ? "near" : "notmet") : (v >= met ? "met" : v >= near ? "near" : "notmet"); };
   function bottomConds(m) {
-    return [
+    return [].concat([
       { term: "drawdown", n: ["Spadek od ATH ≥ 75%", "Drawdown ≥ 75%"], hist: ["dna: −94/−87/−84/−78%", "bottoms: −94/−87/−84/−78%"], r: cond(m, "drawdownPct", function (v) { return lvl(v, 75, 65, 1); }, 3), f: function (v) { return "−" + nf(v, 0) + "%"; } },
       { term: "ath", n: ["Bessa trwa ≥ 360 dni", "Bear market ≥ 360 days"], hist: ["dawne bessy: 363–410 dni do dołka", "past bears: 363–410 days to the low"], r: cond(m, "daysSinceAth", function (v) { return lvl(v, 360, 300, 1); }, 3), f: function (v) { return nf(v) + pick(" dni", " days"); } },
       { term: "fearGreed", n: ["Skrajny strach (F&G ≤ 15)", "Extreme fear (F&G ≤ 15)"], hist: ["typowe na dołkach, ale też w marcu 2020", "typical at bottoms, but also in March 2020"], r: cond(m, "fearGreed", function (v) { return lvl(v, 15, 25, -1); }, 3), f: function (v) { return nf(v); } },
@@ -230,11 +231,11 @@
       { term: "mvrvz", n: ["MVRV Z-Score ≤ 0", "MVRV Z-Score ≤ 0"], hist: ["dna ok. −0,4…0", "bottoms ~−0.4…0"], r: cond(m, "mvrvz", function (v) { return lvl(v, 0, 0.3, -1); }), f: function (v) { return nf(v, 2); } },
       { term: "nupl", n: ["NUPL ≤ 0 (kapitulacja)", "NUPL ≤ 0 (capitulation)"], hist: ["2015, 2018, 2022 poniżej 0", "2015, 2018, 2022 below 0"], r: cond(m, "nupl", function (v) { return lvl(v, 0, 0.1, -1); }), f: function (v) { return nf(v, 2); } },
       { term: "funding", n: ["Funding ujemny (spekulanci grają na spadki)", "Negative funding (shorts dominate)"], hist: ["częste przy dołkach, ale krótkotrwałe", "common near bottoms, but short-lived"], r: cond(m, "funding", function (v) { return lvl(v, 0, 0.005, -1); }, 7), f: function (v) { return nf(v, 4) + "%"; } }
-    ];
+    ]).filter(function (c) { return licOk(c.term); });
   }
   function topConds(m) {
     var hd = HALVINGS[HALVINGS.length - 1], since = Math.floor((NOW() - Date.parse(hd)) / DAY);
-    return [
+    return [].concat([
       { term: "ath", n: ["Cena przy szczycie (≤ 5% od ATH)", "Price near the top (≤ 5% from ATH)"], hist: ["warunek konieczny szczytu", "a prerequisite for a top"], r: cond(m, "drawdownPct", function (v) { return lvl(v, 5, 15, -1); }, 3), f: function (v) { return "−" + nf(v, 0) + "%"; } },
       { term: "fearGreed", n: ["Skrajna chciwość (F&G ≥ 85)", "Extreme greed (F&G ≥ 85)"], hist: ["typowe przy szczytach 2017 i 2021", "typical at the 2017 and 2021 tops"], r: cond(m, "fearGreed", function (v) { return lvl(v, 85, 75, 1); }, 3), f: function (v) { return nf(v); } },
       { term: "mvrv", n: ["MVRV ≥ 3,0", "MVRV ≥ 3.0"], hist: ["szczyty: 2013 ~5,8 · 2017 ~4,7 · 2021 ~3,9 (malejące)", "tops: 2013 ~5.8 · 2017 ~4.7 · 2021 ~3.9 (falling)"], r: cond(m, "mvrv", function (v) { return lvl(v, 3, 2.5, 1); }), f: function (v) { return nf(v, 2); } },
@@ -244,7 +245,7 @@
       { term: "ma200", n: ["Cena ≥ 3,5 × średnia 200W", "Price ≥ 3.5 × the 200W average"], hist: ["dystans malał z cyklu na cykl", "the gap shrank each cycle"], r: cond(m, "priceVs200wPct", function (v) { return lvl(v, 250, 150, 1); }), f: function (v) { return pct(v, 0); } },
       { term: "funding", n: ["Wysoki funding (≥ 0,05%)", "High funding (≥ 0.05%)"], hist: ["przegrzane pozycje z dźwignią", "overheated leveraged longs"], r: cond(m, "funding", function (v) { return lvl(v, 0.05, 0.03, 1); }, 7), f: function (v) { return nf(v, 4) + "%"; } },
       { term: "halving", n: ["Okno 365–550 dni po halvingu", "Window 365–550 days after halving"], hist: ["szczyty: 367, 526, 546, 534 dni po halvingu", "tops: 367, 526, 546, 534 days after halving"], r: { st: since >= 365 && since <= 550 ? "met" : since >= 300 && since < 365 ? "near" : "notmet", v: since, date: m._today, src: "" }, f: function (v) { return nf(v) + pick(" dni", " days"); } }
-    ];
+    ]).filter(function (c) { return licOk(c.term); });
   }
   function condBlock(title, list, kind) {
     var n = { met: 0, near: 0, notmet: 0, unknown: 0 }; list.forEach(function (c) { n[c.r.st]++; });
@@ -283,17 +284,17 @@
   /* faza rynku: 5 kategorii z jawnych reguł (szacunek, nie pewność) */
   var PH = {
     bear: [["Bessa", "Bear market"], ["Cena ≥ 40% pod szczytem, bessa trwa krócej niż rok.", "Price ≥ 40% below the top, bear market shorter than a year."]],
-    accum: [["Akumulacja", "Accumulation"], ["Późna bessa: ≥ 40% pod szczytem od ponad roku i skrajny strach lub niska wycena.", "Late bear: ≥ 40% below the top for over a year with extreme fear or low valuation."]],
+    accum: [["Akumulacja", "Accumulation"], ["Późna bessa: ≥ 40% pod szczytem od ponad roku i skrajny strach (F&G ≤ 25) lub niskie przychody górników (Puell ≤ 0,6).", "Late bear: ≥ 40% below the top for over a year with extreme fear (F&G ≤ 25) or low miner revenue (Puell ≤ 0.6)."]],
     bull: [["Hossa", "Bull market"], ["Cena blisko szczytu (mniej niż 20% niżej).", "Price close to the top (less than 20% below)."]],
     dist: [["Dystrybucja", "Distribution"], ["Cena przy szczycie i ≥ 3 warunki przegrzania spełnione.", "Price at the top with ≥ 3 overheating conditions met."]],
     mixed: [["Niejednoznaczna", "Unclear"], ["Korekta 20–40% albo za mało danych na wniosek.", "A 20–40% correction or not enough data."]]
   };
   function phase2(m) {
-    var dd = m.drawdownPct && m.drawdownPct.value, days = m.daysSinceAth && m.daysSinceAth.value, fg = m.fearGreed && m.fearGreed.value, mv = m.mvrv && m.mvrv.value;
+    var dd = m.drawdownPct && m.drawdownPct.value, days = m.daysSinceAth && m.daysSinceAth.value, fg = m.fearGreed && m.fearGreed.value, pu = m.puell && m.puell.value;
     if (dd == null) return "mixed";
     if (dd < 20) { var met = topConds(m).filter(function (c) { return c.r.st === "met"; }).length; return dd <= 10 && met >= 3 ? "dist" : "bull"; }
     if (dd < 40) return "mixed";
-    if (days >= 365 && ((fg != null && fg <= 25) || (mv != null && mv <= 1))) return "accum";
+    if (days >= 365 && ((fg != null && fg <= 25) || (pu != null && pu <= 0.6))) return "accum";
     return "bear";
   }
   function phase(m) { var k = phase2(m); return [PH[k][0][0].toLowerCase(), PH[k][0][1].toLowerCase()]; }
@@ -382,10 +383,9 @@
     var pro = [], con = [], c;
     if ((c = compOk(o, "drawdown")) && c.pts >= 60) pro.push(pick("Cena jest " + nf(c.raw, 0) + "% poniżej szczytu – blisko głębokości dawnych bess (78–94%).", "Price is " + nf(c.raw, 0) + "% below the top – close to the depth of past bear markets (78–94%)."));
     if ((c = compOk(o, "fearGreed")) && c.pts >= 60) pro.push(pick("Skrajny strach (Fear & Greed " + nf(c.raw) + ") – historycznie częsty w pobliżu dołków.", "Extreme fear (Fear & Greed " + nf(c.raw) + ") – historically common near bottoms."));
-    if ((c = compOk(o, "mvrv")) && c.pts >= 60) pro.push(pick("MVRV " + nf(c.raw, 2) + " – poziom z okolic dawnych dołków.", "MVRV " + nf(c.raw, 2) + " – a level seen near past bottoms."));
+    if ((c = compOk(o, "puell")) && c.pts >= 60) pro.push(pick("Puell Multiple " + nf(c.raw, 2) + " (szacunek) – przychody górników nisko, jak w okolicach dawnych dołków.", "Puell Multiple " + nf(c.raw, 2) + " (estimate) – miner revenue low, as near past bottoms."));
     if ((c = compOk(o, "vs200w")) && c.pts >= 60) pro.push(pick("Cena jest blisko średniej 200 tygodni (" + pct(c.raw, 0) + ").", "Price is close to the 200-week average (" + pct(c.raw, 0) + ")."));
     if ((c = compOk(o, "daysSinceAth")) && c.pts >= 80) pro.push(pick("Bessa trwa " + nf(c.raw) + " dni – dawne trwały 363–410 dni do dołka.", "The bear market has lasted " + nf(c.raw) + " days – past ones took 363–410 days to the low."));
-    if ((c = compOk(r, "etfFlow13d")) && c.pts >= 60) con.push(pick("Fundusze ETF notują odpływy – instytucje sprzedają.", "ETFs are seeing outflows – institutions are selling."));
     if ((c = compOk(r, "vs200d")) && c.pts >= 60) con.push(pick("Cena jest " + nf(Math.abs(c.raw), 0) + "% poniżej średniej 200 dni – trend spadkowy trwa.", "Price is " + nf(Math.abs(c.raw), 0) + "% below the 200-day average – the downtrend continues."));
     if ((c = compOk(r, "fedTrend")) && c.pts >= 75) con.push(pick("Fed podnosi stopy, co zwykle ogranicza płynność.", "The Fed is hiking, which usually tightens liquidity."));
     if ((c = compOk(r, "cpi")) && c.pts >= 60) con.push(pick("Inflacja w USA jest wyraźnie powyżej celu.", "US inflation is clearly above target."));
@@ -399,20 +399,20 @@
     $("#sib-verdict").innerHTML = '<div class="sib-v-gauges"><div class="sib-vg">' + '<div class="sib-k">' + term("opportunityScore", pick("Atrakcyjność (Opportunity)", "Opportunity")) + "</div>" + semi(o.score, "opp") + '<div class="sib-vg-n">' + (o.score == null ? "—" : o.score) + "<small>/100</small></div><span class=\"sib-pill opp\">" + lvlWord(o.score) + "</span></div>" +
       '<div class="sib-vg"><div class="sib-k">' + term("riskScore", pick("Ryzyko (Risk)", "Risk")) + "</div>" + semi(r.score, "risk") + '<div class="sib-vg-n">' + (r.score == null ? "—" : r.score) + "<small>/100</small></div><span class=\"sib-pill risk\">" + lvlWord(r.score, true) + "</span></div></div>" +
       '<div class="sib-v-txt"><div class="sib-k">' + pick("Odczyt modelu na dziś", "Model reading today") + '</div><p class="sib-v-head">' + esc(v.head) + '</p><ul class="sib-v-list"><li class="pro"><b>' + pick("Za atrakcyjnością:", "Attractive:") + "</b> " + esc(v.pro) + '</li><li class="con"><b>' + pick("Ostrożnie:", "Caution:") + "</b> " + esc(v.con) + "</li></ul>" +
-      '<p class="sib-small">' + t("updated") + ": " + (pm ? ago(pm.at) : "—") + " · " + pick("wyniki 0–100 to nie prawdopodobieństwo zysku ani rekomendacja", "0–100 scores are not a probability of profit or a recommendation") + " · v" + esc(ENGINE) + ' · <a href="#rynek">' + pick("Jak liczymy?", "How is it calculated?") + '</a> · <a href="prawne/nota-prawna.html">' + pick("Nota prawna", "Legal notice") + "</a></p></div>";
+      '<p class="sib-small">' + t("updated") + ": " + (pm ? ago(pm.at) : "—") + " · " + pick("wyniki 0–100 to nie prawdopodobieństwo zysku ani rekomendacja", "0–100 scores are not a probability of profit or a recommendation") + " · " + pick("metodologia ", "methodology ") + METHODOLOGY + ' · <a href="metodologia/">' + pick("Jak liczymy?", "How is it calculated?") + '</a> · <a href="prawne/nota-prawna.html">' + pick("Nota prawna", "Legal notice") + "</a></p></div>";
   }
   /* pięć kluczowych odczytów */
   function renderKeys(m) {
     var el = $("#sib-keys"); if (!el) return;
-    var fg = m.fearGreed, dd = m.drawdownPct, mv = m.mvrv, w = m.priceVs200wPct, r = S.scores.r;
+    var fg = m.fearGreed, dd = m.drawdownPct, pu = m.puell, w = m.priceVs200wPct, r = S.scores.r;
     var fresh = function (x, d) { return x && (Date.now() - Date.parse(x.date)) / DAY <= d; };
     var card = function (tid, title, val, txt, meta, cls) { return '<div class="sib-key' + (cls ? " " + cls : "") + '"><div class="sib-k">' + term(tid, title) + '</div><div class="sib-key-v">' + val + '</div><p class="sib-small">' + txt + '</p><div class="sib-key-m">' + meta + "</div></div>"; };
     el.innerHTML =
       card("fearGreed", "Fear & Greed", fg ? nf(fg.value) + " <small>" + fgName(fg.value) + "</small>" : "—", fg ? (fg.value <= 25 ? pick("Skrajny strach. Bywał przy dołkach, ale też tygodnie przed dalszymi spadkami.", "Extreme fear. Seen at bottoms, but also weeks before further falls.") : fg.value >= 75 ? pick("Chciwość – historycznie podnosi ryzyko korekty.", "Greed – historically raises correction risk.") : pick("Umiarkowane nastroje.", "Moderate sentiment.")) : t("nodata"), fg ? dfmt(fg.date) + " · alternative.me" : "") +
       card("drawdown", pick("Spadek od szczytu", "Drawdown from ATH"), dd ? "−" + nf(dd.value, 0) + "%" : "—", pick("Dawne bessy kończyły się przy −78% do −94%.", "Past bear markets ended at −78% to −94%."), dd ? dfmt(dd.date) : "") +
-      card("mvrv", "MVRV", fresh(mv, 14) ? nf(mv.value, 2) : "—", fresh(mv, 14) ? (mv.value <= 1 ? pick("Poniżej 1: przeciętny posiadacz jest na stracie – tak było przy dawnych dołkach.", "Below 1: the average holder is at a loss – as at past bottoms.") : mv.value >= 3 ? pick("Wysoko – typowe dla przegrzania.", "High – typical for overheating.") : pick("Środek historycznego zakresu.", "Mid historical range.")) : pick("Brak aktualnego odczytu. Dane on-chain wymagają licencji, więc wpisujemy je ręcznie z datą.", "No fresh reading. On-chain data needs a licence, so we enter it manually with a date."), mv ? dfmt(mv.date) + (mv.source ? " · " + link(mv.source) : "") : "") +
+      card("puell", "Puell Multiple", fresh(pu, 3) ? nf(pu.value, 2) : "—", fresh(pu, 3) ? (pu.value <= 0.6 ? pick("Nisko: przychody górników mocno poniżej średniej z roku – tak bywało przy dawnych dołkach.", "Low: miner revenue well below its yearly average – as at past bottoms.") : pu.value >= 3 ? pick("Wysoko – typowe dla przegrzania.", "High – typical for overheating.") : pick("Środek historycznego zakresu.", "Mid historical range.")) : t("nodata"), pu ? dfmt(pu.date) + " · " + pick("szacunek własny", "own estimate") : "") +
       card("ma200", pick("Cena vs średnia 200 tyg.", "Price vs 200-week avg."), w ? pct(w.value, 0) : "—", w ? (w.value <= 10 ? pick("Blisko lub poniżej średniej – tak wyglądały okolice dawnych dołków.", "Near or below the average – as around past bottoms.") : pick("Wyraźnie powyżej długoterminowej średniej.", "Well above the long-term average.")) : t("nodata"), m.ma200w ? pick("średnia ", "average ") + money(m.ma200w.value) + " · " + dfmt(m.ma200w.date) : "") +
-      card("liquidity", pick("Ryzyko makro", "Macro risk"), r.score == null ? "—" : r.score + "<small>/100</small>", r.score == null ? pick("Za mało aktualnych danych makro (" + nf(r.completeness * 100, 0) + "% pokrycia).", "Not enough fresh macro data (" + nf(r.completeness * 100, 0) + "% coverage).") : pick("Stopy, inflacja, ETF, dźwignia. Szczegóły w sekcji Gospodarka.", "Rates, inflation, ETFs, leverage. Details in the Economy section."), '<a href="#makro">' + pick("Gospodarka →", "Economy →") + "</a>");
+      card("liquidity", pick("Ryzyko makro", "Macro risk"), r.score == null ? "—" : r.score + "<small>/100</small>", r.score == null ? pick("Za mało aktualnych danych makro (" + nf(r.completeness * 100, 0) + "% pokrycia).", "Not enough fresh macro data (" + nf(r.completeness * 100, 0) + "% coverage).") : pick("Stopy Fed, inflacja i trend ceny. Szczegóły w sekcji Gospodarka.", "Fed rates, inflation and price trend. Details in the Economy section."), '<a href="#makro">' + pick("Gospodarka →", "Economy →") + "</a>");
   }
   var fgName = function (v) { return v <= 25 ? pick("skrajny strach", "extreme fear") : v <= 45 ? pick("strach", "fear") : v <= 55 ? pick("neutralnie", "neutral") : v <= 75 ? pick("chciwość", "greed") : pick("skrajna chciwość", "extreme greed"); };
 
@@ -454,8 +454,7 @@
     var dd = m.drawdownPct, fg = m.fearGreed;
     if (dd) out.push(pick("Cena jest " + nf(dd.value, 0) + "% poniżej szczytu. Dawne bessy kończyły się spadkami od 78% do 94%, ale każda była płytsza od poprzedniej.", "Price is " + nf(dd.value, 0) + "% below the top. Past bear markets ended after 78–94% falls, each shallower than the last."));
     if (fg) out.push(fg.value <= 25 ? pick("Na rynku panuje skrajny strach. Bywał przy dołkach, ale bywał też tygodnie przed dalszymi spadkami.", "The market is in extreme fear. It occurred at bottoms but also weeks before further declines.") : fg.value >= 75 ? pick("Na rynku panuje chciwość. Historycznie podnosi ryzyko korekty.", "The market is greedy. Historically this raises correction risk.") : pick("Nastroje są umiarkowane.", "Sentiment is moderate."));
-    var mv = pts(o, "mvrv"); if (mv != null) out.push(mv >= 70 ? pick("Wycena on-chain (MVRV) jest blisko poziomów z dawnych dołków.", "On-chain valuation (MVRV) is close to past bottom levels.") : mv <= 30 ? pick("Wycena on-chain (MVRV) jest wysoka na tle historii.", "On-chain valuation (MVRV) is high versus history.") : pick("Wycena on-chain (MVRV) jest pośrodku historycznego zakresu.", "On-chain valuation (MVRV) is mid-range historically."));
-    var etf = pts(r, "etfFlow13d"); if (etf != null && etf >= 60) out.push(pick("Fundusze ETF notują odpływy, co oznacza podaż od instytucji.", "ETFs are seeing outflows, i.e. selling by institutions."));
+    var mv = pts(o, "puell"); if (mv != null) out.push(mv >= 70 ? pick("Przychody górników (Puell, szacunek) są nisko, jak w okolicach dawnych dołków.", "Miner revenue (Puell, estimate) is low, as near past bottoms.") : mv <= 30 ? pick("Przychody górników (Puell, szacunek) są wysoko na tle historii.", "Miner revenue (Puell, estimate) is high versus history.") : pick("Przychody górników (Puell, szacunek) są pośrodku historycznego zakresu.", "Miner revenue (Puell, estimate) is mid-range historically."));
     var fed = pts(r, "fedTrend"); if (fed != null && fed >= 75) out.push(pick("Fed podnosi stopy, co zwykle ogranicza płynność.", "The Fed is hiking, which usually tightens liquidity."));
     var miss = o.comps.concat(r.comps).filter(function (c) { return c.st !== "ok"; }).length;
     if (miss) out.push(pick(miss + " składników nie ma aktualnych danych i zostało pominiętych (braki nie podnoszą wyniku).", miss + " components lack fresh data and were skipped (gaps never raise the score)."));
@@ -1012,27 +1011,21 @@
 
   /* ================= makro ================= */
   function renderMacro(m) {
-    var st = S.stat || {}, sig = (st.c18_signals && st.c18_signals.rows) || [], hist = (st.c18_hist && st.c18_hist.rows) || [], ex = (st.c18_experts && st.c18_experts.rows) || [], etf = (st.etf && st.etf.rows) || [];
+    var st = S.stat || {}, sig = (st.c18_signals && st.c18_signals.rows) || [], hist = (st.c18_hist && st.c18_hist.rows) || [], ex = (st.c18_experts && st.c18_experts.rows) || [];
     var mrow = function (id, label, f) { var x = m[id]; var stale = x && (Date.now() - Date.parse(x.date)) / DAY > 45; return "<div><dt>" + label + "</dt><dd>" + (x ? f(x.value) + ' <span class="sib-small">' + dfmt(x.date) + (stale ? ' · <span class="sib-warn">' + pick("nieaktualne", "stale") + "</span>" : "") + (x.source && /^https?:/.test(x.source) ? " · " + link(x.source) : "") + "</span>" : '<span class="sib-muted">' + t("nodata") + "</span>") + "</dd></div>"; };
     var cls = { green: "met", orange: "near", red: "notmet" };
     $("#sib-macro").innerHTML =
       '<div class="sib-grid2"><div class="sib-card"><h3 class="sib-h3">' + pick("Najważniejsze odczyty", "Key readings") + '</h3><dl class="sib-dl">' +
       mrow("fedTrend", term("liquidity", pick("Kierunek stóp Fed", "Fed rate direction")), function (v) { return v > 0 ? pick("podwyżki", "hikes") : v < 0 ? pick("obniżki", "cuts") : pick("bez zmian", "on hold"); }) +
       mrow("cpi", pick("Inflacja CPI w USA", "US CPI inflation"), function (v) { return nf(v, 1) + "%"; }) +
-      mrow("hySpread", term("cycle18", pick("Spread obligacji HY", "High-yield spread")), function (v) { return nf(v) + " pb"; }) +
-      mrow("etfFlow13d", term("etf", pick("ETF BTC, 13 sesji", "BTC ETFs, 13 sessions")), function (v) { return (v >= 0 ? "+" : "−") + nf(Math.abs(v)) + pick(" mln USD", " M USD"); }) +
       mrow("strategyAvgCost", pick("Strategy: średni koszt BTC", "Strategy: avg BTC cost"), function (v) { return money(v); }) +
-      "</dl>" + (etf.length ? etfBars(etf) : "") + "</div>" +
+      "</dl></div>" +
       '<div class="sib-card"><h3 class="sib-h3">' + term("cycle18", pick("Cykl 18-letni – sygnały", "18-year cycle – signals")) + "</h3>" + '<ul class="sib-conds">' + sig.map(function (r) { return '<li><span class="sib-st sib-st-' + (cls[r.status] || "unknown") + '">' + esc(r.status_label) + "</span><div><b>" + esc(r.name) + '</b><div class="sib-small">' + esc(r.current) + " · " + esc(r.date) + " · " + link(r.source) + "</div></div></li>"; }).join("") + "</ul>" +
       '<p class="sib-small">' + pick("Statusy z ręcznej oceny (12.2026). Teoria Freda Harrisona opiera się na kilku obserwacjach (1973–75, 1989–91, 2007–09). Brak danych potwierdzających kryzys = brak wniosku o kryzysie.", "Statuses from manual review (12.2026). Fred Harrison's theory rests on a few observations (1973–75, 1989–91, 2007–09). No confirming data = no crisis conclusion.") + "</p></div></div>" +
       '<details class="sib-more"><summary>' + pick("Historia kryzysów i opinie autorów", "Crisis history and authors' views") + '</summary><div class="sib-card"><div class="sib-scroll"><table class="sib-table"><thead><tr><th>' + pick("Szczyt", "Peak") + "</th><th>" + pick("Kryzys", "Crisis") + "</th><th>S&amp;P 500</th><th>BTC</th></tr></thead><tbody>" + hist.map(function (r) { return '<tr class="' + (r.id === "2026" ? "cur" : "") + '"><td>' + esc(r.peak) + "</td><td>" + esc(r.label) + "</td><td>" + esc(r.spx) + "</td><td>" + esc(r.btc) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
       ex.map(function (r) { return '<div class="sib-note-i"><b>' + esc(r.who) + '</b><div class="sib-small">' + pick("Szczyt: ", "Peak: ") + esc(r.peak) + " · " + pick("Kryzys: ", "Crisis: ") + esc(r.crisis) + "</div><div class=\"sib-small\">" + esc(r.detail) + " · " + link(r.src) + "</div></div>"; }).join("") + "</div></details>";
   }
-  function etfBars(rows) {
-    var W = 600, H = 120, mid = H / 2, mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.flow); })) || 1, bw = W / rows.length, sum = rows.reduce(function (a, r) { return a + r.flow; }, 0);
-    return '<svg class="sib-chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="ETF"><line x1="0" x2="' + W + '" y1="' + mid + '" y2="' + mid + '" stroke="#333"/>' + rows.map(function (r, i) { var h = Math.abs(r.flow) / mx * (mid - 6), y = r.flow >= 0 ? mid - h : mid; return '<rect x="' + (i * bw + 2) + '" y="' + y + '" width="' + (bw - 4) + '" height="' + Math.max(h, 1) + '" fill="' + (r.flow >= 0 ? "#4fd1a5" : "#ff7f7f") + '"><title>' + esc(r.date) + ": " + nf(r.flow, 1) + "</title></rect>"; }).join("") + "</svg>" +
-      '<p class="sib-small">' + pick("Przepływy ETF z ", "ETF flows over ") + rows.length + pick(" sesji: ", " sessions: ") + (sum >= 0 ? "+" : "−") + nf(Math.abs(sum)) + pick(" mln USD (Farside, dane archiwalne z projektu).", " M USD (Farside, archived project data).") + "</p>";
-  }
+
 
   /* ================= akademia ================= */
   var acQ = "";

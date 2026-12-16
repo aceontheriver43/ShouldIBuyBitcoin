@@ -72,8 +72,8 @@
         var a = cur.m[key], b = pv.m[key]; if (!a || !b) return;
         if ((a.value - lvl) * (b.value - lvl) < 0) { changed++; out.push({ k: "in", i: "!", t: pick(nmPl, nmEn) + (a.value > lvl ? pick(" – przejście powyżej ", " – moved above ") : pick(" – przejście poniżej ", " – moved below ")) + s.nf(lvl, lvl < 10 ? 1 : 0) + "." }); }
       };
-      cross("mvrv", 1, "MVRV", "MVRV"); cross("nupl", 0, "NUPL", "NUPL"); cross("priceVsRp", 1, "Cena względem Realized Price", "Price vs Realized Price");
-      cross("priceVs200wPct", 0, "Cena względem średniej 200 tygodni", "Price vs the 200-week average"); cross("funding", 0, "Funding rate", "Funding rate");
+      cross("puell", 1, "Puell Multiple (szacunek)", "Puell Multiple (estimate)");
+      cross("priceVs200wPct", 0, "Cena względem średniej 200 tygodni", "Price vs the 200-week average");
     }
     // 7. kalendarz – najbliższe 7 dni
     var evs = upcoming(7);
@@ -158,7 +158,7 @@
       if (q200.length === 200) mk.ma200d = { value: sum200 / 200, date: iso };
       if (q1400.length === 1400) mk.ma200w = { value: sum1400 / 1400, date: iso };
       var fg = get("fng"); if (fg != null) mk.fng = { value: fg, at: iso };
-      var ml = []; ["mvrv", "puell"].forEach(function (k) { var x = get(k); if (x != null) ml.push({ id: k, value: x, date: iso }); });
+      var ml = []; ["puell"].forEach(function (k) { var x = get(k); if (x != null) ml.push({ id: k, value: x, date: iso }); });
       var r = s.evalAt({ market: mk, metrics: ml }, t + 12 * 3600e3);
       out.push({ t: t, d: iso, o: r.o.score, c: r.o.completeness, p: v });
     }
@@ -173,17 +173,17 @@
   function renderHist() {
     var el = document.getElementById("rh-hist"), s = S(); if (!el || !s) return;
     var title = '<div class="sib-row-between"><h3 class="sib-h3">' + s.pick("Historia wyniku „Atrakcyjność wyceny”", "History of the “Valuation appeal” score") + '</h3><span class="sib-tag">' + s.pick("ta sama metoda co dziś", "same method as today") + "</span></div>";
-    if (X.histErr) { el.innerHTML = title + '<p class="sib-note">' + s.pick("Historia pojawi się po pierwszym pobraniu serii MVRV/Puell i Fear & Greed przez serwer (aktualizacja co godzinę).", "History will appear after the server first downloads the MVRV/Puell and Fear & Greed series (hourly update).") + "</p>"; return; }
+    if (X.histErr) { el.innerHTML = title + '<p class="sib-note">' + s.pick("Historia pojawi się po pierwszym przeliczeniu serii Puell i Fear & Greed przez serwer (aktualizacja co godzinę).", "History will appear after the server first computes the Puell and Fear & Greed series (hourly update).") + "</p>"; return; }
     if (!X.hist) { el.innerHTML = title + '<div class="rh-box sib-skel"></div>'; return; }
     var H = X.hist, f = function (x) { return x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "±") + s.nf(Math.abs(x), 0); };
     var snaps = (X.daily && X.daily.days) || [], rs = snaps.map(function (sn) { var e = evalSnap(sn); return { t: Date.parse(sn.d), d: sn.d, r: e.r.score }; });
     var last = H[H.length - 1], live = s.evalAt(null).o.score;
     el.innerHTML = title +
-      '<p class="sib-small">' + s.pick("Każdy punkt policzono tylko z danych dostępnych tamtego dnia (cena dzienna Bitstamp, ATH do tego dnia, MVRV i Puell z Coin Metrics, Fear & Greed z alternative.me). Dzisiejszy wynik na żywo: ", "Each point uses only data available that day (Bitstamp daily close, ATH to date, MVRV and Puell from Coin Metrics, Fear & Greed from alternative.me). Today's live score: ") + "<b>" + (live == null ? "—" : live + "/100") + "</b>.</p>" +
+      '<p class="sib-small">' + s.pick("Każdy punkt policzono tylko z danych dostępnych tamtego dnia (cena dzienna Bitstamp, ATH do tego dnia, Puell Multiple – szacunek własny z ceny i harmonogramu emisji, Fear & Greed z alternative.me). Historia jest przeliczona według metodologii 1.1, a nie zapisana w przeszłości. Dzisiejszy wynik na żywo: ", "Each point uses only data available that day (Bitstamp daily close, ATH to date, Puell Multiple – own estimate from price and issuance schedule, Fear & Greed from alternative.me). History is recalculated with methodology 1.1, not recorded at the time. Today's live score: ") + "<b>" + (live == null ? "—" : live + "/100") + "</b>.</p>" +
       '<div class="rh-chg">' + [[1, s.pick("od poprzedniego dnia", "since previous day")], [7, s.pick("7 dni", "7 days")], [30, s.pick("30 dni", "30 days")], [90, s.pick("90 dni", "90 days")]].map(function (x) { return "<div><b>" + f(changeAt(H, "o", x[0])) + "</b><span>" + x[1] + "</span></div>"; }).join("") + "</div>" +
       '<div class="rh-tabs" role="group" aria-label="' + s.pick("Zakres", "Range") + '">' + [[90, "90D"], [365, s.pick("1 rok", "1Y")], [1460, s.pick("4 lata", "4Y")], [0, s.pick("Od 2018", "Since 2018")]].map(function (x) { return '<button type="button" data-rh="' + x[0] + '" aria-pressed="' + (X.range === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
       '<div class="rh-box"><canvas id="rh-canvas" role="img" aria-label="' + s.esc(s.pick("Wykres historii wyniku atrakcyjności wyceny; ostatni odczyt ", "Chart of the valuation appeal score; latest ") + (last.o == null ? "—" : last.o) + '/100"') + '></canvas></div>' +
-      '<p class="sib-small">' + s.pick("Wynik ryzyka (makro, ETF, dźwignia) nie ma wiarygodnej historii – część jego danych wpisujemy ręcznie. Zapisujemy go codziennie od ", "The risk score (macro, ETF, leverage) has no reliable history – part of its data is entered manually. We record it daily since ") + (snaps[0] ? s.dfmt(snaps[0].d) : "—") + s.pick("; zebrane odczyty: ", "; readings so far: ") + rs.filter(function (x) { return x.r != null; }).length + ". " + s.pick("Wynik nie jest prawdopodobieństwem wzrostu ani sygnałem kupna.", "The score is not a probability of a rise or a buy signal.") + "</p>";
+      '<p class="sib-small">' + s.pick("Wynik ryzyka (stopy Fed, inflacja, trend ceny, Strategy) nie ma wiarygodnej historii – część jego danych wpisujemy ręcznie. Zapisujemy go codziennie od ", "The risk score (Fed rates, inflation, price trend, Strategy) has no reliable history – part of its data is entered manually. We record it daily since ") + (snaps[0] ? s.dfmt(snaps[0].d) : "—") + s.pick("; zebrane odczyty: ", "; readings so far: ") + rs.filter(function (x) { return x.r != null; }).length + ". " + s.pick("Wynik nie jest prawdopodobieństwem wzrostu ani sygnałem kupna.", "The score is not a probability of a rise or a buy signal.") + "</p>";
     drawChart(H, rs);
   }
   function drawChart(H, rs) {
@@ -227,7 +227,7 @@
     var rows = d.sources.map(function (r) {
       var age = r.last_ok ? (at - Date.parse(r.last_ok.length === 10 ? r.last_ok + "T12:00:00Z" : r.last_ok)) / DAY : null;
       var max = { price: 0.125, fng: 2, fx: 4, chain: 1, history: 2, news: 0.25, videos: 0.25 }[r.id];
-      var lim = max != null ? max : ({ fedTrend: 60, cpi: 45, hySpread: 30, etfFlow13d: 7, oiChange: 7, funding: 7, strategyAvgCost: 30 }[r.id] || 14) + 1;
+      var lim = max != null ? max : ({ fedTrend: 60, cpi: 45, strategyAvgCost: 30 }[r.id] || 14) + 1;
       var st = !r.ok ? "err" : age != null && age <= lim ? "ok" : "st";
       return Object.assign({}, r, { st: st, ageNow: age });
     });

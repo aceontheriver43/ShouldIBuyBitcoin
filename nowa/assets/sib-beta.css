@@ -124,3 +124,15 @@ html.sv-lock{overflow:hidden}
 .sv-fbtn{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px}
 .sib-mb{margin-bottom:18px}
 .sv-invite.sv-away{opacity:0!important;pointer-events:none;transform:translateY(16px)}
+/* Cennik planowany: pakiet roczny wyróżniony spokojnie (bez liczników i presji) */
+.ux-price-year{border-bottom:0;padding-top:4px}
+.ux-price-year span{display:flex;flex-direction:column;gap:2px}
+.ux-save{font-style:normal;font-size:12.5px;font-weight:600;color:#4ADE80}
+.ux-save span{display:inline}
+.ap-prices{grid-template-columns:repeat(3,1fr)}
+.ap-price-best{position:relative;box-shadow:0 0 0 1px rgba(255,112,41,.55) inset}
+.ap-best{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#FF7029}
+.ap-price-note{margin-top:12px}
+@media (max-width:900px){.ap-prices{grid-template-columns:1fr}}
+.ux-price-prem:not(.ux-price-year){border-bottom:1px solid var(--line)}
+.sv-q3{margin:16px 0 8px;font-weight:600;font-size:15px}

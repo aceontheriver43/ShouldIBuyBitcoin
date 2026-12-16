@@ -32,9 +32,9 @@ KEEP_DAYS = 400
 METRIC_KEYS = ("id", "value", "date", "source")
 
 # maksymalny wiek odczytu (dni), po którym centrum statusu pokazuje „nieaktualne” – te same progi co silnik w sib.js
-MAX_AGE = {"price": 0.125, "fng": 2, "fx": 4, "chain": 1, "history": 2, "mvrv": 14, "realizedPrice": 14, "nupl": 14, "mvrvz": 14,
-           "puell": 14, "ma200w": 14, "ma200d": 14, "fedTrend": 60, "cpi": 45, "hySpread": 30, "etfFlow13d": 7, "oiChange": 7,
-           "funding": 7, "strategyAvgCost": 30, "news": 0.25, "videos": 0.25}
+METHODOLOGY = "1.1"  # zmiana wag/wejść = nowa wersja; zapis dnia pamięta, według której liczono
+MAX_AGE = {"price": 0.125, "fng": 2, "fx": 4, "chain": 1, "history": 2,
+           "puell": 3, "ma200w": 14, "ma200d": 14, "fedTrend": 60, "cpi": 45, "strategyAvgCost": 30, "news": 0.25, "videos": 0.25}
 
 
 def now():
@@ -72,7 +72,7 @@ def snapshot(state, at):
         if isinstance(v, dict) and v.get("value"):
             mk[k] = {"value": v["value"], "date": v.get("date")}
     metrics = [{k: x.get(k) for k in METRIC_KEYS} for x in state.get("metrics", []) if x.get("value") not in (None, "")]
-    return {"d": at.date().isoformat(), "at": at.isoformat(), "market": mk, "metrics": metrics}
+    return {"d": at.date().isoformat(), "at": at.isoformat(), "methodology": METHODOLOGY, "market": mk, "metrics": metrics}
 
 
 def upsert(days, snap, keep=KEEP_DAYS):

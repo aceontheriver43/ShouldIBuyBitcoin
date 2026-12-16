@@ -50,14 +50,15 @@ def due(t, reports):
 
 
 # ---------- reguły (te same co na stronie) ----------
-def phase(dd, days, fg, mv):
+def phase(dd, days, fg, pu):
+    """Metodologia 1.1: zamiast MVRV (Coin Metrics, CC BY-NC) – Puell Multiple (szacunek własny)."""
     if dd is None:
         return "mixed"
     if dd < 20:
-        return "dist" if dd <= 10 and mv is not None and mv > 3 else "bull"
+        return "dist" if dd <= 10 and pu is not None and pu >= 3.5 else "bull"
     if dd < 40:
         return "mixed"
-    if days is not None and days >= 365 and ((fg is not None and fg <= 25) or (mv is not None and mv <= 1)):
+    if days is not None and days >= 365 and ((fg is not None and fg <= 25) or (pu is not None and pu <= 0.6)):
         return "accum"
     return "bear"
 
@@ -75,13 +76,12 @@ def zone(value, low, high):
 def signals(price, m, metrics):
     """Stan prostych progów. Zmiana stanu względem poprzedniego raportu = „przekroczony próg”."""
     out = {}
-    mv = metrics.get("mvrv", {}).get("value")
-    out["mvrv"] = {"v": mv, "z": zone(mv, 1, 3), "pl": "MVRV (≤ 1 tanio, ≥ 3 drogo)", "en": "MVRV (≤ 1 cheap, ≥ 3 expensive)"}
+    pu = metrics.get("puell", {}).get("value")
+    out["puell"] = {"v": pu, "z": zone(pu, 0.6, 3.5), "pl": "Puell Multiple, szacunek (≤ 0,6 nisko, ≥ 3,5 wysoko)", "en": "Puell Multiple, estimate (≤ 0.6 low, ≥ 3.5 high)"}
     fg = (m.get("fng") or {}).get("value")
     out["fng"] = {"v": fg, "z": zone(fg, 25, 75), "pl": "Fear & Greed (≤ 25 strach, ≥ 75 chciwość)", "en": "Fear & Greed (≤ 25 fear, ≥ 75 greed)"}
     for key, src, pl, en in (("ma200w", (m.get("ma200w") or {}).get("value"), "Cena vs średnia 200-tygodniowa", "Price vs 200-week average"),
-                             ("ma200d", (m.get("ma200d") or {}).get("value"), "Cena vs średnia 200-dniowa", "Price vs 200-day average"),
-                             ("rp", metrics.get("realizedPrice", {}).get("value"), "Cena vs Realized Price", "Price vs Realized Price")):
+                             ("ma200d", (m.get("ma200d") or {}).get("value"), "Cena vs średnia 200-dniowa", "Price vs 200-day average")):
         out[key] = {"v": src, "z": None if not (src and price) else ("below" if price < src else "above"), "pl": pl, "en": en}
     return out
 
@@ -99,8 +99,8 @@ def build(t, state, hist, news, prev):
     fng = m.get("fng") or {}
     fh = fng.get("hist") or []
     fg_wk = fh[-8][1] if len(fh) >= 8 else None
-    mv = metrics.get("mvrv", {}).get("value")
-    ph = phase(dd, days, fng.get("value"), mv)
+    pu = metrics.get("puell", {}).get("value")
+    ph = phase(dd, days, fng.get("value"), pu)
     sig = signals(price, m, metrics)
 
     crossed = []

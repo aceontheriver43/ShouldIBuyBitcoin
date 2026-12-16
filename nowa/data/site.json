@@ -812,95 +812,39 @@
  ],
  "metrics": [
   {
-   "id": "mvrv",
-   "label": "MVRV",
-   "value": 0.91,
-   "date": "2026-12-11",
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
-  },
-  {
-   "id": "mvrvz",
-   "label": "MVRV Z-Score",
-   "value": null,
-   "date": "",
-   "source": "https://www.lookintobitcoin.com/charts/mvrv-zscore/"
-  },
-  {
-   "id": "nupl",
-   "label": "NUPL",
-   "value": null,
-   "date": "",
-   "source": "https://www.lookintobitcoin.com/charts/relative-unrealized-profit--loss/"
-  },
-  {
-   "id": "realizedPrice",
-   "label": "Realized Price (USD)",
-   "value": 51570,
-   "date": "2026-12-11",
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
-  },
-  {
    "id": "puell",
    "label": "Puell Multiple",
-   "value": 0.74,
-   "date": "2026-12-13",
-   "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
+   "value": null,
+   "date": "",
+   "source": "metodologia/"
   },
   {
    "id": "ma200w",
    "label": "Średnia 200 tygodni (USD)",
-   "value": 68561,
-   "date": "2026-12-11",
-   "source": "https://thedailyscout.com/s/dLvR8SPIZ-4"
+   "value": null,
+   "date": "",
+   "source": "https://www.bitstamp.net/api/"
   },
   {
    "id": "ma200d",
    "label": "Średnia 200 dni (USD)",
-   "value": 69896,
-   "date": "2026-12-13",
-   "source": "https://cryptoactu.com/lecture-marche-2026-12-13"
+   "value": null,
+   "date": "",
+   "source": "https://www.bitstamp.net/api/"
   },
   {
    "id": "fedTrend",
    "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
-   "value": 1,
-   "date": "2026-12-10",
-   "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
+   "value": null,
+   "date": "",
+   "source": "https://www.newyorkfed.org/markets/reference-rates/effr"
   },
   {
    "id": "cpi",
    "label": "Inflacja CPI r/r w USA (%)",
-   "value": 3.7,
-   "date": "2026-12-10",
-   "source": "https://forklog.com/en/bitcoin-long-liquidations-near-10b-in-q4-second-highest-on-record/"
-  },
-  {
-   "id": "hySpread",
-   "label": "Spread obligacji High Yield (pb)",
-   "value": 377,
-   "date": "2026-11-25",
-   "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
-  },
-  {
-   "id": "etfFlow13d",
-   "label": "Przepływy ETF BTC, 13 sesji (mln USD)",
-   "value": -2301,
-   "date": "2026-12-11",
-   "source": "https://farside.co.uk/btc/"
-  },
-  {
-   "id": "oiChange",
-   "label": "Zmiana Open Interest (%)",
-   "value": 9.2,
-   "date": "2026-12-10",
-   "source": "https://www.coinglass.com/"
-  },
-  {
-   "id": "funding",
-   "label": "Funding rate (%)",
-   "value": -0.0021,
-   "date": "2026-12-12",
-   "source": "https://www.coinglass.com/"
+   "value": null,
+   "date": "",
+   "source": "https://www.bls.gov/cpi/"
   },
   {
    "id": "strategyAvgCost",

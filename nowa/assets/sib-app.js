@@ -35,18 +35,28 @@
     var em = f.elements.email.value.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return msg(L === "en" ? "Enter a valid e-mail address." : "Podaj poprawny adres e-mail.", "warn");
     if (!f.elements.consent.checked) return msg(L === "en" ? "Tick the consent box to join the list." : "Zaznacz zgodę, aby zapisać się na listę.", "warn");
-    var wtp = (f.querySelector('input[name="wtp"]:checked') || {}).value || "";
-    var feat = Array.prototype.map.call(f.querySelectorAll('input[name="feat"]:checked'), function (x) { return x.value; });
+    /* lista oczekujących przyjmuje WYŁĄCZNIE e-mail i zgodę – opinie i pytania o cenę są w osobnej, anonimowej ankiecie */
+    var FB = window.SIB_FEEDBACK, cs = f.querySelector('input[name="consent"]');
+    if (FB && FB.waitlist && FB.configured) {
+      var bt = f.querySelector("button[type=submit]"); bt.disabled = true;
+      msg(L === "en" ? "Sending…" : "Wysyłam…", "");
+      FB.send("waitlist", { email: em, consent: true, consentText: (cs && cs.parentNode ? cs.parentNode.textContent : "").trim().slice(0, 400), hp: (f.elements.website && f.elements.website.value) || "" })
+        .then(function (j) {
+          if (j && j.ok) { msg(j.status === "already" ? (L === "en" ? "This address is already on the list." : "Ten adres jest już na liście.") : (L === "en" ? "Done. We will write once, when Premium launches." : "Gotowe. Napiszemy raz – gdy ruszy Premium."), "ok"); f.reset(); }
+          else msg(L === "en" ? "Could not save. Try again later." : "Nie udało się zapisać. Spróbuj później.", "warn");
+        }, function () { msg(L === "en" ? "Could not connect. Check your internet connection and try again." : "Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.", "warn"); })
+        .then(function () { bt.disabled = false; });
+      return;
+    }
     var api = CFG.wlApi || (CFG.mode !== "static" && CFG.rest) || "";
     if (!api) {
-      try { localStorage.setItem("sib:app:survey", JSON.stringify({ wtp: wtp, feat: feat, t: Date.now() })); } catch (er) {}
       return msg(L === "en" ? "This is a preview version. Sign-ups open after the WordPress launch – your address was not sent or saved anywhere." : "To wersja podglądowa strony. Zapisy ruszą po instalacji na WordPressie – Twój adres nie został nigdzie wysłany ani zapisany.", "ok");
     }
     var btn = f.querySelector("button[type=submit]"); btn.disabled = true;
     try {
       var stamp = CFG.stamp || "";
       if (CFG.wlApi) { stamp = await (apStamp || fetch(CFG.wlApi + "stamp", { cache: "no-store" }).then(function (x) { return x.json(); })).then(function (j) { return (j && j.stamp) || ""; }); apStamp = null; }
-      var r = await fetch(api + "subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, consent: true, lang: L, wtp: wtp, feat: feat, src: "app", website: "", stamp: stamp }) });
+      var r = await fetch(api + "subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, consent: true, lang: L, src: "app", website: "", stamp: stamp }) });
       var j = await r.json(); msg(j.message || "", r.ok ? "ok" : "warn"); if (r.ok) f.reset();
     } catch (er) { msg(L === "en" ? "Could not send. Try again later." : "Nie udało się wysłać. Spróbuj później.", "warn"); }
     finally { btn.disabled = false; }
@@ -213,7 +223,7 @@
       (EX.ex ? '<p class="sib-small dca-ex">' + T2("Przykładowe progi (1,5×, 2×, 2,5× i 3× dzisiejszej ceny) – zmień je na własne.", "Example thresholds (1.5×, 2×, 2.5× and 3× today’s price) – change them to your own.") + "</p>" : "") +
       '<ul class="dca-list">' + rows + "</ul>" +
       '<dl class="dca-dl ex-sum"><dt>' + T2("Gdy wszystkie progi zostaną osiągnięte, otrzymasz", "If all thresholds are reached you get") + "</dt><dd>" + money(got) + "</dd><dt>" + T2("Zostanie Ci", "You keep") + "</dt><dd>" + fmt(left, 4) + " BTC</dd></dl>" +
-      '<p class="sib-small">' + T2("W aplikacji progi ustawisz też według wskaźników (np. MVRV powyżej 3) i dostaniesz powiadomienie, gdy próg zostanie osiągnięty. To Twoje zasady, nie nasza rekomendacja.", "In the app you can also set thresholds by indicators (e.g. MVRV above 3) and get a notification when one is reached. These are your rules, not our recommendation.") + "</p>";
+      '<p class="sib-small">' + T2("W aplikacji progi ustawisz też według wskaźników (np. Puell Multiple powyżej 3) i dostaniesz powiadomienie, gdy próg zostanie osiągnięty. To Twoje zasady, nie nasza rekomendacja.", "In the app you can also set thresholds by indicators (e.g. Puell Multiple above 3) and get a notification when one is reached. These are your rules, not our recommendation.") + "</p>";
   }
 
   /* ---------- 3. PIT-38 ---------- */
@@ -318,7 +328,7 @@
         '<div class="rep-kpi"><div><small>' + T2("Cena BTC", "BTC price") + "</small><b>" + usd(R.price.usd) + '</b><span class="' + (R.price.chg >= 0 ? "up" : "dn") + '">' + pct(R.price.chg) + T2(" w tydzień", " this week") + "</span></div><div><small>" + T2("Od szczytu (ATH)", "From the peak (ATH)") + "</small><b>" + pct(R.price.dd == null ? null : -R.price.dd) + "</b></div><div><small>Fear &amp; Greed</small><b>" + (R.fng.now == null ? "—" : R.fng.now) + "</b><span>" + (R.fng.week_ago != null ? T2("tydzień temu: ", "a week ago: ") + R.fng.week_ago : "") + "</span></div></div>" +
         "<h4>" + T2("Faza rynku", "Market phase") + "</h4><p>" + esc(ph(R.phase)) + (R.phase_prev ? (R.phase_prev === R.phase ? T2(" (bez zmian)", " (unchanged)") : T2(" (poprzednio: ", " (previously: ") + esc(ph(R.phase_prev)) + ")") : "") + "</p>" +
         "<h4>" + T2("Wskaźniki i progi", "Indicators and thresholds") + "</h4>" + (R.crossed && R.crossed.length ? '<p class="rep-x">' + T2("Przekroczone progi w tym tygodniu: ", "Thresholds crossed this week: ") + R.crossed.map(function (c) { return esc(E ? c.en : c.pl) + ": " + Z[c.from] + " → " + Z[c.to]; }).join("; ") + "</p>" : "") +
-        '<ul class="rep-l rep-sig">' + Object.keys(sigs).filter(function (k) { return sigs[k].z; }).map(function (k) { var s = sigs[k]; return "<li><span>" + esc(E ? s.en : s.pl) + "</span><small>" + (k === "mvrv" || k === "fng" ? fmt(s.v, k === "mvrv" ? 2 : 0) + " · " : usd(s.v) + " · ") + Z[s.z] + "</small></li>"; }).join("") + "</ul>" +
+        '<ul class="rep-l rep-sig">' + Object.keys(sigs).filter(function (k) { return sigs[k].z; }).map(function (k) { var s = sigs[k]; return "<li><span>" + esc(E ? s.en : s.pl) + "</span><small>" + (k === "mvrv" || k === "puell" || k === "fng" ? fmt(s.v, k === "fng" ? 0 : 2) + " · " : usd(s.v) + " · ") + Z[s.z] + "</small></li>"; }).join("") + "</ul>" +
         "<h4>" + T2("Eksperci", "Experts") + "</h4>" + (R.expert_changes && R.expert_changes.length ? li(R.expert_changes, function (c) { return "<li><span><b>" + esc(c.name) + "</b>: " + esc(c.from) + " → " + esc(c.to) + "</span><small>" + (c.bottom ? esc(c.bottom) + " · " : "") + esc(c.date) + (c.src ? " · " + a(c.src, T2("źródło", "source")) : "") + "</small></li>"; }) : '<p class="sib-muted">' + T2("Nikt z opisanych ekspertów nie zmienił zdania w tym tygodniu.", "None of the described experts changed their view this week.") + "</p>") +
         (R.video_levels && R.video_levels.length ? '<p class="sib-small">' + T2("Poziomy cen w tytułach nowych filmów:", "Price levels in new video titles:") + "</p>" + li(R.video_levels, function (v) { return "<li>" + a(v.u, v.t) + "<small>" + esc(v.a) + " · " + v.l.map(function (x) { return "$" + fmt(x); }).join(", ") + " · " + esc(v.d) + "</small></li>"; }) : "") +
         "<h4>" + T2("Bezpieczeństwo", "Security") + "</h4><p>" + (R.alerts && R.alerts.length ? T2("Aktywne alerty z oficjalnych źródeł: ", "Active alerts from official sources: ") + R.alerts.length : T2("Brak aktywnych alertów z oficjalnych źródeł.", "No active alerts from official sources.")) + "</p>" +

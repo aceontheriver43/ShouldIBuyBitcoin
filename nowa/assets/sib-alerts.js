@@ -58,15 +58,17 @@
   }
 
   /* ---------- tryb 1: sprawdzanie w przeglądarce ---------- */
+  /* cena: alternative.me (darmowe API, dozwolone także komercyjnie, z podpisem), kursy walut: NBP przez state.json.
+     Metodologia 1.1: bez CoinGecko (plan Demo nie daje licencji komercyjnej). */
+  function stateJson() { return fetch(BASE + "data/state.json?t=" + Math.floor(Date.now() / 3e5), { cache: "no-cache" }).then(function (r) { return r.json(); }); }
   function fetchPrice() {
-    return fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,pln,eur", { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
+    var tick = fetch("https://api.alternative.me/v2/ticker/bitcoin/?convert=USD", { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { var b = j.bitcoin; return { USD: b.usd, PLN: b.pln, EUR: b.eur, at: Date.now(), src: "CoinGecko" }; })
-      .catch(function () {
-        return fetch(BASE + "data/state.json?t=" + Math.floor(Date.now() / 3e5), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
-          var m = j.market, u = m.price.usd, f = m.fx || {}; return { USD: u, PLN: f.USD ? u * f.USD : null, EUR: f.USD && f.EUR ? u * f.USD / f.EUR : null, at: Date.parse(m.price.at), src: "state" };
-        });
-      });
+      .then(function (j) { var d = j.data || {}, k = Object.keys(d)[0], q = k && d[k].quotes && d[k].quotes.USD; if (!q || !isFinite(q.price)) throw new Error("ticker"); return q.price; });
+    return Promise.all([tick.catch(function () { return null; }), stateJson()]).then(function (r) {
+      var m = r[1].market, f = m.fx || {}, live = r[0] != null, u = live ? r[0] : m.price.usd;
+      return { USD: u, PLN: f.USD ? u * f.USD : null, EUR: f.USD && f.EUR ? u * f.USD / f.EUR : null, at: live ? Date.now() : Date.parse(m.price.at), src: live ? "alternative.me" : "state" };
+    });
   }
   function check() {
     if (!A.on || A.server || Notification.permission !== "granted") return;
