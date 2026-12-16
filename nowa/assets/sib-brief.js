@@ -84,15 +84,16 @@
     if (nb) {
       var al = nb.alerts || [];
       if (al.length) { changed++; out.push({ k: "dn", i: "!", t: pick("Komunikat bezpieczeństwa: ", "Security notice: ") + al.map(function (a) { return '<a href="' + s.esc(a.url) + '" target="_blank" rel="noopener">' + s.esc(a.title) + "</a>"; }).join("; "), html: true }); }
-      out.push({ k: "eq", i: "≡", t: pick("Aktualności z 24 h: ", "News in the last 24h: ") + nb.total + (nb.total ? pick(". Najczęściej czytane tematy u wydawców: ", ". Top picks by importance: ") + (nb.top || []).slice(0, 2).map(function (n) { return '<a href="' + s.esc(n.u) + '" target="_blank" rel="noopener nofollow">' + s.esc(n.t) + "</a>"; }).join(" · ") : "") + ' <a href="#aktualnosci">' + pick("Wszystkie →", "All →") + "</a>", html: true });
+      out.push({ k: "eq", i: "≡", t: pick("Aktualności z 24 h: ", "News in the last 24h: ") + nb.total + (nb.total ? pick(". Najważniejsze według naszych reguł: ", ". Most important by our rules: ") + (nb.top || []).slice(0, 2).map(function (n) { return '<a href="' + s.esc(n.u) + '" target="_blank" rel="noopener nofollow">' + s.esc(n.t) + "</a>"; }).join(" · ") : "") + ' <a href="#aktualnosci">' + pick("Wszystkie →", "All →") + "</a>", html: true });
     }
     // 9. eksperci – nowe filmy obserwowanych w 24 h
-    var fol = (s.U && s.U.follow) || null, ex = st.experts || [], names = {};
-    ex.forEach(function (e) { names[e.id] = e.name; });
+    var fol = s.follow ? s.follow() : null, names = {};
+    (s.experts ? s.experts() : st.experts || []).forEach(function (e) { names[e.key] = e.name; });
     var vids = ((st.feeds && st.feeds.videos) || []).filter(function (v) { return Date.now() - Date.parse(v.published) < DAY && (!fol || fol.indexOf(v.channel) >= 0); });
-    if (vids.length) out.push({ k: "in", i: "▶", t: pick("Nowe filmy obserwowanych ekspertów: ", "New videos from experts you follow: ") + vids.length + " (" + vids.slice(0, 3).map(function (v) { return s.esc(names[v.channel] || v.channel); }).join(", ") + (vids.length > 3 ? "…" : "") + '). <a href="#eksperci">' + pick("Zobacz →", "See →") + "</a>", html: true });
+    var who = []; vids.forEach(function (v) { var n = names[v.channel] || v.channel; if (who.indexOf(n) < 0) who.push(n); });
+    if (vids.length) out.push({ k: "in", i: "▶", t: pick("Nowe filmy obserwowanych ekspertów (24 h): ", "New videos from experts you follow (24h): ") + vids.length + " – " + who.slice(0, 4).map(s.esc).join(", ") + (who.length > 4 ? pick(" i inni", " and others") : "") + '. <a href="#eksperci">' + pick("Zobacz →", "See →") + "</a>", html: true });
     else out.push({ k: "eq", i: "▶", t: pick("Obserwowani eksperci nie opublikowali nowych filmów w ciągu 24 h.", "Experts you follow published no new videos in the last 24h.") });
-    var lead = changed ? pick("Od ostatniego odczytu zmieniło się ", "Since the last reading, ") + changed + pick(changed === 1 ? " ważna rzecz." : changed < 5 ? " ważne rzeczy." : " ważnych rzeczy.", changed === 1 ? " important thing changed." : " important things changed.")
+    var lead = changed ? pick("Istotne zmiany od ostatniego odczytu: ", "Meaningful changes since the last reading: ") + changed + "."
                        : pick("Spokojny dzień: żaden z obserwowanych odczytów nie zmienił się istotnie. Brak zmian to też informacja.", "A quiet day: none of the tracked readings changed meaningfully. No change is information too.");
     return { lead: lead, items: out, prev: prev };
   }

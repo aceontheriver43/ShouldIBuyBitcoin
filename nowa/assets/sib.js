@@ -1444,7 +1444,7 @@
     renderTop(); renderHero(m); renderClock(m); renderKeys(m); renderPrice(m); renderScores(m); renderSignals(m); renderMarketDetails(m);
     if (CYC.hist && window.Chart) renderCycleChart(); else if (!CYC.loading && (CYC.err || !CFG.history)) renderCycleChart();
     renderPortfolio(); renderCycles(); renderExperts(); renderMacro(m); renderAcademy(); renderNews(); showHints();
-    window.SIB = { S: S, U: U, CFG: CFG, CYC: CYC, metrics: metrics, evalAt: evalAt, PH: PH, CNAME: CNAME, OPP: OPP, RISK: RISK, L: L, pick: pick, money: money, nf: nf, pct: pct, dfmt: dfmt, ago: ago, esc: esc, term: term, getJSON: getJSON, ensureCyc: ensureCyc, halvingInfo: halvingInfo, lvlWord: lvlWord, now: m };
+    window.SIB = { S: S, U: U, CFG: CFG, CYC: CYC, metrics: metrics, evalAt: evalAt, PH: PH, CNAME: CNAME, OPP: OPP, RISK: RISK, L: L, pick: pick, money: money, nf: nf, pct: pct, dfmt: dfmt, ago: ago, esc: esc, term: term, getJSON: getJSON, ensureCyc: ensureCyc, halvingInfo: halvingInfo, lvlWord: lvlWord, follow: follow, experts: experts, now: m };
     try { document.dispatchEvent(new CustomEvent("sib:render")); } catch (e) {}
     var st = mkt().status || {};
     $("#sib-data-info").textContent = pick("Cena: ", "Price: ") + (mkt().price ? ago(mkt().price.at) : "—") + " · " + pick("filmy: ", "videos: ") + (S.st.feeds.updated ? ago(S.st.feeds.updated) : "—") + " · " + pick("wskaźniki ręczne: stan z dat przy odczytach", "manual indicators: as of the dates shown") + (S.offline ? " · " + pick("TRYB OFFLINE – dane mogą być nieaktualne", "OFFLINE – data may be stale") : "");
