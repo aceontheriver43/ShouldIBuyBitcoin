@@ -31,8 +31,8 @@
    "note": "Coin Metrics Community API (obliczenia własne)"
   },
   "hySpread": {
-   "value": 385,
-   "date": "2026-12-14",
+   "value": 391,
+   "date": "2026-12-15",
    "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
   },
   "cpi": {
@@ -47,5 +47,5 @@
   }
  },
  "errors": {},
- "updated": "2026-12-16T15:03:09+00:00"
+ "updated": "2026-12-16T15:55:29+00:00"
 }
