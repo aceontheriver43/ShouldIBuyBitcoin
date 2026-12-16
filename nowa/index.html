@@ -25,11 +25,12 @@
 <link rel="stylesheet" href="assets/sib.css?v=bd8560f5f8">
 <link rel="stylesheet" href="assets/sib-extra.css?v=1">
 <link rel="stylesheet" href="assets/sib-ux.css?v=4">
+<link rel="stylesheet" href="assets/sib-beta.css?v=1">
 <link rel="manifest" href="manifest.webmanifest">
 <style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
 <body class="sib-full">
-<div class="sib-preview">Wersja podglądowa na GitHubie. Zapisy na listę oczekujących ruszą po przeniesieniu na WordPress.</div>
+<div class="sib-preview"><span class="sv-beta">BETA</span><span>Wersja testowa przed premierą. Dane i funkcje mogą się zmieniać.</span></div>
 <div class="sib" id="sib-app" data-lang="pl">
 <a class="sib-skip" href="#rynek" data-i18n="skip">Przejdź do treści</a>
 <header class="sib-top">
@@ -79,12 +80,14 @@
 
 <section id="rynek" class="sib-sec">
 	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">02</span><span data-i18n="s2_label">Rynek</span></p><h2 class="sib-h2" data-i18n="market_h">Aktualna sytuacja Bitcoina</h2><p class="sib-lead" data-i18n="market_lead">Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.</p></div>
+	<div id="br-brief" class="sib-mb"></div>
 	<div class="sib-hint" data-hint="rynek" hidden></div>
 	<div class="sib-keys" id="sib-keys"></div>
 	<div class="sib-grid2 sib-mt">
 		<div class="sib-card" id="sib-price-card"></div>
 		<div class="sib-card" id="sib-scores"></div>
 	</div>
+	<div class="sib-card sib-mt rh-card" id="rh-hist"></div>
 	<details class="sib-more"><summary data-i18n="details">Pokaż szczegóły</summary><div id="sib-market-details"></div></details>
 </section>
 
@@ -107,6 +110,7 @@
 <section id="makro" class="sib-sec">
 	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">05</span><span data-i18n="s5_label">Makro</span></p><h2 class="sib-h2" data-i18n="mac_h">Gospodarka i cykl 18-letni</h2><p class="sib-lead" data-i18n="mac_lead">Stopy procentowe, inflacja, kredyt i przepływy ETF. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.</p></div>
 	<div id="sib-macro"></div>
+	<div class="sib-card sib-mt" id="ev-cal"></div>
 </section>
 
 <section id="eksperci" class="sib-sec">
@@ -200,7 +204,8 @@
 	<div class="sib-foot-brand"><img decoding="async" src="assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
 	<p id="sib-data-info"></p>
 	<p><span data-i18n="foot_src">Dane: alternative.me (cena, Fear &amp; Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem.</span>
-		· <button type="button" class="sib-link" data-guide data-i18n="guide_again">Samouczek od nowa</button> · <button type="button" class="sib-link" data-fx-toggle>Wyłącz animowane tło</button></p>
+		· <button type="button" class="sib-link" data-guide data-i18n="guide_again">Samouczek od nowa</button> · <button type="button" class="sib-link" data-fx-toggle>Wyłącz animowane tło</button> · <button type="button" class="sib-link" data-status-open id="ds-foot">Status danych</button></p>
+	<p><button type="button" class="sib-btn sib-ghost sib-btn-sm sv-fbtn" data-feedback id="sv-foot">Przekaż swoją opinię</button></p>
 	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
 	<noscript><p>Ta strona do pokazania danych potrzebuje JavaScript. Formularz zapisu działa także bez niego.</p></noscript>
 	<nav class="sib-legal-links" aria-label="Informacje prawne"><a href="prawne/nota-prawna.html">Nota prawna i ryzyko</a><a href="prawne/regulamin.html">Regulamin</a><a href="prawne/prywatnosc.html">Polityka prywatności (RODO)</a><a href="prawne/cookies.html">Cookies</a><button type="button" class="sib-link" data-privacy-open>Ustawienia prywatności</button></nav>
@@ -228,9 +233,11 @@
 </div>
 </div>
 
-<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.1.0-github", "news": "data/news.json", "engine": "0.2.0-experimental", "wlApi": "", "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}};</script>
-<script src="assets/sib.js?v=3b" defer></script>
-<script src="assets/sib-extra.js?v=1" defer></script>
+<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.0.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.2.0-beta", "news": "data/news.json", "engine": "0.2.0-experimental", "wlApi": "", "feedback": {"endpoint": "", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": false}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}};</script>
+<script src="assets/sib-survey.js?v=1" defer></script>
+<script src="assets/sib.js?v=4" defer></script>
+<script src="assets/sib-brief.js?v=1" defer></script>
+<script src="assets/sib-extra.js?v=2" defer></script>
 <script src="assets/sib-alerts.js?v=3a" defer></script>
 <script src="assets/sib-ux.js?v=3" defer></script>
 </body>

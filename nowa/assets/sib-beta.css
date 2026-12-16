@@ -1,0 +1,125 @@
+/* Should I Buy Bitcoin? – BETA: ankieta, „Twój Bitcoin w 60 sekund”, historia wyniku, centrum statusu danych.
+   Kolory wyłącznie z palety marki (zmienne z sib.css). */
+.sv-beta{display:inline-block;padding:2px 7px;border-radius:999px;background:rgba(255,112,41,.14);border:1px solid rgba(255,112,41,.45);color:var(--or2,#FF9A66);font:700 10.5px/1.4 var(--hd,system-ui);letter-spacing:.08em;vertical-align:middle}
+.sib-brand .sv-beta{margin-left:8px}
+.sib-preview{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.sib-preview .sv-beta{background:#09090B;color:#FF9A66;border-color:#09090B}
+.sib-preview button{font:inherit;text-decoration:underline;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+
+/* ---------- zaproszenie (prawy dolny róg, nie zasłania nawigacji) ---------- */
+.sv-invite{position:fixed;right:20px;bottom:20px;z-index:9000;width:min(360px,calc(100vw - 24px));background:linear-gradient(180deg,rgba(255,112,41,.10),rgba(20,20,22,.98) 42%),var(--card,#141416);border:1px solid var(--line2,#33333A);border-radius:18px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55);color:var(--tx,#FAFAFA);transform:translateY(16px);opacity:0;transition:transform .25s ease,opacity .25s ease}
+.sv-invite.on{transform:none;opacity:1}
+.sv-inv-k{margin:0 0 6px;font-size:12px;color:var(--mu,#A1A1AA)}
+.sv-inv-h{margin:0 0 6px;font:700 17px/1.3 var(--hd,system-ui);color:var(--tx)}
+.sv-inv-p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--mu,#A1A1AA)}
+.sv-inv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.sv-invite .sib-btn{width:auto}
+.sv-inv-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--mu);font-size:22px;cursor:pointer}
+.sv-inv-x:hover,.sv-inv-x:focus-visible{background:rgba(255,255,255,.06);color:var(--tx)}
+body.sv-inv-on .ux-sticky{display:none!important}
+@media (max-width:640px){
+ .sv-invite{left:10px;right:10px;bottom:10px;width:auto;padding:12px 12px 10px;border-radius:14px}
+ .sv-inv-p{font-size:13px;margin-bottom:10px}
+ .sv-inv-h{font-size:15.5px;padding-right:30px}
+ .sv-inv-k{display:none}
+ .sv-invite .sib-btn{min-height:40px;flex:1 1 auto}
+}
+
+/* ---------- okno ankiety ---------- */
+html.sv-lock{overflow:hidden}
+.sv-modal{align-items:center;padding:16px}
+.sv-sheet{width:min(620px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--card,#141416);border:1px solid var(--line2,#33333A);border-radius:20px;padding:18px 20px 20px;position:relative;animation:svIn .22s ease}
+@keyframes svIn{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.sv-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.sv-head img{border-radius:8px}
+.sv-brand{font:600 14.5px var(--hd,system-ui);color:var(--tx)}.sv-brand b{color:var(--or)}
+.sv-x{margin-left:auto;position:static}
+.sv-prog{height:6px;border-radius:99px;background:var(--line,#232327);overflow:hidden;margin:0 0 16px}
+.sv-prog span{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF7029,#FF9A66);transition:width .3s ease}
+.sv-step{margin:0 0 6px;font-size:12.5px;color:var(--mu2,#71717A);text-transform:uppercase;letter-spacing:.06em}
+.sv-q,.sv-q2{margin:0 0 8px;font:700 20px/1.3 var(--hd,system-ui);color:var(--tx);padding:0}
+.sv-q2{font-size:15.5px;line-height:1.45;font-weight:600}
+.sv-q:focus{outline:none}
+.sv-fs{border:0;margin:0;padding:0;min-width:0}
+.sv-hint{margin:0 0 12px;color:var(--mu);font-size:14px}
+.sv-opts{display:grid;gap:8px;margin:10px 0 4px}
+@media (min-width:560px){.sv-opts-2{grid-template-columns:1fr 1fr}}
+.sv-opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid var(--line2,#33333A);border-radius:12px;background:var(--bg2,#0F0F12);cursor:pointer;transition:border-color .15s,background .15s;font-size:15px;line-height:1.35}
+.sv-opt:hover{border-color:#55555e}
+.sv-opt.on{border-color:var(--or);background:rgba(255,112,41,.10)}
+.sv-opt.dis{opacity:.45;cursor:not-allowed}
+.sv-opt input{width:18px;height:18px;flex:0 0 18px;accent-color:#FF7029;margin:0}
+.sv-opt:focus-within{outline:2px solid var(--or2);outline-offset:2px}
+.sv-ex{border-style:dashed}
+.sv-limit{min-height:1.3em;margin:6px 0 0;font-size:13px;color:var(--mu)}
+.sv-ta{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;background:var(--bg2,#0F0F12);color:var(--tx);border:1px solid var(--line2);border-radius:12px;padding:12px;font:15px/1.5 inherit}
+.sv-ta:focus{outline:2px solid var(--or2);outline-offset:1px;border-color:var(--or)}
+.sv-count{margin:4px 0 0;text-align:right;font-size:12.5px;color:var(--mu2)}
+.sv-priv{margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(255,112,41,.07);border:1px solid rgba(255,112,41,.25);font-size:13.5px;color:var(--tx);line-height:1.45}
+.sv-pinfo summary{cursor:pointer;color:var(--or2);font-size:13.5px;margin:6px 0}
+.sv-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sv-err{min-height:1.2em;margin:10px 0 0;color:var(--red,#ff7f7f);font-size:14px}
+.sv-err:empty{min-height:0;margin:0}
+.sv-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.sv-nav .sib-btn{width:auto;min-width:120px}
+.sv-nav-end{justify-content:center}
+.sv-note{margin:12px 0 0;font-size:13px;color:var(--amber,#f5c15a)}
+.sv-thanks{text-align:center;padding:6px 0 10px}
+.sv-ok{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(255,112,41,.16);color:var(--or);font-size:28px;font-weight:700}
+.sv-thanks p{margin:6px 0;color:var(--tx)}
+.sv-wtp{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sv-ok-msg{text-align:center;color:var(--green,#4fd1a5)}
+@media (max-width:640px){
+ .sv-modal{padding:0;align-items:flex-end}
+ .sv-sheet{border-radius:18px 18px 0 0;max-height:94dvh;padding:14px 14px 18px}
+ .sv-q{font-size:18px}
+ .sv-nav .sib-btn{flex:1 1 0;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.sv-invite,.sv-prog span,.sv-sheet{transition:none!important;animation:none!important}}
+
+/* ---------- Twój Bitcoin w 60 sekund ---------- */
+.br-card{position:relative;border:1px solid rgba(255,112,41,.35);background:linear-gradient(135deg,rgba(255,112,41,.09),rgba(20,20,22,.6) 55%),var(--card);border-radius:var(--r,16px);padding:18px 20px}
+.br-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.br-h{margin:0;font:700 19px/1.3 var(--hd,system-ui);color:var(--tx)}
+.br-when{font-size:12.5px;color:var(--mu)}
+.br-lead{margin:8px 0 12px;font-size:15.5px;line-height:1.5;color:var(--tx)}
+.br-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.br-list li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:14.5px;line-height:1.45;color:var(--tx)}
+.br-ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--mu)}
+.br-up .br-ic{background:rgba(79,209,165,.15);color:var(--green)}
+.br-dn .br-ic{background:rgba(255,127,127,.15);color:var(--red)}
+.br-eq .br-ic{background:var(--line);color:var(--mu)}
+.br-in .br-ic{background:rgba(255,112,41,.15);color:var(--or)}
+.br-list small{color:var(--mu)}
+.br-foot{margin:12px 0 0;font-size:12.5px;color:var(--mu2)}
+.br-foot button{font:inherit;color:var(--or2);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+
+/* ---------- historia wyniku 0–100 ---------- */
+.rh-card h3{margin:0 0 4px}
+.rh-chg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.rh-chg div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.rh-chg b{display:block;font:700 18px var(--hd,system-ui);color:var(--tx)}
+.rh-chg span{font-size:12px;color:var(--mu)}
+.rh-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.rh-tabs button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mu);cursor:pointer;font:600 13px inherit}
+.rh-tabs button[aria-pressed=true]{border-color:var(--or);color:var(--tx);background:rgba(255,112,41,.12)}
+.rh-box{position:relative;height:260px}
+.rh-comp{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.rh-comp th,.rh-comp td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rh-comp th{color:var(--mu);font-weight:600}
+.rh-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;min-width:60px}
+.rh-bar i{display:block;height:100%;background:var(--or)}
+@media (max-width:640px){.rh-chg{grid-template-columns:repeat(2,minmax(0,1fr))}.rh-box{height:220px}}
+
+/* ---------- centrum statusu danych ---------- */
+.ds-sum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.ds-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 10px}
+.ds-ok{background:var(--green)}.ds-st{background:var(--amber)}.ds-err{background:var(--red)}
+.ds-tab{width:100%;border-collapse:collapse;font-size:13.5px}
+.ds-tab th,.ds-tab td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ds-tab th{color:var(--mu);font-weight:600}
+.ds-tab td:first-child{white-space:nowrap}
+.ds-g{margin:14px 0 4px;font:700 14px var(--hd,system-ui);color:var(--or2)}
+.sib-foot .sib-link[data-feedback]{color:var(--or2);font-weight:700}
+.sv-fbtn{display:inline-flex;align-items:center;gap:8px;margin:6px 0 2px}
+.sib-mb{margin-bottom:18px}

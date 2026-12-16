@@ -1,0 +1,40 @@
+# Testy dla gałęzi roboczych (nie main): uruchamia testy skryptów i próbne pobranie danych.
+# NIC nie publikuje i NIC nie zapisuje w repozytorium – wynik danych jest tylko artefaktem do pobrania (7 dni).
+name: Testy gałęzi
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Testy skryptów
+        run: |
+          python3 -m unittest discover -s scripts/tests -v
+          python3 -m unittest discover -s nowa/scripts -p "test_*.py" -v
+      - name: Testy ankiety (walidacja Apps Script w Node)
+        run: node --test nowa/beta/tests/*.test.mjs
+      - name: Próbne dane (bez zapisu w repozytorium)
+        continue-on-error: true
+        run: |
+          python3 nowa/scripts/build_state.py || true
+          timeout 300 python3 nowa/scripts/build_metrics.py || true
+          python3 nowa/scripts/build_daily.py || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dane-probne
+          path: |
+            nowa/data/metrics_hist.json
+            nowa/data/daily.json
+            nowa/data/data_status.json
+            nowa/data/state.json
+            nowa/data/history.json
+          retention-days: 7
