@@ -493,28 +493,80 @@
   }
   function niceStep(span) { var raw = span / 3, mm = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mm; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * mm; }
   function rulers(m) {
-    var rows = S.stat.rulers.rows || [], p = priceUsd();
+    var rows = S.stat.rulers.rows || [];
     var live = function (r) {
       if (r.id === "dd" && m.drawdownPct) return -m.drawdownPct.value;
       if (r.id === "days" && m.daysSinceAth) return m.daysSinceAth.value;
       if (r.id === "rp" && m.priceVsRp) return m.priceVsRp.value;
+      if (r.id === "mvrv" && m.mvrv) return m.mvrv.value;
+      if (r.id === "nupl" && m.nupl) return m.nupl.value;
       if (r.id === "ma200w" && m.priceVs200wPct) return m.priceVs200wPct.value;
+      if (r.id === "ma200d" && m.priceVs200dPct) return m.priceVs200dPct.value;
       if (r.id === "fg" && m.fearGreed) return m.fearGreed.value;
       return r.now;
     };
+    var HINT = {
+      dd: pick("o ile procent cena jest poniżej szczytu (ATH)", "how far below the all-time high, in %"),
+      days: pick("ile dni minęło od szczytu (ATH)", "days since the all-time high"),
+      rp: pick("cena podzielona przez Realized Price (×1 = równo)", "price divided by Realized Price (×1 = equal)"),
+      mvrv: pick("wartość rynkowa / zrealizowana (poniżej ×1 = przeciętny posiadacz na stracie)", "market / realized value (below ×1 = average holder at a loss)"),
+      nupl: pick("niezrealizowany zysk/strata netto (poniżej 0 = przewaga strat)", "net unrealized profit/loss (below 0 = losses dominate)"),
+      ma200w: pick("odległość ceny od średniej z 200 tygodni, w %", "distance from the 200-week average, in %"),
+      ma200d: pick("odległość ceny od średniej z 200 dni, w %", "distance from the 200-day average, in %"),
+      fg: pick("indeks nastrojów 0–100 (0 = skrajny strach)", "sentiment index 0–100 (0 = extreme fear)")
+    };
+    /* etykiety, które by na siebie nachodziły, trafiają do kolejnego rzędu */
+    var stack = function (items, gap) {
+      var lastAt = [];
+      items.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (it) {
+        var lv = 0; while (lastAt[lv] != null && it.x - lastAt[lv] < gap) lv++;
+        it.lv = lv > 2 ? 9 : lv; if (lv <= 2) lastAt[lv] = it.x;
+      });
+      return items;
+    };
     return rows.map(function (r) {
       var now = live(r), inv = r.id === "days";
+      var fmt = function (v, dec) {
+        if (v == null || !isFinite(v)) return "—";
+        if (r.unit === "%") return (v < 0 ? "−" : v > 0 ? "+" : "") + nf(Math.abs(v), dec == null ? 0 : dec) + "%";
+        if (r.unit === "d") return nf(v) + pick(" dni", " d");
+        if (r.unit === "x") return "×" + nf(v, 2);
+        return r.id === "fg" ? nf(v) : (v < 0 ? "−" : "") + nf(Math.abs(v), 2);
+      };
       var pts = [["2011", r.h2011], ["2015", r.h2015], ["2018", r.h2018], ["2022", r.h2022]].filter(function (x) { return x[1] != null; });
       var vals = pts.map(function (x) { return x[1]; }).concat([now, r.low].filter(function (v) { return v != null; }));
-      var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || Math.abs(mx) || 1, step = niceStep(sp);
-      mn = Math.floor((mn - sp * 0.04) / step) * step; mx = Math.ceil((mx + sp * 0.04) / step) * step;
-      var P = function (v) { var x = (v - mn) / (mx - mn) * 100; return inv ? 100 - x : x; };
-      var fmt = function (v) { return r.unit === "%" ? nf(v, 0) + "%" : r.unit === "d" ? nf(v) + " d" : nf(v, 2); };
-      return '<div class="sib-ruler"><div class="sib-row-between"><b>' + esc(r.name) + '</b><span class="sib-small">' + pick("teraz", "now") + ' <b class="sib-or">' + fmt(now) + "</b></span></div>" +
-        '<div class="sib-bar"><div class="sib-axis"></div>' + pts.map(function (x) { return '<div class="sib-pt h" style="left:' + P(x[1]) + '%" title="' + x[0] + ": " + fmt(x[1]) + '"></div><div class="sib-lbl" style="left:' + P(x[1]) + '%">' + x[0] + "</div>"; }).join("") +
-        (r.low != null ? '<div class="sib-pt low" style="left:' + P(r.low) + '%" title="' + fmt(r.low) + '"></div>' : "") + '<div class="sib-pt now" style="left:' + P(now) + '%"></div></div>' +
-        '<div class="sib-ends"><span>← ' + pick("bliżej dołka", "closer to a bottom") + "</span><span>" + pick("dalej", "further") + " →</span></div></div>";
-    }).join("") + '<p class="sib-small">' + pick("Szare kropki: odczyty na dawnych dołkach (przybliżone). Czerwona: najniżej w tej bessie. Pomarańczowa: dziś.", "Grey dots: readings at past bottoms (approximate). Red: lowest in this bear. Orange: today.") + "</p>";
+      var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), sp = mx - mn || Math.abs(mx) || 1;
+      var step = (function () { var raw = sp / 4, mm = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mm; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * mm; })();
+      mn = Math.floor((mn - sp * 0.06) / step) * step; mx = Math.ceil((mx + sp * 0.06) / step) * step;
+      if (r.id === "fg") { mn = Math.max(0, mn); }
+      var P = function (v) { var x = (v - mn) / (mx - mn) * 100; return Math.max(0, Math.min(100, inv ? 100 - x : x)); };
+      var ticks = []; for (var t0 = mn; t0 <= mx + step / 2; t0 += step) ticks.push(Math.round(t0 / step) * step);
+      var tdec = step < 0.1 ? 2 : step < 1 ? 1 : 0;
+      var dots = pts.map(function (x) { return { x: P(x[1]), cls: "h", yr: x[0], v: fmt(x[1], 1) }; });
+      if (r.low != null) dots.push({ x: P(r.low), cls: "low", yr: pick("min.", "low"), v: fmt(r.low, 1) });
+      if (now != null) dots.push({ x: P(now), cls: "now", yr: pick("dziś", "today"), v: fmt(now, 1) });
+      var narrow = (window.innerWidth || 1000) < 640;
+      stack(dots, narrow ? 21 : 13);
+      var yrs = stack(dots.map(function (d) { return { x: d.x, yr: d.yr, cls: d.cls }; }), narrow ? 13 : 8);
+      var pos = function (x) { return "left:" + x.toFixed(2) + "%"; };
+      var edge = function (x) { return x < 7 ? " el" : x > 93 ? " er" : ""; };
+      /* podziałka: jednostka tylko na końcach, w środku same liczby */
+      var tlab = function (t, i) {
+        var end = i === 0 || i === ticks.length - 1;
+        if (end) return fmt(t, tdec);
+        var v = (t < 0 ? "−" : r.unit === "%" && t > 0 ? "+" : "") + nf(Math.abs(t), tdec);
+        return r.unit === "x" ? "×" + nf(t, tdec) : v;
+      };
+      return '<div class="sib-ruler ux-ruler"><div class="sib-row-between"><div><b>' + esc(r.name) + '</b><div class="sib-small ux-rl-hint">' + esc(HINT[r.id] || "") + '</div></div><span class="sib-small">' + pick("teraz", "now") + ' <b class="sib-or">' + fmt(now, 1) + "</b></span></div>" +
+        '<div class="ux-rl" role="img" aria-label="' + esc(r.name + ": " + pick("dziś ", "today ") + fmt(now, 1) + "; " + pts.map(function (x) { return x[0] + " " + fmt(x[1], 1); }).join(", ")) + '">' +
+        '<div class="ux-rl-vals">' + dots.map(function (d) { return '<span class="ux-v ' + d.cls + " lv" + d.lv + edge(d.x) + '" style="' + pos(d.x) + '">' + d.v + "</span>"; }).join("") + "</div>" +
+        '<div class="ux-rl-track">' + ticks.map(function (t) { return '<i class="ux-tk" style="' + pos(P(t)) + '"></i>'; }).join("") + '<div class="ux-ax"></div>' +
+          dots.map(function (d) { return '<span class="ux-d ' + d.cls + '" style="' + pos(d.x) + '"></span>'; }).join("") + "</div>" +
+        '<div class="ux-rl-yrs">' + yrs.map(function (d) { return '<span class="ux-y ' + d.cls + " lv" + d.lv + edge(d.x) + '" style="' + pos(d.x) + '">' + esc(d.yr) + "</span>"; }).join("") + "</div>" +
+        '<div class="ux-rl-scale">' + ticks.map(function (t, i) { var c = inv ? (i === 0 ? "last" : i === ticks.length - 1 ? "first" : "") : (i === 0 ? "first" : i === ticks.length - 1 ? "last" : ""); var nT = ticks.length; if (!c && nT > 5 && (i % 2 || i === nT - 2)) c = "alt"; return '<span class="' + c + '" style="' + pos(P(t)) + '">' + tlab(t, i) + "</span>"; }).join("") + "</div></div>" +
+        (dots.some(function (d) { return d.lv === 9; }) || yrs.some(function (d) { return d.lv === 9; }) ? '<div class="ux-rl-chips">' + dots.slice().sort(function (a, b) { return a.x - b.x; }).map(function (d) { return '<span class="' + d.cls + '"><i class="ux-d ' + d.cls + '"></i>' + esc(d.yr) + " <b>" + d.v + "</b></span>"; }).join("") + "</div>" : "") +
+        '<div class="sib-ends"><span>← ' + pick("bliżej dołka", "closer to a bottom") + "</span><span>" + pick("dalej od dołka", "further from a bottom") + " →</span></div></div>";
+    }).join("") + '<p class="sib-small ux-rl-legend"><span><i class="ux-d h"></i>' + pick("dawne dołki (rok, wartości przybliżone)", "past bottoms (year, approximate)") + '</span><span><i class="ux-d low"></i>' + pick("najniżej w tej bessie", "lowest in this bear market") + '</span><span><i class="ux-d now"></i>' + pick("dziś", "today") + "</span></p>";
   }
 
   /* ================= portfel ================= */
