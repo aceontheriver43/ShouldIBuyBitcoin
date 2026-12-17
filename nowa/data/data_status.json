@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-17T16:57:53+00:00",
+ "generated": "2026-12-17T17:51:04+00:00",
  "sources": [
   {
    "id": "price",
    "label": "Cena BTC (alternative.me)",
    "group": "market",
-   "last_ok": "2026-12-17T16:56:58+00:00",
+   "last_ok": "2026-12-17T17:50:04+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -15,7 +15,7 @@
    "id": "fng",
    "label": "Fear & Greed (alternative.me)",
    "group": "market",
-   "last_ok": "2026-12-17T16:56:58+00:00",
+   "last_ok": "2026-12-17T17:50:04+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -25,7 +25,7 @@
    "id": "fx",
    "label": "Kursy walut (NBP)",
    "group": "market",
-   "last_ok": "2026-12-17T16:56:59+00:00",
+   "last_ok": "2026-12-17T17:50:05+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -35,7 +35,7 @@
    "id": "chain",
    "label": "Wysokość bloku (mempool.space)",
    "group": "market",
-   "last_ok": "2026-12-17T16:56:59+00:00",
+   "last_ok": "2026-12-17T17:50:06+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -45,7 +45,7 @@
    "id": "history",
    "label": "Historia cen dziennych (Bitstamp)",
    "group": "market",
-   "last_ok": "2026-12-17T16:57:00+00:00",
+   "last_ok": "2026-12-17T17:50:06+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true,
@@ -56,7 +56,7 @@
    "label": "Puell Multiple",
    "group": "auto",
    "last_ok": "2026-12-16",
-   "age_days": 1.71,
+   "age_days": 1.74,
    "fresh": true,
    "ok": true,
    "source": "metodologia/"
@@ -66,7 +66,7 @@
    "label": "Kierunek stóp Fed (+1 podwyżki, 0, −1 obniżki)",
    "group": "auto",
    "last_ok": "2026-12-15",
-   "age_days": 2.71,
+   "age_days": 2.74,
    "fresh": true,
    "ok": true,
    "source": "https://www.newyorkfed.org/markets/reference-rates/effr"
@@ -76,7 +76,7 @@
    "label": "Inflacja CPI r/r w USA (%)",
    "group": "auto",
    "last_ok": "2026-11-01",
-   "age_days": 46.71,
+   "age_days": 46.74,
    "fresh": false,
    "ok": true,
    "source": "https://www.bls.gov/cpi/"
@@ -86,7 +86,7 @@
    "label": "Strategy: średni koszt BTC (USD)",
    "group": "manual",
    "last_ok": "2026-12-06",
-   "age_days": 11.71,
+   "age_days": 11.74,
    "fresh": true,
    "ok": true,
    "source": "https://www.strategy.com/purchases"
@@ -95,7 +95,7 @@
    "id": "videos",
    "label": "Filmy ekspertów (YouTube RSS)",
    "group": "content",
-   "last_ok": "2026-12-17T16:57:00+00:00",
+   "last_ok": "2026-12-17T17:50:06+00:00",
    "age_days": 0.0,
    "fresh": true,
    "ok": true
@@ -104,7 +104,7 @@
    "id": "news",
    "label": "Aktualności (RSS wydawców)",
    "group": "content",
-   "last_ok": "2026-12-17T16:57:08Z",
+   "last_ok": "2026-12-17T17:50:10Z",
    "age_days": 0.0,
    "fresh": true,
    "ok": true
