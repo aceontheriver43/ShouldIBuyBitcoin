@@ -146,8 +146,9 @@
 .sib-stat-price{grid-column:span 1}
 .sib-stat .sib-hv small{font-size:.5em;color:var(--mu);font-weight:600;margin-left:2px}
 .sib-stat .sib-small a{color:var(--or2)}
-.sib-hbar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 4px}
-.sib-hbar span{display:block;height:100%;border-radius:inherit}
+/* tylko paski wyników (opp/risk); zwykłe .sib-hbar w sekcji cykli mają układ z sib.css */
+.sib-hbar.opp,.sib-hbar.risk{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:6px 0 4px}
+.sib-hbar.opp span,.sib-hbar.risk span{display:block;height:100%;border-radius:inherit}
 .sib-hbar.opp span{background:linear-gradient(90deg,#2f9e78,#4fd1a5)}
 .sib-hbar.risk span{background:linear-gradient(90deg,#f5c15a,#FF7029)}
 .sib-na{font-size:15px;font-weight:600;color:var(--mu)}
