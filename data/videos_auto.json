@@ -1,60 +1,65 @@
 {
- "updated": "2026-12-17T02:57:45+00:00",
+ "updated": "2026-12-17T04:58:59+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "t21",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 5,
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "pifagor",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   },
   {
    "key": "strategy",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-17T02:57:45+00:00"
+   "checked": "2026-12-17T04:58:59+00:00"
   }
  ],
  "videos": [
@@ -123,7 +128,7 @@
    "updated": "2026-12-17T00:32:34+00:00",
    "url": "https://www.youtube.com/watch?v=9nAhawEfUJU",
    "short": false,
-   "views": 15302,
+   "views": 21615,
    "thumb": "https://i2.ytimg.com/vi/9nAhawEfUJU/hqdefault.jpg",
    "desc": "Strategy CEO Phong Le joins Liz Claman on Fox Business to explain why he sees Bitcoin’s sell-off as a buying opportunity. He discusses how Bitcoin developers are responding to quantum computing concerns, what happened after the 2022 drawdown, and how Strategy…",
    "levels": [],
@@ -195,7 +200,7 @@
    "updated": "2026-12-16T16:35:54+00:00",
    "url": "https://www.youtube.com/watch?v=C8SEGf8eMnw",
    "short": false,
-   "views": 22353,
+   "views": 23075,
    "thumb": "https://i4.ytimg.com/vi/C8SEGf8eMnw/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ещё рано покупать Биткойн(BTC)? 4:00 Как покупать Спот Биткойн? 4:50 Ближайший сценарий цены Биткойн 7:30 Пишем свой индикатор за минуту на pifagor.trade 9:30 Биткойн уже на Дне? 12:30 Когда покупать Спот Эфир(ETH)? 15:00 …",
    "levels": [],
@@ -213,7 +218,7 @@
    "updated": "2026-12-16T18:14:51+00:00",
    "url": "https://www.youtube.com/shorts/YNPZzR_EGaU",
    "short": true,
-   "views": 1822,
+   "views": 1868,
    "thumb": "https://i2.ytimg.com/vi/YNPZzR_EGaU/hqdefault.jpg",
    "desc": "W inwestowaniu w surowce można mieć rację co do fundamentów rynku, a mimo to nie wykorzystać w pełni jego potencjału. W 2026 roku popełniłem kilka błędów, z których wyciągnąłem ważne wnioski i które zamierzam wykorzystać w swoim podejściu do inwestowania w 20…",
    "levels": [],
@@ -231,7 +236,7 @@
    "updated": "2026-12-17T00:22:17+00:00",
    "url": "https://www.youtube.com/watch?v=IhluzeN6J7I",
    "short": false,
-   "views": 20437,
+   "views": 20727,
    "thumb": "https://i2.ytimg.com/vi/IhluzeN6J7I/hqdefault.jpg",
    "desc": "-- W inwestowaniu w surowce można mieć rację co do fundamentów rynku, a mimo to nie wykorzystać w pełni jego potencjału. W 2026 roku popełniłem kilka błędów, z których wyciągnąłem ważne wnioski i które zamierzam wykorzystać w swoim podejściu do inwestowania w…",
    "levels": [],
@@ -267,7 +272,7 @@
    "updated": "2026-12-16T12:45:30+00:00",
    "url": "https://www.youtube.com/watch?v=3Ehm3_5Sja8",
    "short": false,
-   "views": 2227,
+   "views": 2259,
    "thumb": "https://i4.ytimg.com/vi/3Ehm3_5Sja8/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:50 Short 1:49 COT 04:40 Grubasy kupują 06:40 Dołek 35k 11:18 Onchain 13:35 Sentymenty 14:40 Midterm i Złoto ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytó…",
    "levels": [
@@ -359,7 +364,7 @@
    "updated": "2026-12-15T16:12:18+00:00",
    "url": "https://www.youtube.com/shorts/GWSOhT5Mc8I",
    "short": true,
-   "views": 1250,
+   "views": 1254,
    "thumb": "https://i4.ytimg.com/vi/GWSOhT5Mc8I/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -431,7 +436,7 @@
    "updated": "2026-12-14T22:44:57+00:00",
    "url": "https://www.youtube.com/shorts/ah-9Ih09qvY",
    "short": true,
-   "views": 455,
+   "views": 462,
    "thumb": "https://i2.ytimg.com/vi/ah-9Ih09qvY/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -521,7 +526,7 @@
    "updated": "2026-12-14T07:42:11+00:00",
    "url": "https://www.youtube.com/shorts/daP6qg3zRH4",
    "short": true,
-   "views": 10678,
+   "views": 10696,
    "thumb": "https://i1.ytimg.com/vi/daP6qg3zRH4/hqdefault.jpg",
    "desc": "➡️ Смотри НОВЫЙ ВЫПУСК про BTC и АЛЬТУ! Уже на КАНАЛЕ!!!",
    "levels": [],
@@ -611,7 +616,7 @@
    "updated": "2026-12-14T21:56:10+00:00",
    "url": "https://www.youtube.com/shorts/b1SE1SzD5xM",
    "short": true,
-   "views": 6691,
+   "views": 6696,
    "thumb": "https://i3.ytimg.com/vi/b1SE1SzD5xM/hqdefault.jpg",
    "desc": "Ostatnie tygodnie przyniosły silną przecenę na rynkach finansowych, która objęła spółki technologiczne, metale szlachetne i kryptowaluty. Wraz ze spadkami cen wyraźnie pogorszyły się również nastroje wśród inwestorów. Warto jednak zastanowić się, na ile obecn…",
    "levels": [],
@@ -647,7 +652,7 @@
    "updated": "2026-12-12T09:41:25+00:00",
    "url": "https://www.youtube.com/watch?v=YF72kxrOZ2k",
    "short": false,
-   "views": 3688,
+   "views": 3691,
    "thumb": "https://i2.ytimg.com/vi/YF72kxrOZ2k/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:30 Od początku 5:50 Shorty 08:17 Największy błąd 12:08 Rachunek sumienia 20:40 Recesja ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytów (BFG). Materiał ma …",
    "levels": [],
@@ -737,7 +742,7 @@
    "updated": "2026-12-11T08:23:18+00:00",
    "url": "https://www.youtube.com/watch?v=Swg6X0xRFlM",
    "short": false,
-   "views": 6312,
+   "views": 6314,
    "thumb": "https://i4.ytimg.com/vi/Swg6X0xRFlM/hqdefault.jpg",
    "desc": "-- W dzisiejszym materiale pokażemy, jak założyć konto w Interactive Brokers. Cały proces krok po kroku - od rozpoczęcia rejestracji, przez wypełnienie formularza, aż po utworzenie konta. --",
    "levels": [],
@@ -791,7 +796,7 @@
    "updated": "2026-12-13T21:11:02+00:00",
    "url": "https://www.youtube.com/shorts/UQ1Kuvwqdoc",
    "short": true,
-   "views": 3598,
+   "views": 3602,
    "thumb": "https://i2.ytimg.com/vi/UQ1Kuvwqdoc/hqdefault.jpg",
    "desc": "Nadchodzi deficyt uranu, a spółki uranowe notują silne spadki. Czy rynek stwarza właśnie okazję inwestycyjną? W kolejnych latach możemy mieć do czynienia z niedoborem uranu. Jednocześnie Stany Zjednoczone dążą do uniezależnienia się od zagranicznych dostawców…",
    "levels": [],
@@ -865,7 +870,7 @@
    "updated": "2026-12-12T23:00:14+00:00",
    "url": "https://www.youtube.com/shorts/mny6kS8YPPI",
    "short": true,
-   "views": 15321,
+   "views": 15339,
    "thumb": "https://i2.ytimg.com/vi/mny6kS8YPPI/hqdefault.jpg",
    "desc": "➡️ Смотри НОВЫЙ ВЫПУСК про BTC и АЛЬТУ! Уже на КАНАЛЕ!!!",
    "levels": [],
@@ -937,7 +942,7 @@
    "updated": "2026-12-11T01:37:40+00:00",
    "url": "https://www.youtube.com/watch?v=4Zgy6V-vX9U",
    "short": false,
-   "views": 50690,
+   "views": 50697,
    "thumb": "https://i1.ytimg.com/vi/4Zgy6V-vX9U/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Где будет Дно Биткойн? 7:40 Где крупный капитал покупает Биткойн? 9:20 Как добавить свой индикатор на pifagor.trade? 10:20 Что с моими текущими сделками? 11:10 Как я буду покупать Эфир(ETH)?",
    "levels": [],
@@ -1045,7 +1050,7 @@
    "updated": "2026-12-07T22:52:12+00:00",
    "url": "https://www.youtube.com/watch?v=tAenptg3g1Q",
    "short": false,
-   "views": 2081,
+   "views": 2086,
    "thumb": "https://i1.ytimg.com/vi/tAenptg3g1Q/hqdefault.jpg",
    "desc": "Michael Saylor, Executive Chairman of Strategy, explains why AI will drive adoption of Bitcoin. Recorded at Cantor Convergence 2026.",
    "levels": [],
@@ -1081,7 +1086,7 @@
    "updated": "2026-12-06T21:07:44+00:00",
    "url": "https://www.youtube.com/watch?v=6Oz7QR4vlTE",
    "short": false,
-   "views": 93665,
+   "views": 93682,
    "thumb": "https://i3.ytimg.com/vi/6Oz7QR4vlTE/hqdefault.jpg",
    "desc": "Michael Saylor, Executive Chairman of Strategy, joined Guy Adami on RiskReversal Media to discuss quantum computing and AI fears, Bitcoin's market reaction, Strategy's time horizons, STRC, Digital Credit, and the outlook for Bitcoin. Watch the full discussion…",
    "levels": [],
@@ -1261,7 +1266,7 @@
    "updated": "2026-12-05T12:09:08+00:00",
    "url": "https://www.youtube.com/watch?v=Lryq8KePIZo",
    "short": false,
-   "views": 40012,
+   "views": 40015,
    "thumb": "https://i1.ytimg.com/vi/Lryq8KePIZo/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Разбираю свои текущие сделки 5:40 Когда будет Дно рынка? 8:50 Как покупаю Спот Биткойн(BTC)? 11:00 Выгодные места для покупок Биткойна(BTC) по ончейн индикаторам 18:00 Разбор локального сценария Биткойн(BTC) 25:10 Когда по…",
    "levels": [],
@@ -1369,7 +1374,7 @@
    "updated": "2026-11-27T20:26:02+00:00",
    "url": "https://www.youtube.com/watch?v=jBRvjXKz9qU",
    "short": false,
-   "views": 41284,
+   "views": 41286,
    "thumb": "https://i3.ytimg.com/vi/jBRvjXKz9qU/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Что с моим Лонгом? 3:20 Уже Медвежка? 7:50 Когда покупать Спот Биткойн(BTC)? 10:00 Сделки по Эфиру(ETH) 12:30 Идеальный сценарий по Биткойн(BTC) 21:16 Альтернативные сценарии по Биткойн(BTC) 23:10 О чем говорят ончейн инди…",
    "levels": [],
