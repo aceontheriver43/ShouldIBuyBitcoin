@@ -824,9 +824,40 @@
         "Today, day " + nf(dsa) + " after the top, price is " + nf(curDd, 0) + "% lower. On the same day of past cycles: " + prevSame.join(", ") + ". Past lows came after " + nf(Math.min.apply(null, dur)) + "–" + nf(Math.max.apply(null, dur)) + " days, at a " + nf(Math.min.apply(null, depth), 0) + "–" + nf(Math.max.apply(null, depth), 0) + "% drop. Each bear market was shallower and each bull run gave a smaller multiple – only three observations, not a rule.") + "</p>";
   }
 
+  /* ================= kto trzyma bitcoiny ================= */
+  /* Dane: static.json → holders (ręcznie, raz w miesiącu). Podaż liczona z wysokości bloku (mempool.space) i harmonogramu emisji. */
+  function minedSupply() {
+    var ch = mkt().chain, h = ch && ch.height > 0 ? ch.height : null; if (!h) return null;
+    var s = 0, r = 50, left = h + 1;
+    while (left > 0 && r > 1e-8) { var n = Math.min(left, 210000); s += n * r; left -= n; r /= 2; }
+    return { value: s, height: h, at: ch.at };
+  }
+  function renderHolders() {
+    var el = $("#sib-holders"), hd = S.stat && S.stat.holders; if (!el || !hd) return;
+    var sup = minedSupply(), en = L() === "en";
+    var mln = function (v) { return nf(v / 1e6, v >= 1e6 ? 2 : 2) + pick(" mln", "M"); };
+    var rng = function (lo, hi) { return lo === hi ? mln(lo) : nf(lo / 1e6, 2) + "–" + mln(hi); };
+    var rows = hd.rows.map(function (r) { return { id: r.id, name: en ? r.en : r.pl, lo: r.lo, hi: r.hi, mid: (r.lo + r.hi) / 2, color: r.color, src: en ? r.src_en : r.src_pl, url: r.url }; });
+    var total = sup ? sup.value : 20e6;
+    var sumLo = rows.reduce(function (a, r) { return a + r.lo; }, 0), sumHi = rows.reduce(function (a, r) { return a + r.hi; }, 0), sumMid = rows.reduce(function (a, r) { return a + r.mid; }, 0);
+    rows.push({ id: "street", name: pick("Ulica i reszta", "The street and the rest"), lo: Math.max(0, total - sumHi), hi: Math.max(0, total - sumLo), mid: Math.max(0, total - sumMid), color: "#d4d4d8",
+      src: pick("Reszta z odejmowania: zwykli ludzie, ale też giełdy i ich klienci, górnicy, duzi prywatni posiadacze i fundusze spoza USA. Nie da się jej rozbić dokładniej bez płatnych danych.", "The remainder after subtraction: ordinary people, but also exchanges and their customers, miners, large private holders and non-US funds. It cannot be split further without paid data.") });
+    var R = 70, C = 2 * Math.PI * R, off = 0;
+    var segs = rows.map(function (r) { var len = r.mid / total * C; var sg = '<circle cx="90" cy="90" r="' + R + '" fill="none" stroke="' + r.color + '" stroke-width="26" stroke-dasharray="' + Math.max(0, len - 1.5).toFixed(2) + " " + (C - Math.max(0, len - 1.5)).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 90 90)"><title>' + esc(r.name + ": " + rng(r.lo, r.hi)) + "</title></circle>"; off += len; return sg; }).join("");
+    var svg = '<svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="' + esc(pick("Wykres pierścieniowy: kto trzyma bitcoiny", "Donut chart: who holds bitcoin")) + '"><circle cx="90" cy="90" r="' + R + '" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="26"/>' + segs +
+      '<text x="90" y="86" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">' + esc(nf(total / 1e6, 2)) + '</text><text x="90" y="104" text-anchor="middle" fill="#9aa4b2" font-size="10">' + esc(pick("mln BTC wydobyto", "M BTC mined")) + "</text></svg>";
+    var stale = (Date.now() - Date.parse(hd.as_of)) / DAY > 45;
+    el.innerHTML = '<div class="sib-row-between"><h3 class="sib-h3">' + pick("Kto trzyma bitcoiny?", "Who holds bitcoin?") + '</h3><span class="sib-tag">' + pick("stan na ", "as of ") + esc(dfmt(hd.as_of)) + (stale ? pick(" · do aktualizacji", " · update due") : "") + "</span></div>" +
+      '<div class="hd-wrap"><div class="hd-ring">' + svg + '</div><ul class="hd-legend">' + rows.map(function (r) { return '<li><i style="background:' + r.color + '"></i><span>' + esc(r.name) + '</span><b>' + esc(rng(r.lo, r.hi)) + '</b><em>' + esc(nf(r.mid / total * 100, 0)) + "%</em></li>"; }).join("") + "</ul></div>" +
+      '<p class="sib-plain">' + pick("Z około 21 mln bitcoinów, które kiedykolwiek powstaną, część przepadła na zawsze, a coraz więcej trzymają fundusze, spółki i państwa. Dla zwykłych ludzi zostaje mniej, niż sugeruje liczba 21 mln.", "Of the roughly 21 million bitcoin that will ever exist, part is lost forever and more and more is held by funds, companies and governments. Less is left for ordinary people than the 21 million figure suggests.") + "</p>" +
+      '<details class="sib-more"><summary>' + pick("Źródła i jak to liczymy", "Sources and method") + '</summary><ul class="hd-src">' + rows.map(function (r) { return "<li><b>" + esc(r.name) + ":</b> " + esc(r.src) + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + pick("źródło", "source") + "</a>" : "") + "</li>"; }).join("") +
+      "<li>" + pick("Wydobyta podaż: liczymy sami z wysokości bloku ", "Mined supply: we compute it from block height ") + (sup ? esc(nf(sup.height)) + " (mempool.space)" : "—") + pick(" i harmonogramu emisji. Procenty liczone ze środka przedziałów. Dane aktualizujemy ręcznie raz w miesiącu.", " and the issuance schedule. Percentages use the middle of each range. We update the data manually once a month.") + "</li></ul></details>";
+  }
+
   /* ================= cykle ================= */
   function renderCycles() {
     var st = S.stat; if (!st) return;
+    renderHolders();
     var bears = st.bears.rows || [], halv = st.halv_tab.rows || [], hp = st.halv_pts.rows || [];
     var colors = { "dołek przed": "#4fd1a5", halving: "#9aa4b2", szczyt: "#FF7029", "dołek po": "#ff7f7f" };
     var pts = hp.filter(function (r) { return r.price > 0; }).map(function (r) { return [r.date, r.price, colors[r.kind] || "#fff", r.cycle + " · " + r.kind + " · $" + nf(r.price)]; }).sort(function (a, b) { return a[0].localeCompare(b[0]); });
@@ -1230,6 +1261,9 @@
     ["cykle", "#zegar", "Zegar cyklu", "Cycle clock",
       "Zegar pokazuje, ile dni minęło od ostatniego halvingu i w której części typowego cyklu jesteśmy. Niżej porównasz obecny cykl z poprzednimi. Pomarańczowa linia to dzisiaj.",
       "The clock shows how many days have passed since the last halving and where we are in a typical cycle. Below you can compare this cycle with past ones. The orange line is today."],
+    ["cykle", "#sib-holders", "Kto trzyma bitcoiny", "Who holds bitcoin",
+      "Pierścień pokazuje, ile bitcoinów mają fundusze ETF, spółki, państwa i firmy prywatne, a ile przepadło na zawsze. Reszta to „ulica”, czyli zwykli ludzie, ale też giełdy i duzi gracze. Liczby są przybliżone i aktualizujemy je raz w miesiącu.",
+      "The ring shows how much bitcoin ETFs, companies, governments and private firms hold, and how much is lost forever. The rest is “the street”: ordinary people, but also exchanges and large holders. The numbers are approximate and updated monthly."],
     ["sygnaly", null, "Dołek czy szczyt?", "Bottom or top?",
       "Dwie listy warunków, które w przeszłości pojawiały się przy dołkach i przy szczytach. Zielony znaczek oznacza, że warunek jest dziś spełniony. Im więcej zielonych po jednej stronie, tym bardziej dziś przypomina tamte chwile.",
       "Two checklists of conditions seen near past bottoms and tops. A green mark means the condition is met today. The more green on one side, the more today resembles those moments."],

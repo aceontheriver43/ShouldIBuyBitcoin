@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.3.1-beta (17.12.2026)
+- Wykres „Kto trzyma bitcoiny?” w sekcji Cykle (ETF-y, Strategy, inne spółki, państwa, firmy prywatne, utracone, ulica i reszta), przedziały zamiast jednej liczby, źródła i data, aktualizacja raz w miesiącu. Nowy krok w oprowadzaniu (15 kroków).
 - Nowe oprowadzanie po stronie (14 kroków, PL/EN): odczyt na dziś, Brief, odczyty, wyniki, historia i faza, zegar cyklu, sygnały, gospodarka i kalendarz, eksperci, aktualności, edukacja, portfel, Premium, stopka. Przyciski „Jak korzystać ze strony?” na górze, „Oprowadź mnie” w karcie pierwszej wizyty i „Oprowadzanie po stronie” w stopce. Krok „Wstecz”.
 - Etykieta przy wynikach: „beta · metodologia 1.1” zamiast „eksperymentalny v0.2.0”.
 - Naprawa zgniecionych pasków w sekcji cykli.
