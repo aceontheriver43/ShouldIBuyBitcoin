@@ -123,7 +123,7 @@ Puell Multiple (cena Bitstamp × nagroda za blok × 144 / średnia 365 dni), śr
 - **RSS kanałów** (`youtube.com/feeds/videos.xml`) – oficjalny kanał danych, nie scraping. Wyświetlamy tytuł, datę, link.
 - **Miniatury** z `i.ytimg.com` – materiał autorów; wyświetlanie przy linku do filmu jest powszechną praktyką, ale formalnie 🟡.
 - **Odtwarzacz** (`youtube-nocookie.com`) – oficjalny embed, ładowany dopiero po zgodzie użytkownika.
-- **Wyłączone:** pobieranie stron `youtube.com/@nazwa` i `/about` (regulamin YouTube zabrania automatycznego dostępu poza API i wyszukiwarkami). 17 kanałów nie ma teraz ID – trzeba je wpisać ręcznie w `site.json` albo użyć YouTube Data API (darmowy klucz, 10 000 jednostek/dzień; klucz trzymać w sekretach GitHub, nie w kodzie).
+- **Wyłączone:** pobieranie stron `youtube.com/@nazwa` i `/about` (regulamin YouTube zabrania automatycznego dostępu poza API i wyszukiwarkami). **Korekta 17.12.2026:** 34 z 36 kanałów mają ID zapisane w `resolved.json` i działają przez RSS. Komunikaty o 17+ brakujących kanałach w logach CI pochodziły z testu jednostkowego (pusty katalog tymczasowy), nie z prawdziwego przebiegu. Bez ID są tylko Lyn Alden (celowo, brak kanału – tylko link do strony) i Instytut Kryptografii (niezweryfikowana nazwa kanału). Klucz YouTube Data API nie jest potrzebny; wystarczy ręcznie wpisać jedno ID w `site.json`.
 - **Warunki:** https://www.youtube.com/t/terms · **Zweryfikowano:** 16.12.2026.
 
 ### 12. RSS wydawców
@@ -162,8 +162,50 @@ Dane indeksu S&P 500 należą do S&P Dow Jones Indices i wymagają licencji do p
 
 ## Co dalej (decyzje właściciela)
 
-1. Bitstamp – zapytać o zgodę albo zaplanować CoinGecko Basic (348 USD/rok) przed sprzedażą.
-2. Farside – zapytać o zgodę na wyświetlanie przepływów ETF (alternatywa: własne liczenie z publicznych raportów emitentów ETF – pracochłonne).
-3. YouTube Data API – darmowy klucz dla 17 kanałów bez ID (klucz w sekretach GitHub).
-4. Hosting komercyjny przed sprzedażą (GitHub Pages).
+1. Bitstamp – zapytać o zgodę (darmowe, wzór listu niżej). Płatny zapas: CoinGecko Basic (348 USD/rok).
+2. Farside – zapytać o zgodę (darmowe, wzór listu niżej).
+3. YouTube – rozwiązane bez API (patrz korekta w p. 10–11); zostaje jedno ID do wpisania ręcznie.
+4. Hosting – Cloudflare Pages, plan darmowy (przygotowane, patrz niżej).
 5. Ewentualna licencja on-chain (Talos/Coin Metrics, Glassnode) – tylko jeśli MVRV/NUPL okażą się ważne dla klientów (pytanie w ankiecie).
+
+## Darmowe rozwiązania – przegląd 17.12.2026
+
+Prośba właściciela: „poszukaj darmowych rozwiązań”. Sprawdziłem warunki źródeł 17.12.2026.
+
+### Cena BTC
+| Źródło | Koszt | Użycie komercyjne | Historia dzienna | Wniosek |
+|---|---|---|---|---|
+| alternative.me ticker | 0 | **tak, wprost:** „w dowolny sposób, w tym w projektach komercyjnych” ([warunki](https://alternative.me/crypto/api/)) | brak (tylko bieżąca cena) | 🟢 już używamy do ceny na żywo; od 14.12.2026 zapisujemy z niego własną dzienną serię (`market_cache.json → hist`, do 1 500 dni) |
+| Bitstamp API | 0 | brak publicznych warunków dla danych | od 2011 | 🟡 zapytać o zgodę (list niżej) |
+| Kraken API | 0 | regulamin: treści „tylko dla własnej korzyści”, zakaz komercyjnego udostępniania bez zgody ([warunki](https://www.kraken.com/pl/legal/global-terms)) | tak | 🔴 |
+| Binance Vision (pliki) | 0 | CC BY-NC-SA 4.0, „licencja komercyjna wykluczona” ([warunki](https://data.binance.vision/Binance_Vision-Terms_of_Use.pdf)) | tak | 🔴 |
+| CoinGecko Demo | 0 | „licencja: nie obejmuje”; komercyjna od Basic 35 USD/mies. ([cennik](https://www.coingecko.com/en/api/pricing)) | 1 rok | 🔴 za darmo |
+| CoinPaprika | 0 | podpis wymagany, zakaz odsprzedaży i masowej redystrybucji; czy plan darmowy obejmuje komercję – nie napisano ([warunki](https://coinpaprika.com/api-terms-of-use/)) | ? | 🟡 niejasne |
+| CoinLore | 0 | brak jakichkolwiek warunków licencyjnych | 365 dni | 🟡 niejasne, nie polecam |
+
+**Rekomendacja:** (1) zostaje alternative.me na żywo i jako własna seria dzienna od grudnia 2026; (2) prośba do Bitstamp o zgodę na historię 2011–2026 (darmowa); (3) dopiero przy odmowie – CoinGecko Basic. Ceny zamknięcia jako takie są faktami, ale warunki API wiążą, dlatego bez zgody nie traktuję Bitstamp jako 🟢.
+
+### Przepływy ETF
+- Darmowego źródła z jasną licencją komercyjną nie znalazłem. Strony emitentów (np. iShares) publikują stan funduszu, ale automatyczne pobieranie ich stron byłoby scrapingiem, którego nie robimy. SEC EDGAR jest darmowy, ale fundusze raportują tam kwartalnie, nie dziennie. SoSoValue ma API, ale nie znalazłem jego warunków.
+- **Rekomendacja:** zapytać Farside o zgodę (darmowe, list niżej). Do tego czasu wskaźnik pozostaje wyłączony.
+
+### Hosting
+| Usługa | Plan darmowy a komercja | Uwagi |
+|---|---|---|
+| Cloudflare Pages | brak zakazu komercji w umowie self-serve; zakaz przetwarzania danych kart na stronie korzystającej z darmowych usług ([umowa](https://www.cloudflare.com/terms-update/)) | 500 budowań/mies., 20 000 plików, 25 MiB na plik ([limity](https://developers.cloudflare.com/pages/platform/limits)); płatności tylko przez przekierowanie do operatora |
+| Netlify Free | pracownik Netlify: „tak, można używać planu darmowego do projektów komercyjnych” ([odpowiedź](https://answers.netlify.com/t/can-we-use-netlify-free-plan-for-commercial-purposes/41545/2)) | limity kredytów miesięcznych |
+| GitHub Pages | nie dla biznesu online i SaaS | zostaje na czas bety |
+
+**Rekomendacja:** Cloudflare Pages. Przygotowałem workflow `deploy-cloudflare.yml` (uruchamia się sam po dodaniu dwóch sekretów, bez nich nic nie robi) i plik `_headers` z nagłówkami bezpieczeństwa. Operator płatności musi przyjmować karty na własnej stronie (przekierowanie), nie w formularzu na naszej.
+
+### Wzory listów (do wysłania z Twojej skrzynki)
+
+**Do Bitstamp** (formularz kontaktowy lub support):
+> Subject: Permission to display Bitstamp BTC/USD daily OHLC data
+>
+> Hello, I run "Should I Buy Bitcoin?", a small Polish educational website about the Bitcoin market cycle (no trading, no ads). We use your public API endpoint /api/v2/ohlc/btcusd/ (daily candles since 2011) to show a price chart, all-time high, moving averages and our own indicators, with "Source: Bitstamp" next to the data. We plan an optional paid subscription in 2027 for alerts and planning tools. Could you confirm whether we may display and store these daily closes for this purpose, and whether any attribution or other conditions apply? Thank you.
+
+**Do Farside Investors:**
+> Subject: Permission to display Bitcoin ETF flow data
+>
+> Hello, I run "Should I Buy Bitcoin?", a small Polish educational website about the Bitcoin market cycle. We would like to show the daily total net flow of US spot Bitcoin ETFs from your table, as one input of a market-risk score and a small chart, with "Source: Farside Investors" and a link to farside.co.uk next to it. We would fetch the table at most once a day. We plan an optional paid subscription in 2027. Would you allow this use, and on what conditions (attribution, fee, frequency)? Thank you.

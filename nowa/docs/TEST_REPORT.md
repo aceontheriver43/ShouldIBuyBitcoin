@@ -9,7 +9,7 @@ Rozróżniam testy **wykonane przeze mnie** od tych, które **musi wykonać wła
 - Python `scripts/tests`: zielone.
 - Node `nowa/beta/tests/apps_script.test.mjs`: 6 z 6 zielonych.
 - `node --check` dla wszystkich plików JS: bez błędów.
-- CI na gałęzi (przebieg 49807288511): sukces. Dane pobrane w CI: CPI, stopa Fed, Puell, bez błędów źródeł. 17 kanałów YouTube pominiętych z powodu braku `channel_id` (opisane w `TECHNICAL_HANDOVER.md`).
+- CI na gałęzi (przebieg 49807288511): sukces. Dane pobrane w CI: CPI, stopa Fed, Puell, bez błędów źródeł. Komunikaty „brak channel_id” w logu pochodziły z testu jednostkowego; w prawdziwym przebiegu brakuje tylko 2 kanałów (korekta 17.12.2026).
 
 ### Puell własny
 Korelacja z dawną serią Coin Metrics 0,969. Wartości liczone w przeglądarce i na serwerze identyczne na 3 240 dniach (maks. różnica 0).

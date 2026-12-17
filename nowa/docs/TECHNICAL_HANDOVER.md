@@ -62,9 +62,9 @@ node --test nowa/beta/tests/apps_script.test.mjs
 
 ## 6. Zalecenia na najbliższy czas
 1. **Klucz BLS v2.** Bez klucza BLS daje 25 zapytań dziennie na adres IP, a serwery GitHub są współdzielone. Darmowy klucz z bls.gov dodać jako sekret `BLS_API_KEY` i przekazać w workflow (wymaga drobnej zmiany w `build_metrics.py`).
-2. **Klucz YouTube Data API** (darmowy limit) do uzupełnienia `channel_id` 17 kanałów. Dziś są pomijane z komunikatem „brak channel_id”.
-3. **Licencja ceny.** Bitstamp nie ma jasnej zgody na użycie komercyjne. Przed Premium: zgoda Bitstamp albo płatne API (np. CoinGecko Basic, ok. 348 USD rocznie, do potwierdzenia na stronie dostawcy).
-4. **Hosting.** Przed płatnościami przenieść z GitHub Pages (zakaz serwisów głównie komercyjnych) na np. Cloudflare Pages lub Netlify. Strona jest statyczna, więc przenosiny to zmiana miejsca publikacji i DNS.
+2. **YouTube:** 34 z 36 kanałów działają przez RSS z ID w `resolved.json`. Brakuje tylko Instytutu Kryptografii (wpisać `channel_id` ręcznie). Lyn Alden celowo bez kanału. Klucz API niepotrzebny.
+3. **Licencja ceny.** Cena na żywo z alternative.me (komercja dozwolona wprost), z niej też rośnie własna seria dzienna. Historia 2011–2026 z Bitstamp: wysłać prośbę o zgodę (wzór w `LICENSE_AUDIT.md`), przy odmowie CoinGecko Basic (348 USD rocznie).
+4. **Hosting.** Przed płatnościami przenieść z GitHub Pages na Cloudflare Pages (plan darmowy). Workflow `deploy-cloudflare.yml` jest gotowy: w Cloudflare utwórz token API z uprawnieniem „Cloudflare Pages: Edit”, dodaj w GitHubie sekrety `CLOUDFLARE_API_TOKEN` i `CLOUDFLARE_ACCOUNT_ID`, a kopia strony pojawi się pod adresem `shouldibuybitcoin.pages.dev` po każdej aktualizacji. Potem podpiąć domenę. Płatności tylko przez przekierowanie do operatora (umowa Cloudflare zabrania przetwarzania kart na stronie z darmowym planem).
 5. **WordPress.** Jeśli portal przejdzie na WP: front zostaje statyczny, a w `SIB_CFG.feedback.backend` ustawić `wp` i dodać endpoint `/wp-json/sib/v1/feedback` z tą samą walidacją co `Code.gs`.
 
 ## 7. Zasady, których się trzymamy

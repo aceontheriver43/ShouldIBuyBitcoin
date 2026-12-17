@@ -245,7 +245,7 @@ def resolve_handles(experts):
     RESOLVED = os.path.join(DATA, "resolved.json")
     res = load(RESOLVED, {})
     for ex in experts:
-        if ex.get("channel_id"):
+        if ex.get("channel_id") or not candidates(ex):  # bez @nazwy = celowo tylko link do strony (np. Lyn Alden)
             continue
         if not any(res.get(h, {}).get("id") for h in candidates(ex)):
             print(f"[kanał] {ex.get('name')}: brak channel_id – uzupełnij ręcznie w site.json")
