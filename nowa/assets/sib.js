@@ -463,7 +463,7 @@
   function renderScores(m) {
     var o = score("opp", m), r = score("risk", m);
     S.scores = { o: o, r: r };
-    $("#sib-scores").innerHTML = '<div class="sib-row-between"><h3 class="sib-h3">' + pick("Dwa niezależne wyniki", "Two independent scores") + '</h3><span class="sib-tag">' + t("experimental") + " v" + esc(ENGINE) + "</span></div>" +
+    $("#sib-scores").innerHTML = '<div class="sib-row-between"><h3 class="sib-h3">' + pick("Dwa niezależne wyniki", "Two independent scores") + '</h3><span class="sib-tag">' + pick("beta · metodologia ", "beta · methodology ") + esc(METHODOLOGY) + "</span></div>" +
       '<div class="sib-scores"><div><div class="sib-k">' + term("opportunityScore", t("opp")) + "</div>" + gauge(o) + '<div class="sib-small">' + t("completeness") + ": " + nf(o.completeness * 100, 0) + "%</div></div>" +
       '<div><div class="sib-k">' + term("riskScore", t("risk")) + "</div>" + gauge(r, true) + '<div class="sib-small">' + t("completeness") + ": " + nf(r.completeness * 100, 0) + "%</div></div></div>" +
       '<ul class="sib-why">' + explain(o, r, m).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
@@ -1207,22 +1207,66 @@
     var el = $("#sib-first"); if (!el) return;
     if (U.onboarded || U.gdismiss) { el.hidden = true; return; }
     var resume = U.gstep > 0;
-    el.innerHTML = '<div><b>' + (resume ? pick("Dokończ konfigurację", "Finish the setup") : pick("Pierwszy raz tutaj?", "First time here?")) + "</b><p>" + (resume ? pick("Konfiguracja zatrzymała się na kroku " + (U.gstep + 1) + " z " + GN + ".", "You stopped at step " + (U.gstep + 1) + " of " + GN + ".") : pick("Skonfiguruj stronę w minutę: język, waluta, doświadczenie, portfel i eksperci. Bez logowania i bez e-maila.", "Set up the site in a minute: language, currency, experience, portfolio and experts. No sign-up, no e-mail.")) + '</p></div><div class="sib-row-btns"><button type="button" class="sib-btn sib-btn-sm" data-first="go">' + (resume ? pick("Wznów", "Resume") : pick("Zaczynamy", "Let's start")) + '</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-first="no">' + pick("Nie teraz", "Not now") + "</button></div>";
+    el.innerHTML = '<div><b>' + (resume ? pick("Dokończ konfigurację", "Finish the setup") : pick("Pierwszy raz tutaj?", "First time here?")) + "</b><p>" + (resume ? pick("Konfiguracja zatrzymała się na kroku " + (U.gstep + 1) + " z " + GN + ".", "You stopped at step " + (U.gstep + 1) + " of " + GN + ".") : pick("Skonfiguruj stronę w minutę: język, waluta, doświadczenie, portfel i eksperci. Bez logowania i bez e-maila.", "Set up the site in a minute: language, currency, experience, portfolio and experts. No sign-up, no e-mail.")) + '</p></div><div class="sib-row-btns"><button type="button" class="sib-btn sib-btn-sm" data-first="go">' + (resume ? pick("Wznów", "Resume") : pick("Zaczynamy", "Let's start")) + '</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-tour="start">' + pick("Oprowadź mnie", "Show me around") + '</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-first="no">' + pick("Nie teraz", "Not now") + "</button></div>";
     el.hidden = false;
   }
+  /* Oprowadzanie po stronie (metodologia 1.1). Krok: [sekcja, element do podświetlenia, tytuł PL, tytuł EN, tekst PL, tekst EN]. */
   var TOUR = [
-    ["rynek", ["Tu widzisz pięć najważniejszych odczytów i dwa wyniki 0–100. Kliknij podkreślone pojęcie, aby zobaczyć definicję.", "Here are the five key readings and two 0–100 scores. Click an underlined term for its definition."]],
-    ["cykle", ["Pomarańczowa linia to obecny cykl. Porównaj go z poprzednimi – przełącz punkt odniesienia: od ATH, halvingu lub dołka.", "The orange line is the current cycle. Compare it with past ones – switch the reference: from ATH, halving or bottom."]],
-    ["eksperci", ["Najnowsze filmy obserwowanych osób. Zakładki Polska i Świat to katalog propozycji.", "The latest videos from people you follow. The Poland and World tabs are a catalogue of suggestions."]],
-    ["portfel", ["Twoje transakcje zostają tylko w tej przeglądarce. Zrób eksport, zanim wyczyścisz przeglądarkę.", "Your transactions stay only in this browser. Export before clearing the browser."]]
+    ["start", "#sib-verdict", "Odczyt na dziś", "Today's reading",
+      "Na górze widzisz dwa wyniki od 0 do 100 i jedno zdanie podsumowania. „Atrakcyjność” mówi, czy cena jest nisko na tle historii. „Ryzyko” mówi, jak mocno rynek może jeszcze spaść. To nie jest porada ani szansa na wzrost w procentach.",
+      "At the top you see two scores from 0 to 100 and a one-line summary. “Opportunity” says whether the price is low compared with history. “Risk” says how much further the market could fall. It is not advice or a percentage chance of a rise."],
+    ["rynek", "#br-brief", "Twój Bitcoin w 60 sekund", "Your Bitcoin in 60 seconds",
+      "Krótkie podsumowanie: co zmieniło się od wczoraj. Gdy nic ważnego się nie stało, piszemy to wprost. Powstaje z prostych reguł, bez AI.",
+      "A short summary of what changed since yesterday. When nothing important happened, it says so. It is made from simple rules, not AI."],
+    ["rynek", "#sib-keys", "Pięć najważniejszych odczytów", "The five key readings",
+      "Strach i chciwość, spadek od szczytu, Puell Multiple, cena wobec średniej z 200 tygodni i ryzyko z gospodarki. Każde podkreślone słowo możesz kliknąć, żeby zobaczyć proste wyjaśnienie.",
+      "Fear and greed, drop from the top, Puell Multiple, price vs the 200-week average and economic risk. Click any underlined word for a plain explanation."],
+    ["rynek", "#sib-scores", "Skąd biorą się wyniki", "Where the scores come from",
+      "Tu widać, z czego składa się każdy wynik i ile danych jest aktualnych. Gdy aktualnych danych jest za mało, wynik się nie pokazuje. Pełny opis jest w stopce pod „Jak liczymy?”.",
+      "Here you see what each score is made of and how much data is fresh. If too little data is fresh, the score is not shown. The full method is under “How we calculate” in the footer."],
+    ["rynek", "#rh-hist", "Historia wyniku i faza rynku", "Score history and market phase",
+      "Wykres pokazuje, jak zmieniał się wynik od 2018 roku. Pod nim jest faza rynku: od kiedy trwa, ile dni, jaka była wcześniej i co musiałoby się stać, żeby się zmieniła.",
+      "The chart shows how the score changed since 2018. Below it is the market phase: since when, how many days, what came before and what would have to happen for it to change."],
+    ["cykle", "#zegar", "Zegar cyklu", "Cycle clock",
+      "Zegar pokazuje, ile dni minęło od ostatniego halvingu i w której części typowego cyklu jesteśmy. Niżej porównasz obecny cykl z poprzednimi. Pomarańczowa linia to dzisiaj.",
+      "The clock shows how many days have passed since the last halving and where we are in a typical cycle. Below you can compare this cycle with past ones. The orange line is today."],
+    ["sygnaly", null, "Dołek czy szczyt?", "Bottom or top?",
+      "Dwie listy warunków, które w przeszłości pojawiały się przy dołkach i przy szczytach. Zielony znaczek oznacza, że warunek jest dziś spełniony. Im więcej zielonych po jednej stronie, tym bardziej dziś przypomina tamte chwile.",
+      "Two checklists of conditions seen near past bottoms and tops. A green mark means the condition is met today. The more green on one side, the more today resembles those moments."],
+    ["makro", "#ev-cal", "Gospodarka i kalendarz", "Economy and calendar",
+      "Stopy procentowe w USA i inflacja wpływają na cały rynek. W kalendarzu są najbliższe ważne daty (decyzje Fed, dane o inflacji i zatrudnieniu) w polskim czasie.",
+      "US interest rates and inflation affect the whole market. The calendar lists the next important dates (Fed decisions, inflation and jobs data) in Polish time."],
+    ["eksperci", null, "Moi eksperci", "My experts",
+      "Najnowsze filmy osób, które obserwujesz. Sam wybierasz, kogo widzisz. Opinie ekspertów nie wpływają na wyniki 0–100.",
+      "The latest videos from people you follow. You choose whom you see. Expert opinions do not affect the 0–100 scores."],
+    ["aktualnosci", null, "Aktualności i bezpieczeństwo", "News and security",
+      "Nagłówki o Bitcoinie, gospodarce i bezpieczeństwie, z linkiem do oryginału. Możesz filtrować tematy i wybrać źródła.",
+      "Headlines about Bitcoin, the economy and security, with a link to the original. You can filter topics and pick sources."],
+    ["akademia", null, "Zrozum Bitcoin", "Understand Bitcoin",
+      "Słownik pojęć i odpowiedzi na częste pytania, bez żargonu. Zajrzyj tu, jeśli coś na stronie jest niejasne.",
+      "A glossary and answers to common questions, without jargon. Look here if something on the page is unclear."],
+    ["portfel", null, "Mój portfel", "My portfolio",
+      "Wpisz swoje zakupy, a zobaczysz średni koszt i wynik. Dane zostają tylko w tej przeglądarce. Nie ma kont i nic nie trafia na serwer, więc zrób eksport, zanim wyczyścisz przeglądarkę.",
+      "Enter your purchases to see your average cost and result. The data stays only in this browser. There are no accounts and nothing goes to a server, so export before clearing your browser."],
+    ["zapis", null, "Aplikacja i Premium", "App and Premium",
+      "Wszystko na stronie jest darmowe. Premium (alerty, plan zakupów i sprzedaży, PIT-38) jest w przygotowaniu i nic teraz nie sprzedajemy. Możesz zostawić e-mail, a damy znać o starcie.",
+      "Everything on the site is free. Premium (alerts, buying and selling plan, PIT-38) is in preparation and nothing is on sale now. You can leave your e-mail and we will tell you when it starts."],
+    ["stopka", ".sib-foot", "Stopka: dane, metoda, opinia", "Footer: data, method, feedback",
+      "Na dole sprawdzisz, skąd są dane i jak są świeże (Status danych), przeczytasz „Jak liczymy?” i przekażesz nam opinię. Stąd też uruchomisz to oprowadzanie ponownie.",
+      "At the bottom you can check where the data comes from and how fresh it is (Data status), read “How we calculate” and send us feedback. You can also restart this tour from here."]
   ];
   var tourI = -1;
   function tourStep(i) {
     var el = $("#sib-tour"); $$(".sib-tour-on").forEach(function (x) { x.classList.remove("sib-tour-on"); });
     if (i < 0 || i >= TOUR.length) { el.hidden = true; tourI = -1; return; }
-    tourI = i; var sec = document.getElementById(TOUR[i][0]); sec.classList.add("in"); var hd = sec.querySelector(".sib-sec-head") || sec; hd.classList.add("sib-tour-on");
-    sec.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
-    el.innerHTML = '<div class="sib-small">' + pick("Oprowadzanie ", "Tour ") + (i + 1) + " / " + TOUR.length + "</div><p>" + esc(TOUR[i][1][L() === "en" ? 1 : 0]) + '</p><div class="sib-row-btns"><button type="button" class="sib-btn sib-btn-sm" data-tour="next">' + (i === TOUR.length - 1 ? pick("Koniec", "Finish") : t("next")) + '</button><button type="button" class="sib-link" data-tour="end">' + pick("Zakończ", "End tour") + "</button></div>";
+    tourI = i; var st = TOUR[i], en = L() === "en";
+    var sec = st[0] === "stopka" ? document.querySelector(".sib-foot") : document.getElementById(st[0]);
+    if (!sec) { el.hidden = true; tourI = -1; return; }
+    sec.classList.add("in");
+    var tg = (st[1] && document.querySelector(st[1])) || sec.querySelector(".sib-sec-head") || sec; tg.classList.add("sib-tour-on");
+    var top = tg.getBoundingClientRect().top + window.pageYOffset - 90;
+    window.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? "auto" : "smooth" });
+    el.innerHTML = '<div class="sib-small">' + pick("Jak korzystać ze strony · ", "How to use the site · ") + (i + 1) + " / " + TOUR.length + "</div><b>" + esc(en ? st[3] : st[2]) + "</b><p>" + esc(en ? st[5] : st[4]) + '</p><div class="sib-row-btns"><button type="button" class="sib-btn sib-btn-sm" data-tour="next">' + (i === TOUR.length - 1 ? pick("Koniec", "Finish") : t("next")) + "</button>" + (i > 0 ? '<button type="button" class="sib-btn sib-ghost sib-btn-sm" data-tour="prev">' + pick("Wstecz", "Back") + "</button>" : "") + '<button type="button" class="sib-link" data-tour="end">' + pick("Zakończ", "End tour") + "</button></div>";
     el.hidden = false;
   }
 
@@ -1453,7 +1497,7 @@
       var cb = e.target.closest("[data-chart] button"); if (cb) { chartDays = +cb.dataset.days; renderPrice(metrics()); return; }
       if (e.target.closest("[data-set-lang]")) { U.lang = L() === "pl" ? "en" : "pl"; renderAll(); if (tourI >= 0) tourStep(tourI); showFirst(); return; }
       var fb = e.target.closest("[data-first]"); if (fb) { $("#sib-first").hidden = true; if (fb.dataset.first === "go") openGuide(U.gstep || 0); else { U.gdismiss = 1; saveU(); } return; }
-      var tb2 = e.target.closest("[data-tour]"); if (tb2) { tourStep(tb2.dataset.tour === "next" ? tourI + 1 : -1); return; }
+      var tb2 = e.target.closest("[data-tour]"); if (tb2) { e.preventDefault(); var tv = tb2.dataset.tour; if (tv === "start") { $("#sib-first").hidden = true; tourStep(0); } else tourStep(tv === "next" ? tourI + 1 : tv === "prev" ? tourI - 1 : -1); return; }
       var cm = e.target.closest("[data-cm]"); if (cm) { CYC.mode = cm.dataset.cm; CYC.log = CYC.mode !== "ath"; renderCycleChart(); return; }
       var cl = e.target.closest("[data-cl]"); if (cl) { CYC.log = cl.dataset.cl === "1"; renderCycleChart(); return; }
     });

@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2.3.1-beta (17.12.2026)
+- Nowe oprowadzanie po stronie (14 kroków, PL/EN): odczyt na dziś, Brief, odczyty, wyniki, historia i faza, zegar cyklu, sygnały, gospodarka i kalendarz, eksperci, aktualności, edukacja, portfel, Premium, stopka. Przyciski „Jak korzystać ze strony?” na górze, „Oprowadź mnie” w karcie pierwszej wizyty i „Oprowadzanie po stronie” w stopce. Krok „Wstecz”.
+- Etykieta przy wynikach: „beta · metodologia 1.1” zamiast „eksperymentalny v0.2.0”.
+- Naprawa zgniecionych pasków w sekcji cykli.
 - Przegląd darmowych zamienników dla ceny, ETF, YouTube i hostingu (`LICENSE_AUDIT.md`, z wzorami listów do Bitstamp i Farside).
 - Przygotowana kopia na Cloudflare Pages (`deploy-cloudflare.yml`, uśpiona do czasu dodania sekretów) i nagłówki bezpieczeństwa `_headers`.
 - Korekta: kanały YouTube działają (34 z 36); log nie ostrzega już o ekspertach celowo bez kanału.
