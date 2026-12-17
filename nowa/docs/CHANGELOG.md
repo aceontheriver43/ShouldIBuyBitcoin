@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1-beta (17.12.2026)
+- Przegląd darmowych zamienników dla ceny, ETF, YouTube i hostingu (`LICENSE_AUDIT.md`, z wzorami listów do Bitstamp i Farside).
+- Przygotowana kopia na Cloudflare Pages (`deploy-cloudflare.yml`, uśpiona do czasu dodania sekretów) i nagłówki bezpieczeństwa `_headers`.
+- Korekta: kanały YouTube działają (34 z 36); log nie ostrzega już o ekspertach celowo bez kanału.
+
 ## 2.3.0-beta – metodologia 1.1 (gałąź `beta-p2`)
 
 ### Dodane

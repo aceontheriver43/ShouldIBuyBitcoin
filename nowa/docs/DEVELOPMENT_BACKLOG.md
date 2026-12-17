@@ -23,7 +23,7 @@ Ankieta z zapisem do prywatnego arkusza, pasek BETA, status danych, „Twój Bit
 ## P1 – proste, do zrobienia w trakcie bety
 
 1. Klucz BLS v2 w GitHub Secrets (limit zapytań).
-2. Klucz YouTube Data API, uzupełnienie `channel_id` dla 17 kanałów.
+2. Wpisać ręcznie `channel_id` Instytutu Kryptografii (pozostałe kanały działają; klucz API niepotrzebny).
 3. Content-Security-Policy w `<meta>`, przypięcie akcji GitHub do SHA.
 4. Wydajność na telefonie: odroczyć Chart.js, podzielić `sib.js`. Cel LCP < 2,5 s.
 5. Eksport/import wszystkich danych użytkownika jednym plikiem JSON.
