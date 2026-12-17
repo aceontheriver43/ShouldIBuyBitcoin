@@ -53,6 +53,9 @@ node --test nowa/beta/tests/apps_script.test.mjs
 ## 4. Dane ręczne
 `nowa/data/site.json` → `metrics`. Dziś ręcznie tylko `strategyAvgCost` (średni koszt BTC Strategy). Puell, CPI i stopa Fed są automatyczne. Status danych w stopce pokazuje wiek każdej wartości.
 
+### Wykres „Kto trzyma bitcoiny?” (raz w miesiącu)
+`nowa/data/static.json` → `holders`: przedziały `lo`/`hi` dla ETF, Strategy, innych spółek, państw, firm prywatnych i utraconych monet, ze źródłem i datą (`as_of`). „Ulica i reszta” oraz wydobyta podaż liczą się same. Po 45 dniach przy wykresie pojawia się „do aktualizacji”. Źródła: raporty 8-K Strategy (SEC), dane emitentów ETF, zestawienia rządowych adresów (Arkham), atestacje Tether; bez kopiowania tabel z bitcointreasuries.net (ograniczenia komercyjne). Po zmianie podbij `static.json?v=` w `index.html`.
+
 ## 5. Apps Script – typowe czynności
 - **Zmiana kodu:** skopiuj `Code.gs` z repo do edytora, zapisz, potem **Wdróż → Zarządzaj wdrożeniami → ołówek → Wersja: Nowa wersja → Wdróż**. Adres `/exec` się nie zmienia. „Nowe wdrożenie” dałoby nowy adres.
 - **Po zmianie kolumn:** uruchom `setup` (odpowiedzi zostają).
