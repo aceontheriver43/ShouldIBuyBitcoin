@@ -1,64 +1,68 @@
 {
- "updated": "2026-12-19T07:06:08+00:00",
+ "updated": "2026-12-19T07:56:49+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 5,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
-  },
-  {
-   "key": "cowen",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
-  },
-  {
-   "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-19T07:06:08+00:00"
+   "checked": "2026-12-19T07:56:49+00:00"
+  },
+  {
+   "key": "cowen",
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 10,
+   "checked": "2026-12-19T07:56:49+00:00"
+  },
+  {
+   "key": "strategy",
+   "ok": true,
+   "count": 10,
+   "checked": "2026-12-19T07:56:49+00:00"
   }
  ],
  "videos": [
@@ -289,7 +293,7 @@
    "updated": "2026-12-17T00:32:34+00:00",
    "url": "https://www.youtube.com/watch?v=9nAhawEfUJU",
    "short": false,
-   "views": 48547,
+   "views": 49186,
    "thumb": "https://i2.ytimg.com/vi/9nAhawEfUJU/hqdefault.jpg",
    "desc": "Strategy CEO Phong Le joins Liz Claman on Fox Business to explain why he sees Bitcoin’s sell-off as a buying opportunity. He discusses how Bitcoin developers are responding to quantum computing concerns, what happened after the 2022 drawdown, and how Strategy…",
    "levels": [],
@@ -525,7 +529,7 @@
    "updated": "2026-12-15T16:12:18+00:00",
    "url": "https://www.youtube.com/shorts/GWSOhT5Mc8I",
    "short": true,
-   "views": 1353,
+   "views": 1369,
    "thumb": "https://i4.ytimg.com/vi/GWSOhT5Mc8I/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -579,7 +583,7 @@
    "updated": "2026-12-17T21:30:15+00:00",
    "url": "https://www.youtube.com/shorts/ah-9Ih09qvY",
    "short": true,
-   "views": 501,
+   "views": 517,
    "thumb": "https://i2.ytimg.com/vi/ah-9Ih09qvY/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -723,7 +727,7 @@
    "updated": "2026-12-14T21:51:35+00:00",
    "url": "https://www.youtube.com/shorts/U2QoPMcYsIo",
    "short": true,
-   "views": 458,
+   "views": 461,
    "thumb": "https://i2.ytimg.com/vi/U2QoPMcYsIo/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -795,7 +799,7 @@
    "updated": "2026-12-13T21:10:41+00:00",
    "url": "https://www.youtube.com/shorts/2PNpalbwPXw",
    "short": true,
-   "views": 555,
+   "views": 559,
    "thumb": "https://i3.ytimg.com/vi/2PNpalbwPXw/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -887,7 +891,7 @@
    "updated": "2026-12-12T23:04:45+00:00",
    "url": "https://www.youtube.com/shorts/hCwuLr8uUi8",
    "short": true,
-   "views": 257,
+   "views": 259,
    "thumb": "https://i1.ytimg.com/vi/hCwuLr8uUi8/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -959,7 +963,7 @@
    "updated": "2026-12-11T21:50:55+00:00",
    "url": "https://www.youtube.com/shorts/fkthVf-nV3Q",
    "short": true,
-   "views": 729,
+   "views": 731,
    "thumb": "https://i3.ytimg.com/vi/fkthVf-nV3Q/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -1013,7 +1017,7 @@
    "updated": "2026-12-10T10:23:31+00:00",
    "url": "https://www.youtube.com/shorts/XU1emnBLDiA",
    "short": true,
-   "views": 797,
+   "views": 798,
    "thumb": "https://i1.ytimg.com/vi/XU1emnBLDiA/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -1067,7 +1071,7 @@
    "updated": "2026-12-07T22:52:12+00:00",
    "url": "https://www.youtube.com/watch?v=tAenptg3g1Q",
    "short": false,
-   "views": 2124,
+   "views": 2125,
    "thumb": "https://i1.ytimg.com/vi/tAenptg3g1Q/hqdefault.jpg",
    "desc": "Michael Saylor, Executive Chairman of Strategy, explains why AI will drive adoption of Bitcoin. Recorded at Cantor Convergence 2026.",
    "levels": [],
@@ -1103,7 +1107,7 @@
    "updated": "2026-12-06T21:07:44+00:00",
    "url": "https://www.youtube.com/watch?v=6Oz7QR4vlTE",
    "short": false,
-   "views": 94677,
+   "views": 94829,
    "thumb": "https://i3.ytimg.com/vi/6Oz7QR4vlTE/hqdefault.jpg",
    "desc": "Michael Saylor, Executive Chairman of Strategy, joined Guy Adami on RiskReversal Media to discuss quantum computing and AI fears, Bitcoin's market reaction, Strategy's time horizons, STRC, Digital Credit, and the outlook for Bitcoin. Watch the full discussion…",
    "levels": [],
