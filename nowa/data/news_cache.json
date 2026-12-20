@@ -6,7 +6,7 @@
   },
   "https://cointelegraph.com/rss/tag/bitcoin": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:58:47 GMT"
+   "lm": "Sun, 20 Dec 2026 19:49:48 GMT"
   },
   "https://bitcoinmagazine.com/feed": {
    "etag": "W/\"a9d52e4c887dde3b5817f53cd40c989c\"",
@@ -18,14 +18,14 @@
   },
   "https://decrypt.co/feed": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:56:09 GMT"
+   "lm": "Sun, 20 Dec 2026 19:46:57 GMT"
   },
   "https://cryptoslate.com/news/bitcoin/feed/": {
    "etag": null,
    "lm": null
   },
   "https://www.dlnews.com/arc/outboundfeeds/rss/": {
-   "etag": "\"bada18ec8a068afb\"",
+   "etag": "\"c99b3abed582dee6\"",
    "lm": "Thu, 17 Dec 2026 19:25:49 GMT"
   },
   "https://blockworks.co/feed": {
@@ -54,15 +54,15 @@
   },
   "https://bitcoinist.com/feed/": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:51:08 GMT"
+   "lm": "Sun, 20 Dec 2026 19:40:39 GMT"
   },
   "https://www.newsbtc.com/feed/": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:57:30 GMT"
+   "lm": "Sun, 20 Dec 2026 19:44:07 GMT"
   },
   "https://cryptopotato.com/feed/": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 17:45:06 GMT"
+   "lm": "Sun, 20 Dec 2026 19:26:45 GMT"
   },
   "https://dailyhodl.com/feed/": {
    "etag": "W/\"5212ead80206cbd609e939e878fa34f4\"",
@@ -74,11 +74,11 @@
   },
   "https://u.today/rss": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:55:50 GMT"
+   "lm": "Sun, 20 Dec 2026 19:45:53 GMT"
   },
   "https://news.bitcoin.com/feed/": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:57:48 GMT"
+   "lm": "Sun, 20 Dec 2026 19:48:15 GMT"
   },
   "https://coinjournal.net/feed/": {
    "etag": "W/\"a8cf5a2e1a5bcd3f0f7da98dfe2991aa\"",
@@ -138,11 +138,11 @@
   },
   "https://www.bleepingcomputer.com/feed/": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:53:33 GMT"
+   "lm": "Sun, 20 Dec 2026 19:43:35 GMT"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 18:21:51 GMT"
+   "lm": "Sun, 20 Dec 2026 19:15:42 GMT"
   },
   "https://krebsonsecurity.com/feed/": {
    "etag": null,
@@ -157,7 +157,7 @@
    "lm": "Fri, 18 Dec 2026 18:04:05 GMT"
   },
   "https://blog.bitbox.swiss/en/feed/": {
-   "etag": "W/\"3b61f-zzursiqgiN27PMqS44KWbB3Lk1k\"",
+   "etag": "W/\"3b61f-IZJLOC6tgUdKISMwxlKX6SrdbME\"",
    "lm": null
   }
  },
