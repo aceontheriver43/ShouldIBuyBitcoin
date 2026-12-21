@@ -1,63 +1,89 @@
 {
- "updated": "2026-12-20T14:02:53+00:00",
+ "updated": "2026-12-21T04:09:45+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 5,
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "cowen",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-20T14:02:53+00:00"
+   "checked": "2026-12-21T04:09:45+00:00"
   }
  ],
  "videos": [
+  {
+   "id": "M8SuPxnk5Cw",
+   "channel": "cowen",
+   "author": "Benjamin Cowen",
+   "lang": "en",
+   "priority": 2,
+   "title": "DXY Faces Resistance",
+   "published": "2026-12-21T03:31:36+00:00",
+   "updated": "2026-12-21T03:53:04+00:00",
+   "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
+   "short": false,
+   "views": 1271,
+   "thumb": "https://i2.ytimg.com/vi/M8SuPxnk5Cw/hqdefault.jpg",
+   "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
+   "levels": [],
+   "status": "metadane",
+   "first_seen": "2026-12-21T04:09:45+00:00"
+  },
   {
    "id": "N9aNyK85_mA",
    "channel": "cowen",
@@ -69,7 +95,7 @@
    "updated": "2026-12-20T13:43:53+00:00",
    "url": "https://www.youtube.com/watch?v=N9aNyK85_mA",
    "short": false,
-   "views": 1689,
+   "views": 121607,
    "thumb": "https://i3.ytimg.com/vi/N9aNyK85_mA/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Saylor × Cowen: Closing 1-on-1 0:00 Ben Cowen introduces Michael Saylor 1:19 Why mainstream Bitcoin adoption lagged 2:13 AI investment reshapes capital markets 4:13 Bitcoin cycles, models, and financial integration 6:05 Regul…",
    "levels": [],
@@ -87,7 +113,7 @@
    "updated": "2026-12-20T07:05:52+00:00",
    "url": "https://www.youtube.com/shorts/xuXQUL43tgs",
    "short": true,
-   "views": 6666,
+   "views": 10894,
    "thumb": "https://i1.ytimg.com/vi/xuXQUL43tgs/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -105,7 +131,7 @@
    "updated": "2026-12-20T02:49:17+00:00",
    "url": "https://www.youtube.com/watch?v=Dv02OZrMesc",
    "short": false,
-   "views": 90384,
+   "views": 151104,
    "thumb": "https://i1.ytimg.com/vi/Dv02OZrMesc/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -123,7 +149,7 @@
    "updated": "2026-12-19T20:04:28+00:00",
    "url": "https://www.youtube.com/watch?v=aILbj3WupEo",
    "short": false,
-   "views": 49906,
+   "views": 83630,
    "thumb": "https://i2.ytimg.com/vi/aILbj3WupEo/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 0:00 Introduction of Michael Saylor 1:20 Building the central bank of crypto 3:44 Bitcoin as digital capital 5:34 What drives Bitcoin’s long-term value 6:38 Bank lending and Bitcoin adoption 8:14 AI disruption and capital flo…",
    "levels": [],
@@ -141,7 +167,7 @@
    "updated": "2026-12-19T20:04:15+00:00",
    "url": "https://www.youtube.com/watch?v=5-kLRt4sy80",
    "short": false,
-   "views": 21239,
+   "views": 23595,
    "thumb": "https://i2.ytimg.com/vi/5-kLRt4sy80/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Conviction vs. Flexibility: Investing Through Uncertainty with Cem Karsan, Mark Yusko, Ben Cowen; moderated by Lea Thompson 0:00 Conviction, flexibility, and trade positioning 3:03 Building asymmetric trades and exit signals …",
    "levels": [],
@@ -195,7 +221,7 @@
    "updated": "2026-12-19T20:04:52+00:00",
    "url": "https://www.youtube.com/watch?v=zihquczEXAY",
    "short": false,
-   "views": 18674,
+   "views": 19640,
    "thumb": "https://i3.ytimg.com/vi/zihquczEXAY/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Mark Yusko: The Three M’s of Macro: Money, Markets & Mayhem 0:00 Money, markets, and mayhem 1:02 Money versus paper currency 2:15 Gold, banking, and early fiat currency 3:20 Knights Templar banking origins 5:08 Portugal’s fir…",
    "levels": [],
@@ -231,7 +257,7 @@
    "updated": "2026-12-19T20:05:09+00:00",
    "url": "https://www.youtube.com/watch?v=z2m14KL9KEk",
    "short": false,
-   "views": 30162,
+   "views": 34231,
    "thumb": "https://i3.ytimg.com/vi/z2m14KL9KEk/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 James Check: Rethinking Bear Markets 0:00 Introduction to rethinking Bitcoin bear markets 1:46 Assessing the 2026 bear market 3:51 Supply in profit and investor fear 5:08 Why dollar losses matter more than coin counts 6:04 Re…",
    "levels": [],
@@ -249,7 +275,7 @@
    "updated": "2026-12-19T20:05:25+00:00",
    "url": "https://www.youtube.com/watch?v=ztH9dYneQUc",
    "short": false,
-   "views": 16486,
+   "views": 16854,
    "thumb": "https://i3.ytimg.com/vi/ztH9dYneQUc/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Randi Hipper: Money For A New Generation 0:00 Randi Hipper’s path to Bitcoin 1:58 Gen Z faces an economic wall 3:24 Why Gen Z needs financial education 4:15 Credit, investing, and inflation barriers 6:07 Schools fail to teach…",
    "levels": [],
@@ -300,33 +326,15 @@
    "priority": 2,
    "title": "“What’s happening is normal.”",
    "published": "2026-12-17T01:44:42+00:00",
-   "updated": "2026-12-17T08:19:07+00:00",
+   "updated": "2026-12-19T21:17:12+00:00",
    "url": "https://www.youtube.com/shorts/Sd6pFoy4UQc",
    "short": true,
-   "views": 7862,
+   "views": 8072,
    "thumb": "https://i4.ytimg.com/vi/Sd6pFoy4UQc/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
    "status": "metadane",
    "first_seen": "2026-12-17T02:57:45+00:00"
-  },
-  {
-   "id": "-3PlpRFHHnY",
-   "channel": "cowen",
-   "author": "Benjamin Cowen",
-   "lang": "en",
-   "priority": 2,
-   "title": "Bitcoin: The Nature of Capitulations",
-   "published": "2026-12-17T01:03:35+00:00",
-   "updated": "2026-12-19T02:42:51+00:00",
-   "url": "https://www.youtube.com/watch?v=-3PlpRFHHnY",
-   "short": false,
-   "views": 227595,
-   "thumb": "https://i2.ytimg.com/vi/-3PlpRFHHnY/hqdefault.jpg",
-   "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
-   "levels": [],
-   "status": "metadane",
-   "first_seen": "2026-12-17T01:18:15+00:00"
   },
   {
    "id": "RY9z6mJLeBs",
