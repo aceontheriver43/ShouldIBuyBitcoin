@@ -14,14 +14,14 @@
   },
   "fedTrend": {
    "value": 1,
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "source": "https://www.newyorkfed.org/markets/reference-rates/effr",
    "note": "Content from the New York Fed subject to the Terms of Use at newyorkfed.org (EFFR)"
   }
  },
  "errors": {},
- "updated": "2026-12-21T15:05:09+00:00",
+ "updated": "2026-12-21T16:00:08+00:00",
  "checked": {
-  "macro": "2026-12-21T09:17:59+00:00"
+  "macro": "2026-12-21T16:00:07+00:00"
  }
 }
