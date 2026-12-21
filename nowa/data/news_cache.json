@@ -6,7 +6,7 @@
   },
   "https://cointelegraph.com/rss/tag/bitcoin": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:08:20 GMT"
+   "lm": "Mon, 21 Dec 2026 05:11:19 GMT"
   },
   "https://bitcoinmagazine.com/feed": {
    "etag": "W/\"a9d52e4c887dde3b5817f53cd40c989c\"",
@@ -18,14 +18,14 @@
   },
   "https://decrypt.co/feed": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:07:25 GMT"
+   "lm": "Mon, 21 Dec 2026 05:13:38 GMT"
   },
   "https://cryptoslate.com/news/bitcoin/feed/": {
    "etag": null,
    "lm": null
   },
   "https://www.dlnews.com/arc/outboundfeeds/rss/": {
-   "etag": "\"39c55c571caba1ac\"",
+   "etag": "\"ff9d6551b987b86c\"",
    "lm": "Thu, 17 Dec 2026 19:25:49 GMT"
   },
   "https://blockworks.co/feed": {
@@ -41,8 +41,8 @@
    "lm": "Sun, 20 Dec 2026 22:00:00 GMT"
   },
   "https://beincrypto.com/feed/": {
-   "etag": "\"6ceedfe29bff05bdf9b9bca6618b06f4\"",
-   "lm": "Mon, 21 Dec 2026 03:24:35 GMT"
+   "etag": "\"8d00f9505448bb58133f532277a2baa3\"",
+   "lm": "Mon, 21 Dec 2026 04:24:23 GMT"
   },
   "https://crypto.news/feed/": {
    "etag": "W/\"c59295fda7fd5b45388e976860ea3bb9\"",
@@ -54,15 +54,15 @@
   },
   "https://bitcoinist.com/feed/": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:04:27 GMT"
+   "lm": "Mon, 21 Dec 2026 05:04:07 GMT"
   },
   "https://www.newsbtc.com/feed/": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:05:14 GMT"
+   "lm": "Mon, 21 Dec 2026 05:13:05 GMT"
   },
   "https://cryptopotato.com/feed/": {
    "etag": null,
-   "lm": "Sun, 20 Dec 2026 22:40:20 GMT"
+   "lm": "Mon, 21 Dec 2026 04:58:39 GMT"
   },
   "https://dailyhodl.com/feed/": {
    "etag": "W/\"5212ead80206cbd609e939e878fa34f4\"",
@@ -74,18 +74,18 @@
   },
   "https://u.today/rss": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:06:36 GMT"
+   "lm": "Mon, 21 Dec 2026 05:11:42 GMT"
   },
   "https://news.bitcoin.com/feed/": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:09:46 GMT"
+   "lm": "Mon, 21 Dec 2026 05:12:22 GMT"
   },
   "https://coinjournal.net/feed/": {
    "etag": "W/\"a8cf5a2e1a5bcd3f0f7da98dfe2991aa\"",
    "lm": "Fri, 18 Dec 2026 09:43:25 GMT"
   },
   "https://thedefiant.io/api/feed": {
-   "etag": "\"13090420dca944b58c8f0527167658b74d9a8718f08ad7312becf43c3501c4bd\"",
+   "etag": "\"59d99b4b1da05f9f907f775c10896307a5b079584c05c4cddfb1d7e4bb97d81d\"",
    "lm": null
   },
   "https://bitcoin.pl/feed/": {
@@ -97,12 +97,12 @@
    "lm": null
   },
   "https://comparic.pl/feed/": {
-   "etag": "\"2c026614fc2c4f79734a544034d80dac\"",
-   "lm": "Sun, 20 Dec 2026 20:26:58 GMT"
+   "etag": "\"80afb3ee45eaec61521591c8afcc081c\"",
+   "lm": "Mon, 21 Dec 2026 05:11:38 GMT"
   },
   "https://pl.beincrypto.com/feed/": {
-   "etag": "\"500301f5f4ed7eb13e830924f065df9a\"",
-   "lm": "Mon, 21 Dec 2026 03:24:31 GMT"
+   "etag": "\"fa656017662e13a5d0812bbda10f4946\"",
+   "lm": "Mon, 21 Dec 2026 04:24:19 GMT"
   },
   "https://cryptonews.com/pl/feed/": {
    "etag": "W/\"7e3cd0908be1c74e2928d166f3e30230\"",
@@ -138,11 +138,11 @@
   },
   "https://www.bleepingcomputer.com/feed/": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 04:03:56 GMT"
+   "lm": "Mon, 21 Dec 2026 05:13:58 GMT"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
    "etag": null,
-   "lm": "Mon, 21 Dec 2026 03:18:37 GMT"
+   "lm": "Mon, 21 Dec 2026 04:38:23 GMT"
   },
   "https://krebsonsecurity.com/feed/": {
    "etag": null,
@@ -157,7 +157,7 @@
    "lm": "Fri, 18 Dec 2026 18:04:05 GMT"
   },
   "https://blog.bitbox.swiss/en/feed/": {
-   "etag": "W/\"3b61f-K0LBfot+TfED7pKlFRQsIpnYBFw\"",
+   "etag": "W/\"3b61f-MrojMaLNzVIbIQXXlEanysSGg1g\"",
    "lm": null
   }
  },
