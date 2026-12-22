@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T05:04:36+00:00",
+ "updated": "2026-12-22T05:59:51+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
@@ -7,60 +7,62 @@
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 5,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "pifagor",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "cowen",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-22T05:04:36+00:00"
+   "checked": "2026-12-22T05:59:51+00:00"
   }
  ],
  "videos": [
@@ -75,7 +77,7 @@
    "updated": "2026-12-21T22:33:15+00:00",
    "url": "https://www.youtube.com/shorts/ccId9oMarBU",
    "short": true,
-   "views": 926,
+   "views": 1031,
    "thumb": "https://i4.ytimg.com/vi/ccId9oMarBU/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -93,7 +95,7 @@
    "updated": "2026-12-21T23:10:01+00:00",
    "url": "https://www.youtube.com/watch?v=2PoKzD_fWJQ",
    "short": false,
-   "views": 85305,
+   "views": 91993,
    "thumb": "https://i3.ytimg.com/vi/2PoKzD_fWJQ/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -165,7 +167,7 @@
    "updated": "2026-12-22T01:36:09+00:00",
    "url": "https://www.youtube.com/shorts/__wW99J2KYE",
    "short": true,
-   "views": 7069,
+   "views": 7130,
    "thumb": "https://i4.ytimg.com/vi/__wW99J2KYE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -183,7 +185,7 @@
    "updated": "2026-12-21T04:50:33+00:00",
    "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
    "short": false,
-   "views": 90555,
+   "views": 90940,
    "thumb": "https://i2.ytimg.com/vi/M8SuPxnk5Cw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -201,7 +203,7 @@
    "updated": "2026-12-21T22:45:57+00:00",
    "url": "https://www.youtube.com/watch?v=N9aNyK85_mA",
    "short": false,
-   "views": 287236,
+   "views": 290344,
    "thumb": "https://i3.ytimg.com/vi/N9aNyK85_mA/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Saylor × Cowen: Closing 1-on-1 0:00 Ben Cowen introduces Michael Saylor 1:19 Why mainstream Bitcoin adoption lagged 2:13 AI investment reshapes capital markets 4:13 Bitcoin cycles, models, and financial integration 6:05 Regul…",
    "levels": [],
@@ -237,7 +239,7 @@
    "updated": "2026-12-21T23:53:53+00:00",
    "url": "https://www.youtube.com/watch?v=Dv02OZrMesc",
    "short": false,
-   "views": 172922,
+   "views": 173061,
    "thumb": "https://i1.ytimg.com/vi/Dv02OZrMesc/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -255,7 +257,7 @@
    "updated": "2026-12-21T22:45:55+00:00",
    "url": "https://www.youtube.com/watch?v=aILbj3WupEo",
    "short": false,
-   "views": 107809,
+   "views": 108605,
    "thumb": "https://i2.ytimg.com/vi/aILbj3WupEo/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 0:00 Introduction of Michael Saylor 1:20 Building the central bank of crypto 3:44 Bitcoin as digital capital 5:34 What drives Bitcoin’s long-term value 6:38 Bank lending and Bitcoin adoption 8:14 AI disruption and capital flo…",
    "levels": [],
@@ -273,7 +275,7 @@
    "updated": "2026-12-21T22:46:00+00:00",
    "url": "https://www.youtube.com/watch?v=5-kLRt4sy80",
    "short": false,
-   "views": 25324,
+   "views": 25367,
    "thumb": "https://i2.ytimg.com/vi/5-kLRt4sy80/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Conviction vs. Flexibility: Investing Through Uncertainty with Cem Karsan, Mark Yusko, Ben Cowen; moderated by Lea Thompson 0:00 Conviction, flexibility, and trade positioning 3:03 Building asymmetric trades and exit signals …",
    "levels": [],
@@ -327,7 +329,7 @@
    "updated": "2026-12-21T22:46:01+00:00",
    "url": "https://www.youtube.com/watch?v=zihquczEXAY",
    "short": false,
-   "views": 20758,
+   "views": 20818,
    "thumb": "https://i3.ytimg.com/vi/zihquczEXAY/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Mark Yusko: The Three M’s of Macro: Money, Markets & Mayhem 0:00 Money, markets, and mayhem 1:02 Money versus paper currency 2:15 Gold, banking, and early fiat currency 3:20 Knights Templar banking origins 5:08 Portugal’s fir…",
    "levels": [],
