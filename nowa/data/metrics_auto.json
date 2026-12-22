@@ -1,8 +1,8 @@
 {
  "metrics": {
   "puell": {
-   "value": 0.64,
-   "date": "2026-12-20",
+   "value": 0.62,
+   "date": "2026-12-21",
    "source": "metodologia/",
    "note": "Szacunek własny: cena Bitstamp × nagroda za blok × 144 bloki / średnia z 365 dni"
   },
@@ -20,7 +20,7 @@
   }
  },
  "errors": {},
- "updated": "2026-12-21T23:49:13+00:00",
+ "updated": "2026-12-22T01:23:00+00:00",
  "checked": {
   "macro": "2026-12-21T22:55:17+00:00"
  }
