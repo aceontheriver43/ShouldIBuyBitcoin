@@ -1,12 +1,12 @@
 {
  "feeds": {
   "https://www.coindesk.com/arc/outboundfeeds/rss/": {
-   "etag": "\"3ZvYyBXPFCBHBsYi7A0MGEkaB03\"",
-   "lm": "Tue, 22 Dec 2026 09:32:09 GMT"
+   "etag": "\"N7M3EVMfG7jvRhTn_1jyjl3UHpF\"",
+   "lm": "Tue, 22 Dec 2026 11:55:12 GMT"
   },
   "https://cointelegraph.com/rss/tag/bitcoin": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:58:33 GMT"
+   "lm": "Tue, 22 Dec 2026 11:53:34 GMT"
   },
   "https://bitcoinmagazine.com/feed": {
    "etag": "W/\"527ebb9a13978b07306c6934e4cd2d90\"",
@@ -18,14 +18,14 @@
   },
   "https://decrypt.co/feed": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:57:21 GMT"
+   "lm": "Tue, 22 Dec 2026 11:55:52 GMT"
   },
   "https://cryptoslate.com/news/bitcoin/feed/": {
    "etag": null,
    "lm": null
   },
   "https://www.dlnews.com/arc/outboundfeeds/rss/": {
-   "etag": "\"77ea0c64c5b710ed\"",
+   "etag": "\"59fc6f3a2a28ac0e\"",
    "lm": "Mon, 21 Dec 2026 17:02:52 GMT"
   },
   "https://blockworks.co/feed": {
@@ -41,28 +41,28 @@
    "lm": "Tue, 22 Dec 2026 10:45:51 GMT"
   },
   "https://beincrypto.com/feed/": {
-   "etag": "\"fbf6c9d01c37d327df77e03480b4fcf4\"",
-   "lm": "Tue, 22 Dec 2026 10:30:51 GMT"
+   "etag": "\"6f2ffd797ced59066b6febbbc459a9d7\"",
+   "lm": "Tue, 22 Dec 2026 10:53:06 GMT"
   },
   "https://crypto.news/feed/": {
-   "etag": "W/\"9ec610eb6ea94b5315dd7580d964d5e4\"",
-   "lm": "Tue, 22 Dec 2026 10:24:48 GMT"
+   "etag": "W/\"e3758414ae5e92e89732b4e70ae3fb80\"",
+   "lm": "Tue, 22 Dec 2026 11:32:20 GMT"
   },
   "https://cryptonews.com/news/feed/": {
-   "etag": "W/\"2fe7f81189eb4a17b9c66a1b057ef84b\"",
-   "lm": "Tue, 22 Dec 2026 08:10:41 GMT"
+   "etag": "W/\"1e0860990283501c0aa127f8209d63c0\"",
+   "lm": "Tue, 22 Dec 2026 11:17:25 GMT"
   },
   "https://bitcoinist.com/feed/": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:46:06 GMT"
+   "lm": "Tue, 22 Dec 2026 11:45:12 GMT"
   },
   "https://www.newsbtc.com/feed/": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:53:55 GMT"
+   "lm": "Tue, 22 Dec 2026 11:52:06 GMT"
   },
   "https://cryptopotato.com/feed/": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:50:24 GMT"
+   "lm": "Tue, 22 Dec 2026 10:59:17 GMT"
   },
   "https://dailyhodl.com/feed/": {
    "etag": "W/\"094122597bc853a133ee6a2421462c79\"",
@@ -74,18 +74,18 @@
   },
   "https://u.today/rss": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:58:35 GMT"
+   "lm": "Tue, 22 Dec 2026 11:53:40 GMT"
   },
   "https://news.bitcoin.com/feed/": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:57:26 GMT"
+   "lm": "Tue, 22 Dec 2026 11:53:36 GMT"
   },
   "https://coinjournal.net/feed/": {
    "etag": "W/\"927f77db4ae74b99d0d2a9ade42886a2\"",
    "lm": "Tue, 22 Dec 2026 08:19:24 GMT"
   },
   "https://thedefiant.io/api/feed": {
-   "etag": "\"0b1d09e238ccd49ae4418b8ebe8fa968c7314f640c9b7c34b9ac306e26f6bfc3\"",
+   "etag": "\"2d522d9a2ed4b5e910be9f379429e719dd8752618ee6c6409f70f30bf050a052\"",
    "lm": null
   },
   "https://bitcoin.pl/feed/": {
@@ -97,8 +97,8 @@
    "lm": null
   },
   "https://comparic.pl/feed/": {
-   "etag": "\"16ccec3b6da673c4bed94ebd3a324524\"",
-   "lm": "Tue, 22 Dec 2026 10:52:12 GMT"
+   "etag": "\"7a92239d23f94a6f74a9f3b2bebeb5bb\"",
+   "lm": "Tue, 22 Dec 2026 11:50:06 GMT"
   },
   "https://pl.beincrypto.com/feed/": {
    "etag": "\"83f676eb31caa8fb725212dea8e6d20a\"",
@@ -121,8 +121,8 @@
    "lm": null
   },
   "https://cert.pl/feed/": {
-   "etag": "\"6b2929f9-f2cf\"",
-   "lm": "Mon, 21 Dec 2026 13:30:33 GMT"
+   "etag": "\"6b2a592d-f2c4\"",
+   "lm": "Tue, 22 Dec 2026 11:04:13 GMT"
   },
   "https://feeds.feedburner.com/niebezpiecznik/": {
    "etag": null,
@@ -138,7 +138,7 @@
   },
   "https://www.bleepingcomputer.com/feed/": {
    "etag": null,
-   "lm": "Tue, 22 Dec 2026 10:57:01 GMT"
+   "lm": "Tue, 22 Dec 2026 11:51:34 GMT"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
    "etag": null,
@@ -157,7 +157,7 @@
    "lm": "Mon, 21 Dec 2026 22:58:49 GMT"
   },
   "https://blog.bitbox.swiss/en/feed/": {
-   "etag": "W/\"3b6ec-IrXEsChRdiGCaGDl7KR0Ae0Ag8w\"",
+   "etag": "W/\"3b6ec-qovz+YioTitEpPpuDLHfsln+NAU\"",
    "lm": null
   }
  },
