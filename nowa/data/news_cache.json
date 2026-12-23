@@ -1,12 +1,12 @@
 {
  "feeds": {
   "https://www.coindesk.com/arc/outboundfeeds/rss/": {
-   "etag": "\"nhHLfTJKk9dE3Kkyx1GU1FEsVn8\"",
-   "lm": "Wed, 23 Dec 2026 06:43:02 GMT"
+   "etag": "\"pdhbXvB3WLq5nPpj3uNvmOHHzFE\"",
+   "lm": "Wed, 23 Dec 2026 11:05:30 GMT"
   },
   "https://cointelegraph.com/rss/tag/bitcoin": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:58:48 GMT"
+   "lm": "Wed, 23 Dec 2026 11:51:06 GMT"
   },
   "https://bitcoinmagazine.com/feed": {
    "etag": "W/\"74cdc19f4a05100d7b6c9fcf06d47288\"",
@@ -18,14 +18,14 @@
   },
   "https://decrypt.co/feed": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:55:10 GMT"
+   "lm": "Wed, 23 Dec 2026 11:52:16 GMT"
   },
   "https://cryptoslate.com/news/bitcoin/feed/": {
    "etag": null,
    "lm": null
   },
   "https://www.dlnews.com/arc/outboundfeeds/rss/": {
-   "etag": "\"4a565b3ed4cf2b4f\"",
+   "etag": "\"288f8625ef9e155e\"",
    "lm": "Mon, 21 Dec 2026 17:02:52 GMT"
   },
   "https://blockworks.co/feed": {
@@ -37,16 +37,16 @@
    "lm": "Tue, 22 Dec 2026 20:04:07 GMT"
   },
   "https://unchainedcrypto.com/feed/": {
-   "etag": "\"10f9553e70b9d3b9848414c95e75a3b3\"",
-   "lm": "Wed, 23 Dec 2026 10:30:43 GMT"
+   "etag": "\"94667375819953ef2659a28c7a341d8e\"",
+   "lm": "Wed, 23 Dec 2026 11:30:04 GMT"
   },
   "https://beincrypto.com/feed/": {
    "etag": "\"5aa3393bc45017d66f07b9528be538e2\"",
    "lm": "Wed, 23 Dec 2026 10:33:27 GMT"
   },
   "https://crypto.news/feed/": {
-   "etag": "W/\"291d94b509d1c94e87987dac6af7423e\"",
-   "lm": "Wed, 23 Dec 2026 10:58:42 GMT"
+   "etag": "W/\"f7bc7505926ae4940d2a8f660c7c45ba\"",
+   "lm": "Wed, 23 Dec 2026 11:53:40 GMT"
   },
   "https://cryptonews.com/news/feed/": {
    "etag": "W/\"458bbaf3bac2f30bd04030ede42f1838\"",
@@ -54,11 +54,11 @@
   },
   "https://bitcoinist.com/feed/": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:50:08 GMT"
+   "lm": "Wed, 23 Dec 2026 11:38:04 GMT"
   },
   "https://www.newsbtc.com/feed/": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:53:09 GMT"
+   "lm": "Wed, 23 Dec 2026 11:47:08 GMT"
   },
   "https://cryptopotato.com/feed/": {
    "etag": null,
@@ -74,18 +74,18 @@
   },
   "https://u.today/rss": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:55:39 GMT"
+   "lm": "Wed, 23 Dec 2026 11:51:34 GMT"
   },
   "https://news.bitcoin.com/feed/": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:57:00 GMT"
+   "lm": "Wed, 23 Dec 2026 11:52:49 GMT"
   },
   "https://coinjournal.net/feed/": {
    "etag": "W/\"602743d69591e6a91e65849748c34a18\"",
    "lm": "Wed, 23 Dec 2026 08:07:20 GMT"
   },
   "https://thedefiant.io/api/feed": {
-   "etag": "\"6013955df1f555fabbdd153b2289e8f5a1e95e7c6b00868586b27c367fad153d\"",
+   "etag": "\"eb5293e71fb4cd2af273abfc54e98d595ecc9016359663f0d8fffcb678fc1e59\"",
    "lm": null
   },
   "https://bitcoin.pl/feed/": {
@@ -97,12 +97,12 @@
    "lm": null
   },
   "https://comparic.pl/feed/": {
-   "etag": "\"51fb7954ef66cc8178ec040aa7c21595\"",
-   "lm": "Wed, 23 Dec 2026 10:25:02 GMT"
+   "etag": "\"0a49c497c17b424ca1d37d79e9dae588\"",
+   "lm": "Wed, 23 Dec 2026 11:42:08 GMT"
   },
   "https://pl.beincrypto.com/feed/": {
-   "etag": "\"641cdbb02961d292c5dd54922776f452\"",
-   "lm": "Wed, 23 Dec 2026 09:37:02 GMT"
+   "etag": "\"a02d356d743b95b19113ac7754b44e75\"",
+   "lm": "Wed, 23 Dec 2026 10:33:24 GMT"
   },
   "https://cryptonews.com/pl/feed/": {
    "etag": "W/\"d012ebf9f42fab6d8dfc9c5ca1d0525b\"",
@@ -121,8 +121,8 @@
    "lm": null
   },
   "https://cert.pl/feed/": {
-   "etag": "\"6b2a8537-f2d7\"",
-   "lm": "Tue, 22 Dec 2026 14:12:07 GMT"
+   "etag": "\"6b2ba968-f299\"",
+   "lm": "Wed, 23 Dec 2026 10:58:48 GMT"
   },
   "https://feeds.feedburner.com/niebezpiecznik/": {
    "etag": null,
@@ -138,7 +138,7 @@
   },
   "https://www.bleepingcomputer.com/feed/": {
    "etag": null,
-   "lm": "Wed, 23 Dec 2026 10:50:07 GMT"
+   "lm": "Wed, 23 Dec 2026 11:50:09 GMT"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
    "etag": null,
@@ -157,7 +157,7 @@
    "lm": "Mon, 21 Dec 2026 22:58:49 GMT"
   },
   "https://blog.bitbox.swiss/en/feed/": {
-   "etag": "W/\"3a019-15NjbhmQzQRglDaQibC7jf6dwnk\"",
+   "etag": "W/\"3a019-BZfb1ob1Vgq0pfaGVkDhysQu928\"",
    "lm": null
   }
  },
