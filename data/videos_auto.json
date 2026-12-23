@@ -1,60 +1,66 @@
 {
- "updated": "2026-12-23T05:05:08+00:00",
+ "updated": "2026-12-23T05:59:20+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 5,
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "jarzombek",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "pifagor",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "cowen",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T05:05:08+00:00"
+   "checked": "2026-12-23T05:59:20+00:00"
   }
  ],
  "videos": [
@@ -69,7 +75,7 @@
    "updated": "2026-12-22T22:26:51+00:00",
    "url": "https://www.youtube.com/shorts/zNBlcdc7Zxc",
    "short": true,
-   "views": 1698,
+   "views": 1848,
    "thumb": "https://i3.ytimg.com/vi/zNBlcdc7Zxc/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -87,7 +93,7 @@
    "updated": "2026-12-22T22:00:41+00:00",
    "url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
    "short": false,
-   "views": 77440,
+   "views": 82404,
    "thumb": "https://i1.ytimg.com/vi/XxW1KzUENe4/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -159,7 +165,7 @@
    "updated": "2026-12-22T16:02:47+00:00",
    "url": "https://www.youtube.com/shorts/BPmCUy_LXGs",
    "short": true,
-   "views": 8443,
+   "views": 8551,
    "thumb": "https://i3.ytimg.com/vi/BPmCUy_LXGs/hqdefault.jpg",
    "desc": "➡️ Смотри НОВЫЙ ВЫПУСК про BTC и АЛЬТУ! Уже на КАНАЛЕ!!!",
    "levels": [],
@@ -213,7 +219,7 @@
    "updated": "2026-12-22T06:40:26+00:00",
    "url": "https://www.youtube.com/watch?v=2PoKzD_fWJQ",
    "short": false,
-   "views": 188693,
+   "views": 189313,
    "thumb": "https://i3.ytimg.com/vi/2PoKzD_fWJQ/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -303,7 +309,7 @@
    "updated": "2026-12-23T03:29:57+00:00",
    "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
    "short": false,
-   "views": 97680,
+   "views": 97776,
    "thumb": "https://i2.ytimg.com/vi/M8SuPxnk5Cw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -321,7 +327,7 @@
    "updated": "2026-12-21T22:45:57+00:00",
    "url": "https://www.youtube.com/watch?v=N9aNyK85_mA",
    "short": false,
-   "views": 342817,
+   "views": 343924,
    "thumb": "https://i3.ytimg.com/vi/N9aNyK85_mA/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 Saylor × Cowen: Closing 1-on-1 0:00 Ben Cowen introduces Michael Saylor 1:19 Why mainstream Bitcoin adoption lagged 2:13 AI investment reshapes capital markets 4:13 Bitcoin cycles, models, and financial integration 6:05 Regul…",
    "levels": [],
@@ -339,7 +345,7 @@
    "updated": "2026-12-20T07:05:52+00:00",
    "url": "https://www.youtube.com/shorts/xuXQUL43tgs",
    "short": true,
-   "views": 12974,
+   "views": 13003,
    "thumb": "https://i1.ytimg.com/vi/xuXQUL43tgs/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -357,7 +363,7 @@
    "updated": "2026-12-21T23:53:53+00:00",
    "url": "https://www.youtube.com/watch?v=Dv02OZrMesc",
    "short": false,
-   "views": 177119,
+   "views": 177194,
    "thumb": "https://i1.ytimg.com/vi/Dv02OZrMesc/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -375,7 +381,7 @@
    "updated": "2026-12-21T22:45:55+00:00",
    "url": "https://www.youtube.com/watch?v=aILbj3WupEo",
    "short": false,
-   "views": 119284,
+   "views": 119511,
    "thumb": "https://i2.ytimg.com/vi/aILbj3WupEo/hqdefault.jpg",
    "desc": "Investing Through the Cycles 2026 0:00 Introduction of Michael Saylor 1:20 Building the central bank of crypto 3:44 Bitcoin as digital capital 5:34 What drives Bitcoin’s long-term value 6:38 Bank lending and Bitcoin adoption 8:14 AI disruption and capital flo…",
    "levels": [],
@@ -555,7 +561,7 @@
    "updated": "2026-12-19T21:03:52+00:00",
    "url": "https://www.youtube.com/watch?v=C8SEGf8eMnw",
    "short": false,
-   "views": 38965,
+   "views": 38985,
    "thumb": "https://i4.ytimg.com/vi/C8SEGf8eMnw/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ещё рано покупать Биткойн(BTC)? 4:00 Как покупать Спот Биткойн? 4:50 Ближайший сценарий цены Биткойн 7:30 Пишем свой индикатор за минуту на pifagor.trade 9:30 Биткойн уже на Дне? 12:30 Когда покупать Спот Эфир(ETH)? 15:00 …",
    "levels": [],
@@ -755,7 +761,7 @@
    "updated": "2026-12-16T22:07:39+00:00",
    "url": "https://www.youtube.com/shorts/daP6qg3zRH4",
    "short": true,
-   "views": 11606,
+   "views": 11607,
    "thumb": "https://i1.ytimg.com/vi/daP6qg3zRH4/hqdefault.jpg",
    "desc": "➡️ Смотри НОВЫЙ ВЫПУСК про BTC и АЛЬТУ! Уже на КАНАЛЕ!!!",
    "levels": [],
@@ -899,7 +905,7 @@
    "updated": "2026-12-13T21:04:49+00:00",
    "url": "https://www.youtube.com/watch?v=lkpWP_qE078",
    "short": false,
-   "views": 51605,
+   "views": 51606,
    "thumb": "https://i1.ytimg.com/vi/lkpWP_qE078/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin jest naprawdę zagrożony? Czy sztuczna inteligencja może złamać kryptografię, na której opiera się bezpieczeństwo kryptowalut? A może jesteśmy świadkami kolejnej fali FUD-u, napędzanej przez n…",
    "levels": [],
@@ -1117,7 +1123,7 @@
    "updated": "2026-12-08T22:23:06+00:00",
    "url": "https://www.youtube.com/watch?v=ybCFVhlO6Gw",
    "short": false,
-   "views": 39213,
+   "views": 39212,
    "thumb": "https://i2.ytimg.com/vi/ybCFVhlO6Gw/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ставим Дно по Биткойн(BTC) 5:00 Что с моими текущими сделками? 7:30 Точки входа в Лонг по Биткойн 9:30 Если страшно покупать 13:20 Ожидания по Эфиру(ETH) 14:50 Когда буду продавать Спот Биткойн?",
    "levels": [],
@@ -1369,7 +1375,7 @@
    "updated": "2026-11-25T12:01:45+00:00",
    "url": "https://www.youtube.com/watch?v=KP7Lkm5sZPs",
    "short": false,
-   "views": 43184,
+   "views": 43185,
    "thumb": "https://i4.ytimg.com/vi/KP7Lkm5sZPs/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: AI zmienia internet, a giganci technologiczni zaczynają reagować! Czy sztuczna inteligencja zmieni internet nie do poznania? Dlaczego agenci AI są blokowani przed robieniem zakupów? Czy Adobe i tradycyjni deweloperzy gier mają powody do…",
    "levels": [],
