@@ -1,61 +1,68 @@
 {
- "updated": "2026-12-24T05:07:07+00:00",
+ "updated": "2026-12-24T06:00:37+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "phil",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 5,
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-24T05:07:07+00:00"
+   "checked": "2026-12-24T06:00:37+00:00"
   }
  ],
  "videos": [
@@ -178,7 +185,7 @@
    "updated": "2026-12-23T07:11:19+00:00",
    "url": "https://www.youtube.com/watch?v=zg79o-ZC_IM",
    "short": false,
-   "views": 109166,
+   "views": 109402,
    "thumb": "https://i3.ytimg.com/vi/zg79o-ZC_IM/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -556,7 +563,7 @@
    "updated": "2026-12-18T23:54:17+00:00",
    "url": "https://www.youtube.com/watch?v=RY9z6mJLeBs",
    "short": false,
-   "views": 180808,
+   "views": 180851,
    "thumb": "https://i3.ytimg.com/vi/RY9z6mJLeBs/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -1008,7 +1015,7 @@
    "updated": "2026-12-10T10:25:30+00:00",
    "url": "https://www.youtube.com/watch?v=jcfEVmv2MWU",
    "short": false,
-   "views": 244028,
+   "views": 244029,
    "thumb": "https://i3.ytimg.com/vi/jcfEVmv2MWU/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -1332,7 +1339,7 @@
    "updated": "2026-12-05T14:16:24+00:00",
    "url": "https://www.youtube.com/watch?v=_Mct3z2Ymhs",
    "short": false,
-   "views": 204900,
+   "views": 204899,
    "thumb": "https://i4.ytimg.com/vi/_Mct3z2Ymhs/hqdefault.jpg",
    "desc": "Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów: Grupa Niezależnych Inwestorów…",
    "levels": [],
@@ -1386,7 +1393,7 @@
    "updated": "2026-11-20T23:52:22+00:00",
    "url": "https://www.youtube.com/watch?v=8iGVStb_aGk",
    "short": false,
-   "views": 200076,
+   "views": 200077,
    "thumb": "https://i1.ytimg.com/vi/8iGVStb_aGk/hqdefault.jpg",
    "desc": "Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów: Grupa Niezależnych Inwestorów…",
    "levels": [],
@@ -1422,7 +1429,7 @@
    "updated": "2026-11-23T17:21:33+00:00",
    "url": "https://www.youtube.com/watch?v=zUAud4SkP6g",
    "short": false,
-   "views": 147227,
+   "views": 147229,
    "thumb": "https://i3.ytimg.com/vi/zUAud4SkP6g/hqdefault.jpg",
    "desc": "[AUTOPROMOCJA] Złoto spadło z ponad 5000 do około 3000 dolarów, diesel w Europie kosztuje dwa razy więcej niż ropa, a uran handlowany jest z rekordową zniżką. Co stoi za tymi ruchami i co mogą oznaczać dla inwestorów? W nowym odcinku Rozmów Koniecznych Phil K…",
    "levels": [],
