@@ -1,60 +1,67 @@
 {
- "updated": "2026-12-23T20:55:51+00:00",
+ "updated": "2026-12-24T03:03:01+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 5,
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "jarzombek",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-23T20:55:51+00:00"
+   "checked": "2026-12-24T03:03:01+00:00"
   }
  ],
  "videos": [
@@ -339,7 +346,7 @@
    "updated": "2026-12-21T13:32:01+00:00",
    "url": "https://www.youtube.com/watch?v=vepwwUhw45c",
    "short": false,
-   "views": 4086,
+   "views": 4181,
    "thumb": "https://i3.ytimg.com/vi/vepwwUhw45c/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:30 Midterm S&P 2:44 Bitcoin 04:10 Dolar i obligacje 07:08 2027 , 2028 ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytów (BFG). Materiał ma charakter wyłączn…",
    "levels": [],
@@ -483,7 +490,7 @@
    "updated": "2026-12-21T21:47:51+00:00",
    "url": "https://www.youtube.com/shorts/FfVPv4FYnco",
    "short": true,
-   "views": 959,
+   "views": 963,
    "thumb": "https://i3.ytimg.com/vi/FfVPv4FYnco/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -681,7 +688,7 @@
    "updated": "2026-12-17T08:32:05+00:00",
    "url": "https://www.youtube.com/watch?v=3Ehm3_5Sja8",
    "short": false,
-   "views": 4699,
+   "views": 4707,
    "thumb": "https://i4.ytimg.com/vi/3Ehm3_5Sja8/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:50 Short 1:49 COT 04:40 Grubasy kupują 06:40 Dołek 35k 11:18 Onchain 13:35 Sentymenty 14:40 Midterm i Złoto ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytó…",
    "levels": [
@@ -719,7 +726,7 @@
    "updated": "2026-12-19T01:12:45+00:00",
    "url": "https://www.youtube.com/watch?v=1uCPi3BNpLY",
    "short": false,
-   "views": 37263,
+   "views": 37360,
    "thumb": "https://i2.ytimg.com/vi/1uCPi3BNpLY/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami narodzin AGI? Tempo rozwoju sztucznej inteligencji zaczyna przekraczać najśmielsze oczekiwania. Premiera GPT 6.3 od OpenAI, kolejne przełomy w matematyce, imponujące możliw…",
    "levels": [],
@@ -791,7 +798,7 @@
    "updated": "2026-12-17T21:31:33+00:00",
    "url": "https://www.youtube.com/shorts/ofa5xtAcEHY",
    "short": true,
-   "views": 805,
+   "views": 809,
    "thumb": "https://i4.ytimg.com/vi/ofa5xtAcEHY/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -917,7 +924,7 @@
    "updated": "2026-12-12T09:41:25+00:00",
    "url": "https://www.youtube.com/watch?v=YF72kxrOZ2k",
    "short": false,
-   "views": 3747,
+   "views": 3748,
    "thumb": "https://i2.ytimg.com/vi/YF72kxrOZ2k/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:30 Od początku 5:50 Shorty 08:17 Największy błąd 12:08 Rachunek sumienia 20:40 Recesja ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytów (BFG). Materiał ma …",
    "levels": [],
@@ -953,7 +960,7 @@
    "updated": "2026-12-13T21:04:49+00:00",
    "url": "https://www.youtube.com/watch?v=lkpWP_qE078",
    "short": false,
-   "views": 51634,
+   "views": 51651,
    "thumb": "https://i1.ytimg.com/vi/lkpWP_qE078/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin jest naprawdę zagrożony? Czy sztuczna inteligencja może złamać kryptografię, na której opiera się bezpieczeństwo kryptowalut? A może jesteśmy świadkami kolejnej fali FUD-u, napędzanej przez n…",
    "levels": [],
@@ -989,7 +996,7 @@
    "updated": "2026-12-13T21:08:38+00:00",
    "url": "https://www.youtube.com/shorts/ngdKYNwYBtw",
    "short": true,
-   "views": 902,
+   "views": 904,
    "thumb": "https://i3.ytimg.com/vi/ngdKYNwYBtw/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -1061,7 +1068,7 @@
    "updated": "2026-12-10T09:29:31+00:00",
    "url": "https://www.youtube.com/watch?v=XkQmOd1Zhbw",
    "short": false,
-   "views": 3068,
+   "views": 3069,
    "thumb": "https://i1.ytimg.com/vi/XkQmOd1Zhbw/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:31 Onchian 7:45 AI vs BTC 11:00 Krótki termin ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytów (BFG). Materiał ma charakter wyłącznie edukacyjny i nie jest…",
    "levels": [],
@@ -1169,7 +1176,7 @@
    "updated": "2026-12-06T21:08:29+00:00",
    "url": "https://www.youtube.com/watch?v=_dNsLLbwsYU",
    "short": false,
-   "views": 66750,
+   "views": 66765,
    "thumb": "https://i4.ytimg.com/vi/_dNsLLbwsYU/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin został złamany przez sztuczną inteligencję? Czy dynamiczny rozwój AI może zagrozić bezpieczeństwu kryptowalut i fundamentom, na których opiera się cały rynek? W dzisiejszym odcinku analizuję …",
    "levels": [],
@@ -1241,7 +1248,7 @@
    "updated": "2026-12-21T09:47:05+00:00",
    "url": "https://www.youtube.com/watch?v=Y7sse9XlZj8",
    "short": false,
-   "views": 83848,
+   "views": 83858,
    "thumb": "https://i2.ytimg.com/vi/Y7sse9XlZj8/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin znajduje się w kluczowym momencie swojego cyklu? Czy obecny strach na rynku kryptowalut przypomina sytuację z 2023 roku, a historia może się powtórzyć? Jednocześnie rozwój sztucznej inteligen…",
    "levels": [],
@@ -1367,7 +1374,7 @@
    "updated": "2026-11-25T12:01:45+00:00",
    "url": "https://www.youtube.com/watch?v=KP7Lkm5sZPs",
    "short": false,
-   "views": 43189,
+   "views": 43192,
    "thumb": "https://i4.ytimg.com/vi/KP7Lkm5sZPs/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: AI zmienia internet, a giganci technologiczni zaczynają reagować! Czy sztuczna inteligencja zmieni internet nie do poznania? Dlaczego agenci AI są blokowani przed robieniem zakupów? Czy Adobe i tradycyjni deweloperzy gier mają powody do…",
    "levels": [],
@@ -1439,7 +1446,7 @@
    "updated": "2026-11-25T12:02:26+00:00",
    "url": "https://www.youtube.com/watch?v=n4MH4Ulb8fw",
    "short": false,
-   "views": 42329,
+   "views": 42331,
    "thumb": "https://i3.ytimg.com/vi/n4MH4Ulb8fw/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: WAŻNE! Każdy materiał opublikowany na kanale \"Jarzombek\" oraz w grupie telegramowej do której dostęp znajdziecie powyżej, jest tylko i wyłącznie moją opinią. Dzielę się z Wami moimi przemyśleniami, analizami i wieloletnim doświadczeniem…",
    "levels": [],
@@ -1511,7 +1518,7 @@
    "updated": "2026-12-20T15:36:46+00:00",
    "url": "https://www.youtube.com/watch?v=HlTtRcXCeAE",
    "short": false,
-   "views": 37477,
+   "views": 37478,
    "thumb": "https://i1.ytimg.com/vi/HlTtRcXCeAE/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: 🚨 BINANCE ZHAKOWANE! 6,3 MILIARDA DOLARÓW! Rynek kryptowalut mierzy się z jednym z największych kryzysów bezpieczeństwa w swojej historii. Największa giełda kryptowalut na świecie padła ofiarą gigantycznego cyberataku. Jak to możliwe, ż…",
    "levels": [],
