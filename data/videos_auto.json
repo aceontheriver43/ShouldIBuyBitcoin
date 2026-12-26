@@ -1,60 +1,67 @@
 {
- "updated": "2026-12-25T18:59:27+00:00",
+ "updated": "2026-12-26T03:58:57+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "phil",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "stasiak",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 4,
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-25T18:59:27+00:00"
+   "checked": "2026-12-26T03:58:57+00:00"
   }
  ],
  "videos": [
@@ -105,7 +112,7 @@
    "updated": "2026-12-25T09:42:21+00:00",
    "url": "https://www.youtube.com/shorts/jNTLhPRf330",
    "short": true,
-   "views": 2459,
+   "views": 3011,
    "thumb": "https://i3.ytimg.com/vi/jNTLhPRf330/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -195,7 +202,7 @@
    "updated": "2026-12-24T07:21:01+00:00",
    "url": "https://www.youtube.com/watch?v=xOfoJFpoZ1c",
    "short": false,
-   "views": 4004,
+   "views": 4101,
    "thumb": "https://i1.ytimg.com/vi/xOfoJFpoZ1c/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -303,7 +310,7 @@
    "updated": "2026-12-24T16:46:11+00:00",
    "url": "https://www.youtube.com/watch?v=zg79o-ZC_IM",
    "short": false,
-   "views": 145429,
+   "views": 152913,
    "thumb": "https://i3.ytimg.com/vi/zg79o-ZC_IM/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -321,7 +328,7 @@
    "updated": "2026-12-23T05:59:28+00:00",
    "url": "https://www.youtube.com/watch?v=DKuAQYZEJHA",
    "short": false,
-   "views": 17583,
+   "views": 17664,
    "thumb": "https://i1.ytimg.com/vi/DKuAQYZEJHA/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -447,7 +454,7 @@
    "updated": "2026-12-24T17:59:03+00:00",
    "url": "https://www.youtube.com/watch?v=36sEkoZlBrw",
    "short": false,
-   "views": 28751,
+   "views": 28993,
    "thumb": "https://i4.ytimg.com/vi/36sEkoZlBrw/hqdefault.jpg",
    "desc": "🟢 A rejestrując się ze mnie zyskujesz też dostęp do: - Moich zagrań tradingowych - Zagrań moich traderów - Sekcji dla początkujące - 10H live tygodniowo - Darmowych narzędzi tradingowych oraz indykatorów Kontakt📧: jakub.stasiak.krypto@gmail.com Pamiętaj! Inwe…",
    "levels": [],
@@ -519,7 +526,7 @@
    "updated": "2026-12-25T17:53:54+00:00",
    "url": "https://www.youtube.com/watch?v=Qx_GEZvkoMA",
    "short": false,
-   "views": 33961,
+   "views": 33989,
    "thumb": "https://i2.ytimg.com/vi/Qx_GEZvkoMA/hqdefault.jpg",
    "desc": "🟢 A rejestrując się ze mnie zyskujesz też dostęp do: - Moich zagrań tradingowych - Zagrań moich traderów - Sekcji dla początkujące - 10H live tygodniowo - Darmowych narzędzi tradingowych oraz indykatorów Kontakt📧: jakub.stasiak.krypto@gmail.com Pamiętaj! Inwe…",
    "levels": [],
@@ -609,7 +616,7 @@
    "updated": "2026-12-18T23:54:17+00:00",
    "url": "https://www.youtube.com/watch?v=RY9z6mJLeBs",
    "short": false,
-   "views": 181903,
+   "views": 182164,
    "thumb": "https://i3.ytimg.com/vi/RY9z6mJLeBs/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -645,7 +652,7 @@
    "updated": "2026-12-19T21:08:33+00:00",
    "url": "https://www.youtube.com/watch?v=82Ri33cipXU",
    "short": false,
-   "views": 4845,
+   "views": 4849,
    "thumb": "https://i1.ytimg.com/vi/82Ri33cipXU/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -663,7 +670,7 @@
    "updated": "2026-12-17T09:06:30+00:00",
    "url": "https://www.youtube.com/shorts/O4YMZHIxM6Y",
    "short": true,
-   "views": 1844,
+   "views": 1854,
    "thumb": "https://i4.ytimg.com/vi/O4YMZHIxM6Y/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -755,7 +762,7 @@
    "updated": "2026-12-19T23:43:35+00:00",
    "url": "https://www.youtube.com/watch?v=l7qYK3AcGqU",
    "short": false,
-   "views": 5774,
+   "views": 5785,
    "thumb": "https://i1.ytimg.com/vi/l7qYK3AcGqU/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -809,7 +816,7 @@
    "updated": "2026-12-19T11:44:23+00:00",
    "url": "https://www.youtube.com/watch?v=R4Pvn_rVDFA",
    "short": false,
-   "views": 20927,
+   "views": 20942,
    "thumb": "https://i3.ytimg.com/vi/R4Pvn_rVDFA/hqdefault.jpg",
    "desc": "🟢 A rejestrując się ze mnie zyskujesz też dostęp do: - Moich zagrań tradingowych - Zagrań moich traderów - Sekcji dla początkujące - 10H live tygodniowo - Darmowych narzędzi tradingowych oraz indykatorów Kontakt📧: jakub.stasiak.krypto@gmail.com Pamiętaj! Inwe…",
    "levels": [],
@@ -1025,7 +1032,7 @@
    "updated": "2026-12-10T10:25:30+00:00",
    "url": "https://www.youtube.com/watch?v=jcfEVmv2MWU",
    "short": false,
-   "views": 245131,
+   "views": 245493,
    "thumb": "https://i3.ytimg.com/vi/jcfEVmv2MWU/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -1187,7 +1194,7 @@
    "updated": "2026-12-05T21:07:05+00:00",
    "url": "https://www.youtube.com/watch?v=yeK3nZxlqm0",
    "short": false,
-   "views": 200252,
+   "views": 200273,
    "thumb": "https://i2.ytimg.com/vi/yeK3nZxlqm0/hqdefault.jpg",
    "desc": "Akcja charytatywna dla widza: Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów:…",
    "levels": [],
@@ -1331,7 +1338,7 @@
    "updated": "2026-12-05T14:16:24+00:00",
    "url": "https://www.youtube.com/watch?v=_Mct3z2Ymhs",
    "short": false,
-   "views": 204942,
+   "views": 204974,
    "thumb": "https://i4.ytimg.com/vi/_Mct3z2Ymhs/hqdefault.jpg",
    "desc": "Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów: Grupa Niezależnych Inwestorów…",
    "levels": [],
@@ -1385,7 +1392,7 @@
    "updated": "2026-11-20T23:52:22+00:00",
    "url": "https://www.youtube.com/watch?v=8iGVStb_aGk",
    "short": false,
-   "views": 200119,
+   "views": 200134,
    "thumb": "https://i1.ytimg.com/vi/8iGVStb_aGk/hqdefault.jpg",
    "desc": "Z czego jeszcze warto korzystać? Tu kupisz kryptowaluty: ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów: Grupa Niezależnych Inwestorów…",
    "levels": [],
@@ -1421,7 +1428,7 @@
    "updated": "2026-11-23T17:21:33+00:00",
    "url": "https://www.youtube.com/watch?v=zUAud4SkP6g",
    "short": false,
-   "views": 147267,
+   "views": 147285,
    "thumb": "https://i3.ytimg.com/vi/zUAud4SkP6g/hqdefault.jpg",
    "desc": "[AUTOPROMOCJA] Złoto spadło z ponad 5000 do około 3000 dolarów, diesel w Europie kosztuje dwa razy więcej niż ropa, a uran handlowany jest z rekordową zniżką. Co stoi za tymi ruchami i co mogą oznaczać dla inwestorów? W nowym odcinku Rozmów Koniecznych Phil K…",
    "levels": [],
@@ -1493,7 +1500,7 @@
    "updated": "2026-11-12T23:55:57+00:00",
    "url": "https://www.youtube.com/watch?v=VFIqP058-Y8",
    "short": false,
-   "views": 193371,
+   "views": 193376,
    "thumb": "https://i3.ytimg.com/vi/VFIqP058-Y8/hqdefault.jpg",
    "desc": "Z czego jeszcze warto korzystać? ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moich apartamentów: Grupa Niezależnych Inwestorów GNI: Zapraszam do śledz…",
    "levels": [],
@@ -1529,7 +1536,7 @@
    "updated": "2026-10-28T10:01:35+00:00",
    "url": "https://www.youtube.com/watch?v=wwMIUpD-zoA",
    "short": false,
-   "views": 50059,
+   "views": 50062,
    "thumb": "https://i4.ytimg.com/vi/wwMIUpD-zoA/hqdefault.jpg",
    "desc": "Strona projektu: btec-token.com Grupa Niezależnych Inwestorów GNI: gni@grupaniezaleznychinwestorow.pl Z czego jeszcze warto korzystać? ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się …",
    "levels": [],
@@ -1547,7 +1554,7 @@
    "updated": "2026-12-07T23:07:51+00:00",
    "url": "https://www.youtube.com/watch?v=TF1xt_xJPa4",
    "short": false,
-   "views": 170883,
+   "views": 170892,
    "thumb": "https://i1.ytimg.com/vi/TF1xt_xJPa4/hqdefault.jpg",
    "desc": "Grupa Niezależnych Inwestorów GNI: gni@grupaniezaleznychinwestorow.pl Z czego jeszcze warto korzystać? ✅ Zacznij używać najlepszej przeglądarki wolnej od reklam! ✅ Najlepszy fizyczny portfel do kryptowalut! Jeśli wybierasz się do Zakopanego - skorzystaj z moi…",
    "levels": [],
