@@ -1,65 +1,68 @@
 {
- "updated": "2026-12-27T03:00:00+00:00",
+ "updated": "2026-12-27T04:03:35+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 4,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "cowen",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   },
   {
    "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-27T03:00:00+00:00"
+   "checked": "2026-12-27T04:03:35+00:00"
   }
  ],
  "videos": [
@@ -92,7 +95,7 @@
    "updated": "2026-12-26T06:50:40+00:00",
    "url": "https://www.youtube.com/shorts/hek1zzwkNRw",
    "short": true,
-   "views": 2147,
+   "views": 2186,
    "thumb": "https://i1.ytimg.com/vi/hek1zzwkNRw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -110,7 +113,7 @@
    "updated": "2026-12-25T17:50:55+00:00",
    "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
    "short": false,
-   "views": 167310,
+   "views": 168749,
    "thumb": "https://i2.ytimg.com/vi/Y9GgouRfpk0/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -164,7 +167,7 @@
    "updated": "2026-12-25T07:10:09+00:00",
    "url": "https://www.youtube.com/shorts/aZK1UcF2liE",
    "short": true,
-   "views": 2629,
+   "views": 2675,
    "thumb": "https://i2.ytimg.com/vi/aZK1UcF2liE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -182,7 +185,7 @@
    "updated": "2026-12-26T23:52:20+00:00",
    "url": "https://www.youtube.com/watch?v=nV7tjtX9bRE",
    "short": false,
-   "views": 180720,
+   "views": 180915,
    "thumb": "https://i3.ytimg.com/vi/nV7tjtX9bRE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -287,10 +290,10 @@
    "priority": 2,
    "title": "“BTC is an expression of excess liquidity.”",
    "published": "2026-12-22T22:05:52+00:00",
-   "updated": "2026-12-23T07:29:18+00:00",
+   "updated": "2026-12-25T20:55:22+00:00",
    "url": "https://www.youtube.com/shorts/zNBlcdc7Zxc",
    "short": true,
-   "views": 5919,
+   "views": 5952,
    "thumb": "https://i3.ytimg.com/vi/zNBlcdc7Zxc/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -308,7 +311,7 @@
    "updated": "2026-12-24T23:55:53+00:00",
    "url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
    "short": false,
-   "views": 178787,
+   "views": 178867,
    "thumb": "https://i1.ytimg.com/vi/XxW1KzUENe4/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -434,7 +437,7 @@
    "updated": "2026-12-23T23:51:46+00:00",
    "url": "https://www.youtube.com/watch?v=2PoKzD_fWJQ",
    "short": false,
-   "views": 221952,
+   "views": 222010,
    "thumb": "https://i3.ytimg.com/vi/2PoKzD_fWJQ/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -506,7 +509,7 @@
    "updated": "2026-12-22T09:21:32+00:00",
    "url": "https://www.youtube.com/shorts/__wW99J2KYE",
    "short": true,
-   "views": 9959,
+   "views": 9976,
    "thumb": "https://i4.ytimg.com/vi/__wW99J2KYE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -524,7 +527,7 @@
    "updated": "2026-12-23T03:29:57+00:00",
    "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
    "short": false,
-   "views": 101708,
+   "views": 101731,
    "thumb": "https://i2.ytimg.com/vi/M8SuPxnk5Cw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
