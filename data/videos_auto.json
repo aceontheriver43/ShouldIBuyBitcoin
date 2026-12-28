@@ -1,60 +1,67 @@
 {
- "updated": "2026-12-28T01:28:17+00:00",
+ "updated": "2026-12-28T03:02:41+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 4,
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "jarzombek",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "pifagor",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-28T01:28:17+00:00"
+   "checked": "2026-12-28T03:02:41+00:00"
   }
  ],
  "videos": [
@@ -123,7 +130,7 @@
    "updated": "2026-12-27T21:03:26+00:00",
    "url": "https://www.youtube.com/watch?v=_k_TjEbDTRY",
    "short": false,
-   "views": 19054,
+   "views": 19729,
    "thumb": "https://i4.ytimg.com/vi/_k_TjEbDTRY/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ставим Дно по Биткойн(BTC) 4:30 Как покупать Биткойн? 5:40 Локальный разбор по Биткойн 8:50 Готовые стратегии на pifagor.tarde 10:30 Где искать точки в Лонг по Биткойн? 12:30 Что ждет Биткойн в глобальной перспективе? 17:1…",
    "levels": [],
@@ -447,7 +454,7 @@
    "updated": "2026-12-25T20:55:01+00:00",
    "url": "https://www.youtube.com/shorts/BPmCUy_LXGs",
    "short": true,
-   "views": 12906,
+   "views": 12940,
    "thumb": "https://i3.ytimg.com/vi/BPmCUy_LXGs/hqdefault.jpg",
    "desc": "➡️ Смотри НОВЫЙ ВЫПУСК про BTC и АЛЬТУ! Уже на КАНАЛЕ!!!",
    "levels": [],
@@ -735,7 +742,7 @@
    "updated": "2026-12-26T22:36:24+00:00",
    "url": "https://www.youtube.com/watch?v=C8SEGf8eMnw",
    "short": false,
-   "views": 39697,
+   "views": 39706,
    "thumb": "https://i4.ytimg.com/vi/C8SEGf8eMnw/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ещё рано покупать Биткойн(BTC)? 4:00 Как покупать Спот Биткойн? 4:50 Ближайший сценарий цены Биткойн 7:30 Пишем свой индикатор за минуту на pifagor.trade 9:30 Биткойн уже на Дне? 12:30 Когда покупать Спот Эфир(ETH)? 15:00 …",
    "levels": [],
@@ -827,7 +834,7 @@
    "updated": "2026-12-19T01:12:45+00:00",
    "url": "https://www.youtube.com/watch?v=1uCPi3BNpLY",
    "short": false,
-   "views": 38122,
+   "views": 38134,
    "thumb": "https://i2.ytimg.com/vi/1uCPi3BNpLY/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami narodzin AGI? Tempo rozwoju sztucznej inteligencji zaczyna przekraczać najśmielsze oczekiwania. Premiera GPT 6.3 od OpenAI, kolejne przełomy w matematyce, imponujące możliw…",
    "levels": [],
@@ -1025,7 +1032,7 @@
    "updated": "2026-12-13T21:04:49+00:00",
    "url": "https://www.youtube.com/watch?v=lkpWP_qE078",
    "short": false,
-   "views": 51779,
+   "views": 51782,
    "thumb": "https://i1.ytimg.com/vi/lkpWP_qE078/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin jest naprawdę zagrożony? Czy sztuczna inteligencja może złamać kryptografię, na której opiera się bezpieczeństwo kryptowalut? A może jesteśmy świadkami kolejnej fali FUD-u, napędzanej przez n…",
    "levels": [],
@@ -1115,7 +1122,7 @@
    "updated": "2026-12-17T21:43:38+00:00",
    "url": "https://www.youtube.com/watch?v=4Zgy6V-vX9U",
    "short": false,
-   "views": 51072,
+   "views": 51076,
    "thumb": "https://i1.ytimg.com/vi/4Zgy6V-vX9U/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Где будет Дно Биткойн? 7:40 Где крупный капитал покупает Биткойн? 9:20 Как добавить свой индикатор на pifagor.trade? 10:20 Что с моими текущими сделками? 11:10 Как я буду покупать Эфир(ETH)?",
    "levels": [],
@@ -1151,7 +1158,7 @@
    "updated": "2026-12-08T22:23:06+00:00",
    "url": "https://www.youtube.com/watch?v=ybCFVhlO6Gw",
    "short": false,
-   "views": 39267,
+   "views": 39270,
    "thumb": "https://i2.ytimg.com/vi/ybCFVhlO6Gw/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ставим Дно по Биткойн(BTC) 5:00 Что с моими текущими сделками? 7:30 Точки входа в Лонг по Биткойн 9:30 Если страшно покупать 13:20 Ожидания по Эфиру(ETH) 14:50 Когда буду продавать Спот Биткойн?",
    "levels": [],
@@ -1205,7 +1212,7 @@
    "updated": "2026-12-06T21:08:29+00:00",
    "url": "https://www.youtube.com/watch?v=_dNsLLbwsYU",
    "short": false,
-   "views": 66946,
+   "views": 66947,
    "thumb": "https://i4.ytimg.com/vi/_dNsLLbwsYU/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin został złamany przez sztuczną inteligencję? Czy dynamiczny rozwój AI może zagrozić bezpieczeństwu kryptowalut i fundamentom, na których opiera się cały rynek? W dzisiejszym odcinku analizuję …",
    "levels": [],
@@ -1277,7 +1284,7 @@
    "updated": "2026-12-21T09:47:05+00:00",
    "url": "https://www.youtube.com/watch?v=Y7sse9XlZj8",
    "short": false,
-   "views": 83952,
+   "views": 83951,
    "thumb": "https://i2.ytimg.com/vi/Y7sse9XlZj8/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin znajduje się w kluczowym momencie swojego cyklu? Czy obecny strach na rynku kryptowalut przypomina sytuację z 2023 roku, a historia może się powtórzyć? Jednocześnie rozwój sztucznej inteligen…",
    "levels": [],
@@ -1349,7 +1356,7 @@
    "updated": "2026-12-24T15:41:28+00:00",
    "url": "https://www.youtube.com/watch?v=nutw6kJ75RQ",
    "short": false,
-   "views": 43079,
+   "views": 43080,
    "thumb": "https://i3.ytimg.com/vi/nutw6kJ75RQ/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami początku ery superinteligencji? Sztuczna inteligencja zaczyna osiągać 100% w niektórych benchmarkach, pomaga rozwiązywać największe zagadki matematyczne ludzkości, a Google…",
    "levels": [],
@@ -1385,7 +1392,7 @@
    "updated": "2026-11-25T12:01:45+00:00",
    "url": "https://www.youtube.com/watch?v=KP7Lkm5sZPs",
    "short": false,
-   "views": 43228,
+   "views": 43232,
    "thumb": "https://i4.ytimg.com/vi/KP7Lkm5sZPs/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: AI zmienia internet, a giganci technologiczni zaczynają reagować! Czy sztuczna inteligencja zmieni internet nie do poznania? Dlaczego agenci AI są blokowani przed robieniem zakupów? Czy Adobe i tradycyjni deweloperzy gier mają powody do…",
    "levels": [],
@@ -1529,7 +1536,7 @@
    "updated": "2026-12-20T15:36:46+00:00",
    "url": "https://www.youtube.com/watch?v=HlTtRcXCeAE",
    "short": false,
-   "views": 37486,
+   "views": 37487,
    "thumb": "https://i1.ytimg.com/vi/HlTtRcXCeAE/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: 🚨 BINANCE ZHAKOWANE! 6,3 MILIARDA DOLARÓW! Rynek kryptowalut mierzy się z jednym z największych kryzysów bezpieczeństwa w swojej historii. Największa giełda kryptowalut na świecie padła ofiarą gigantycznego cyberataku. Jak to możliwe, ż…",
    "levels": [],
