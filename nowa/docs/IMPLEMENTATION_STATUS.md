@@ -18,17 +18,17 @@ Wyniki i polecenia w [TESTING.md](TESTING.md).
 ## Częściowe
 - „Powiadom mnie o zmianie fazy”: informuje przy następnej wizycie, nie wysyła wiadomości.
 - Alerty cenowe: działają tylko przy otwartej stronie.
-- Mój panel: dane tylko w jednej przeglądarce.
+- Mój panel: dane w jednej przeglądarce, kopia na koncie tylko po kliknięciu.
 - Metodologia i strony prawne: tylko po polsku (metodologia mówi o tym po angielsku).
 
-## Gotowe, ale wyłączone
-- Konta: rejestracja linkiem, logowanie, reset i zmiana hasła, lista urządzeń, kopia portfela na życzenie, eksport, usunięcie konta. Włączenie: [URUCHOMIENIE.md](../../supabase/URUCHOMIENIE.md). Brakuje logowania Google, MFA, onboardingu i automatycznej synchronizacji.
+## Konta (włączone 29.12.2026)
+- rejestracja linkiem, logowanie, reset i zmiana hasła, lista urządzeń, kopia portfela na życzenie, eksport, usunięcie konta. Konfiguracja: [URUCHOMIENIE.md](../../supabase/URUCHOMIENIE.md). Brakuje logowania Google, MFA, onboardingu i automatycznej synchronizacji.
 
 ## Oczekuje
 Etapy 1a–8 z [ROADMAP.md](ROADMAP.md).
 
 ## Zależności zewnętrzne
-Sekrety Cloudflare. Konto Supabase. Domena. Prawnik przed sprzedażą.
+Sekrety Cloudflare. Dane administratora w polityce prywatności. Domena. Prawnik przed sprzedażą.
 
 ## Znane problemy
 - Średni koszt Strategy (`data/site.json`) wpisujemy ręcznie co najmniej raz w miesiącu. Teraz: 75 340 USD z 27.12.2026 (raport 8-K z 28.12).
