@@ -1,4 +1,5 @@
 {
+ "accounts": "",
  "css": [
   "sib.css",
   "sib-extra.css",
@@ -27,6 +28,13 @@
    "sib-extra.js",
    "sib-alerts.js",
    "sib-ux.js"
+  ],
+  "account": [
+   "sib-shell.js",
+   "sib-pricing.js",
+   "sib-extra.js",
+   "sib-ux.js",
+   "sib-konto.js"
   ],
   "text": [
    "sib-shell.js",
@@ -210,6 +218,18 @@
    "desc": "Wpisz zakupy i zobacz średni koszt oraz wynik. Dane zostają w Twojej przeglądarce i nie trafiają na serwer.",
    "bundle": "data",
    "main": "v-page"
+  },
+  {
+   "id": "account",
+   "path": "konto/",
+   "src": "account.html",
+   "nav": "account",
+   "crumb": "acc.nav",
+   "title": "Konto: logowanie i rejestracja | Should I Buy Bitcoin?",
+   "desc": "Darmowe konto Should I Buy Bitcoin?: kopia portfela i ustawień na innym urządzeniu. Bez karty płatniczej.",
+   "bundle": "account",
+   "main": "v-page",
+   "accounts": true
   },
   {
    "id": "premium",

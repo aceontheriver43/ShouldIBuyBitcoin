@@ -422,5 +422,205 @@
  "pr.lead": [
   "Jedno wydanie dziennie: co zmieniło się na rynku i pięć wiadomości z linkami do źródeł. Czytasz w minutę lub dwie.",
   "One edition a day: what changed in the market and five stories linked to their sources. A one or two minute read."
+ ],
+ "acc.nav": [
+  "Konto",
+  "Account"
+ ],
+ "acc.h1": [
+  "Twoje konto",
+  "Your account"
+ ],
+ "acc.lead": [
+  "Konto jest darmowe i nie wymaga karty. Daje kopię portfela i ustawień, którą wczytasz na innym urządzeniu. Ze strony możesz dalej korzystać bez konta.",
+  "The account is free and needs no card. It keeps a copy of your portfolio and settings that you can load on another device. You can still use the site without an account."
+ ],
+ "acc.loading": [
+  "Sprawdzam, czy jesteś zalogowany…",
+  "Checking whether you are logged in…"
+ ],
+ "acc.tabs": [
+  "Logowanie i rejestracja",
+  "Log in and sign up"
+ ],
+ "acc.login": [
+  "Zaloguj się",
+  "Log in"
+ ],
+ "acc.register": [
+  "Załóż konto",
+  "Sign up"
+ ],
+ "acc.forgot": [
+  "Nie pamiętam hasła",
+  "Forgot password"
+ ],
+ "acc.email": [
+  "Adres e-mail",
+  "Email address"
+ ],
+ "acc.pass": [
+  "Hasło",
+  "Password"
+ ],
+ "acc.newpass": [
+  "Nowe hasło",
+  "New password"
+ ],
+ "acc.curpass": [
+  "Obecne hasło",
+  "Current password"
+ ],
+ "acc.passhint": [
+  "Co najmniej 10 znaków. Dobrze działa kilka przypadkowych słów.",
+  "At least 10 characters. A few random words work well."
+ ],
+ "acc.show": [
+  "Pokaż hasło",
+  "Show password"
+ ],
+ "acc.remember": [
+  "Nie wylogowuj mnie na tym urządzeniu przez 30 dni",
+  "Keep me logged in on this device for 30 days"
+ ],
+ "acc.reglead": [
+  "Podaj adres, a wyślemy Ci link. Hasło ustawisz po jego otwarciu.",
+  "Enter your address and we will send you a link. You will set a password after opening it."
+ ],
+ "acc.terms": [
+  "Akceptuję",
+  "I accept the"
+ ],
+ "acc.terms1": [
+  "regulamin",
+  "terms"
+ ],
+ "acc.terms2": [
+  "i znam",
+  "and have read the"
+ ],
+ "acc.terms3": [
+  "politykę prywatności",
+  "privacy policy"
+ ],
+ "acc.sendlink": [
+  "Wyślij link",
+  "Send link"
+ ],
+ "acc.forgotlead": [
+  "Wyślemy link do ustawienia nowego hasła.",
+  "We will send a link to set a new password."
+ ],
+ "acc.senth": [
+  "Sprawdź skrzynkę",
+  "Check your inbox"
+ ],
+ "acc.sent": [
+  "Jeśli adres jest poprawny, za chwilę przyjdzie wiadomość z linkiem. Link działa 24 godziny. Zajrzyj też do folderu ze spamem.",
+  "If the address is correct, a message with a link will arrive shortly. The link works for 24 hours. Check your spam folder too."
+ ],
+ "acc.again": [
+  "Użyj innego adresu lub wyślij ponownie",
+  "Use another address or send again"
+ ],
+ "acc.seth": [
+  "Ustaw hasło",
+  "Set a password"
+ ],
+ "acc.setbtn": [
+  "Zapisz hasło i przejdź do konta",
+  "Save password and open account"
+ ],
+ "acc.never": [
+  "Nigdy nie prosimy o seed phrase, klucze prywatne ani hasła do giełd.",
+  "We never ask for your seed phrase, private keys or exchange passwords."
+ ],
+ "acc.logout": [
+  "Wyloguj się",
+  "Log out"
+ ],
+ "acc.copyh": [
+  "Portfel i ustawienia na koncie",
+  "Portfolio and settings on your account"
+ ],
+ "acc.copylead": [
+  "Nic nie wysyłamy bez Twojego kliknięcia. Kopia obejmuje portfel, obserwowanych ekspertów, plan DCA, plan wyjścia i ustawienia. Późniejsze zmiany w przeglądarce nie trafiają na konto same.",
+  "We send nothing until you click. The copy covers your portfolio, followed experts, DCA plan, exit plan and settings. Later changes in this browser are not added to the account automatically."
+ ],
+ "acc.copyput": [
+  "Zapisz kopię na koncie",
+  "Save copy to account"
+ ],
+ "acc.copyget": [
+  "Wczytaj kopię na to urządzenie",
+  "Load copy on this device"
+ ],
+ "acc.copydel": [
+  "Usuń kopię z konta",
+  "Delete copy from account"
+ ],
+ "acc.yes": [
+  "Tak, zrób to",
+  "Yes, do it"
+ ],
+ "acc.no": [
+  "Anuluj",
+  "Cancel"
+ ],
+ "acc.sech": [
+  "Hasło i urządzenia",
+  "Password and devices"
+ ],
+ "acc.passh": [
+  "Zmień hasło",
+  "Change password"
+ ],
+ "acc.passbtn": [
+  "Zmień hasło",
+  "Change password"
+ ],
+ "acc.devh": [
+  "Zalogowane urządzenia",
+  "Logged-in devices"
+ ],
+ "acc.others": [
+  "Wyloguj inne urządzenia",
+  "Log out other devices"
+ ],
+ "acc.datah": [
+  "Twoje dane",
+  "Your data"
+ ],
+ "acc.export": [
+  "Pobierz dane konta (JSON)",
+  "Download account data (JSON)"
+ ],
+ "acc.delh": [
+  "Usuń konto",
+  "Delete account"
+ ],
+ "acc.dellead": [
+  "Usuwa konto i zapisaną na nim kopię. Tego nie da się cofnąć. Dane w tej przeglądarce zostają.",
+  "Deletes the account and the copy saved in it. This cannot be undone. Data in this browser stays."
+ ],
+ "acc.delbtn": [
+  "Usuń konto na zawsze",
+  "Delete account forever"
+ ],
+ "acc.cardh": [
+  "Zachowaj portfel na innym urządzeniu",
+  "Keep your portfolio on another device"
+ ],
+ "acc.cardp": [
+  "Załóż darmowe konto i zapisz na nim kopię. Bez karty płatniczej.",
+  "Create a free account and save a copy there. No payment card."
+ ],
+ "acc.cardbtn": [
+  "Załóż konto lub zaloguj się",
+  "Sign up or log in"
+ ],
+ "pn.lead@konta": [
+  "Dane zapisują się w tej przeglądarce. Na serwer trafiają tylko wtedy, gdy sam zapiszesz kopię na koncie.",
+  "Your data is saved in this browser. It reaches a server only if you save a copy to your account."
  ]
 }

@@ -8,6 +8,7 @@ Składnia w szablonach:
   <p>{{klucz}}</p>              tekst PL z i18n.json; angielski trafia do data-ux-en (podmienia go assets/sib-ux.js)
   <nav aria-label="{{a:klucz}}">  tekst w atrybucie; angielski trafia do data-ux-en-label
   %ROOT%                        droga do katalogu /nowa/ ("", "../" albo "../../")
+  <!--konta-->…<!--/konta-->    tylko gdy konta są włączone (pole "accounts" w site.json); klucz z dopiskiem @konta zastępuje wtedy zwykły tekst
   %V:plik.js%                   adres pliku z assets/ ze skrótem treści (?v=…), żeby przeglądarka nie trzymała starej wersji
 """
 import hashlib
@@ -37,8 +38,10 @@ def rel_root(path):
     return "../" * len([x for x in path.split("/") if x])
 
 
-def translate(src, tr, page):
+def translate(src, tr, page, accounts=False):
     def get(k):
+        if accounts and k + "@konta" in tr:
+            return tr[k + "@konta"]
         if k not in tr:
             raise SystemExit(f"[strony] {page}: brak klucza {k} w src/i18n.json")
         return tr[k]
@@ -71,6 +74,7 @@ def preload(page):
 def render(page, cfg, tr):
     path = page["path"]
     root = rel_root(path)
+    accounts = cfg.get("accounts") or ""
     title, desc = page["title"], page["desc"]
     nav = page["nav"]
     out = read("shell.html")
@@ -86,17 +90,20 @@ def render(page, cfg, tr):
     js.update({"root": root or "./", "assets": root + "assets/", "privacy": root + "prawne/prywatnosc.html", "page": page["id"]})
     for k in ("state", "static", "history", "news", "home"):
         js[k] = root + cfg["js"][k]
+    if accounts:
+        js["accounts"] = accounts
     rep = {
         "TITLE": html.escape(title), "DESC": html.escape(desc), "URL": SITE + path, "SITE": SITE,
         "OGTITLE": html.escape(page.get("og", title)), "ROBOTS": '<meta name="robots" content="noindex">' if NOINDEX else "",
         "LD": json.dumps(ld(page), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "CRUMBS": crumbs, "SUBNAV": sub, "BODY": read("pages", page["src"]), "SCRIPTS": scripts, "BODYCLASS": page.get("cls", ""), "PRE": preload(page),
         "MAINCLASS": page.get("main", ""), "CFG": json.dumps(js, ensure_ascii=False).replace("</", "<\\/"), "PAGE": page["id"],
-        "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"]),
+        "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"] + (["sib-konto.css"] if accounts else [])),
     }
     for _ in range(2):
         out = re.sub(r"%([A-Z]+)%", lambda m: rep.get(m[1], m[0]), out)
-    out = translate(out, tr, page["id"])
+    out = re.sub(r"<!--/?konta-->" if accounts else r"\s*<!--konta-->.*?<!--/konta-->", "", out, flags=re.S)
+    out = translate(out, tr, page["id"], bool(accounts))
     # aktywna pozycja menu
     keys = {nav, nav.split(".")[0]}
 
@@ -126,8 +133,9 @@ def sitemap(pages, extra):
 
 def outputs():
     cfg, tr = json.loads(read("site.json")), json.loads(read("i18n.json"))
-    out = {os.path.join(p["path"], "index.html"): render(p, cfg, tr) for p in cfg["pages"]}
-    out["sitemap.xml"] = sitemap(cfg["pages"], cfg["sitemap_extra"])
+    # None = strona wyłączona, pliku ma nie być
+    out = {os.path.join(p["path"], "index.html"): render(p, cfg, tr) if cfg.get("accounts") or not p.get("accounts") else None for p in cfg["pages"]}
+    out["sitemap.xml"] = sitemap([p for p in cfg["pages"] if not p.get("accounts")], cfg["sitemap_extra"])
     return out
 
 
@@ -142,7 +150,9 @@ def main(argv):
         if old == text:
             continue
         bad.append(name)
-        if "--check" not in argv:
+        if "--check" not in argv and text is None:
+            os.remove(path)
+        elif "--check" not in argv:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)

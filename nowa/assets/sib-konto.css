@@ -1,0 +1,28 @@
+/* Konto: ładowane tylko, gdy konta są włączone (site.json → accounts). */
+.v2 .v-acc{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:var(--tx);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.v2 .v-acc:hover,.v2 .v-acc[aria-current]{border-color:var(--or)}
+@media (max-width:420px){.v2 .sib-nav-open .v-tools{flex-wrap:wrap}}
+.k-wrap form,.k-wrap [data-form]{display:grid;gap:10px;margin-top:14px}
+.k-box{max-width:520px}
+.k-wrap form label:not(.sib-cb):not(.sib-cb *){font-weight:600;font-size:14.5px;margin-top:4px}
+.sib .k-wrap input[type=password]{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:46px;color:var(--tx)}
+.sib .k-wrap input[type=email],.sib .k-wrap input[type=password]{font-size:16px}
+.k-wrap form .sib-btn{justify-self:start;margin-top:6px}
+.k-wrap .sib-cb p{margin:0}
+.k-hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;overflow:hidden}
+.k-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line)}
+.k-tabs a{padding:12px 14px;color:var(--mu);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px}
+.k-tabs a[aria-current]{color:var(--tx);border-color:var(--or)}
+.k-alt{color:var(--or2);justify-self:start;padding:6px 0}
+.k-msg{max-width:720px;padding:12px 16px;border:1px solid var(--line2);border-left:4px solid var(--or);border-radius:12px;background:var(--card);margin:0 0 16px}
+.k-msg.ok{border-left-color:var(--green)}
+.k-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.k-row p{margin:0;overflow-wrap:anywhere}.k-row .sib-small{display:block}
+.k-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.k-dl>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.k-dl dt{font-weight:700}.k-dl dd{margin:4px 0 0;color:var(--mu);font-size:14.5px}
+.k-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.k-ask{margin-top:14px;padding:14px 16px;border:1px solid var(--or);border-radius:12px}.k-ask p{margin-top:0}
+.k-h{font-size:15px;margin:14px 0 6px}
+.k-dev{list-style:none;margin:0 0 12px;padding:0}.k-dev li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.k-wrap details{margin-top:16px}.k-wrap summary{min-height:32px;cursor:pointer}
+.v2 .k-danger{background:#ff7f7f}
