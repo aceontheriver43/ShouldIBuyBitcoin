@@ -235,6 +235,17 @@
    "main": "v-page"
   },
   {
+   "id": "tax",
+   "path": "akademia/podatek/",
+   "src": "tax.html",
+   "nav": "academy.tax",
+   "crumb": "tax.crumb",
+   "title": "Podatek od kryptowalut: jak działa PIT-38 | Should I Buy Bitcoin?",
+   "desc": "Kiedy płaci się podatek od Bitcoina, co jest kosztem i do kiedy złożyć PIT-38. Na podstawie strony Ministerstwa Finansów i artykułów doradcy podatkowego.",
+   "bundle": "text",
+   "main": "sib-doc v-doc"
+  },
+  {
    "id": "panel",
    "path": "panel/",
    "src": "panel.html",
@@ -274,8 +285,8 @@
    "src": "premium.html",
    "nav": "premium",
    "crumb": null,
-   "title": "Premium: plan DCA, plan wyjścia i PIT-38 (wersja testowa) | Should I Buy Bitcoin?",
-   "desc": "Testowa wersja Premium: plan zakupów i sprzedaży według własnych zasad, powiadomienia i pomoc przy PIT-38. 30 dni za darmo, bez karty.",
+   "title": "Premium: plan DCA, plan wyjścia i powiadomienia (wersja testowa) | Should I Buy Bitcoin?",
+   "desc": "Testowa wersja Premium: plan zakupów i sprzedaży według własnych zasad oraz powiadomienia w przeglądarce i mailem. 30 dni za darmo, bez karty.",
    "bundle": "premium",
    "css": [
     "sib-premium.css",

@@ -27,5 +27,6 @@ nohup python3 -I $REPO/supabase/tests/gate.py >gate.log 2>&1 &
 nohup auth/auth serve >>auth.log 2>&1 &
 PGRST_DB_URI="postgres://authenticator@localhost:5455/postgres" PGRST_DB_SCHEMAS=public PGRST_DB_ANON_ROLE=anon PGRST_JWT_SECRET=$SECRET PGRST_SERVER_PORT=3001 nohup ./postgrest >rest.log 2>&1 &
 # funkcja alerts w Node z udawanymi cenami i serwerem push (sterowanie: http://127.0.0.1:8095)
-nohup node $REPO/supabase/tests/fn.mjs >fn.log 2>&1 &
+openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout smtp.key -out smtp.pem -subj /CN=localhost -addext subjectAltName=DNS:localhost 2>/dev/null
+CERT=$W NODE_EXTRA_CA_CERTS=$W/smtp.pem nohup node $REPO/supabase/tests/fn.mjs >fn.log 2>&1 &
 sleep 2

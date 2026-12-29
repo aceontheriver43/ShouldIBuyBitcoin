@@ -119,9 +119,33 @@
     if (d.f === "w") for (var i = 1; i <= 7; i++) days.push(o(i, new Date(Date.UTC(2024, 0, i)).toLocaleDateString(loc(), { weekday: "long", timeZone: "UTC" }), +d.d === i));
     if (d.f === "m") for (var j = 1; j <= 28; j++) days.push(o(j, L === "en" ? "day " + j : j + ". dnia", +d.d === j));
     return '<div class="dca-day"><h4>' + (L === "en" ? "Purchase day" : "Dzień zakupu") + '</h4><div class="dca-day-f"><label><span>' + (L === "en" ? "Reminder" : "Przypomnienie") + '</span><select data-day="f">' + o("", L === "en" ? "off" : "wyłączone", !d.f) + o("w", L === "en" ? "every week" : "co tydzień", d.f === "w") + o("m", L === "en" ? "every month" : "co miesiąc", d.f === "m") + "</select></label>" +
-      (d.f ? "<label><span>" + (L === "en" ? "When" : "Kiedy") + '</span><select data-day="d">' + days.join("") + "</select></label><label><span>" + (L === "en" ? "Amount" : "Kwota") + " (" + esc(d.c) + ')</span><input data-day="a" inputmode="decimal" autocomplete="off" value="' + esc(d.a || "") + '" placeholder="500"></label>' : "") + "</div>" +
-      (d.f ? '<p class="sib-small">' + (L === "en" ? "The reminder arrives after 8:00 Polish time, if alerts are on." : "Przypomnienie przyjdzie po 8:00 czasu polskiego, jeśli powiadomienia są włączone.") + "</p>" : "") + "</div>";
+      (d.f ? "<label><span>" + (L === "en" ? "When" : "Kiedy") + '</span><select data-day="d">' + days.join("") + "</select></label>" + (budget() ? "" : "<label><span>" + (L === "en" ? "Amount" : "Kwota") + " (" + esc(d.c) + ')</span><input data-day="a" inputmode="decimal" autocomplete="off" value="' + esc(d.a || "") + '" placeholder="500"></label>') : "") + "</div>" +
+      (d.f ? '<p class="sib-small">' + (L === "en" ? "The reminder arrives after 8:00 Polish time, if alerts are on." : "Przypomnienie przyjdzie po 8:00 czasu polskiego, jeśli powiadomienia są włączone.") + "</p>" : "") + "</div>" + budgetForm();
   }
+  /* budżet miesięczny: D.budget = { m: kwota, c: waluta, x: { faza: mnożnik } }. Ten sam wzór ma dayAmount w supabase/functions/alerts/check.js */
+  var PHASES = { bear: ["Bessa", "Bear market"], accum: ["Akumulacja", "Accumulation"], bull: ["Hossa", "Bull market"], dist: ["Dystrybucja", "Distribution"], mixed: ["Niejednoznaczna", "Unclear"] }, PHASE = null;
+  function budget() { return D.budget && D.budget.m > 0 ? D.budget : null; }
+  function budgetNow() {
+    var b = budget(), d = D.day || {}; if (!b) return null;
+    var x = PHASE && b.x && b.x[PHASE] != null ? +b.x[PHASE] : 1, n = 1, t = new Date();
+    if (d.f === "w") { n = 0; for (var i = 1, e = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate(); i <= e; i++) if ((new Date(t.getFullYear(), t.getMonth(), i).getDay() || 7) === +d.d) n++; }
+    return { x: x, month: b.m * x, n: n || 1, one: b.m * x / (n || 1) };
+  }
+  function budgetForm() {
+    var en = L === "en", b = D.budget || {}, c = b.c || D.cur, now = budgetNow(), cash = function (v) { return c === "PLN" ? fmt(v) + " zł" : c === "EUR" ? fmt(v) + " €" : "$" + fmt(v); }, x1 = function (v) { return fmt(v, v % 1 ? (v * 10 % 1 ? 2 : 1) : 0) + "×"; };
+    return '<div class="dca-day"><h4>' + (en ? "Monthly budget" : "Budżet miesięczny") + '</h4><div class="dca-day-f"><label><span>' + (en ? "Regular purchases a month" : "Na regularne zakupy w miesiącu") + " (" + esc(c) + ')</span><input data-bud="m" inputmode="decimal" autocomplete="off" value="' + esc(b.m || "") + '" placeholder="1000"></label></div>' +
+      (now ? '<p class="sib-small">' + (en ? "Choose how much of the budget you want to spend in each market phase. 1× is the full budget, 0× means no purchase." : "Wybierz, jaką część budżetu chcesz wydać w każdej fazie rynku. 1× to cały budżet, 0× to brak zakupu.") + '</p><div class="dca-ph">' + Object.keys(PHASES).map(function (k) {
+        var v = b.x && b.x[k] != null ? +b.x[k] : 1; return '<label class="' + (k === PHASE ? "on" : "") + '"><span>' + PHASES[k][en ? 1 : 0] + (k === PHASE ? " <b>" + (en ? "today" : "dziś") + "</b>" : "") + '</span><select data-bud="' + k + '">' + [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3].map(function (o) { return '<option value="' + o + '"' + (o === v ? " selected" : "") + ">" + x1(o) + "</option>"; }).join("") + "</select></label>"; }).join("") + "</div>" +
+        '<p class="dca-bud" role="status"><b>' + (now.x === 0 ? (en ? "This month your plan says: no purchase" : "W tym miesiącu Twój plan mówi: bez zakupu") : (en ? "This month: " : "W tym miesiącu: ") + cash(now.month)) + "</b>" +
+        (now.x && D.day && D.day.f === "w" ? " <span>" + (en ? now.n + " purchases of " : "Zakupy: " + now.n + ", każdy po ") + cash(now.one) + "</span>" : "") + "</p>" +
+        '<p class="sib-small">' + (PHASE ? (en ? "Calculated for the confirmed phase: " : "Liczone dla potwierdzonej fazy: ") + PHASES[PHASE][en ? 1 : 0] + ". " : (en ? "We could not load the market phase, so we count 1×. " : "Nie udało się wczytać fazy rynku, więc liczymy 1×. ")) + (en ? "The multipliers are your rules, not our recommendation. The price levels above have their own amounts." : "Mnożniki to Twoje zasady, nie nasza rekomendacja. Poziomy cen powyżej mają osobne kwoty.") + "</p>" : "") + "</div>";
+  }
+  fetch(CFG.home || "../data/home.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { var r = j.phase.runs, k = r[r.length - 1].ph; if (PHASES[k]) { PHASE = k; renderDca(); } }).catch(function () {});
+  root.addEventListener("change", function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute("data-bud"), v = e.target.value; if (!k) return;
+    if (k === "m") { v = Math.min(num(v) || 0, 1e9); D.budget = v ? { m: v, c: (D.budget && D.budget.c) || D.cur, x: (D.budget && D.budget.x) || {} } : null; } else D.budget.x[k] = +v;
+    dsave(); renderDca(); var n = root.querySelector('[data-bud="' + k + '"]'); if (n) n.focus();
+  });
   root.addEventListener("change", function (e) {
     var k = e.target.getAttribute && e.target.getAttribute("data-day"), v = e.target.value; if (!k) return;
     if (k === "f") D.day = v ? { f: v, d: 1, a: D.day ? D.day.a : 0, c: D.day ? D.day.c : D.cur } : null;
@@ -154,16 +178,13 @@
   loadMk(); setInterval(function () { if (document.visibilityState === "visible") loadMk(); }, 5 * 60 * 1000);
   /* =================== NARZĘDZIA PREMIUM =================== */
   var T2 = function (pl, en) { return L === "en" ? en : pl; };
-  var DEMO = { tab: "whatif", done: {} };
+  var DEMO = { tab: "exit", done: {} };
   var LS = function (k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
   var LSset = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (k === "sib:app:exit") planChanged(); };
   var cache = {};
   function getJ(url) { if (!cache[url]) cache[url] = fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); return cache[url]; }
   var DATA = (CFG.data || "../data/");
-  function pln(x, d) { return x == null || !isFinite(x) ? "—" : fmt(x, d || 0) + " zł"; }
   function pct(x, d) { return x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x), d == null ? 1 : d) + "%"; }
-  function monthName(m) { var p = m.split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(loc(), { month: "short", year: "numeric" }); }
-  function loadChart() { return window.Chart ? Promise.resolve() : new Promise(function (res, rej) { var x = document.createElement("script"); x.src = (CFG.assets || "../assets/") + "vendor/chart.umd.min.js"; x.onload = res; x.onerror = rej; document.head.appendChild(x); }); }
   function showDemo(k, scroll) {
     DEMO.tab = k;
     Array.prototype.forEach.call(root.querySelectorAll("[data-demo]"), function (b) { var on = b.dataset.demo === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
@@ -172,56 +193,9 @@
     renderDemo(k);
     if (scroll) { var s = root.querySelector("#dema"); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
-  function renderDemo(k) { DEMO.started = true; var f = { whatif: dWhatif, exit: dExit, pit: dPit, "import": dImport, report: dReport, check: dCheck }[k]; if (f) f(); }
+  function renderDemo(k) { DEMO.started = true; var f = { exit: dExit, report: dReport, check: dCheck }[k]; if (f) f(); }
 
-  /* ---------- 1. co by było gdyby ---------- */
-  var WI = LS("sib:app:whatif", { start: "2020-01", mode: "dca", amt: 500, once: 10000, rate: 4 });
-  var wiChart = null;
-  function dWhatif() {
-    var el = root.querySelector("#d-whatif"); if (!el) return;
-    getJ(DATA + "compare.json").then(function (C) {
-      var ms = C.months, last = ms.length - 1;
-      while (last > 0 && (C.btc_usd[last] == null || C.usdpln[last] == null || C.gold_pln[last] == null)) last--;
-      var px = { btc: [], spx: [], gold: [] };
-      ms.forEach(function (m, i) { var fx = C.usdpln[i]; px.btc.push(C.btc_usd[i] && fx ? C.btc_usd[i] * fx : null); px.spx.push(C.spx_usd[i] && fx ? C.spx_usd[i] * fx : null); px.gold.push(C.gold_pln[i]); });
-      var si = Math.max(0, ms.indexOf(WI.start)); if (si >= last) si = Math.max(0, last - 12);
-      var n = last - si + 1, r = Math.max(0, Math.min(30, +WI.rate || 0)) / 100 / 12, A = WI.mode === "dca" ? Math.max(1, +WI.amt || 0) : Math.max(1, +WI.once || 0);
-      function run(arr) {
-        var u = 0, inv = 0, vals = [];
-        for (var i = si; i <= last; i++) {
-          if (arr[i] == null) return null;
-          if (WI.mode === "dca" || i === si) { u += A / arr[i]; inv += A; }
-          vals.push(u * arr[i]);
-        }
-        return { inv: inv, val: vals[vals.length - 1], vals: vals };
-      }
-      var dep = (function () { var b = 0, inv = 0, vals = []; for (var i = si; i <= last; i++) { if (i > si) b *= 1 + r; if (WI.mode === "dca" || i === si) { b += A; inv += A; } vals.push(b); } return { inv: inv, val: vals[vals.length - 1], vals: vals }; })();
-      var res = [["btc", "Bitcoin", "#FF7029", run(px.btc)]].concat(C.status && C.status.spx && C.status.spx.ok ? [["spx", "S&P 500", "#7fb4ff", run(px.spx)]] : []).concat([["gold", T2("Złoto", "Gold"), "#f5c15a", run(px.gold)], ["dep", T2("Lokata ", "Deposit ") + fmt(WI.rate, 1) + "%", "#A1A1AA", dep]]);
-      var invLine = []; for (var i = si, c = 0; i <= last; i++) { if (WI.mode === "dca" || i === si) c += A; invLine.push(c); }
-      var opts = ms.slice(0, last).map(function (m) { return '<option value="' + m + '"' + (m === ms[si] ? " selected" : "") + ">" + monthName(m) + "</option>"; }).reverse().join("");
-      el.innerHTML = '<div class="wi-form"><label><span>' + T2("Start", "Start") + '</span><select data-wi="start">' + opts + '</select></label>' +
-        '<label><span>' + T2("Sposób", "Mode") + '</span><select data-wi="mode"><option value="dca"' + (WI.mode === "dca" ? " selected" : "") + ">" + T2("co miesiąc (DCA)", "monthly (DCA)") + '</option><option value="once"' + (WI.mode === "once" ? " selected" : "") + ">" + T2("jednorazowo", "lump sum") + "</option></select></label>" +
-        '<label><span>' + (WI.mode === "dca" ? T2("Kwota miesięcznie (zł)", "Monthly amount (PLN)") : T2("Kwota jednorazowa (zł)", "Lump sum (PLN)")) + '</span><input data-wi="' + (WI.mode === "dca" ? "amt" : "once") + '" inputmode="decimal" value="' + (WI.mode === "dca" ? WI.amt : WI.once) + '"></label>' +
-        '<label><span>' + T2("Lokata, % rocznie", "Deposit, % a year") + '</span><input data-wi="rate" inputmode="decimal" value="' + WI.rate + '"></label></div>' +
-        '<div class="wi-res">' + res.map(function (x) { var o = x[3]; return '<div class="wi-card" style="--c:' + x[2] + '"><small>' + esc(x[1]) + "</small>" + (o ? "<b>" + pln(o.val) + '</b><span class="' + (o.val >= o.inv ? "up" : "dn") + '">' + pct((o.val / o.inv - 1) * 100) + "</span>" : "<b>—</b><span>" + T2("wkrótce", "coming soon") + "</span>") + "</div>"; }).join("") + "</div>" +
-        '<p class="sib-small">' + T2("Wpłacono łącznie: ", "Total invested: ") + "<b>" + pln(invLine[invLine.length - 1]) + "</b> · " + monthName(ms[si]) + " – " + monthName(ms[last]) + " (" + n + T2(" mies.)", " months)") + " · " + T2("wycena według cen z początku miesiąca ", "valued at start-of-month prices, ") + monthName(ms[last]) + "</p>" +
-        '<label class="sib-check wi-log"><input type="checkbox" data-wi="log"' + (WI.log ? " checked" : "") + "> " + T2("Skala logarytmiczna (lepiej widać mniejsze aktywa)", "Logarithmic scale (smaller assets easier to see)") + "</label>" +
-        '<div class="wi-chart"><canvas id="wi-canvas" aria-label="' + T2("Wykres wartości portfeli", "Portfolio value chart") + '"></canvas></div>' +
-        '<p class="sib-small">' + T2("Ceny z pierwszego dnia notowań w miesiącu. Bitcoin: Bitstamp; złoto: NBP (1 g); kurs USD/PLN: NBP", "Prices from the first trading day of each month. Bitcoin: Bitstamp; gold: NBP (1 g); USD/PLN: NBP") + (C.status && C.status.spx && C.status.spx.ok ? T2("; S&P 500: indeks (bez dywidend)", "; S&P 500: index (no dividends)") : T2(". S&P 500: czekamy na darmowe źródło danych z potwierdzoną licencją – pojawi się tu po jego potwierdzeniu", ". S&P 500: waiting for a free data source with a confirmed licence – it will appear here once confirmed")) + T2(". Bez prowizji, spreadów i podatku Belki. Wyniki z przeszłości nie gwarantują przyszłych.", ". No fees, spreads or tax. Past results do not guarantee future ones.") + "</p>";
-      loadChart().then(function () {
-        var cv = root.querySelector("#wi-canvas"); if (!cv || !window.Chart) return;
-        if (wiChart) wiChart.destroy();
-        var labels = ms.slice(si, last + 1).map(monthName);
-        var ds = res.filter(function (x) { return x[3]; }).map(function (x) { return { label: x[1], data: x[3].vals, borderColor: x[2], backgroundColor: x[2], borderWidth: x[0] === "btc" ? 2.5 : 1.8, pointRadius: 0, tension: 0.2 }; });
-        ds.push({ label: T2("Wpłacone", "Invested"), data: invLine, borderColor: "#52525B", borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0 });
-        wiChart = new Chart(cv, { type: "line", data: { labels: labels, datasets: ds }, options: { animation: false, responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
-          plugins: { legend: { labels: { color: "#A1A1AA", boxWidth: 12 } }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ": " + pln(c.parsed.y); } } } },
-          scales: { x: { ticks: { color: "#71717A", maxTicksLimit: 6 }, grid: { color: "rgba(255,255,255,.04)" } }, y: { type: WI.log ? "logarithmic" : "linear", ticks: { color: "#71717A", callback: function (v) { return fmt(v / 1000) + T2(" tys.", "k"); } }, grid: { color: "rgba(255,255,255,.06)" } } } } });
-      }).catch(function () {});
-    }).catch(function () { el.innerHTML = '<p class="sib-warn">' + T2("Dane do symulatora pojawią się po najbliższej automatycznej aktualizacji (co godzinę).", "Simulator data will appear after the next automatic update (hourly).") + "</p>"; });
-  }
-
-  /* ---------- 2. plan wyjścia ---------- */
+  /* ---------- 1. plan wyjścia ---------- */
   var EX = LS("sib:app:exit", null);
   function dExit() {
     var el = root.querySelector("#d-exit"); if (!el) return;
@@ -240,85 +214,10 @@
       (EX.ex ? '<p class="sib-small dca-ex">' + T2("Przykładowe progi (1,5×, 2×, 2,5× i 3× dzisiejszej ceny) – zmień je na własne.", "Example thresholds (1.5×, 2×, 2.5× and 3× today’s price) – change them to your own.") + "</p>" : "") +
       '<ul class="dca-list">' + rows + "</ul>" +
       '<dl class="dca-dl ex-sum"><dt>' + T2("Gdy wszystkie progi zostaną osiągnięte, otrzymasz", "If all thresholds are reached you get") + "</dt><dd>" + money(got) + "</dd><dt>" + T2("Zostanie Ci", "You keep") + "</dt><dd>" + fmt(left, 4) + " BTC</dd></dl>" +
-      '<p class="sib-small">' + T2("Po włączeniu powiadomień w planie DCA damy znać także o tych progach. To Twoje zasady, nie nasza rekomendacja.", "Once you turn on alerts in the DCA plan, we also let you know about these thresholds. These are your rules, not our recommendation.") + "</p>";
+      '<p class="sib-small">' + T2("Damy znać o progu w przeglądarce i mailem, jeśli włączysz <a href=\"#sib-alerts\">powiadomienia</a>. To Twoje zasady, nie nasza rekomendacja.", "We let you know about a threshold in the browser and by e-mail if you turn on <a href=\"#sib-alerts\">alerts</a>. These are your rules, not our recommendation.") + "</p>";
   }
 
-  /* ---------- 3. PIT-38 ---------- */
-  var PIT = LS("sib:app:pit", null), NBPC = LS("sib:app:nbp", {});
-  var thisYear = new Date().getFullYear();
-  if (!PIT) PIT = { year: thisYear, prev: 0, ex: true, tx: [{ id: "p1", d: thisYear + "-03-10", t: "buy", a: 2000, c: "PLN" }, { id: "p2", d: thisYear + "-05-20", t: "buy", a: 300, c: "USD" }, { id: "p3", d: thisYear + "-11-05", t: "sell", a: 1500, c: "PLN" }] };
-  function prevDay(iso) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
-  function nbpRate(c, iso) {
-    if (c === "PLN") return Promise.resolve({ mid: 1, date: iso });
-    var key = c + iso; if (NBPC[key]) return Promise.resolve(NBPC[key]);
-    var to = prevDay(iso), from = new Date(Date.parse(to) - 10 * 864e5).toISOString().slice(0, 10);
-    return fetch("https://api.nbp.pl/api/exchangerates/rates/A/" + c + "/" + from + "/" + to + "/?format=json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { var l = j.rates[j.rates.length - 1]; NBPC[key] = { mid: l.mid, date: l.effectiveDate, no: l.no }; LSset("sib:app:nbp", NBPC); return NBPC[key]; });
-  }
-  function dPit() {
-    var el = root.querySelector("#d-pit"); if (!el) return;
-    var tx = PIT.tx.slice().sort(function (a, b) { return a.d.localeCompare(b.d); });
-    Promise.all(tx.map(function (x) { return nbpRate(x.c, x.d).then(function (r) { return Object.assign({}, x, { r: r }); }, function () { return Object.assign({}, x, { err: true }); }); })).then(function (rows) {
-      var inc = 0, cost = 0, errs = 0;
-      var body = rows.map(function (x) {
-        var plnV = x.err ? null : x.a * x.r.mid, iny = x.d.slice(0, 4) === String(PIT.year);
-        if (plnV != null && iny) { if (x.t === "sell") inc += plnV; else cost += plnV; }
-        if (x.err) errs++;
-        return "<tr" + (iny ? "" : ' class="pit-other"') + "><td>" + esc(x.d) + "</td><td>" + (x.t === "sell" ? T2("sprzedaż", "sale") : T2("zakup", "purchase")) + "</td><td>" + fmt(x.a, 2) + " " + esc(x.c) + "</td><td>" + (x.c === "PLN" ? "—" : x.err ? '<span class="sib-warn">' + T2("brak kursu", "no rate") + "</span>" : fmt(x.r.mid, 4) + " <small>(" + esc(x.r.date) + ")</small>") + "</td><td>" + (plnV == null ? "—" : pln(plnV, 2)) + '</td><td><button type="button" class="sib-icon" data-pitdel="' + esc(x.id) + '" aria-label="' + T2("Usuń", "Remove") + '">✕</button></td></tr>';
-      }).join("");
-      var prev = Math.max(0, +PIT.prev || 0), allCost = cost + prev, gain = Math.max(0, inc - allCost), carry = Math.max(0, allCost - inc), base = Math.round(gain), tax = Math.round(base * 0.19);
-      var years = []; for (var y = thisYear; y >= thisYear - 5; y--) years.push(y);
-      el.innerHTML = '<form class="pit-add" id="pit-add" novalidate><label><span>' + T2("Data", "Date") + '</span><input type="date" name="d" max="' + new Date().toISOString().slice(0, 10) + '" required></label><label><span>' + T2("Rodzaj", "Type") + '</span><select name="t"><option value="buy">' + T2("zakup", "purchase") + '</option><option value="sell">' + T2("sprzedaż", "sale") + '</option></select></label><label><span>' + T2("Kwota", "Amount") + '</span><input name="a" inputmode="decimal" placeholder="1000"></label><label><span>' + T2("Waluta", "Currency") + '</span><select name="c"><option>PLN</option><option>USD</option><option>EUR</option></select></label><button class="sib-btn" type="submit">' + T2("Dodaj", "Add") + '</button></form><p class="sib-msg" id="pit-msg" role="status"></p>' +
-        (PIT.ex ? '<p class="sib-small dca-ex">' + T2("Przykładowe transakcje – usuń je i wpisz własne albo wczytaj plik w zakładce „Import z giełd”.", "Example transactions – remove them and enter your own, or load a file in the “Exchange import” tab.") + "</p>" : "") +
-        '<div class="ap-table-wrap"><table class="ap-table pit-table"><thead><tr><th>' + T2("Data", "Date") + "</th><th>" + T2("Rodzaj", "Type") + "</th><th>" + T2("Kwota", "Amount") + "</th><th>" + T2("Kurs NBP (dzień przed)", "NBP rate (day before)") + "</th><th>PLN</th><th></th></tr></thead><tbody>" + (body || '<tr><td colspan="6">' + T2("Brak transakcji", "No transactions") + "</td></tr>") + "</tbody></table></div>" +
-        '<div class="pit-grid"><div class="sib-card pit-form"><div class="pit-top"><b>PIT-38 · ' + T2("kryptoaktywa", "crypto-assets") + '</b><label>' + T2("Rok ", "Year ") + '<select data-pityear>' + years.map(function (y) { return "<option" + (y === +PIT.year ? " selected" : "") + ">" + y + "</option>"; }).join("") + "</select></label></div>" +
-        '<dl class="pit-dl"><dt>' + T2("Przychód (sprzedaż za PLN/waluty)", "Income (sales for fiat)") + "</dt><dd>" + pln(inc, 2) + "</dd><dt>" + T2("Koszty poniesione w roku (zakupy)", "Costs incurred in the year (purchases)") + "</dt><dd>" + pln(cost, 2) + "</dd>" +
-        "<dt>" + T2("Nadwyżka kosztów z lat ubiegłych", "Excess costs from previous years") + '</dt><dd><input class="ap-in" data-pitprev inputmode="decimal" value="' + esc(PIT.prev) + '"> zł</dd>' +
-        "<dt>" + T2("Dochód", "Profit") + "</dt><dd>" + pln(gain, 2) + '</dd><dt class="pit-tax">' + T2("Podatek 19% (od podstawy zaokrąglonej do pełnych zł)", "Tax 19% (on base rounded to whole PLN)") + '</dt><dd class="pit-tax">' + pln(tax) + "</dd>" +
-        "<dt>" + T2("Nadwyżka kosztów do przeniesienia na kolejny rok", "Excess costs carried to next year") + "</dt><dd>" + pln(carry, 2) + "</dd></dl></div>" +
-        '<div class="pit-info sib-small"><p>' + T2("Zasady w skrócie: przychodem jest sprzedaż kryptowalut za złotówki lub inną walutę albo zapłata nimi za towar. Wymiana jednej kryptowaluty na drugą nie powoduje podatku. Kosztem są wydatki na zakup poniesione w danym roku – jeśli przewyższają przychód, nadwyżka przechodzi na kolejny rok.", "In short: income is selling crypto for PLN or another currency, or paying with it. Swapping one crypto for another is not taxed. Costs are purchase expenses incurred in the year – any excess carries over to the next year.") + "</p><p>" + T2("Kurs: średni NBP (tabela A) z ostatniego dnia roboczego przed transakcją, pobierany bezpośrednio z api.nbp.pl.", "Rate: NBP average (table A) from the last business day before the transaction, fetched directly from api.nbp.pl.") + (errs ? " <b class=\"sib-warn\">" + T2("Nie udało się pobrać części kursów – sprawdź połączenie.", "Some rates could not be fetched – check your connection.") + "</b>" : "") + "</p><p><b>" + T2("Pomoc w obliczeniach, nie doradztwo podatkowe. Przed złożeniem zeznania sprawdź aktualne przepisy lub skonsultuj się z doradcą.", "Calculation aid, not tax advice. Check current rules or consult an adviser before filing.") + "</b></p></div></div>";
-    });
-  }
-
-  /* ---------- 4. import z giełd ---------- */
-  var IMP = null;
-  var SAMPLE = "Date(UTC),Pair,Side,Price,Executed,Amount,Fee\n" + thisYear + "-02-03 09:15:22,BTCUSDT,BUY,98250.10,0.00102BTC,100.21USDT,0.00000102BTC\n" + thisYear + "-04-17 18:02:10,BTCPLN,BUY,352000,0.00142BTC,499.84PLN,0.5PLN\n" + thisYear + "-07-08 12:40:51,BTCEUR,BUY,61200.55,0.00163BTC,99.76EUR,0.1EUR\n" + thisYear + "-10-21 07:31:05,BTCPLN,SELL,401000,0.00100BTC,401.00PLN,0.4PLN\n";
-  function splitCsv(line, sep) { var out = [], cur = "", q = false; for (var i = 0; i < line.length; i++) { var ch = line[i]; if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; } else if (ch === sep && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(function (s) { return s.trim(); }); }
-  function parseCsv(txt) {
-    var lines = txt.replace(/^﻿/, "").split(/\r?\n/).filter(function (l) { return l.trim(); }).slice(0, 2001);
-    if (lines.length < 2) throw new Error(T2("plik jest pusty", "the file is empty"));
-    var sep = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ";" : ",";
-    var h = splitCsv(lines[0], sep).map(function (x) { return x.toLowerCase(); });
-    var find = function (re) { for (var i = 0; i < h.length; i++) if (re.test(h[i])) return i; return -1; };
-    var iD = find(/date|time|data|czas/), iS = find(/side|type|typ|rodzaj|operac|kierunek/), iA = find(/^amount|total|kwota|wartość|wartosc|suma/), iP = find(/pair|market|rynek|para|symbol/);
-    if (iD < 0 || iS < 0 || iA < 0) throw new Error(T2("nie rozpoznano kolumn (potrzebne: data, rodzaj transakcji, kwota)", "columns not recognised (need: date, side, amount)"));
-    var rows = lines.slice(1).map(function (l) {
-      var c = splitCsv(l, sep), side = (c[iS] || "").toLowerCase(), amtRaw = c[iA] || "", m = amtRaw.replace(/\s/g, "").match(/^([\d.,]+)([A-Za-z]*)$/);
-      if (!m) return null;
-      var a = parseFloat(m[1].replace(/,(?=\d{1,2}$)/, ".").replace(/,/g, "")), cur = (m[2] || (c[iP] || "").replace(/^BTC/i, "") || "PLN").toUpperCase();
-      var d = (c[iD] || "").slice(0, 10).replace(/\./g, "-");
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isFinite(a)) return null;
-      return { d: d, t: /sell|sprzed|ask/.test(side) ? "sell" : "buy", a: a, c: ["PLN", "USD", "EUR"].indexOf(cur) >= 0 ? cur : "?", raw: cur, pair: c[iP] || "" };
-    }).filter(Boolean);
-    return { rows: rows, cols: h.length, sep: sep };
-  }
-  function dImport() {
-    var el = root.querySelector("#d-import"); if (!el) return;
-    var t = IMP && IMP.rows, skip = t ? t.filter(function (x) { return x.c === "?"; }).length : 0;
-    el.innerHTML = '<div class="imp-drop"><label class="sib-btn"><input type="file" accept=".csv,text/csv" data-impfile hidden>' + T2("Wybierz plik CSV", "Choose a CSV file") + '</label><button type="button" class="sib-btn sib-ghost" data-impsample>' + T2("Wczytaj przykładowy plik", "Load sample file") + '</button><p class="sib-small">' + T2("Obsługiwane są pliki z kolumnami daty, rodzaju transakcji i kwoty. Porównaj wynik z plikiem, bo giełdy zapisują historię na różne sposoby. Do 2 MB i 2000 wierszy. Bez haseł i kluczy API.", "Files with date, side and amount columns are supported. Compare the result with your file, because exchanges save history in different ways. Up to 2 MB and 2000 rows. No passwords or API keys.") + "</p></div>" +
-      '<p class="sib-msg" id="imp-msg" role="status">' + (IMP && IMP.err ? esc(IMP.err) : "") + "</p>" +
-      (t ? '<p><b>' + T2("Rozpoznano transakcji: ", "Transactions recognised: ") + t.length + "</b> · " + T2("zakupy: ", "purchases: ") + t.filter(function (x) { return x.t === "buy"; }).length + " · " + T2("sprzedaże: ", "sales: ") + t.filter(function (x) { return x.t === "sell"; }).length + (IMP.name ? " · " + esc(IMP.name) : "") + "</p>" +
-        '<div class="ap-table-wrap"><table class="ap-table"><thead><tr><th>' + T2("Data", "Date") + "</th><th>" + T2("Para", "Pair") + "</th><th>" + T2("Rodzaj", "Type") + "</th><th>" + T2("Kwota", "Amount") + "</th></tr></thead><tbody>" + t.slice(0, 10).map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td>" + esc(x.pair) + "</td><td>" + (x.t === "sell" ? T2("sprzedaż", "sale") : T2("zakup", "purchase")) + "</td><td>" + fmt(x.a, 2) + " " + esc(x.raw) + "</td></tr>"; }).join("") + "</tbody></table></div>" + (t.length > 10 ? '<p class="sib-small">' + T2("…i jeszcze ", "…and ") + (t.length - 10) + "</p>" : "") +
-        (skip ? '<p class="sib-warn">' + T2("Pominiemy w PIT-38 transakcje w innej walucie niż PLN, USD i EUR: ", "PIT-38 will skip transactions in currencies other than PLN, USD and EUR: ") + skip + ". " + T2("Wymiana kryptowaluty na inną, także na USDT lub USDC, nie jest przychodem ani kosztem.", "Swapping one crypto for another, including USDT or USDC, is neither income nor a cost.") + "</p>" : "") +
-        (skip === t.length ? "" : '<p><button type="button" class="sib-btn" data-imptopit>' + T2("Przenieś do PIT-38 →", "Send to PIT-38 →") + "</button></p>") : "");
-  }
-  function impLoad(txt, name) {
-    try { if (txt.length > 2e6) throw new Error(T2("plik większy niż 2 MB", "file larger than 2 MB")); IMP = parseCsv(txt); IMP.name = name; if (!IMP.rows.length) IMP.err = T2("Nie znaleziono transakcji w pliku.", "No transactions found in the file."); }
-    catch (e) { IMP = { err: T2("Nie udało się odczytać pliku: ", "Could not read the file: ") + e.message }; }
-    dImport();
-  }
-
-  /* ---------- 5. raport tygodniowy ---------- */
+  /* ---------- 2. raport tygodniowy ---------- */
   var REP_SEL = 0;
   function dReport() {
     var el = root.querySelector("#d-report"); if (!el) return;
@@ -356,7 +255,7 @@
     });
   }
   function dfmt2(s) { var d = new Date(s); return isNaN(d) ? esc(s || "") : d.toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); }
-  /* ---------- 7. checklista bezpieczeństwa ---------- */
+  /* ---------- 3. checklista bezpieczeństwa ---------- */
   var CK = LS("sib:app:check", {});
   var STEPS = [
     ["Włącz 2FA w aplikacji (nie SMS) na giełdzie i w poczcie", "Turn on app-based 2FA (not SMS) on the exchange and e-mail", "Użyj aplikacji typu Authenticator. Kody SMS można przechwycić przez duplikat karty SIM.", "Use an authenticator app. SMS codes can be intercepted with a SIM swap."],
@@ -383,36 +282,21 @@
     var tb = e.target.closest("[data-demo]"); if (tb) { showDemo(tb.dataset.demo); return; }
     var go = e.target.closest("[data-demo-go]"); if (go && go.dataset.demoGo !== "dca") { e.preventDefault(); showDemo(go.dataset.demoGo, true); return; }
     var xd = e.target.closest("[data-exdel]"); if (xd) { EX.levels = EX.levels.filter(function (x) { return x.id !== xd.dataset.exdel; }); EX.ex = false; LSset("sib:app:exit", EX); dExit(); return; }
-    var pd = e.target.closest("[data-pitdel]"); if (pd) { PIT.tx = PIT.tx.filter(function (x) { return x.id !== pd.dataset.pitdel; }); PIT.ex = false; LSset("sib:app:pit", PIT); dPit(); return; }
-    if (e.target.closest("[data-impsample]")) { impLoad(SAMPLE, T2("przyklad.csv", "sample.csv")); return; }
-    if (e.target.closest("[data-imptopit]") && IMP && IMP.rows) {
-      if (PIT.ex) { PIT.tx = []; PIT.ex = false; }
-      var fiat = IMP.rows.filter(function (x) { return x.c !== "?"; });
-      fiat.forEach(function (x, i) { PIT.tx.push({ id: "i" + Date.now().toString(36) + i, d: x.d, t: x.t, a: x.a, c: x.c }); });
-      PIT.year = +fiat[0].d.slice(0, 4) || PIT.year; LSset("sib:app:pit", PIT); showDemo("pit", true); return;
-    }
     if (e.target.closest("[data-ckreset]")) { CK = {}; LSset("sib:app:check", CK); dCheck(); return; }
   });
   root.addEventListener("change", function (e) {
     var t = e.target;
     if (t.matches("[data-rep-sel]")) { REP_SEL = +t.value || 0; dReport(); return; }
-    if (t.dataset.wi === "log") { WI.log = t.checked; LSset("sib:app:whatif", WI); dWhatif(); return; }
-    if (t.dataset.wi) { WI[t.dataset.wi] = t.dataset.wi === "start" || t.dataset.wi === "mode" ? t.value : num(t.value) || 0; LSset("sib:app:whatif", WI); dWhatif(); return; }
     if (t.hasAttribute("data-exbtc")) { EX.btc = num(t.value) || 0; LSset("sib:app:exit", EX); dExit(); return; }
-    if (t.hasAttribute("data-pityear")) { PIT.year = +t.value; LSset("sib:app:pit", PIT); dPit(); return; }
-    if (t.hasAttribute("data-pitprev")) { PIT.prev = num(t.value) || 0; LSset("sib:app:pit", PIT); dPit(); return; }
-    if (t.hasAttribute("data-impfile") && t.files && t.files[0]) { var fl = t.files[0]; if (fl.size > 2e6) { IMP = { err: T2("Plik jest większy niż 2 MB.", "The file is larger than 2 MB.") }; dImport(); return; } var rd = new FileReader(); rd.onload = function () { impLoad(String(rd.result), fl.name); }; rd.readAsText(fl); return; }
     if (t.dataset.ck != null) { CK[t.dataset.ck] = t.checked; LSset("sib:app:check", CK); dCheck(); var n = root.querySelector('[data-ck="' + t.dataset.ck + '"]'); if (n) n.focus(); return; }
   });
   root.addEventListener("submit", function (e) {
     var f = e.target;
     if (f.id === "ex-add") { e.preventDefault(); var pp = num(f.elements.p.value), ss = num(f.elements.s.value), m = root.querySelector("#ex-msg"); if (!pp || !ss || ss > 100) { m.textContent = T2("Podaj próg ceny i procent od 1 do 100.", "Enter a price threshold and a percentage from 1 to 100."); m.className = "sib-msg warn"; return; } if (EX.ex) { EX.levels = []; EX.ex = false; } if (EX.levels.length >= 10) return; EX.levels.push({ p: pp, s: ss, c: D.cur, id: Date.now().toString(36) }); LSset("sib:app:exit", EX); dExit(); return; }
-    if (f.id === "pit-add") { e.preventDefault(); var d = f.elements.d.value, a = num(f.elements.a.value), mm = root.querySelector("#pit-msg"); if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !a) { mm.textContent = T2("Podaj datę i kwotę.", "Enter a date and an amount."); mm.className = "sib-msg warn"; return; } if (PIT.ex) { PIT.tx = []; PIT.ex = false; } if (PIT.tx.length >= 300) return; PIT.tx.push({ id: Date.now().toString(36), d: d, t: f.elements.t.value, a: a, c: f.elements.c.value }); PIT.year = +d.slice(0, 4); LSset("sib:app:pit", PIT); dPit(); return; }
   });
   var dsec = root.querySelector("#dema");
   if (dsec && "IntersectionObserver" in window) { var dio = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { dio.disconnect(); renderDemo(DEMO.tab); } }, { rootMargin: "600px 0px" }); dio.observe(dsec); } else renderDemo(DEMO.tab);
   var hk = { "#raport": "report", "#wyjscie": "exit" }[location.hash]; if (hk) setTimeout(function () { showDemo(hk, true); }, 300);
-  /* po odblokowaniu narzędzi wykres trzeba narysować od nowa, bo w ukrytym bloku nie miał wymiarów */
   document.addEventListener("sib:unlock", function () { renderDca(); if (DEMO.started) renderDemo(DEMO.tab); });
   apply();
 })();

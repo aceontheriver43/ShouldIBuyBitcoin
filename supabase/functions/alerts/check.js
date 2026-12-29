@@ -14,8 +14,18 @@ export function warsaw(now) {
   return { date, hour: +p.hour, day: +p.day, weekday: new Date(date + "T12:00:00Z").getUTCDay() || 7 };
 }
 
-/** px: { USD, EUR, PLN } albo null, gdy ceny nie udało się pobrać. Zwraca nowy stan i listę wiadomości. */
-export function check(row, px, now) {
+/** Kwota na dziś z budżetu: miesięczny budżet × mnożnik fazy, a przy zakupach co tydzień podzielony przez liczbę takich dni w miesiącu.
+    Ten sam wzór liczy strona (budgetNow w nowa/assets/sib-app.js). Bez budżetu: kwota wpisana ręcznie. */
+export function dayAmount(plan, phase, date) {
+  const d = plan.day || {}, b = plan.budget; if (!b || !num(b.m)) return { a: num(d.a), c: CURS.includes(d.c) ? d.c : "PLN" };
+  const raw = phase && b.x ? +b.x[phase] : 1, x = Number.isFinite(raw) && raw >= 0 && raw <= 5 ? raw : 1; let n = 1;
+  if (d.f === "w") { const [y, m] = date.split("-").map(Number); n = 0; for (let i = 1; i <= new Date(Date.UTC(y, m, 0)).getUTCDate(); i++) if ((new Date(Date.UTC(y, m - 1, i)).getUTCDay() || 7) === +d.d) n++; }
+  return { a: num(b.m) * x / (n || 1), c: CURS.includes(b.c) ? b.c : "PLN", x, phase: phase || null };
+}
+const PH = { bear: ["Bessa", "Bear market"], accum: ["Akumulacja", "Accumulation"], bull: ["Hossa", "Bull market"], dist: ["Dystrybucja", "Distribution"], mixed: ["Niejednoznaczna", "Unclear"] };
+
+/** phase: potwierdzona faza rynku albo null. px: { USD, EUR, PLN } albo null, gdy ceny nie udało się pobrać. Zwraca nowy stan i listę wiadomości. */
+export function check(row, px, now, phase = null) {
   const en = row.lang === "en", plan = row.plan || {}, old = (row.state && row.state.hit) || {}, hit = {}, out = [];
   const T = (pl, e) => (en ? e : pl), foot = T(" Przypomnienie o Twoim planie, nie porada.", " Reminder of your own plan, not advice.");
   const levels = (list, kind) => (Array.isArray(list) ? list : []).slice(0, 12).forEach((x) => {
@@ -33,8 +43,9 @@ export function check(row, px, now) {
   levels(plan.dca, "d"); levels(plan.exit, "x");
   const w = warsaw(now), d = plan.day; let day = row.state && row.state.day;
   if (d && day !== w.date && w.hour >= 8 && (d.f === "w" ? +d.d === w.weekday : d.f === "m" && +d.d === w.day)) {
-    day = w.date; const c = CURS.includes(d.c) ? d.c : "PLN";
-    out.push({ t: T("Dziś Twój dzień zakupu", "Today is your purchase day"), b: (num(d.a) ? T("Kwota w Twoim planie: ", "Amount in your plan: ") + money(+d.a, c, row.lang) + ". " : "") + (px ? T("Cena BTC: ", "BTC price: ") + money(px[c], c, row.lang) + "." : "") + foot, tag: "sib-day-" + day, url: "aplikacja/#plan-dca" });
+    day = w.date; const m = dayAmount(plan, phase, w.date), c = m.c;
+    out.push({ t: T("Dziś Twój dzień zakupu", "Today is your purchase day"), b: (m.x === 0 ? T("Twój plan na tę fazę rynku: bez zakupu. ", "Your plan for this market phase: no purchase. ") : m.a ? T("Kwota w Twoim planie: ", "Amount in your plan: ") + money(m.a, c, row.lang) + ". " : "")
+      + (m.phase && PH[m.phase] && m.x != null ? T("Faza: ", "Phase: ") + PH[m.phase][en ? 1 : 0] + ", " + T("mnożnik ", "multiplier ") + String(m.x).replace(".", en ? "." : ",") + ". " : "") + (px ? T("Cena BTC: ", "BTC price: ") + money(px[c], c, row.lang) + "." : "") + foot, tag: "sib-day-" + day, url: "aplikacja/#plan-dca" });
   }
   const state = { hit }; if (day) state.day = day;
   return { state, out };

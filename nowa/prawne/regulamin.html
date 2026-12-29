@@ -23,9 +23,9 @@
 <li><b>Administrator</b> to <span class="sib-todo" data-admin="name">[imię i nazwisko / nazwa firmy]</span>, <span class="sib-todo" data-admin="address">[adres]</span>, e-mail: <span class="sib-todo" data-admin="email">[e-mail kontaktowy]</span>.</li>
 <li><b>Użytkownik</b> to każda osoba korzystająca z Serwisu.</li>
 <li><b>Konto</b> to bezpłatne, dobrowolne konto Użytkownika, przypisane do jego adresu e-mail i chronione hasłem.</li>
-<li><b>Plan DCA</b> to ustawione przez Użytkownika poziomy cen, kwoty i dzień zakupu zapisane w jego przeglądarce.</li>
-<li><b>Narzędzia Premium</b> to narzędzia ze strony Premium: Plan DCA, plan wyjścia, symulator, kalkulator PIT-38, import transakcji, raport tygodniowy i checklista bezpieczeństwa.</li>
-<li><b>Powiadomienia Premium</b> to powiadomienia push o osiągnięciu przez cenę BTC poziomów z Planu DCA i progów planu wyjścia oraz o dniu zakupu ustawionym przez Użytkownika.</li>
+<li><b>Plan DCA</b> to ustawione przez Użytkownika poziomy cen, kwoty, dzień zakupu i budżet miesięczny zapisane w jego przeglądarce.</li>
+<li><b>Narzędzia Premium</b> to narzędzia ze strony Premium: Plan DCA, plan wyjścia, raport tygodniowy i checklista bezpieczeństwa.</li>
+<li><b>Powiadomienia Premium</b> to powiadomienia push w przeglądarce i wiadomości e-mail o osiągnięciu przez cenę BTC poziomów z Planu DCA i progów planu wyjścia oraz o dniu zakupu ustawionym przez Użytkownika.</li>
 </ul>
 
 <h2>§ 2. Usługi</h2>
@@ -38,7 +38,7 @@
 <h2>§ 3. Wymagania techniczne</h2>
 <ol>
 <li>Do korzystania z Serwisu potrzebne są: urządzenie z dostępem do internetu, aktualna przeglądarka z włączonym JavaScriptem oraz pamięcią strony (localStorage).</li>
-<li>Powiadomienia push wymagają przeglądarki obsługującej Push API (np. Chrome, Edge, Firefox, Safari 16.4 lub nowsze) i zgody na powiadomienia. Na iPhonie i iPadzie stronę trzeba dodać do ekranu początkowego.</li>
+<li>Powiadomienia push wymagają przeglądarki obsługującej Push API (np. Chrome, Edge, Firefox, Safari 16.4 lub nowsze) i zgody na powiadomienia. Na iPhonie i iPadzie stronę trzeba dodać do ekranu początkowego. Powiadomienia e-mail przychodzą na adres Konta.</li>
 <li>Szczególne zagrożenia związane z korzystaniem z internetu to m.in. złośliwe oprogramowanie, phishing i podszywanie się pod znane osoby lub serwisy. Administrator nigdy nie prosi o hasła do giełd, klucze prywatne ani frazę seed.</li>
 </ol>
 
@@ -48,7 +48,7 @@
 <li>Umowa o Powiadomienia Premium zostaje zawarta na czas nieokreślony z chwilą ich włączenia przez posiadacza Konta.</li>
 <li>Umowa o prowadzenie Konta zostaje zawarta na czas nieokreślony, gdy Użytkownik zaakceptuje Regulamin i otworzy link wysłany na podany adres. Użytkownik może ją rozwiązać w każdej chwili i bez kosztów przyciskiem „Usuń konto”. Konto i zapisana na nim kopia są wtedy trwale usuwane.</li>
 <li>Konto nie zastępuje własnej kopii zapasowej. Użytkownik może w każdej chwili pobrać swoje dane w Koncie i w Moim panelu.</li>
-<li>Użytkownik może w każdej chwili, bez podania przyczyny i bez kosztów, rozwiązać umowę o Powiadomienia Premium: przyciskiem „Wyłącz na tym urządzeniu”. Powiadomienia kończą się też po wylogowaniu.</li>
+<li>Użytkownik może w każdej chwili, bez podania przyczyny i bez kosztów, rozwiązać umowę o Powiadomienia Premium: przyciskami „Wyłącz na tym urządzeniu” i „Wyłącz e-mail”. Powiadomienia push kończą się też po wylogowaniu. Powiadomienia e-mail przychodzą także po wylogowaniu, aż do ich wyłączenia.</li>
 <li>Administrator może zakończyć bezpłatną usługę z zachowaniem 14 dni wypowiedzenia, informując o tym w Serwisie, a posiadaczy Kont także mailem. Z ważnych przyczyn, takich jak naruszenie § 6 albo nadużycia techniczne, może to zrobić ze skutkiem natychmiastowym.</li>
 </ol>
 
@@ -57,6 +57,7 @@
 <li>Powiadomienie oznacza wyłącznie, że cena BTC w wybranym źródle doszła do poziomu lub progu ustawionego przez Użytkownika albo że nadszedł ustawiony przez niego dzień zakupu. Nie jest zachętą do zakupu ani sprzedaży.</li>
 <li>Cena jest sprawdzana mniej więcej co 5 minut, także przy zamkniętym Serwisie. Przypomnienie o dniu zakupu przychodzi po godzinie 8:00 czasu polskiego.</li>
 <li>Cena w źródle (Kraken, Bitstamp, kursy NBP) może różnić się od ceny na giełdzie, z której korzysta Użytkownik. Powiadomienie może przyjść z opóźnieniem albo wcale, np. przez tryb oszczędzania baterii, wyłączone powiadomienia w systemie lub awarię dostawcy. Nie należy opierać decyzji wyłącznie na powiadomieniu.</li>
+<li>Powiadomienia e-mail mają limit dobowy: 10 wiadomości na Konto i 100 łącznie dla wszystkich Kont. Po jego wyczerpaniu wiadomość e-mail nie zostanie wysłana.</li>
 <li>Dla każdego poziomu i progu przychodzi jedno powiadomienie. Kolejne przychodzi dopiero, gdy cena wcześniej oddali się od niego o więcej niż 3%: w górę od poziomu zakupu, w dół od progu wyjścia.</li>
 </ol>
 

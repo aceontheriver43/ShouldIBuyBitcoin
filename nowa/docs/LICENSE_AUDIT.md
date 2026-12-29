@@ -38,7 +38,7 @@ Rozróżniamy: **dostęp** (czy wolno pobierać), **użytek komercyjny**, **wyś
 | 20 | CoinGlass (ręcznie przepisywane) | open interest, funding | 🔴 | **wyłączone** |
 | 21 | CoinGecko – Demo API | cena do alertów w przeglądarce | 🟡→ | **zastąpione** alternative.me |
 | 22 | Strony HTML youtube.com | ID kanału, opis kanału | 🔴 | **wyłączone** (regulamin YouTube) |
-| 23 | Stooq (S&P 500) | symulator „co by było gdyby” | 🔴 | **wyłączone** do czasu licencji |
+| 23 | Stooq (S&P 500) | dawny symulator (usunięty) | 🔴 | **wyłączone** do czasu licencji |
 | 24 | Wartości z artykułów prasowych i serwisów analitycznych (thedailyscout, cryptoactu, forklog, lookintobitcoin, Glassnode przez prasę) | ręczne odczyty i „archiwum sygnalizatora” | 🔴 | **usunięte** ze strony i z danych |
 
 Koszt miesięczny wszystkich źródeł w becie: **0 zł**.
@@ -73,7 +73,7 @@ Pola: dostawca · URL · dane · funkcje zależne · licencja · koszt mies. · 
 ### 3. Bitstamp – publiczne API OHLC
 - **URL:** `https://www.bitstamp.net/api/v2/ohlc/btcusd/`
 - **Dane:** dzienne zamknięcia BTC/USD od 18.08.2011.
-- **Funkcje:** ATH, spadek, dni od ATH, średnie 200D/200W, Puell (szacunek), historia wyniku, faza rynku, symulator, backtest.
+- **Funkcje:** ATH, spadek, dni od ATH, średnie 200D/200W, Puell (szacunek), historia wyniku, faza rynku, backtest.
 - **Licencja:** nie znaleźliśmy publicznych warunków dotyczących danych rynkowych. Podobne giełdy (Kraken, Coinbase) zabraniają komercyjnej redystrybucji danych rynkowych.
 - **Koszt:** 0 zł. **Komercyjnie:** niejasne. **Limity:** łagodne (pobieramy raz na godzinę przyrostowo).
 - **Podpis:** „Bitstamp” w stopce i przy historii.
@@ -93,7 +93,7 @@ Pola: dostawca · URL · dane · funkcje zależne · licencja · koszt mies. · 
 ### 5. NBP – API
 - **URL:** `https://api.nbp.pl/`
 - **Dane:** kursy średnie (tabela A), cena złota.
-- **Funkcje:** przeliczenia na PLN, PIT-38, symulator (złoto).
+- **Funkcje:** przeliczenia na PLN.
 - **Licencja:** ponowne wykorzystanie dozwolone, z podaniem źródła „nbp.pl” i daty aktualności; bez logo i bez sugerowania poparcia NBP.
 - **Koszt:** 0 zł. **Podpis:** „NBP” + data. **Przechowywanie:** tak.
 - **Warunki:** https://nbp.pl/ (zasady ponownego wykorzystywania) · **Zweryfikowano:** 16.12.2026 · **Rekomendacja:** zostawić.
