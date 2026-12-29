@@ -2,7 +2,7 @@
 
 ## 2.7.1-beta (29.12.2026)
 - Ikona konta w nagłówku każdej podstrony pokazuje, czy jesteś zalogowany.
-- Logowanie przez Google, bez skryptów Google na stronie. Przycisk pojawia się po wpisaniu identyfikatora klienta w `site.json` (`accounts.google`).
+- Logowanie przez Google, bez skryptów Google na stronie. Identyfikator klienta jest w `site.json` (`accounts.google`), sekret nie jest potrzebny.
 
 ## 2.7.0-beta (29.12.2026)
 - Konta użytkowników na Supabase (`konto/`): rejestracja linkiem z e-maila, logowanie, reset i zmiana hasła, kopia portfela na życzenie, usunięcie konta. Notatki i filmy zostają w przeglądarce.

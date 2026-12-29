@@ -22,7 +22,7 @@ Wyniki i polecenia w [TESTING.md](TESTING.md).
 - Metodologia i strony prawne: tylko po polsku (metodologia mówi o tym po angielsku).
 
 ## Konta (włączone 29.12.2026)
-- rejestracja linkiem, logowanie, reset i zmiana hasła, lista urządzeń, kopia portfela na życzenie, eksport, usunięcie konta. Konfiguracja: [URUCHOMIENIE.md](../../supabase/URUCHOMIENIE.md). Brakuje logowania Google, MFA, onboardingu i automatycznej synchronizacji.
+- rejestracja linkiem, logowanie, reset i zmiana hasła, lista urządzeń, kopia portfela na życzenie, eksport, usunięcie konta. Konfiguracja: [URUCHOMIENIE.md](../../supabase/URUCHOMIENIE.md). Logowanie przez Google bez sekretu i bez skryptów Google. Brakuje MFA, onboardingu i automatycznej synchronizacji.
 
 ## Oczekuje
 Etapy 1a–8 z [ROADMAP.md](ROADMAP.md).

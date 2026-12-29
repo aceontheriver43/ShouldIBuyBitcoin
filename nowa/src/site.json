@@ -1,7 +1,8 @@
 {
  "accounts": {
   "url": "https://uyircvfkoihumvpayvxv.supabase.co",
-  "key": "sb_publishable_T7VVABJJTX0shMOBKY2vkA_s94xHhfI"
+  "key": "sb_publishable_T7VVABJJTX0shMOBKY2vkA_s94xHhfI",
+  "google": "99151855167-svkujsecfj7lm2bf9od53ncni7gv5aed.apps.googleusercontent.com"
  },
  "css": [
   "sib.css",
