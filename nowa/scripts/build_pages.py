@@ -103,6 +103,7 @@ def render(page, cfg, tr):
         crumbs = f'<nav class="v-crumbs" aria-label="{{{{a:crumbs}}}}"><a href="%ROOT%">{{{{nav.home}}}}</a><i aria-hidden="true">/</i>' + (
             '<a href="%ROOT%analizy/">{{nav.analysis}}</a><i aria-hidden="true">/</i>' if nav.startswith("analysis.") and nav != "analysis.overview" else
             '<a href="%ROOT%aktualnosci/">{{nav.news}}</a><i aria-hidden="true">/</i>' if nav.startswith("news.") else
+            '<a href="%ROOT%akademia/">{{nav.academy}}</a><i aria-hidden="true">/</i>' if nav.startswith("academy.") else
             '<a href="%ROOT%panel/">{{nav.panel}}</a><i aria-hidden="true">/</i>' if nav.startswith("panel.") else "") + \
             f'<span aria-current="page">{{{{{page["crumb"]}}}}}</span></nav>'
     sub = read("subnav.html") if nav.startswith("analysis") else ""

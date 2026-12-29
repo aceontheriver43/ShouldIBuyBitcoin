@@ -38,14 +38,13 @@ Ankieta z zapisem do prywatnego arkusza, pasek BETA, status danych, „Twój Bit
 | **Weekly Brief + newsletter** | wysoka (powrót użytkowników) | dostawca e‑mail (np. Brevo, darmowy próg), obowiązki RODO | Tylko podwójne potwierdzenie (double opt‑in), osobna zgoda, nie łączyć z ankietą ani listą oczekujących, bez wysyłki masowej przed konfiguracją i akceptacją. Treść: automatyczny raport z `build_report.py` + 2–3 zdania od autora. |
 | **Archiwum trafności ekspertów (track record)** | średnia | ręczna weryfikacja cytatów, ryzyko sporów | Zrobione 29.12.2026 w Premium (`supabase/trafnosc.sql`, `build_track.py`). Nowy raport co 6 miesięcy. Do zrobienia: osoby jeszcze niesprawdzone. |
 | Time Machine (ocena z wybranego dnia) | średnia | niski, silnik to umie (`evalAt`) | tylko ocena okazji; ryzyko bez historii |
-| Premium: alerty e‑mail/push przy zmianie fazy | wysoka | rozszerzenie `supabase/functions/alerts` | push działa dla planu użytkownika, brakuje zmiany fazy i e‑maili |
+| Premium: alerty e‑mail/push przy zmianie fazy | wysoka | rozszerzenie `supabase/functions/alerts` | push i e‑mail działają dla planu użytkownika, brakuje zmiany fazy |
 | Premium: plan DCA z backtestem i raportem PDF | wysoka | średni | dane cen własne (Bitstamp – licencja do wyjaśnienia) |
 | Synchronizacja między urządzeniami / konta | średnia | konta = dane osobowe, backend | dopiero po hostingu poza GitHub Pages |
 | PWA z powiadomieniami | średnia | niski | pierwszy krok przed aplikacją natywną |
 | Aplikacja natywna | niska na start | 99 USD/rok Apple, 25 USD Google, prowizje sklepów | dopiero gdy PWA potwierdzi popyt |
 | Płatności | – | operator płatności, regulamin, prawo konsumenta | **nie uruchamiać** bez zgody i przeglądu prawnego |
 | Promocja „pierwsze 100 osób – 199 zł/rok” | – | – | przeanalizowana w `BUSINESS_MODEL.md`, **nieopublikowana** |
-| Kalkulator podatku PIT-38 | średnia | ryzyko błędów podatkowych | tylko z wyraźnym zastrzeżeniem |
 
 ## Ocena funkcji Premium
 Premium powinno sprzedawać wygodę, nie dostęp do samej oceny (konkurenci dają oceny za darmo). Kandydaci, od najmocniejszego: alerty przy zmianie fazy i progów, plan DCA z przypomnieniami, pełna historia i Time Machine, raport tygodniowy PDF, synchronizacja. Ocena i faza zostają darmowe. Decyzja po wynikach ankiety (pytania o cenę i rozliczenie).

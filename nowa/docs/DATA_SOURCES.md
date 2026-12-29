@@ -10,7 +10,7 @@ Stan na **29 grudnia 2026** (metodologia 1.2). Licencje i warunki: [LICENSE_AUDI
 | ATH, spadek, dni od ATH, średnie 200D/200W | obliczenie własne z `history.json` | auto | jak Bitstamp | `state.json` |
 | Puell Multiple (szacunek) | obliczenie własne: cena × nagroda × 144 / średnia 365 dni | auto | jak Bitstamp | `metrics_auto.json`, `metrics_hist.json` (`puell`) |
 | Wysokość bloku | mempool.space | auto | 🟡 | `state.json` (`chain`) |
-| Kursy USD/EUR/PLN, cena złota | NBP | auto | 🟢 | `state.json`, `compare.json` |
+| Kursy USD/EUR/PLN, cena złota | NBP | auto | 🟢 | `state.json` |
 | CPI-U r/r | BLS API v1 | auto, najwyżej co 6 h | 🟢 | `metrics_auto.json` |
 | Kierunek stóp Fed (EFFR) | NY Fed Markets API | auto, najwyżej co 6 h | 🟢 | `metrics_auto.json` |
 | Średni koszt BTC Strategy | strategy.com | **ręcznie** | 🟢 | `site.json` (`metrics`) |
@@ -19,7 +19,6 @@ Stan na **29 grudnia 2026** (metodologia 1.2). Licencje i warunki: [LICENSE_AUDI
 | Aktualności, alerty bezpieczeństwa | RSS ~40 wydawców i instytucji | auto | 🟡 tylko tytuł + link | `news.json` |
 | Kalendarz makro | federalreserve.gov, bls.gov | ręcznie 1×/rok | 🟢 | `events.json` |
 | Historia potwierdzonych faz i uproszczone cykle | obliczenie własne (`build_home.mjs`) | auto | jak Bitstamp | `home.json` |
-| Symulator „co by było gdyby” | Bitstamp + NBP (złoto, USD) | auto | 🟡/🟢 | `compare.json` |
 
 ## Wyłączone w wersji 1.1
 

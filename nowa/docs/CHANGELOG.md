@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.14.0-beta (29.12.2026)
+- „Trafność ekspertów” na stronie Premium: dawne prognozy z datą, źródłem i jawną regułą oceny. Raport jest w bazie i dostaje go tylko konto z aktywnym Premium (`supabase/trafnosc.sql`, `expert_report`). Wynik eksperta dopiero od 5 rozstrzygniętych prognoz.
+- Ocenę liczy `scripts/build_track.py` z dziennych cen zamknięcia. Lista prognoz jest poza repozytorium. Nowy raport co 6 miesięcy.
+- Usunięta stara publiczna tabela trafności ze strony Eksperci i z `data/static.json`: część wierszy nie miała źródeł.
+
+## 2.13.0-beta (29.12.2026)
+- Alerty o planie także mailem (`supabase/functions/alerts/smtp.js`). Wysyłka rusza po wpisaniu sekretów `SMTP_USER` i `SMTP_PASS`. Limit: 10 listów na osobę i 100 łącznie na dobę.
+- Plan DCA: budżet miesięczny i mnożniki dla faz rynku. Faza potwierdzona, ta sama co na stronie głównej.
+- Usunięte z Premium: „Co by było gdyby”, kalkulator PIT-38 i import z giełd (nie czytał układu Krakena ani dat w polskim zapisie). Zapisane transakcje można pobrać jako CSV.
+- Nowa strona `akademia/podatek/`: jak rozlicza się kryptowaluty, ze źródłami.
+
 ## 2.12.0-beta (29.12.2026)
 - Nowi eksperci: Maciej Tomczyk i Gotowy na Krypto. 321 Crypto był już w katalogu, ma teraz potwierdzony kanał i wyższą pozycję.
 - Lista „Twoi eksperci” z boku strony Eksperci, na telefonie jako pasek u góry. Kliknięcie osoby pokazuje jej filmy.

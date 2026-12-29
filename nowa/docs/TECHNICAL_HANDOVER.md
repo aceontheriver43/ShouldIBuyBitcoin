@@ -40,7 +40,7 @@ Workflow `update-and-deploy.yml` działa co godzinę (17 minut po pełnej, UTC) 
 2. `build_metrics.py` – Puell liczony samodzielnie z historii cen i emisji, CPI z BLS, stopa z NY Fed (co 6 godzin, `due()`).
 3. `build_news.py` – nagłówki RSS (tytuł + link).
 4. `build_daily.py` – dzienna migawka oceny, status danych.
-5. `build_compare.py` – porównanie cykli. S&P 500 wyłączony (`SPX_ENABLED = False`).
+5. (usunięte: `build_compare.py`, dane symulatora)
 6. `build_report.py` – raport tygodniowy.
 7. Commit danych i publikacja Pages.
 

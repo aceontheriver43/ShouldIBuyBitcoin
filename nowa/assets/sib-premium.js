@@ -39,15 +39,18 @@
     var b = document.createElement("b"); b.textContent = h; box.appendChild(b);
     if (p) { var x = document.createElement("p"); x.textContent = p; box.appendChild(x); }
     if (btn.length) box.appendChild(links(btn));
-    lock();
+    lock(); oldPit();
   }
   function links(btn) { var d = document.createElement("div"); d.className = "sib-row-btns"; btn.forEach(function (i, n) { var a = document.createElement("a"); a.className = "sib-btn" + (n ? " sib-ghost" : ""); a.href = i[0]; a.textContent = i[1]; d.appendChild(a); }); return d; }
   /* ---------- narzędzia: otwarte po zalogowaniu; przy braku sieci zapisana sesja wystarcza ---------- */
   var KEYS = ["sib:app:dca", "sib:app:exit", "sib:app:pit", "sib:app:whatif", "sib:app:check"];
   function saved() { var o = {}; KEYS.forEach(function (k) { try { var v = localStorage.getItem(k); if (v) o[k] = JSON.parse(v); } catch (e) { /* uszkodzony wpis */ } }); return o; }
   function download() {
-    var u = URL.createObjectURL(new Blob([JSON.stringify({ exported_at: new Date().toISOString(), data: saved() }, null, 2)], { type: "application/json" })), a = document.createElement("a");
-    a.href = u; a.download = "should-i-buy-bitcoin-premium.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+    file(JSON.stringify({ exported_at: new Date().toISOString(), data: saved() }, null, 2), "application/json", "should-i-buy-bitcoin-premium.json");
+  }
+  function file(txt, type, name) {
+    var u = URL.createObjectURL(new Blob([txt], { type: type })), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
   }
   function lock() {
     var open = st === "in" || st === "err", was = tools[0] && !tools[0].hidden, data = Object.keys(saved()).length;
@@ -63,6 +66,17 @@
       e.appendChild(d);
     });
     if (open && !was) document.dispatchEvent(new CustomEvent("sib:unlock"));
+  }
+  /* kalkulator PIT-38 zniknął ze strony 29.12.2026: transakcje, które ktoś w nim zapisał, można pobrać, także bez logowania */
+  function oldPit() {
+    var el = document.getElementById("pr-old"), o = saved()["sib:app:pit"], tx = o && !o.ex && Array.isArray(o.tx) ? o.tx : []; if (!el) return; el.hidden = !tx.length; if (!tx.length) return;
+    el.innerHTML = "<b></b><p></p>"; el.firstChild.textContent = T("Masz transakcje zapisane w dawnym kalkulatorze PIT-38: ", "You have transactions saved in the former PIT-38 calculator: ") + tx.length;
+    el.lastChild.textContent = T("Kalkulatora już nie ma, ale Twoje dane zostały w tej przeglądarce.", "The calculator is gone, but your data is still in this browser.");
+    var d = links([[(CFG.root || "../") + "akademia/podatek/", T("Jak rozliczyć kryptowaluty", "How crypto is taxed in Poland")]]), x = document.createElement("button"); x.type = "button"; x.className = "sib-btn"; x.textContent = T("Pobierz transakcje (CSV)", "Download transactions (CSV)"); d.firstChild.className = "sib-btn sib-ghost"; d.insertBefore(x, d.firstChild); el.appendChild(d);
+    x.addEventListener("click", function () {
+      var rows = tx.map(function (r) { return [r.d, r.t === "sell" ? T("sprzedaż", "sale") : T("zakup", "purchase"), T(String(r.a).replace(".", ","), String(r.a)), r.c].map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""').replace(/^[=+@-]/, "'$&") + '"'; }).join(";"); });
+      file("\ufeff" + [T("Data;Rodzaj;Kwota;Waluta", "Date;Type;Amount;Currency")].concat(rows).join("\r\n"), "text/csv", "transakcje-pit-38.csv");
+    });
   }
   function call(path, body) {
     return auth.getSession().then(function (r) {

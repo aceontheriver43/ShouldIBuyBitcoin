@@ -4,7 +4,7 @@
    a potem zachowania: przekierowania starych adresów, menu, klawiaturę, zegar, zapamiętywanie widoku, brak danych, oprowadzanie. */
 const { chromium } = require("playwright");
 const BASE = process.argv[2] || "http://localhost:8080/nowa/", bad = [], ok = [];
-const PAGES = ["", "analizy/", "analizy/zegar-cyklu/", "analizy/wskazniki/", "analizy/cykle/", "analizy/dolek-czy-szczyt/", "analizy/gospodarka/", "metodologia/", "eksperci/", "aktualnosci/", "aktualnosci/prasowka/", "akademia/", "panel/", "panel/notatki/", "aplikacja/"];
+const PAGES = ["", "analizy/", "analizy/zegar-cyklu/", "analizy/wskazniki/", "analizy/cykle/", "analizy/dolek-czy-szczyt/", "analizy/gospodarka/", "metodologia/", "eksperci/", "aktualnosci/", "aktualnosci/prasowka/", "akademia/", "akademia/podatek/", "panel/", "panel/notatki/", "aplikacja/"];
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920];
 const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || info == null ? "" : ": " + JSON.stringify(info))); };
 (async () => {

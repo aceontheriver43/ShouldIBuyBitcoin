@@ -26,10 +26,13 @@ SMTP trzeba ustawić przed szablonami: bez niego nowe darmowe projekty nie mogą
 ## 4. Włączenie na stronie
 W `nowa/src/site.json` wpisz w `accounts` adres projektu (`url`) i klucz **publishable** (`key`), potem `python3 nowa/scripts/build_pages.py`. Oba są jawne z założenia, danych pilnują reguły w bazie. Klucza `secret` ani `service_role` generator nie przyjmie. Puste pola wyłączają konta: nie ma wtedy ani podstrony, ani przycisku.
 
-## 5. Powiadomienia push
+## 5. Powiadomienia push i e-mail
 1. **SQL Editor**: uruchom `supabase/powiadomienia.sql` (po `konta.sql`). W innym projekcie zmień w ostatnim bloku adres funkcji.
 2. Wdróż funkcję `alerts` z katalogu `supabase/functions/alerts` z wyłączonym `verify_jwt`. Uprawnienia sprawdza sama funkcja.
 3. Klucze do podpisywania powiadomień tworzy pierwsze wywołanie funkcji z nagłówkiem `x-cron` (hasło jest w `private.push_config`). Dopóki ich nie ma, przycisk włączania jest nieaktywny.
+
+4. E-mail: w panelu Supabase otwórz **Edge Functions → Secrets** i dodaj `SMTP_USER` (adres skrzynki) oraz `SMTP_PASS` (hasło do aplikacji Gmail). Inną skrzynkę ustawisz przez `SMTP_HOST` i `SMTP_PORT` (tylko port z szyfrowaniem od początku, np. 465). Bez sekretów działa samo push.
+5. Sprawdzenie skrzynki bez wysyłania listu: wywołaj funkcję z `?mailcheck` i nagłówkiem `x-cron`.
 
 ## 6. Raport „Trafność ekspertów”
 1. **SQL Editor**: uruchom `supabase/trafnosc.sql` (po `konta.sql`). Raport oddaje tylko funkcja `expert_report` i tylko kontu z aktywnym Premium.

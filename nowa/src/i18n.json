@@ -279,6 +279,18 @@
   "Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia. Niżej odpowiedzi na częste pytania.",
   "Key terms without jargon: definition, how to read it, an example and the limits. Common questions are answered below."
  ],
+ "tax.crumb": [
+  "Podatek od kryptowalut",
+  "Crypto tax in Poland"
+ ],
+ "tax.card": [
+  "Kiedy płaci się podatek od Bitcoina, co jest kosztem i do kiedy złożyć PIT-38.",
+  "When Bitcoin is taxed in Poland, what counts as a cost and when to file PIT-38 (in Polish)."
+ ],
+ "tax.open": [
+  "Czytaj wyjaśnienie",
+  "Read the guide"
+ ],
  "ac.guide": [
   "Pierwszy raz? Poznaj Bitcoin",
   "First time? Meet Bitcoin"
