@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.1-beta (29.12.2026)
+- Nastroje na pulpicie: oś od 0 do 100 z kropką w miejscu odczytu Fear & Greed.
+
 ## 2.5.0-beta (29.12.2026)
 - Poranna prasówka (`aktualnosci/prasowka/`): jedno wydanie dziennie od 5:00 czasu polskiego. Rynek względem poprzedniego wydania, pięć wiadomości ze źródłami, alerty, kalendarz i nowe filmy. Bez AI i bez prognoz. Wejście z pulpitu i z Aktualności, 7 ostatnich wydań.
 
