@@ -1,7 +1,10 @@
 /* Konto: ładowane tylko, gdy konta są włączone (site.json → accounts). */
-.v2 .v-acc{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:var(--tx);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.v2 .v-acc{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--tx);text-decoration:none;font-size:13px;font-weight:700;line-height:1;white-space:nowrap}
 .v2 .v-acc:hover,.v2 .v-acc[aria-current]{border-color:var(--or)}
-@media (max-width:420px){.v2 .sib-nav-open .v-tools{flex-wrap:wrap}}
+.v2 .v-acc svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.v2 .v-acc>i,.v2 .v-acc-on,.v2 .v-acc.on .v-acc-off{display:none}.v2 .v-acc.on .v-acc-on{display:inline}.v2 .v-acc.on{border-color:var(--green)}
+.v2 .v-acc.on>i{display:block;position:absolute;left:25px;top:25px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--card)}
+@media (max-width:1023px){.v2 .v-acc{padding:0}.v2 .v-acc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.v2 .v-acc.on>i{left:auto;right:7px;top:26px}}
 .k-wrap form,.k-wrap [data-form]{display:grid;gap:10px;margin-top:14px}
 .k-box{max-width:520px}
 .k-wrap form label:not(.sib-cb):not(.sib-cb *){font-weight:600;font-size:14.5px;margin-top:4px}
@@ -26,3 +29,7 @@
 .k-dev{list-style:none;margin:0 0 12px;padding:0}.k-dev li{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
 .k-wrap details{margin-top:16px}.k-wrap summary{min-height:32px;cursor:pointer}
 .v2 .k-danger{background:#ff7f7f}
+.k-g{margin-top:16px}
+.k-google{display:flex;width:100%;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 14px;border:1px solid #8e918f;border-radius:999px;background:#131314;color:#e3e3e3;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+.k-google:hover{background:#1f1f21}.k-google svg{flex:none}
+.k-or{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:var(--mu);font-size:14px}.k-or:before,.k-or:after{content:"";flex:1;border-top:1px solid var(--line)}

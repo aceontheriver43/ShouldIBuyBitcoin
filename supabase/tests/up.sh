@@ -16,6 +16,10 @@ export GOTRUE_JWT_SECRET=$SECRET GOTRUE_JWT_EXP=3600 GOTRUE_JWT_AUD=authenticate
  GOTRUE_RATE_LIMIT_EMAIL_SENT=1000 GOTRUE_MAILER_OTP_EXP=3600 GOTRUE_SECURITY_UPDATE_PASSWORD_REQUIRE_CURRENT_PASSWORD=true GOTRUE_LOG_LEVEL=warn \
  GOTRUE_MAILER_TEMPLATES_CONFIRMATION=http://localhost:8080/supabase/szablony/confirm.html GOTRUE_MAILER_TEMPLATES_MAGIC_LINK=http://localhost:8080/supabase/szablony/magic-link.html GOTRUE_MAILER_TEMPLATES_RECOVERY=http://localhost:8080/supabase/szablony/reset.html \
  GOTRUE_MAILER_SUBJECTS_CONFIRMATION="Dokończ zakładanie konta" GOTRUE_MAILER_SUBJECTS_MAGIC_LINK="Masz już konto" GOTRUE_MAILER_SUBJECTS_RECOVERY="Ustaw nowe hasło"
+# udawane accounts.google.com: własny certyfikat i klucze, widzi je tylko lokalny Supabase Auth
+export GOTRUE_EXTERNAL_GOOGLE_ENABLED=true GOTRUE_EXTERNAL_GOOGLE_CLIENT_ID=test-google SSL_CERT_FILE=$W/google/ca.pem HTTPS_PROXY=http://127.0.0.1:8093 NO_PROXY=localhost,127.0.0.1
+pkill -f fake_google.py; mkdir -p google; nohup python3 -I $REPO/supabase/tests/fake_google.py google >google.log 2>&1 &
+sleep 1
 auth/auth migrate >auth.log 2>&1 || tail -3 auth.log
 $P -f $REPO/supabase/konta.sql && $P -f $REPO/supabase/konta.sql
 nohup python3 -I $REPO/supabase/tests/gate.py >gate.log 2>&1 &

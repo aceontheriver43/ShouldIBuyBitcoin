@@ -26,6 +26,8 @@ create policy "własne zgody" on public.consents for select to authenticated usi
 create or replace function public.on_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
+  -- Google: konto powstaje przy pierwszym logowaniu, a strona pyta o zgodę zaraz potem (accept_terms). Bez niej konto znika po 7 dniach.
+  if new.raw_app_meta_data ->> 'provider' = 'google' then return new; end if;
   if coalesce(new.raw_user_meta_data ->> 'terms', '') !~ '^\d{4}-\d{2}-\d{2}$' then
     raise exception 'terms_required';
   end if;
@@ -34,6 +36,24 @@ begin
 end $$;
 drop trigger if exists sib_new_user on auth.users;
 create trigger sib_new_user after insert on auth.users for each row execute function public.on_new_user();
+
+create or replace function public.accept_terms(p_version text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or not public.session_alive() then raise exception 'login_required'; end if;
+  if coalesce(p_version, '') !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'data'; end if;
+  if not exists (select 1 from public.consents where user_id = auth.uid() and version = p_version) then
+    insert into public.consents (user_id, doc, version) values (auth.uid(), 'terms_and_privacy', p_version);
+  end if;
+end $$;
+
+-- jak można się zalogować na to konto
+create or replace function public.my_login() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('password', coalesce(u.encrypted_password, '') <> '',
+    'google', exists (select 1 from auth.identities i where i.user_id = u.id and i.provider = 'google'))
+  from auth.users u where u.id = auth.uid() and public.session_alive();
+$$;
 
 -- ---------- kopia portfela i ustawień: jedna na konto, zapis tylko przez save_copy ----------
 create table if not exists public.user_copies (
@@ -56,6 +76,7 @@ language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); r public.user_copies;
 begin
   if me is null or not public.session_alive() then raise exception 'login_required'; end if;
+  if not exists (select 1 from public.consents where user_id = me) then raise exception 'terms_required'; end if;
   if p_data is null or jsonb_typeof(p_data) <> 'object' or p_data = '{}'::jsonb then raise exception 'data'; end if;
   if octet_length(p_data::text) > 262144 then raise exception 'too_big'; end if;
   if exists (select 1 from jsonb_each(p_data) e where jsonb_typeof(e.value) <> 'string'
@@ -80,27 +101,27 @@ language sql security definer set search_path = '' as $$
   delete from auth.sessions s where s.id = p_id and s.user_id = auth.uid() and public.session_alive();
 $$;
 
--- ---------- usunięcie konta: tylko w ciągu 5 minut od podania hasła ----------
+-- ---------- usunięcie konta: tylko w ciągu 5 minut od podania hasła albo logowania przez Google ----------
 create or replace function public.delete_my_account() returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   if auth.uid() is null or not public.session_alive() then raise exception 'login_required'; end if;
   if not exists (select 1 from jsonb_array_elements(coalesce(auth.jwt() -> 'amr', '[]'::jsonb)) a
-                 where a ->> 'method' = 'password' and (a ->> 'timestamp')::bigint > extract(epoch from now()) - 300) then
+                 where a ->> 'method' in ('password', 'oauth') and (a ->> 'timestamp')::bigint > extract(epoch from now()) - 300) then
     raise exception 'password_needed';
   end if;
   delete from auth.users where id = auth.uid(); -- zgody, kopia i sesje znikają razem z kontem
 end $$;
 
-revoke all on function public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.on_new_user() from public, anon, authenticated;
-grant execute on function public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account() to authenticated;
+revoke all on function public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.accept_terms(text), public.my_login(), public.on_new_user() from public, anon, authenticated;
+grant execute on function public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.accept_terms(text), public.my_login() to authenticated;
 
 commit;
 
--- ---------- sprzątanie: konta bez potwierdzonego adresu znikają po 7 dniach ----------
+-- ---------- sprzątanie: konta bez potwierdzonego adresu albo bez zgody znikają po 7 dniach ----------
 do $$ begin
   if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
     create extension if not exists pg_cron;
-    perform cron.schedule('sib-niepotwierdzone', '17 3 * * *', $c$delete from auth.users where email_confirmed_at is null and created_at < now() - interval '7 days'$c$);
+    perform cron.schedule('sib-niepotwierdzone', '17 3 * * *', $c$delete from auth.users u where u.created_at < now() - interval '7 days' and (u.email_confirmed_at is null or not exists (select 1 from public.consents c where c.user_id = u.id))$c$);
   end if;
 end $$;

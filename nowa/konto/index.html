@@ -33,7 +33,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <link rel="stylesheet" href="../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../assets/sib-beta.css?v=e2905dbbfa">
 <link rel="stylesheet" href="../assets/sib-v2.css?v=eac612cae4">
-<link rel="stylesheet" href="../assets/sib-konto.css?v=106a7f3afa">
+<link rel="stylesheet" href="../assets/sib-konto.css?v=ca7f567a46">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
 <body class="sib-full v2 ">
@@ -62,11 +62,11 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 		</nav>
 		<div class="v-tools">
 			<div class="v-mode" role="group" aria-label="Poziom szczegółowości" data-ux-en-label="Level of detail"><button type="button" data-set-mode="basic" aria-pressed="true" data-ux-en="Basic">Podstawowy</button><button type="button" data-set-mode="adv" aria-pressed="false" data-ux-en="Advanced">Zaawansowany</button></div>
-			<a class="v-acc" href="../konto/" aria-current="page" data-ux-en="Account">Konto</a>
 			<label class="v-cur"><span class="sib-sr" data-ux-en="Currency">Waluta</span><select data-set-cur><option>PLN</option><option>USD</option><option>EUR</option></select></label>
 		</div>
 		<div class="v-now">
 			<span class="v-price"><span>BTC</span> <b id="sib-top-price">—</b></span>
+			<a class="v-acc" href="../konto/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4.200 3.700-6.300 7.500-6.300s6.700 2.100 7.500 6.300"/></svg><i aria-hidden="true"></i><span class="v-acc-off" data-ux-en="Account">Konto</span><span class="v-acc-on" data-ux-en="Logged in">Zalogowano</span></a>
 			<button type="button" class="v-lang" data-set-lang aria-label="Switch language to English">EN</button>
 			<button type="button" class="v-burger" aria-expanded="false" aria-controls="v-nav" aria-label="Menu" data-ux-en-label="Menu" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 		</div>
@@ -85,6 +85,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 
 	<div class="sib-card k-box" data-k="out" hidden>
 		<nav class="k-tabs" aria-label="Logowanie i rejestracja" data-ux-en-label="Log in and sign up"><a href="#logowanie" data-ux-en="Log in">Zaloguj się</a><a href="#rejestracja" data-ux-en="Sign up">Załóż konto</a></nav>
+		<div class="k-g" data-google hidden><button type="button" class="k-google" data-act="google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-ux-en="Continue with Google">Kontynuuj przez Google</span></button><p class="k-or"><span data-ux-en="or">albo</span></p></div>
 		<form data-form="login" hidden>
 			<label for="k-le" data-ux-en="Email address">Adres e-mail</label><input id="k-le" type="email" name="email" autocomplete="username" required maxlength="100">
 			<label for="k-lp" data-ux-en="Password">Hasło</label><input id="k-lp" type="password" name="password" autocomplete="current-password" required maxlength="200">
@@ -116,8 +117,22 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 		<p class="sib-small" data-ux-en="We never ask for your seed phrase, private keys or exchange passwords.">Nigdy nie prosimy o seed phrase, klucze prywatne ani hasła do giełd.</p>
 	</div>
 
+	<div class="sib-card k-box" data-k="terms" hidden>
+		<h2 class="sib-h3" tabindex="-1" id="k-terms" data-ux-en="One last step">Ostatni krok</h2><p><span class="sib-muted" data-ux-en="You are creating a free account for">Zakładasz darmowe konto dla adresu</span> <b data-mail></b></p>
+		<form data-form="terms">
+			<div class="sib-cb"><input type="checkbox" id="k-gt" name="terms" required aria-labelledby="k-gl"><p id="k-gl"><label for="k-gt" data-ux-en="I accept the">Akceptuję</label> <a href="../prawne/regulamin.html" target="_blank" data-ux-en="terms">regulamin</a> <span data-ux-en="and have read the">i znam</span> <a href="../prawne/prywatnosc.html" target="_blank" data-ux-en="privacy policy">politykę prywatności</a>.</p></div>
+			<button type="submit" class="sib-btn" data-ux-en="Create account">Załóż konto</button>
+		</form>
+		<button type="button" class="sib-link" data-act="erase" data-ux-en="Cancel and delete my data">Rezygnuję, usuń moje dane</button>
+	</div>
+
+	<div class="sib-card k-box" data-k="bye" hidden>
+		<h2 class="sib-h3" tabindex="-1" id="k-bye" data-ux-en="Delete account">Usuń konto</h2><p><b data-mail></b></p><p class="sib-muted" data-ux-en="We will delete the account, the saved copy and your consents. This cannot be undone. The data in this browser stays.">Usuniemy konto, zapisaną kopię i zgody. Tego nie da się cofnąć. Dane w tej przeglądarce zostaną.</p>
+		<div class="k-btns"><button type="button" class="sib-btn k-danger" data-act="erase" data-ux-en="Delete account forever">Usuń konto na zawsze</button><button type="button" class="sib-btn sib-ghost" data-act="stay" data-ux-en="Cancel">Anuluj</button></div>
+	</div>
+
 	<div data-k="in" hidden>
-		<div class="sib-card k-row"><p><b id="k-email"></b><span class="sib-small" id="k-since"></span></p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="logout" data-ux-en="Log out">Wyloguj się</button></div>
+		<div class="sib-card k-row"><p><span class="sib-small" data-ux-en="Logged in as">Zalogowano jako</span><b id="k-email"></b><span class="sib-small" id="k-since"></span></p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="logout" data-ux-en="Log out">Wyloguj się</button></div>
 		<div class="sib-card sib-mt">
 			<h2 class="sib-h3" data-ux-en="Portfolio and settings on your account">Portfel i ustawienia na koncie</h2><p class="sib-muted" data-ux-en="We send nothing until you click. The copy covers your portfolio, followed experts, DCA plan, exit plan and settings. Notes and saved videos stay in this browser only. Later changes are not added to the account automatically.">Nic nie wysyłamy bez Twojego kliknięcia. Kopia obejmuje portfel, obserwowanych ekspertów, plan DCA, plan wyjścia i ustawienia. Notatki i zapisane filmy zostają tylko w tej przeglądarce. Późniejsze zmiany nie trafiają na konto same.</p>
 			<dl class="k-dl" id="k-copy"></dl>
@@ -128,7 +143,8 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 			<h2 class="sib-h3" data-ux-en="Password and devices">Hasło i urządzenia</h2>
 			<h3 class="k-h" data-ux-en="Logged-in devices">Zalogowane urządzenia</h3><ul class="k-dev" id="k-dev"></ul>
 			<button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="others" data-ux-en="Log out other devices">Wyloguj inne urządzenia</button>
-			<details class="sib-more"><summary data-ux-en="Change password">Zmień hasło</summary><form data-form="password">
+			<div data-nopw hidden><h3 class="k-h" data-ux-en="Password">Hasło</h3><p class="sib-muted" data-ux-en="This account has no password. You can set one to log in with your email too.">To konto nie ma hasła. Możesz je ustawić, żeby logować się także e-mailem.</p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="mkpass" data-ux-en="Send a link to set a password">Wyślij link do ustawienia hasła</button></div>
+			<details class="sib-more" data-pw><summary data-ux-en="Change password">Zmień hasło</summary><form data-form="password">
 				<input type="email" class="k-hp" autocomplete="username" tabindex="-1" aria-hidden="true" data-user>
 				<label for="k-po" data-ux-en="Current password">Obecne hasło</label><input id="k-po" type="password" name="password" autocomplete="current-password" required maxlength="200">
 				<label for="k-pn" data-ux-en="New password">Nowe hasło</label><input id="k-pn" type="password" name="new" autocomplete="new-password" required minlength="10" maxlength="200" aria-describedby="k-ph">
@@ -139,7 +155,8 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 		<div class="sib-card sib-mt">
 			<h2 class="sib-h3" data-ux-en="Your data">Twoje dane</h2><ul class="sib-small" id="k-cons"></ul>
 			<button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="export" data-ux-en="Download account data (JSON)">Pobierz dane konta (JSON)</button>
-			<details class="sib-more"><summary data-ux-en="Delete account">Usuń konto</summary><form data-form="delete">
+			<details class="sib-more" data-nopw hidden><summary data-ux-en="Delete account">Usuń konto</summary><p class="sib-muted" data-ux-en="For your safety, first confirm with Google that it is you. Then we will ask once more.">Dla bezpieczeństwa najpierw potwierdź przez Google, że to Ty. Potem zapytamy jeszcze raz.</p><button type="button" class="sib-btn k-danger" data-act="gdelete" data-ux-en="Confirm with Google">Potwierdź przez Google</button></details>
+			<details class="sib-more" data-pw><summary data-ux-en="Delete account">Usuń konto</summary><form data-form="delete">
 				<p class="sib-muted" data-ux-en="Deletes the account and the copy saved in it. This cannot be undone. Data in this browser stays.">Usuwa konto i zapisaną na nim kopię. Tego nie da się cofnąć. Dane w tej przeglądarce zostają.</p>
 				<label for="k-dp" data-ux-en="Current password">Obecne hasło</label><input id="k-dp" type="password" name="password" autocomplete="current-password" required maxlength="200">
 				<button type="submit" class="sib-btn k-danger" data-ux-en="Delete account forever">Usuń konto na zawsze</button>
@@ -188,12 +205,12 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 </div>
 </div>
 <script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "../data/state.json", "static": "../data/static.json", "history": "../data/history.json", "news": "../data/news.json", "home": "../data/home.json", "root": "../", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "page": "account", "accounts": {"url": "https://uyircvfkoihumvpayvxv.supabase.co", "key": "sb_publishable_T7VVABJJTX0shMOBKY2vkA_s94xHhfI"}};</script>
-<script src="../assets/sib-shell.js?v=c663531888" defer fetchpriority="low"></script>
+<script src="../assets/sib-shell.js?v=08d52cec2c" defer fetchpriority="low"></script>
 <script src="../assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
 <script src="../assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
 <script src="../assets/sib-extra.js?v=8e391b31d5" defer fetchpriority="low"></script>
 <script src="../assets/sib-ux.js?v=58a581332a" defer fetchpriority="low"></script>
 <script src="../assets/vendor/supabase-auth.min.js?v=bb6745e4da" defer fetchpriority="low"></script>
-<script src="../assets/sib-konto.js?v=afa7332cf6" defer fetchpriority="low"></script>
+<script src="../assets/sib-konto.js?v=bcc9329c44" defer fetchpriority="low"></script>
 </body>
 </html>

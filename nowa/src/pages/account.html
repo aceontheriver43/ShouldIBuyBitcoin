@@ -6,6 +6,7 @@
 
 	<div class="sib-card k-box" data-k="out" hidden>
 		<nav class="k-tabs" aria-label="{{a:acc.tabs}}"><a href="#logowanie">{{acc.login}}</a><a href="#rejestracja">{{acc.register}}</a></nav>
+		<div class="k-g" data-google hidden><button type="button" class="k-google" data-act="google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>{{acc.google}}</span></button><p class="k-or"><span>{{acc.or}}</span></p></div>
 		<form data-form="login" hidden>
 			<label for="k-le">{{acc.email}}</label><input id="k-le" type="email" name="email" autocomplete="username" required maxlength="100">
 			<label for="k-lp">{{acc.pass}}</label><input id="k-lp" type="password" name="password" autocomplete="current-password" required maxlength="200">
@@ -37,8 +38,22 @@
 		<p class="sib-small">{{acc.never}}</p>
 	</div>
 
+	<div class="sib-card k-box" data-k="terms" hidden>
+		<h2 class="sib-h3" tabindex="-1" id="k-terms">{{acc.termsh}}</h2><p><span class="sib-muted">{{acc.termsp}}</span> <b data-mail></b></p>
+		<form data-form="terms">
+			<div class="sib-cb"><input type="checkbox" id="k-gt" name="terms" required aria-labelledby="k-gl"><p id="k-gl"><label for="k-gt">{{acc.terms}}</label> <a href="../prawne/regulamin.html" target="_blank">{{acc.terms1}}</a> <span>{{acc.terms2}}</span> <a href="../prawne/prywatnosc.html" target="_blank">{{acc.terms3}}</a>.</p></div>
+			<button type="submit" class="sib-btn">{{acc.termsyes}}</button>
+		</form>
+		<button type="button" class="sib-link" data-act="erase">{{acc.termsno}}</button>
+	</div>
+
+	<div class="sib-card k-box" data-k="bye" hidden>
+		<h2 class="sib-h3" tabindex="-1" id="k-bye">{{acc.delh}}</h2><p><b data-mail></b></p><p class="sib-muted">{{acc.byelead}}</p>
+		<div class="k-btns"><button type="button" class="sib-btn k-danger" data-act="erase">{{acc.delbtn}}</button><button type="button" class="sib-btn sib-ghost" data-act="stay">{{acc.no}}</button></div>
+	</div>
+
 	<div data-k="in" hidden>
-		<div class="sib-card k-row"><p><b id="k-email"></b><span class="sib-small" id="k-since"></span></p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="logout">{{acc.logout}}</button></div>
+		<div class="sib-card k-row"><p><span class="sib-small">{{acc.as}}</span><b id="k-email"></b><span class="sib-small" id="k-since"></span></p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="logout">{{acc.logout}}</button></div>
 		<div class="sib-card sib-mt">
 			<h2 class="sib-h3">{{acc.copyh}}</h2><p class="sib-muted">{{acc.copylead}}</p>
 			<dl class="k-dl" id="k-copy"></dl>
@@ -49,7 +64,8 @@
 			<h2 class="sib-h3">{{acc.sech}}</h2>
 			<h3 class="k-h">{{acc.devh}}</h3><ul class="k-dev" id="k-dev"></ul>
 			<button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="others">{{acc.others}}</button>
-			<details class="sib-more"><summary>{{acc.passh}}</summary><form data-form="password">
+			<div data-nopw hidden><h3 class="k-h">{{acc.nopwh}}</h3><p class="sib-muted">{{acc.nopwp}}</p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="mkpass">{{acc.nopwbtn}}</button></div>
+			<details class="sib-more" data-pw><summary>{{acc.passh}}</summary><form data-form="password">
 				<input type="email" class="k-hp" autocomplete="username" tabindex="-1" aria-hidden="true" data-user>
 				<label for="k-po">{{acc.curpass}}</label><input id="k-po" type="password" name="password" autocomplete="current-password" required maxlength="200">
 				<label for="k-pn">{{acc.newpass}}</label><input id="k-pn" type="password" name="new" autocomplete="new-password" required minlength="10" maxlength="200" aria-describedby="k-ph">
@@ -60,7 +76,8 @@
 		<div class="sib-card sib-mt">
 			<h2 class="sib-h3">{{acc.datah}}</h2><ul class="sib-small" id="k-cons"></ul>
 			<button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="export">{{acc.export}}</button>
-			<details class="sib-more"><summary>{{acc.delh}}</summary><form data-form="delete">
+			<details class="sib-more" data-nopw hidden><summary>{{acc.delh}}</summary><p class="sib-muted">{{acc.delg}}</p><button type="button" class="sib-btn k-danger" data-act="gdelete">{{acc.delgbtn}}</button></details>
+			<details class="sib-more" data-pw><summary>{{acc.delh}}</summary><form data-form="delete">
 				<p class="sib-muted">{{acc.dellead}}</p>
 				<label for="k-dp">{{acc.curpass}}</label><input id="k-dp" type="password" name="password" autocomplete="current-password" required maxlength="200">
 				<button type="submit" class="sib-btn k-danger">{{acc.delbtn}}</button>

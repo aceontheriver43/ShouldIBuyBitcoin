@@ -56,11 +56,11 @@ window.SIB_PRE={};"%PRE%".split(" ").forEach(function(f){if(!f||!window.fetch)re
 		</nav>
 		<div class="v-tools">
 			<div class="v-mode" role="group" aria-label="{{a:mode.label}}"><button type="button" data-set-mode="basic" aria-pressed="true">{{mode.basic}}</button><button type="button" data-set-mode="adv" aria-pressed="false">{{mode.adv}}</button></div>
-			<!--konta--><a class="v-acc" href="%ROOT%konto/" data-nav="account">{{acc.nav}}</a><!--/konta-->
 			<label class="v-cur"><span class="sib-sr">{{currency}}</span><select data-set-cur><option>PLN</option><option>USD</option><option>EUR</option></select></label>
 		</div>
 		<div class="v-now">
 			<span class="v-price"><span>BTC</span> <b id="sib-top-price">—</b></span>
+			<!--konta--><a class="v-acc" href="%ROOT%konto/" data-nav="account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.8-4.200 3.700-6.300 7.500-6.300s6.700 2.100 7.500 6.300"/></svg><i aria-hidden="true"></i><span class="v-acc-off">{{acc.nav}}</span><span class="v-acc-on">{{acc.on}}</span></a><!--/konta-->
 			<button type="button" class="v-lang" data-set-lang aria-label="Switch language to English">EN</button>
 			<button type="button" class="v-burger" aria-expanded="false" aria-controls="v-nav" aria-label="{{a:menu}}" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 		</div>

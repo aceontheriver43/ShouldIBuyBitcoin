@@ -423,6 +423,62 @@
   "Jedno wydanie dziennie: co zmieniło się na rynku i pięć wiadomości z linkami do źródeł. Czytasz w minutę lub dwie.",
   "One edition a day: what changed in the market and five stories linked to their sources. A one or two minute read."
  ],
+ "acc.google": [
+  "Kontynuuj przez Google",
+  "Continue with Google"
+ ],
+ "acc.or": [
+  "albo",
+  "or"
+ ],
+ "acc.termsh": [
+  "Ostatni krok",
+  "One last step"
+ ],
+ "acc.termsp": [
+  "Zakładasz darmowe konto dla adresu",
+  "You are creating a free account for"
+ ],
+ "acc.termsyes": [
+  "Załóż konto",
+  "Create account"
+ ],
+ "acc.termsno": [
+  "Rezygnuję, usuń moje dane",
+  "Cancel and delete my data"
+ ],
+ "acc.byelead": [
+  "Usuniemy konto, zapisaną kopię i zgody. Tego nie da się cofnąć. Dane w tej przeglądarce zostaną.",
+  "We will delete the account, the saved copy and your consents. This cannot be undone. The data in this browser stays."
+ ],
+ "acc.nopwh": [
+  "Hasło",
+  "Password"
+ ],
+ "acc.nopwp": [
+  "To konto nie ma hasła. Możesz je ustawić, żeby logować się także e-mailem.",
+  "This account has no password. You can set one to log in with your email too."
+ ],
+ "acc.nopwbtn": [
+  "Wyślij link do ustawienia hasła",
+  "Send a link to set a password"
+ ],
+ "acc.delg": [
+  "Dla bezpieczeństwa najpierw potwierdź przez Google, że to Ty. Potem zapytamy jeszcze raz.",
+  "For your safety, first confirm with Google that it is you. Then we will ask once more."
+ ],
+ "acc.delgbtn": [
+  "Potwierdź przez Google",
+  "Confirm with Google"
+ ],
+ "acc.as": [
+  "Zalogowano jako",
+  "Logged in as"
+ ],
+ "acc.on": [
+  "Zalogowano",
+  "Logged in"
+ ],
  "acc.nav": [
   "Konto",
   "Account"

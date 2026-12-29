@@ -46,6 +46,14 @@
   });
   paintMode();
 
+  /* ---------- ikona konta: zalogowany czy nie, na podstawie sesji zapisanej w przeglądarce ---------- */
+  var acc = root.querySelector(".v-acc");
+  function account() {
+    var m = ""; try { m = JSON.parse(sessionStorage.getItem("sib:auth") || localStorage.getItem("sib:auth")).user.email || ""; } catch (e) { /* bez sesji */ }
+    acc.classList.toggle("on", !!m); if (m) acc.title = m; else acc.removeAttribute("title");
+  }
+  if (acc) { account(); document.addEventListener("sib:account", account); window.addEventListener("storage", account); window.addEventListener("pageshow", account); }
+
   /* ---------- aktywna zakładka analiz widoczna bez przewijania ---------- */
   var act = root.querySelector(".v-subnav [aria-current]");
   if (act) { var box = act.parentNode; box.scrollLeft = Math.max(0, act.offsetLeft - box.clientWidth / 2 + act.offsetWidth / 2); }
