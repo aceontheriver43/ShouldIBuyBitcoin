@@ -316,8 +316,8 @@
   "Price alerts"
  ],
  "pn.t2d": [
-  "Działają, gdy strona jest otwarta",
-  "They work while the site is open"
+  "Także przy zamkniętej stronie",
+  "Also with the site closed"
  ],
  "pn.t3": [
   "Obserwowani eksperci",
@@ -480,8 +480,8 @@
   "Your account"
  ],
  "acc.lead": [
-  "Konto jest darmowe i nie wymaga karty. Daje kopię portfela i ustawień, którą wczytasz na innym urządzeniu. Ze strony możesz dalej korzystać bez konta.",
-  "The account is free and needs no card. It keeps a copy of your portfolio and settings that you can load on another device. You can still use the site without an account."
+  "Konto jest darmowe i nie wymaga karty. Daje kopię portfela i ustawień, którą wczytasz na innym urządzeniu. Otwiera też narzędzia Premium. Z reszty strony możesz korzystać bez konta.",
+  "The account is free and needs no card. It keeps a copy of your portfolio and settings that you can load on another device. It also opens the Premium tools. You can use the rest of the site without an account."
  ],
  "acc.loading": [
   "Sprawdzam, czy jesteś zalogowany…",

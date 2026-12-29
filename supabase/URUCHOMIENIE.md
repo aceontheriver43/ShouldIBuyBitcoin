@@ -26,13 +26,18 @@ SMTP trzeba ustawić przed szablonami: bez niego nowe darmowe projekty nie mogą
 ## 4. Włączenie na stronie
 W `nowa/src/site.json` wpisz w `accounts` adres projektu (`url`) i klucz **publishable** (`key`), potem `python3 nowa/scripts/build_pages.py`. Oba są jawne z założenia, danych pilnują reguły w bazie. Klucza `secret` ani `service_role` generator nie przyjmie. Puste pola wyłączają konta: nie ma wtedy ani podstrony, ani przycisku.
 
+## 5. Powiadomienia push
+1. **SQL Editor**: uruchom `supabase/powiadomienia.sql` (po `konta.sql`). W innym projekcie zmień w ostatnim bloku adres funkcji.
+2. Wdróż funkcję `alerts` z katalogu `supabase/functions/alerts` z wyłączonym `verify_jwt`. Uprawnienia sprawdza sama funkcja.
+3. Klucze do podpisywania powiadomień tworzy pierwsze wywołanie funkcji z nagłówkiem `x-cron` (hasło jest w `private.push_config`). Dopóki ich nie ma, przycisk włączania jest nieaktywny.
+
 ## Przed włączeniem publicznie
 - Polityka prywatności i regulamin mówią dziś, że serwis nie ma kont. Trzeba dopisać konta, Supabase i Google jako dostawców oraz dane administratora (dziś są tam puste pola w nawiasach). Potem ustaw nową datę dokumentów w `TERMS` w `nowa/assets/sib-konto.js`.
 - W Moim panelu, w bloku „Twoje dane” (`sib.js`), jest zdanie „Wszystko jest zapisane tylko w tej przeglądarce”. Po włączeniu kont trzeba dopisać, że wyjątkiem jest kopia zapisana na koncie.
 - Załóż konto testowe na prawdziwym adresie i sprawdź list, logowanie, reset hasła i usunięcie konta.
 
 ## Ograniczenia za 0 zł
-- Projekt bez ruchu przez tydzień jest usypiany. Supabase uprzedza mailem, dane zostają, a wznawia się go w panelu. Do tego czasu nikt się nie zaloguje, reszta strony działa.
+- Projekt bez ruchu przez tydzień jest usypiany. Supabase uprzedza mailem, dane zostają, a wznawia się go w panelu. Do tego czasu nikt się nie zaloguje i nie przychodzą powiadomienia, reszta strony działa.
 - Brak automatycznych kopii zapasowych bazy.
 - Po włączeniu własnego SMTP limit to 30 listów na godzinę (można go zmienić).
 - Bez CAPTCHA ktoś złośliwy może wyczerpać limit listów. Supabase obsługuje darmowy Cloudflare Turnstile, na stronie trzeba by go dopisać.

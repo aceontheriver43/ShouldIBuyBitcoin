@@ -31,8 +31,8 @@
    "sib-survey.js",
    "sib-app.js",
    "sib-extra.js",
-   "sib-alerts.js",
    "sib-premium.js",
+   "sib-alerts.js",
    "sib-ux.js"
   ],
   "account": [

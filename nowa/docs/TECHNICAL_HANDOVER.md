@@ -14,7 +14,7 @@ Dla osoby, która przejmie rozwój portalu (lub dla właściciela za pół roku)
 | Dokumenty prawne | `nowa/prawne/` (polityka prywatności, regulamin, nota prawna, cookies) |
 | Backend ankiety i listy | Google Apps Script `nowa/beta/apps-script/Code.gs`, wdrożony w projekcie „SIB ankieta” przy arkuszu „SIB – ankieta BETA (prywatne)” |
 | Arkusze | „SIB – ankieta BETA (prywatne)”, „SIB – lista oczekujących (prywatne)”, oba tylko właściciel |
-| Serwer powiadomień | `workers/alerts` (Cloudflare Workers), **niewdrożony** – brak sekretów |
+| Serwer powiadomień | `supabase/functions/alerts` i `supabase/powiadomienia.sql` (Supabase, pg_cron co 5 minut) |
 | Dokumentacja | `nowa/docs/` |
 
 ## 2. Front-end
@@ -27,7 +27,7 @@ Czysty HTML, CSS i JavaScript bez frameworka i bez kroku budowania. Każdy plik 
 | `assets/sib-pricing.js` | **Jedyne miejsce z cenami** (`window.SIB_PRICING`). Wypełnia elementy `[data-price]`. Status `planned`. |
 | `assets/sib-survey.js` | Ankieta, lista oczekujących i transport do Apps Script (`window.SIB_FEEDBACK`) |
 | `assets/sib-app.js` | Strona `/aplikacja/`: plan, portfel, dziennik (tylko `localStorage`) |
-| `assets/sib-alerts.js` | Alarmy cenowe w przeglądarce (alternative.me + kurs NBP) |
+| `assets/sib-alerts.js` | Włączanie powiadomień push o planie (serwer: `supabase/functions/alerts`) |
 | `assets/sib-ux.js`, `sib-extra.js`, `sib-admin.js` | Przewodnik, drobne moduły, podgląd danych ręcznych |
 | `assets/vendor/chart.umd.min.js` | Chart.js lokalnie (licencja MIT w `LICENSE-chartjs.md`) |
 

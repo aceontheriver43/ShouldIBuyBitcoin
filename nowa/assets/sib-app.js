@@ -60,7 +60,8 @@
   /* ---------- plan DCA ---------- */
   var DKEY = "sib:app:dca", D = { cur: U.cur || "PLN", levels: null }, MK = null;
   try { var dd = JSON.parse(localStorage.getItem(DKEY)); if (dd && Array.isArray(dd.levels)) D = dd; } catch (e) {}
-  function dsave() { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {} try { window.dispatchEvent(new CustomEvent("sib:dca")); } catch (e) {} }
+  function dsave() { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {} planChanged(); }
+  function planChanged() { window.dispatchEvent(new CustomEvent("sib:plan")); } /* sib-alerts.js wysyła zmiany do powiadomień */
   function rate(cur) { var f = (MK && MK.fx) || { USD: 4, EUR: 4.3 }; return cur === "USD" ? 1 : cur === "PLN" ? f.USD : f.USD / f.EUR; }
   /* cena w nagłówku, w walucie wybranej na stronie */
   function topPrice() {
@@ -106,12 +107,27 @@
       '<form class="dca-add" id="dca-add" novalidate><label><span>' + T.lvl + " (" + D.cur + ')</span><input name="p" inputmode="decimal" autocomplete="off" placeholder="' + fmt(Math.round(p * 0.9 / 100) * 100) + '"></label><label><span>' + T.amt + " (" + D.cur + ')</span><input name="a" inputmode="decimal" autocomplete="off" placeholder="' + (D.cur === "PLN" ? "500" : "100") + '"></label><button type="submit" class="sib-btn">' + T.add + "</button></form>" +
       '<p class="sib-msg" id="dca-msg" role="status"></p>' + (D.example ? '<p class="sib-small dca-ex">' + T.ex + "</p>" : "") +
       (lv.length ? '<ul class="dca-list">' + rows + "</ul>" : '<p class="sib-muted">' + T.none + "</p>") +
-      (lv.length ? '<p><button type="button" class="sib-link" data-dcareset>' + T.reset + "</button></p>" : "") + "</div>" +
+      (lv.length ? '<p><button type="button" class="sib-link" data-dcareset>' + T.reset + "</button></p>" : "") + dayForm() + "</div>" +
       '<div class="sib-card dca-side"><h3 class="sib-h3">' + T.sum + "</h3>" + (lv.length ? ladder : "") +
       '<dl class="dca-dl"><dt>' + T.planned + "</dt><dd>" + money(total) + "</dd><dt>" + T.done + "</dt><dd>" + hit.length + " / " + lv.length + " · " + money(spent) + "</dd>" +
       (near ? "<dt>" + T.next + "</dt><dd>" + money(near.p) + " · −" + fmt((p - near.p) / p * 100, 1) + "% " + T.away + "</dd>" : "") +
       "<dt>" + T.avg + "</dt><dd>" + (avg ? money(avg) : "—") + "</dd><dt>" + T.btc + "</dt><dd>" + (btc ? fmt(btc, 5) + " BTC" : "—") + "</dd></dl></div></div>";
   }
+  /* dzień zakupu: D.day = { f: "w" (dzień tygodnia 1–7) albo "m" (dzień miesiąca 1–28), d, a: kwota, c: waluta } */
+  function dayForm() {
+    var d = D.day || {}, o = function (v, t, on) { return '<option value="' + v + '"' + (on ? " selected" : "") + ">" + t + "</option>"; }, days = [];
+    if (d.f === "w") for (var i = 1; i <= 7; i++) days.push(o(i, new Date(Date.UTC(2024, 0, i)).toLocaleDateString(loc(), { weekday: "long", timeZone: "UTC" }), +d.d === i));
+    if (d.f === "m") for (var j = 1; j <= 28; j++) days.push(o(j, L === "en" ? "day " + j : j + ". dnia", +d.d === j));
+    return '<div class="dca-day"><h4>' + (L === "en" ? "Purchase day" : "Dzień zakupu") + '</h4><div class="dca-day-f"><label><span>' + (L === "en" ? "Reminder" : "Przypomnienie") + '</span><select data-day="f">' + o("", L === "en" ? "off" : "wyłączone", !d.f) + o("w", L === "en" ? "every week" : "co tydzień", d.f === "w") + o("m", L === "en" ? "every month" : "co miesiąc", d.f === "m") + "</select></label>" +
+      (d.f ? "<label><span>" + (L === "en" ? "When" : "Kiedy") + '</span><select data-day="d">' + days.join("") + "</select></label><label><span>" + (L === "en" ? "Amount" : "Kwota") + " (" + esc(d.c) + ')</span><input data-day="a" inputmode="decimal" autocomplete="off" value="' + esc(d.a || "") + '" placeholder="500"></label>' : "") + "</div>" +
+      (d.f ? '<p class="sib-small">' + (L === "en" ? "The reminder arrives after 8:00 Polish time, if alerts are on." : "Przypomnienie przyjdzie po 8:00 czasu polskiego, jeśli powiadomienia są włączone.") + "</p>" : "") + "</div>";
+  }
+  root.addEventListener("change", function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute("data-day"), v = e.target.value; if (!k) return;
+    if (k === "f") D.day = v ? { f: v, d: 1, a: D.day ? D.day.a : 0, c: D.day ? D.day.c : D.cur } : null;
+    else if (k === "d") D.day.d = +v; else D.day.a = Math.min(num(v) || 0, 1e9);
+    dsave(); renderDca(); var n = root.querySelector('[data-day="' + k + '"]'); if (n) n.focus();
+  });
   root.addEventListener("submit", function (e) {
     if (e.target.id !== "dca-add") return; e.preventDefault();
     var f = e.target, pp = num(f.elements.p.value), aa = num(f.elements.a.value), m = root.querySelector("#dca-msg");
@@ -140,7 +156,7 @@
   var T2 = function (pl, en) { return L === "en" ? en : pl; };
   var DEMO = { tab: "whatif", done: {} };
   var LS = function (k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
-  var LSset = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  var LSset = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (k === "sib:app:exit") planChanged(); };
   var cache = {};
   function getJ(url) { if (!cache[url]) cache[url] = fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); return cache[url]; }
   var DATA = (CFG.data || "../data/");
@@ -224,7 +240,7 @@
       (EX.ex ? '<p class="sib-small dca-ex">' + T2("Przykładowe progi (1,5×, 2×, 2,5× i 3× dzisiejszej ceny) – zmień je na własne.", "Example thresholds (1.5×, 2×, 2.5× and 3× today’s price) – change them to your own.") + "</p>" : "") +
       '<ul class="dca-list">' + rows + "</ul>" +
       '<dl class="dca-dl ex-sum"><dt>' + T2("Gdy wszystkie progi zostaną osiągnięte, otrzymasz", "If all thresholds are reached you get") + "</dt><dd>" + money(got) + "</dd><dt>" + T2("Zostanie Ci", "You keep") + "</dt><dd>" + fmt(left, 4) + " BTC</dd></dl>" +
-      '<p class="sib-small">' + T2("Progów wyjścia nie obejmują jeszcze powiadomienia, więc sprawdzaj je tutaj. To Twoje zasady, nie nasza rekomendacja.", "Alerts do not cover exit thresholds yet, so check them here. These are your rules, not our recommendation.") + "</p>";
+      '<p class="sib-small">' + T2("Po włączeniu powiadomień w planie DCA damy znać także o tych progach. To Twoje zasady, nie nasza rekomendacja.", "Once you turn on alerts in the DCA plan, we also let you know about these thresholds. These are your rules, not our recommendation.") + "</p>";
   }
 
   /* ---------- 3. PIT-38 ---------- */
@@ -395,6 +411,8 @@
   });
   var dsec = root.querySelector("#dema");
   if (dsec && "IntersectionObserver" in window) { var dio = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { dio.disconnect(); renderDemo(DEMO.tab); } }, { rootMargin: "600px 0px" }); dio.observe(dsec); } else renderDemo(DEMO.tab);
-  if (location.hash === "#raport") setTimeout(function () { showDemo("report", true); }, 300);
+  var hk = { "#raport": "report", "#wyjscie": "exit" }[location.hash]; if (hk) setTimeout(function () { showDemo(hk, true); }, 300);
+  /* po odblokowaniu narzędzi wykres trzeba narysować od nowa, bo w ukrytym bloku nie miał wymiarów */
+  document.addEventListener("sib:unlock", function () { renderDca(); if (DEMO.started) renderDemo(DEMO.tab); });
   apply();
 })();

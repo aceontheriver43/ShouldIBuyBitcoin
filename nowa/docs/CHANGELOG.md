@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.0-beta (29.12.2026)
+- Narzędzia Premium (plan DCA, plan wyjścia, symulator, PIT-38, import, raport, checklista) są tylko dla zalogowanych. Dane zapisane wcześniej w przeglądarce zostają i można je pobrać bez logowania. Zamek działa po stronie przeglądarki.
+- Powiadomienia push o poziomach zakupu, progach wyjścia i dniu zakupu, także przy zamkniętej stronie. Wysyła je funkcja `supabase/functions/alerts`, budzona co 5 minut przez bazę.
+- Usunięty stary, nigdy niewdrożony serwer powiadomień na Cloudflare (`workers/alerts`) i alarmy działające tylko w otwartej karcie.
+
 ## 2.9.0-beta (29.12.2026)
 - Widok podstawowy i zaawansowany naprawdę się różnią na 10 stronach. Podstawowy: krótkie wnioski i kilka wskaźników. Zaawansowany: tabela składników i wag, wszystkie wskaźniki, progi, warunki, historia i ustawienia wykresów.
 - Pasek na górze strony mówi, który widok jest włączony i co pokazuje drugi. Przełącznik znika tam, gdzie nic nie zmienia.

@@ -34,7 +34,7 @@ Ryzyka resztkowe:
 
 ### 3. GitHub Actions
 - Zalecenie P1: przypiąć akcje do SHA commitów i ograniczyć `permissions` w `ci-branch.yml` do `contents: read`, jeśli zapis danych próbnych nie jest potrzebny.
-- `deploy-alerts.yml` bez sekretów Cloudflare kończy się bez wdrożenia. Serwer powiadomień jest nieaktywny.
+- Dawny serwer powiadomień na Cloudflare usunięto 29.12.2026 bez wdrożenia. Zastąpiła go funkcja Supabase, której ten audyt nie obejmuje.
 - Zalecenie: klucz BLS v2 (darmowy) trzymać w GitHub Secrets, nigdy w kodzie.
 
 ### 4. Kopie i odtwarzanie

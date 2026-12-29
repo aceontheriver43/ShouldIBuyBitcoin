@@ -2,7 +2,8 @@
 
 - Każde wypchnięcie do `main` publikuje stronę. Workflow `update-and-deploy.yml` robi to też co godzinę po odświeżeniu danych.
 - Gałęzie sprawdza `ci-branch.yml`. Niczego nie publikuje.
-- `deploy-cloudflare.yml` i `deploy-alerts.yml` czekają na sekrety i do tego czasu nic nie robią.
+- `deploy-cloudflare.yml` czeka na sekrety i do tego czasu nic nie robi.
+- Serwer powiadomień wdraża się osobno, opis w `supabase/URUCHOMIENIE.md`.
 
 ## Wydanie zmiany
 1. Zmień źródła, uruchom `build_pages.py` i testy z [TESTING.md](TESTING.md).

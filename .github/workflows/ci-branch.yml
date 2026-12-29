@@ -23,7 +23,7 @@ jobs:
       - name: Strony zgodne ze źródłami w nowa/src
         run: python3 nowa/scripts/build_pages.py --check
       - name: Testy ankiety i silnika reguł (Node)
-        run: node --test nowa/beta/tests/*.test.mjs nowa/tests/*.test.mjs
+        run: node --test nowa/beta/tests/*.test.mjs nowa/tests/*.test.mjs supabase/tests/*.test.mjs
       - name: Próbne dane (bez zapisu w repozytorium)
         continue-on-error: true
         run: |

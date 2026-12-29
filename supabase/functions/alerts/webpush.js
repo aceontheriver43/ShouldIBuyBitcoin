@@ -1,6 +1,6 @@
 /**
  * Web Push bez bibliotek: szyfrowanie wiadomości (RFC 8291, aes128gcm) i podpis VAPID (RFC 8292).
- * Działa w Cloudflare Workers i w Node 20+ (globalThis.crypto.subtle).
+ * Działa w Supabase Edge Functions (Deno) i w Node 20+ (globalThis.crypto.subtle).
  */
 const enc = new TextEncoder();
 

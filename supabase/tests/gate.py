@@ -1,5 +1,8 @@
-# brama /auth/v1 i /rest/v1 z CORS jak w Supabase + prosty SMTP zapisujący listy
-import http.server,socketserver,urllib.request,urllib.error,threading,socket,time
+# brama /auth/v1, /rest/v1 i /functions/v1 z CORS jak w Supabase + prosty SMTP zapisujący listy
+import hmac,hashlib,base64,json,http.server,socketserver,urllib.request,urllib.error,threading,socket,time
+b64=lambda b:base64.urlsafe_b64encode(b).rstrip(b"=")
+_m=b64(b'{"alg":"HS256","typ":"JWT"}')+b"."+b64(json.dumps({"role":"service_role","exp":4102444800}).encode())
+SERVICE=(_m+b"."+b64(hmac.new(b"super-secret-jwt-token-with-at-least-32-characters",_m,hashlib.sha256).digest())).decode()
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version="HTTP/1.1"
     def cors(s):
@@ -7,9 +10,10 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_OPTIONS(s): s.send_response(204); s.cors(); s.send_header("Content-Length","0"); s.end_headers()
     def go(s):
         b=s.rfile.read(int(s.headers.get("Content-Length") or 0)); p=s.path
-        u=("http://127.0.0.1:9999"+p[8:]) if p.startswith("/auth/v1") else "http://127.0.0.1:3001"+p[8:]
+        u=("http://127.0.0.1:9999"+p[8:]) if p.startswith("/auth/v1") else ("http://127.0.0.1:8094"+p) if p.startswith("/functions/v1") else "http://127.0.0.1:3001"+p[8:]
         h={k:v for k,v in s.headers.items() if k.lower() not in("host","content-length","connection","accept-encoding")}
         if not p.startswith("/auth") and "Authorization" not in s.headers: h.pop("Authorization",None)
+        if s.headers.get("apikey")=="test-secret": h["Authorization"]="Bearer "+SERVICE
         try: r=urllib.request.build_opener(urllib.request.ProxyHandler({})).open(urllib.request.Request(u,b or None,h,method=s.command))
         except urllib.error.HTTPError as e: r=e
         d=r.read(); s.send_response(r.status if hasattr(r,"status") else r.code)

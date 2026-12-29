@@ -1,7 +1,7 @@
-// Test: szyfrowanie Web Push (RFC 8291) – odszyfrowujemy tak, jak zrobiłaby to przeglądarka. Uruchom: node --test workers/alerts/test
+// Test: szyfrowanie Web Push (RFC 8291) – odszyfrowujemy tak, jak zrobiłaby to przeglądarka. Uruchom: node --test supabase/tests/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { encryptPayload, b64u, unb64u, newVapidJwk, vapidPublic, _test } from "../webpush.js";
+import { encryptPayload, b64u, unb64u, newVapidJwk, vapidPublic, _test } from "../functions/alerts/webpush.js";
 const { hmac, concat, vapidHeader } = _test;
 const enc = new TextEncoder();
 

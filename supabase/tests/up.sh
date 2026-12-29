@@ -1,12 +1,12 @@
 # lokalne zaplecze: Postgres + Supabase Auth + PostgREST + brama + skrzynka SMTP
-REPO=$(cd "$(dirname "$0")/../.." && pwd); cd "${1:?katalog roboczy z auth/ i postgrest}"; W=$PWD; PG=/usr/lib/postgresql/16/bin; pkill -x auth; pkill -x postgrest; pkill -f gate.py
+REPO=$(cd "$(dirname "$0")/../.." && pwd); cd "${1:?katalog roboczy z auth/ i postgrest}"; W=$PWD; PG=/usr/lib/postgresql/16/bin; pkill -x auth; pkill -x postgrest; pkill -f gate.py; pkill -f tests/fn.mjs
 su postgres -c "$PG/pg_ctl -D $W/pg -m immediate stop" >/dev/null 2>&1; rm -rf pg mail; mkdir -p pg mail; chown postgres pg
 su postgres -c "$PG/initdb -D $W/pg -A trust >/dev/null && $PG/pg_ctl -D $W/pg -o '-p 5455 -k /tmp' -l $W/pg/server.log -w start" >/dev/null
 P="psql -h /tmp -p 5455 -U postgres -v ON_ERROR_STOP=1 -q"
 $P <<'S'
-create role anon nologin; create role authenticated nologin; create role authenticator login noinherit; grant anon, authenticated to authenticator;
+create role anon nologin; create role authenticated nologin; create role authenticator login noinherit; create role service_role nologin bypassrls; grant anon, authenticated, service_role to authenticator;
 create role supabase_auth_admin login createrole noinherit; create schema auth authorization supabase_auth_admin; grant create on database postgres to supabase_auth_admin; alter role supabase_auth_admin set search_path = auth;
-grant usage on schema public, auth to anon, authenticated;
+grant usage on schema public, auth to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated; alter default privileges in schema public grant execute on functions to anon, authenticated;
 S
 SECRET=super-secret-jwt-token-with-at-least-32-characters
@@ -22,7 +22,10 @@ pkill -f fake_google.py; mkdir -p google; nohup python3 -I $REPO/supabase/tests/
 sleep 1
 auth/auth migrate >auth.log 2>&1 || tail -3 auth.log
 $P -f $REPO/supabase/konta.sql && $P -f $REPO/supabase/konta.sql
+$P -f $REPO/supabase/powiadomienia.sql && $P -f $REPO/supabase/powiadomienia.sql
 nohup python3 -I $REPO/supabase/tests/gate.py >gate.log 2>&1 &
 nohup auth/auth serve >>auth.log 2>&1 &
 PGRST_DB_URI="postgres://authenticator@localhost:5455/postgres" PGRST_DB_SCHEMAS=public PGRST_DB_ANON_ROLE=anon PGRST_JWT_SECRET=$SECRET PGRST_SERVER_PORT=3001 nohup ./postgrest >rest.log 2>&1 &
+# funkcja alerts w Node z udawanymi cenami i serwerem push (sterowanie: http://127.0.0.1:8095)
+nohup node $REPO/supabase/tests/fn.mjs >fn.log 2>&1 &
 sleep 2
