@@ -1,8 +1,8 @@
 # Stan realizacji
 
-Aktualizacja: 29 grudnia 2026. Gałąź `v2-strona-glowna`, **nieopublikowana**. Zacznij czytanie projektu od tego pliku.
+Aktualizacja: 29 grudnia 2026. Etap 1 opublikowany 29 grudnia 2026 za zgodą właściciela. Zacznij czytanie projektu od tego pliku.
 
-## Wdrożone na gałęzi
+## Wdrożone
 - 13 podstron z jednego szablonu, menu na telefon i komputer, dolny pasek, przekierowania starych adresów.
 - Pulpit: potwierdzona faza, dwa wyniki, liczby dnia, wyjaśnienie oceny, zegar cyklu, skrót dnia, wskaźniki, warunki dołka i szczytu, porównanie cykli, filmy, wiadomości.
 - Widok podstawowy i zaawansowany, zapamiętywany.
@@ -23,17 +23,17 @@ Wyniki i polecenia w [TESTING.md](TESTING.md).
 Etapy 1a–8 z [ROADMAP.md](ROADMAP.md).
 
 ## Zależności zewnętrzne
-Zgoda na publikację. Sekrety Cloudflare. Konto Supabase. Domena. Prawnik przed sprzedażą.
+Sekrety Cloudflare. Konto Supabase. Domena. Prawnik przed sprzedażą.
 
 ## Znane problemy
-- Średni koszt Strategy (`data/site.json`) wpisujemy ręcznie co najmniej raz w miesiącu. Na gałęzi: 75 340 USD z 27.12.2026 (raport 8-K z 28.12). W `main` jest starsza wartość, ważna do 5 stycznia 2027.
+- Średni koszt Strategy (`data/site.json`) wpisujemy ręcznie co najmniej raz w miesiącu. Teraz: 75 340 USD z 27.12.2026 (raport 8-K z 28.12).
 - YouTube okresowo odrzuca RSS, wtedy zostają ostatnie filmy.
 - Harmonogram GitHuba bywa spóźniony o kilka godzin.
-- Zadanie miesięczne „Kto trzyma bitcoiny?” po publikacji ma zmieniać tylko `static.json`. Numeru `?v=` w `index.html` już nie ma.
+- Zadanie miesięczne „Kto trzyma bitcoiny?” ma zmieniać tylko `static.json`. Numeru `?v=` w `index.html` już nie ma.
 - Nie sprawdzono na prawdziwym iPhonie.
 
 ## Najbliższe zadania
-1. Podgląd i zgoda właściciela, połączenie z `main`, kontrola na żywo.
+1. Obserwacja strony po publikacji.
 2. Automatyczny odczyt kosztu Strategy z raportów SEC, jeśli źródło na to pozwoli.
 3. Etap 1a: Cloudflare i domena.
 4. Etap 2: migracje SQL z [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) i logowanie.

@@ -3,7 +3,7 @@
 | Etap | Zakres | Stan | Warunek startu |
 |---|---|---|---|
 | 0 | audyt, zabezpieczenie starej wersji | gotowy | |
-| 1 | pulpit, nawigacja, widok podstawowy i zaawansowany, wiarygodność danych | gotowy na gałęzi, czeka na zgodę na publikację | |
+| 1 | pulpit, nawigacja, widok podstawowy i zaawansowany, wiarygodność danych | opublikowany 29.12.2026 | |
 | 1a | hosting Cloudflare, własna domena, nagłówki bezpieczeństwa | nie zaczęty | konto Cloudflare i domena |
 | 2 | konta, baza, synchronizacja, przeniesienie danych za zgodą | projekt schematu | konto Supabase, polityka prywatności dla kont |
 | 3 | notatki, znaczniki czasu, zapisane filmy | nie zaczęty | Etap 2 |

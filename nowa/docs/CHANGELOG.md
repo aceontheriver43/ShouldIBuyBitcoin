@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.4.0-beta (gałąź `v2-strona-glowna`, nieopublikowane)
+## 2.4.0-beta (29.12.2026)
 - Nowy pulpit i 12 podstron zamiast jednej długiej strony. Stare adresy kierują na nowe miejsca.
 - Widok podstawowy i zaawansowany.
 - Metodologia 1.2: inflacja CPI ważna 80 dni zamiast 45. „Ryzyko” w dniu zmiany 95 → 85, „Atrakcyjność” i fazy bez zmian.
