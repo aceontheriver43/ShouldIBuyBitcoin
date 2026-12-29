@@ -9,7 +9,8 @@
   var CFG = window.SIB_CFG || {}, DATA = (CFG.state || "data/state.json").replace(/state\.json.*$/, "");
   var DAY = 864e5, X = { daily: null, events: null, mh: null, status: null, hist: null, histErr: false, chart: null, range: 365, busy: false };
   var S = function () { return window.SIB; };
-  function get(u) { return fetch(DATA + u + "?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function get(u) { var pre = window.SIB_PRE && window.SIB_PRE[u]; return pre ? pre.catch(function () { return net(u); }) : net(u); }
+  function net(u) { return fetch(DATA + u + "?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
 
   /* ---------- odczyty z migawki ---------- */
   function prevSnap(d) {
@@ -90,7 +91,7 @@
   }
   function renderBrief() {
     var el = document.getElementById("br-brief"), s = S(); if (!el || !s || !s.S.st) return;
-    if (!X.daily) { el.innerHTML = '<div class="br-card"><h3 class="br-h">' + s.pick("Twój Bitcoin w 60 sekund", "Your Bitcoin in 60 seconds") + '</h3><p class="sib-muted">' + s.pick("Ładowanie podsumowania…", "Loading summary…") + "</p></div>"; return; }
+    if (!X.daily) return; /* miejsce trzyma CSS, żeby strona nie skakała */
     var b = brief(); if (!b) return;
     var upd = X.daily.updated, short = el.hasAttribute("data-short"), items = b.items, tag = short ? "h2" : "h3";
     if (short) { /* pulpit: najwyżej 4 pozycje, najpierw to, co się zmieniło */
@@ -266,7 +267,8 @@
       X.daily = r[0]; X.events = r[1]; renderBrief(); renderCalendar();
     });
     var hc = document.getElementById("rh-hist");
-    if (hc && "IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadHist(); } }, { rootMargin: "600px 0px" }); io.observe(hc); }
+    if (!hc) return; /* historia i wykres tylko tam, gdzie są pokazywane */
+    if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadHist(); } }, { rootMargin: "600px 0px" }); io.observe(hc); }
     else loadHist();
   }
   document.addEventListener("sib:render", onRender);

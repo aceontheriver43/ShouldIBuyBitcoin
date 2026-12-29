@@ -1,5 +1,7 @@
 # Przekazanie techniczne
 
+> Od wersji 2.0 strony są generowane z `nowa/src/`, a silnik jest w `sib-engine.js`. Gdzie ten plik mówi inaczej, obowiązuje [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Dla osoby, która przejmie rozwój portalu (lub dla właściciela za pół roku). Stan na 16 grudnia 2026, metodologia 1.1.
 
 ## 1. Co gdzie jest

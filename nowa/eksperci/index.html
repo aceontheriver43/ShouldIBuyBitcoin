@@ -21,16 +21,18 @@
 <script>/* stare adresy z kotwicami i widok: przed rysowaniem strony, żeby nic nie skakało */
 (function(d,r){var h=location.hash.slice(1),m={rynek:"analizy/",cykle:"analizy/cykle/",sygnaly:"analizy/dolek-czy-szczyt/",makro:"analizy/gospodarka/","ev-cal":"analizy/gospodarka/#ev-cal",eksperci:"eksperci/",aktualnosci:"aktualnosci/",akademia:"akademia/",faq:"akademia/#faq",portfel:"panel/",zapis:"aplikacja/#lista"};
 if(d.documentElement&&"experts"==="home"&&m.hasOwnProperty(h)){location.replace(r+m[h].split("#")[0]+location.search+(m[h].indexOf("#")>0?"#"+m[h].split("#")[1]:""));return}
-var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"../")</script>
+var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"../");
+/* dane rynkowe pobieramy od razu, równolegle ze skryptami */
+window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(function(f){if(!f||!window.fetch)return;var p=fetch("../data/"+f+"?t="+Math.floor(Date.now()/3e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});p.catch(function(){});window.SIB_PRE[f]=p})</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/sib.css?v=df8ed7fb99">
+<link rel="stylesheet" href="../assets/sib.css?v=e71e7dc76c">
 <link rel="stylesheet" href="../assets/sib-extra.css?v=11996d5514">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="../assets/sib-v2.css?v=7384ded861">
+<link rel="stylesheet" href="../assets/sib-v2.css?v=3039d21053">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
 <body class="sib-full v2 ">
@@ -38,7 +40,7 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <a class="sib-skip" href="#tresc" data-ux-en="Skip to content">Przejdź do treści</a>
 <header class="sib-top v-top">
 	<div class="v-top-in">
-		<a class="v-brand" href="../" aria-label="Should I Buy Bitcoin? Pulpit" data-ux-en-label="Should I Buy Bitcoin? Dashboard"><img decoding="async" src="../assets/logo.png" width="32" height="32" alt=""><span>Should I Buy <b>Bitcoin?</b></span><em class="v-beta">BETA</em></a>
+		<a class="v-brand" href="../" aria-label="Should I Buy Bitcoin? Pulpit" data-ux-en-label="Should I Buy Bitcoin? Dashboard"><img decoding="async" src="../assets/logo-96.webp" width="32" height="32" alt=""><span>Should I Buy <b>Bitcoin?</b></span><em class="v-beta">BETA</em></a>
 		<nav class="v-nav" id="v-nav" aria-label="Menu główne" data-ux-en-label="Main menu">
 			<a href="../" data-ux-en="Dashboard">Pulpit</a>
 			<div class="v-sub" data-sub><button type="button" aria-expanded="false" aria-controls="v-sub-an"><span data-ux-en="Analysis">Analizy</span><i aria-hidden="true"></i></button>
@@ -81,7 +83,7 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <footer class="sib-foot v-foot">
 	<div class="v-foot-in">
 		<div class="v-foot-a">
-			<div class="sib-foot-brand"><img decoding="async" src="../assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
+			<div class="sib-foot-brand"><img decoding="async" src="../assets/logo-96.webp" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
 			<p data-ux-en="Understand where we are in the Bitcoin cycle. Pre-release test version.">Zrozum, gdzie jesteśmy w cyklu Bitcoina. Wersja testowa przed premierą.</p>
 			<p id="sib-data-info"></p>
 			<p class="v-foot-b"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-feedback data-ux-en="Share your feedback">Przekaż swoją opinię</button></p>
@@ -116,14 +118,14 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 </div>
 </div>
 <script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "../data/state.json", "static": "../data/static.json", "history": "../data/history.json", "news": "../data/news.json", "home": "../data/home.json", "root": "../", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "page": "experts"};</script>
-<script src="../assets/sib-shell.js?v=c663531888" defer></script>
-<script src="../assets/sib-pricing.js?v=f7e9b75310" defer></script>
-<script src="../assets/sib-survey.js?v=771429db41" defer></script>
-<script src="../assets/sib-engine.js?v=81c02589d4" defer></script>
-<script src="../assets/sib.js?v=b2935114fd" defer></script>
-<script src="../assets/sib-view.js?v=2c29810869" defer></script>
-<script src="../assets/sib-brief.js?v=dff448e120" defer></script>
-<script src="../assets/sib-extra.js?v=c00e6ed7c6" defer></script>
-<script src="../assets/sib-ux.js?v=58a581332a" defer></script>
+<script src="../assets/sib-shell.js?v=c663531888" defer fetchpriority="low"></script>
+<script src="../assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
+<script src="../assets/sib-engine.js?v=81c02589d4" defer fetchpriority="high"></script>
+<script src="../assets/sib.js?v=ee360c3742" defer fetchpriority="high"></script>
+<script src="../assets/sib-view.js?v=d80fc7d222" defer fetchpriority="high"></script>
+<script src="../assets/sib-brief.js?v=328656a837" defer fetchpriority="low"></script>
+<script src="../assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
+<script src="../assets/sib-extra.js?v=c00e6ed7c6" defer fetchpriority="low"></script>
+<script src="../assets/sib-ux.js?v=58a581332a" defer fetchpriority="low"></script>
 </body>
 </html>

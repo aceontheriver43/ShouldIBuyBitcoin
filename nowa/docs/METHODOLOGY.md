@@ -1,6 +1,6 @@
-# Metodologia wyników – wersja 1.1
+# Metodologia wyników – wersja 1.2
 
-Obowiązuje od **16.12.2026**. Wersja dla użytkowników: strona `nowa/metodologia/` („Jak liczymy?”, link pod wynikami i w stopce). Ten plik to wersja techniczna. Kod: `nowa/assets/sib.js` (stałe `OPP`, `RISK`, funkcje `normalize`, `score`, `phase2`, `evalAt`), liczba wersji: stała `METHODOLOGY`.
+Obowiązuje od **29.12.2026**. Wersja dla użytkowników: strona `nowa/metodologia/` („Jak liczymy?”, link pod wynikami i w stopce). Ten plik to wersja techniczna. Kod: `nowa/assets/sib-engine.js` (stałe `OPP`, `RISK`, funkcje `normalize`, `score`, `phase2`, `evalAt`), liczba wersji: stała `METHODOLOGY`.
 
 ## Zasady
 
@@ -27,7 +27,7 @@ Suma wag 67,7. Wynik = Σ(punkty × waga) / Σ(wagi dostępnych wejść). Komple
 | id | Wejście | Waga | 0 pkt | 100 pkt | Maks. wiek | Źródło |
 |---|---|---:|---:|---:|---:|---|
 | fedTrend | kierunek EFFR w 90 dni (−1/0/+1, próg 0,15 pp) | 16 | −1 | +1 | 60 | NY Fed |
-| cpi | CPI-U r/r, % | 12 | 2 | 5 | 45 | BLS |
+| cpi | CPI-U r/r, % | 12 | 2 | 5 | 80 | BLS |
 | vs200d | cena vs średnia 200 dni, % | 10 | +20 | −40 | 14 | obliczenie własne |
 | strategyUnderwater | (1 − cena / średni koszt Strategy), % | 10 | −50 | +30 | 30 | strategy.com |
 
@@ -63,6 +63,7 @@ Ograniczenia: teoretyczne 144 bloki/dzień zamiast faktycznych, bez opłat trans
 
 | Wersja | Data | Zmiana | Powód |
 |---|---|---|---|
+| 1.2 | 29.12.2026 | maks. wiek CPI 45 → 80 dni; silnik wydzielony do `sib-engine.js` bez zmiany wzorów. Testy: regresja starego i nowego silnika na 3 253 dniach od 2018 r., 0 różnic w atrakcyjności i fazie; `nowa/tests/engine.test.mjs`; `nowa/scripts/test_engine_sync.py`. Wpływ: ryzyko w dniu zmiany 95 → 85, kompletność 75% → 100%; dawne zapisy w `daily.json` bez zmian | odczyt CPI ma datę 1. dnia miesiąca, którego dotyczy, i wychodzi w połowie następnego, więc najnowszy dostępny odczyt przekraczał 45 dni |
 | 1.1 | 16.12.2026 | usunięte mvrv (waga 32,3), mvrvz, nupl, realizedPrice, etfFlow13d (20), hySpread (12), oiChange (12), funding (8); Puell własny; CPI z BLS, stopy z NY Fed; faza: MVRV → Puell; fazy potwierdzone 14 dni | licencje (LICENSE_AUDIT.md), decyzja właściciela z 16.12.2026 |
 | 1.0 | do 15.12.2026 | pierwsza wersja (silnik `0.2.0-experimental`) | – |
 

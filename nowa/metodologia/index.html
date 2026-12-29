@@ -21,16 +21,18 @@
 <script>/* stare adresy z kotwicami i widok: przed rysowaniem strony, żeby nic nie skakało */
 (function(d,r){var h=location.hash.slice(1),m={rynek:"analizy/",cykle:"analizy/cykle/",sygnaly:"analizy/dolek-czy-szczyt/",makro:"analizy/gospodarka/","ev-cal":"analizy/gospodarka/#ev-cal",eksperci:"eksperci/",aktualnosci:"aktualnosci/",akademia:"akademia/",faq:"akademia/#faq",portfel:"panel/",zapis:"aplikacja/#lista"};
 if(d.documentElement&&"method"==="home"&&m.hasOwnProperty(h)){location.replace(r+m[h].split("#")[0]+location.search+(m[h].indexOf("#")>0?"#"+m[h].split("#")[1]:""));return}
-var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"../")</script>
+var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"../");
+/* dane rynkowe pobieramy od razu, równolegle ze skryptami */
+window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;var p=fetch("../data/"+f+"?t="+Math.floor(Date.now()/3e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});p.catch(function(){});window.SIB_PRE[f]=p})</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/sib.css?v=df8ed7fb99">
+<link rel="stylesheet" href="../assets/sib.css?v=e71e7dc76c">
 <link rel="stylesheet" href="../assets/sib-extra.css?v=11996d5514">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="../assets/sib-v2.css?v=7384ded861">
+<link rel="stylesheet" href="../assets/sib-v2.css?v=3039d21053">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
 <body class="sib-full v2 ">
@@ -38,7 +40,7 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <a class="sib-skip" href="#tresc" data-ux-en="Skip to content">Przejdź do treści</a>
 <header class="sib-top v-top">
 	<div class="v-top-in">
-		<a class="v-brand" href="../" aria-label="Should I Buy Bitcoin? Pulpit" data-ux-en-label="Should I Buy Bitcoin? Dashboard"><img decoding="async" src="../assets/logo.png" width="32" height="32" alt=""><span>Should I Buy <b>Bitcoin?</b></span><em class="v-beta">BETA</em></a>
+		<a class="v-brand" href="../" aria-label="Should I Buy Bitcoin? Pulpit" data-ux-en-label="Should I Buy Bitcoin? Dashboard"><img decoding="async" src="../assets/logo-96.webp" width="32" height="32" alt=""><span>Should I Buy <b>Bitcoin?</b></span><em class="v-beta">BETA</em></a>
 		<nav class="v-nav" id="v-nav" aria-label="Menu główne" data-ux-en-label="Main menu">
 			<a href="../" data-ux-en="Dashboard">Pulpit</a>
 			<div class="v-sub" data-sub><button type="button" aria-expanded="false" aria-controls="v-sub-an" class="on"><span data-ux-en="Analysis">Analizy</span><i aria-hidden="true"></i></button>
@@ -83,9 +85,11 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 
 <p class="v-fail sib-warn" id="sib-fail" role="alert" hidden></p>
 <h1>Jak liczymy?</h1>
-<p class="sib-muted"><span class="mt-ver">Metodologia 1.1</span> obowiązuje od 16.12.2026. Ta strona opisuje wszystkie reguły, według których strona liczy wyniki 0–100, fazę rynku i zegar cyklu. Nic tu nie jest ukryte ani liczone przez AI.</p>
+<p class="sib-muted"><span class="mt-ver">Metodologia 1.2</span> obowiązuje od 29.12.2026. Ta strona opisuje wszystkie reguły, według których strona liczy wyniki 0–100, fazę rynku i zegar cyklu. Nic tu nie jest ukryte ani liczone przez AI.</p>
 
 <div class="sib-risk"><b>Najważniejsze.</b> Wyniki 0–100 to nie prawdopodobieństwo zysku, nie prognoza ceny i nie rekomendacja kupna ani sprzedaży. Pokazują tylko, jak dzisiejsze odczyty wypadają na tle historii bitcoina. Historia obejmuje 3–4 cykle, czyli bardzo małą próbę.</div>
+
+<p class="v-plonly sib-risk" lang="en" hidden>This page is available in Polish only for now. The scores compare today with Bitcoin’s own history. They are not a forecast or a recommendation.</p>
 
 <h2>1. Co pokazujemy</h2>
 <ul>
@@ -111,11 +115,11 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <div class="mt-wrap"><table class="mt">
 <tr><th>Wskaźnik</th><th>Definicja</th><th>Źródło</th><th>Waga</th><th>0 pkt przy</th><th>100 pkt przy</th><th>Ważny do</th></tr>
 <tr><td>Kierunek stóp Fed</td><td>zmiana stopy EFFR w ciągu 90 dni: podwyżki (+1), bez zmian (0), obniżki (−1); próg 0,15 pp, żeby dzienne wahania nie udawały decyzji Fed</td><td>Federal Reserve Bank of New York</td><td>16</td><td>obniżki</td><td>podwyżki</td><td>60 dni</td></tr>
-<tr><td>Inflacja CPI w USA</td><td>zmiana CPI-U rok do roku</td><td>U.S. Bureau of Labor Statistics</td><td>12</td><td>2%</td><td>5%</td><td>45 dni</td></tr>
+<tr><td>Inflacja CPI w USA</td><td>zmiana CPI-U rok do roku</td><td>U.S. Bureau of Labor Statistics</td><td>12</td><td>2%</td><td>5%</td><td>80 dni</td></tr>
 <tr><td>Cena vs średnia 200 dni</td><td>(cena / średnia z 200 dziennych zamknięć − 1) × 100%</td><td>obliczenie własne</td><td>10</td><td>+20%</td><td>−40%</td><td>14 dni</td></tr>
 <tr><td>Strategy: cena vs średni koszt</td><td>(1 − cena / średni koszt BTC spółki Strategy) × 100%</td><td>strategy.com, wpisywane ręcznie</td><td>10</td><td>−50%</td><td>+30%</td><td>30 dni</td></tr>
 </table></div>
-<p class="sib-small">W wersji 1.1 wynik ryzyka ma tylko cztery wejścia. Przepływy ETF, spread obligacji high yield, open interest i funding usunęliśmy, bo nie mamy licencji na publikację tych danych. Przez to wynik ryzyka jest uboższy niż w wersji 1.0 i mocniej zależy od trendu ceny.</p>
+<p class="sib-small">Od wersji 1.1 wynik ryzyka ma tylko cztery wejścia. Przepływy ETF, spread obligacji high yield, open interest i funding usunęliśmy, bo nie mamy licencji na publikację tych danych. Przez to wynik ryzyka jest uboższy niż w wersji 1.0 i mocniej zależy od trendu ceny.</p>
 
 <h2>4. Jak z odczytu robimy punkty</h2>
 <p>Każdy odczyt przeliczamy liniowo na 0–100 między dwoma progami z tabel. Wartości poza progami przycinamy do 0 albo 100. Wynik to średnia ważona punktów, ale tylko z tych wskaźników, które mają aktualny odczyt. Wagi brakujących wskaźników nie przechodzą na pozostałe w ukryty sposób: strona zawsze pokazuje, jaki procent wag był dostępny.</p>
@@ -123,11 +127,11 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <li><b>Brak danych.</b> Wskaźnik bez odczytu nie jest liczony jako zero.</li>
 <li><b>Nieaktualne dane.</b> Odczyt starszy niż „ważny do” nie wchodzi do wyniku i jest oznaczony jako nieaktualny.</li>
 <li><b>Za mało danych.</b> Jeśli dostępne wskaźniki mają mniej niż 60% sumy wag, wyniku nie pokazujemy wcale.</li>
-<li><b>Częstotliwość.</b> Cena odświeża się co kilka minut w przeglądarce, dane serwerowe co godzinę. CPI zmienia się raz w miesiącu, EFFR codziennie w dni robocze.</li>
+<li><b>Częstotliwość.</b> Cenę i wskaźniki rynkowe serwer pobiera mniej więcej co godzinę, czasem z opóźnieniem kilku godzin. Przy cenie zawsze widać, kiedy została pobrana. CPI zmienia się raz w miesiącu, EFFR codziennie w dni robocze.</li>
 </ul>
 
 <h2>5. Skąd te wagi</h2>
-<p>Wagi ustaliliśmy ręcznie w wersji 1.0, na podstawie tego, które wskaźniki najczęściej towarzyszyły dawnym dołkom i szczytom. Nie były dopasowywane do danych przez optymalizację, żeby uniknąć „dopasowania do historii”. W wersji 1.1 nie zmieniliśmy wag pozostałych wskaźników. Test wrażliwości pokazuje, że zmiana dowolnej wagi o ±20% przesuwa wynik średnio o mniej niż 1 punkt, a najwyżej o 4 punkty.</p>
+<p>Wagi ustaliliśmy ręcznie w wersji 1.0, na podstawie tego, które wskaźniki najczęściej towarzyszyły dawnym dołkom i szczytom. Nie były dopasowywane do danych przez optymalizację, żeby uniknąć „dopasowania do historii”. W wersjach 1.1 i 1.2 nie zmieniliśmy wag pozostałych wskaźników. Test wrażliwości pokazuje, że zmiana dowolnej wagi o ±20% przesuwa wynik średnio o mniej niż 1 punkt, a najwyżej o 4 punkty.</p>
 
 <h2>6. Szacowana faza rynku</h2>
 <div class="mt-wrap"><table class="mt">
@@ -166,13 +170,14 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <li>Trzy–cztery cykle to bardzo mała próba. ETF-y i duże instytucje mogą zmienić rytm rynku.</li>
 <li>Progi „dawnych dołków i szczytów” znamy dopiero po fakcie. Kolejny cykl może mieć płytsze albo głębsze wartości.</li>
 <li>Puell Multiple to szacunek, a dane makro są z USA i pojawiają się z opóźnieniem.</li>
-<li>Historia wyników jest <b>przeliczona</b> według metodologii 1.1, a nie zapisana w przeszłości. Codzienne zapisy prowadzimy od grudnia 2026 i każdy z nich ma numer metodologii.</li>
+<li>Historia wyników jest <b>przeliczona</b> według metodologii 1.2, a nie zapisana w przeszłości. Codzienne zapisy prowadzimy od grudnia 2026 i każdy z nich ma numer metodologii.</li>
 <li>Strona nie zna Twojej sytuacji finansowej. Decyzje podejmujesz sam, na własne ryzyko.</li>
 </ul>
 
 <h2>10. Historia wersji</h2>
 <div class="mt-wrap"><table class="mt">
 <tr><th>Wersja</th><th>Od</th><th>Co się zmieniło i dlaczego</th></tr>
+<tr><td>1.2</td><td>29.12.2026</td><td><b>Zmiana:</b> odczyt inflacji CPI jest ważny 80 dni zamiast 45. <b>Powód:</b> CPI oznaczamy pierwszym dniem miesiąca, którego dotyczy, a urząd publikuje go w połowie następnego. Najnowszy dostępny odczyt miał więc często ponad 45 dni i znikał z wyniku, choć nowszego nie było. <b>Wpływ na wcześniejsze odczyty:</b> wynik „Atrakcyjność” i faza rynku bez zmian (sprawdzone na 3 253 dniach od 2018 r.). „Ryzyko” w dniu zmiany spadło z 95 do 85, bo wrócił do niego brakujący składnik, a kompletność wzrosła z 75% do 100%. To zmiana sposobu liczenia, a nie poprawa sytuacji na rynku. Dawne zapisy ryzyka zostają bez zmian i mają numer swojej wersji.</td></tr>
 <tr><td>1.1</td><td>16.12.2026</td><td>Usunięte MVRV, MVRV Z-Score, NUPL i Realized Price (licencja Coin Metrics CC BY-NC 4.0 nie pozwala na użytek komercyjny), przepływy ETF (Farside, wszystkie prawa zastrzeżone), spread high yield (ICE BofA zabrania publikacji), open interest i funding (dane z serwisu konkurencji). Puell Multiple liczony samodzielnie. CPI z BLS i stopy z NY Fed zamiast FRED. W fazie rynku MVRV zastąpiony przez Puell Multiple. Historia faz pokazuje fazy potwierdzone po 14 dniach.</td></tr>
 <tr><td>1.0</td><td>do 15.12.2026</td><td>Pierwsza wersja: 6 wskaźników atrakcyjności (z MVRV o wadze 32,3) i 8 wskaźników ryzyka.</td></tr>
 </table></div>
@@ -184,7 +189,7 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 <footer class="sib-foot v-foot">
 	<div class="v-foot-in">
 		<div class="v-foot-a">
-			<div class="sib-foot-brand"><img decoding="async" src="../assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
+			<div class="sib-foot-brand"><img decoding="async" src="../assets/logo-96.webp" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
 			<p data-ux-en="Understand where we are in the Bitcoin cycle. Pre-release test version.">Zrozum, gdzie jesteśmy w cyklu Bitcoina. Wersja testowa przed premierą.</p>
 			<p id="sib-data-info"></p>
 			<p class="v-foot-b"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-feedback data-ux-en="Share your feedback">Przekaż swoją opinię</button></p>
@@ -219,10 +224,10 @@ var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localS
 </div>
 </div>
 <script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "../data/state.json", "static": "../data/static.json", "history": "../data/history.json", "news": "../data/news.json", "home": "../data/home.json", "root": "../", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "page": "method"};</script>
-<script src="../assets/sib-shell.js?v=c663531888" defer></script>
-<script src="../assets/sib-pricing.js?v=f7e9b75310" defer></script>
-<script src="../assets/sib-survey.js?v=771429db41" defer></script>
-<script src="../assets/sib-extra.js?v=c00e6ed7c6" defer></script>
-<script src="../assets/sib-ux.js?v=58a581332a" defer></script>
+<script src="../assets/sib-shell.js?v=c663531888" defer fetchpriority="low"></script>
+<script src="../assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
+<script src="../assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
+<script src="../assets/sib-extra.js?v=c00e6ed7c6" defer fetchpriority="low"></script>
+<script src="../assets/sib-ux.js?v=58a581332a" defer fetchpriority="low"></script>
 </body>
 </html>

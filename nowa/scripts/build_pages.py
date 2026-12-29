@@ -58,13 +58,23 @@ def translate(src, tr, page):
     return src
 
 
+FIRST = {"sib-pricing.js", "sib-engine.js", "sib.js", "sib-view.js", "sib-app.js"}  # rysują pierwszy ekran
+
+
+def preload(page):
+    """Pliki danych pobierane od razu z nagłówka strony (nazwy w nowa/data/)."""
+    if page.get("bundle", "data") != "data":
+        return ""
+    return "state.json static.json daily.json" + (" home.json" if 'id="v-' in read("pages", page["src"]) else "")
+
+
 def render(page, cfg, tr):
     path = page["path"]
     root = rel_root(path)
     title, desc = page["title"], page["desc"]
     nav = page["nav"]
     out = read("shell.html")
-    scripts = "\n".join(f'<script src="%V:{s}%" defer></script>' for s in cfg["bundles"][page.get("bundle", "data")])
+    scripts = "\n".join(f'<script src="%V:{s}%" defer fetchpriority="{"high" if s in FIRST else "low"}"></script>' for s in cfg["bundles"][page.get("bundle", "data")])
     crumbs = ""
     if page.get("crumb"):
         crumbs = f'<nav class="v-crumbs" aria-label="{{{{a:crumbs}}}}"><a href="%ROOT%">{{{{nav.home}}}}</a><i aria-hidden="true">/</i>' + (
@@ -79,7 +89,7 @@ def render(page, cfg, tr):
         "TITLE": html.escape(title), "DESC": html.escape(desc), "URL": SITE + path, "SITE": SITE,
         "OGTITLE": html.escape(page.get("og", title)), "ROBOTS": '<meta name="robots" content="noindex">' if NOINDEX else "",
         "LD": json.dumps(ld(page), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-        "CRUMBS": crumbs, "SUBNAV": sub, "BODY": read("pages", page["src"]), "SCRIPTS": scripts, "BODYCLASS": page.get("cls", ""),
+        "CRUMBS": crumbs, "SUBNAV": sub, "BODY": read("pages", page["src"]), "SCRIPTS": scripts, "BODYCLASS": page.get("cls", ""), "PRE": preload(page),
         "MAINCLASS": page.get("main", ""), "CFG": json.dumps(js, ensure_ascii=False).replace("</", "<\\/"), "PAGE": page["id"],
         "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"]),
     }

@@ -286,3 +286,20 @@ html{scroll-padding-top:120px}
 /* ---------- tło pulpitu: znak marki, nie konkurencja dla danych ---------- */
 .v2 .sib-fx{opacity:.5}
 @media (max-width:760px){.v2 .sib-fx{opacity:.22}}
+
+/* ---------- miejsce na treść, która dopiero się wczytuje (bez skakania strony) ---------- */
+.v2 .v-phase.v-skel{min-height:114px}.v2 .v-scores.v-skel{min-height:296px}.v2 .v-numbers.v-skel{min-height:96px}
+.v2 #v-summary:empty{min-height:79px}
+.v2 #v-clock.v-skel{min-height:687px}.v2 #v-indicators.v-skel{min-height:120vh}
+.v2 #br-brief:empty{min-height:388px}.v2 #br-brief[data-short]:empty{min-height:248px}
+.v2 #sib-scores:empty,.v2 #sib-price-card:empty{min-height:443px}.v2 #rh-hist:empty{min-height:512px}
+.v2 #sib-cyc-chart:empty{min-height:1002px}.v2 #ev-cal:empty{min-height:497px}.v2 #sib-macro:empty{min-height:600px}
+.v2 #sib-experts:empty,.v2 #sib-news:empty,.v2 #sib-academy:empty,.v2 #sib-sig-more:empty{min-height:120vh}
+.v2 #sib-rep-mini:empty{min-height:173px}.v2 #sib-pf:empty{min-height:767px}
+@media (max-width:1100px){.v2 #v-clock.v-skel{min-height:1100px}.v2 #ev-cal:empty{min-height:620px}.v2 .v-numbers.v-skel{min-height:112px}}
+@media (max-width:760px){
+  .v2 .v-scores.v-skel{min-height:338px}.v2 .v-numbers.v-skel{min-height:275px}.v2 #v-summary:empty{min-height:124px}
+  .v2 #v-clock.v-skel{min-height:1400px}.v2 #br-brief:empty{min-height:729px}.v2 #br-brief[data-short]:empty{min-height:437px}
+  .v2 #sib-scores:empty{min-height:591px}.v2 #sib-price-card:empty{min-height:621px}.v2 #sib-cyc-chart:empty{min-height:1354px}
+  .v2 #ev-cal:empty{min-height:1072px}.v2 #sib-rep-mini:empty{min-height:286px}.v2 #sib-pf:empty{min-height:1201px}
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.4.0-beta (gałąź `v2-strona-glowna`, nieopublikowane)
+- Nowy pulpit i 12 podstron zamiast jednej długiej strony. Stare adresy kierują na nowe miejsca.
+- Widok podstawowy i zaawansowany.
+- Metodologia 1.2: inflacja CPI ważna 80 dni zamiast 45. „Ryzyko” w dniu zmiany 95 → 85, „Atrakcyjność” i fazy bez zmian.
+- Faza na pulpicie i w raporcie tygodniowym to faza potwierdzona (14 dni).
+- „Usuń moje dane” usuwa wszystkie zapisy strony w przeglądarce.
+- Poprawione nieprawdziwe opisy częstotliwości aktualizacji. „NIEAKTUALNE” przy cenie zmienione na „opóźnione”.
+- Strona główna waży 309 kB zamiast 577 kB.
+- Dokumentacja 2.0, start w `IMPLEMENTATION_STATUS.md`.
+
 ## 2.3.1-beta (17.12.2026)
 - Wykres „Kto trzyma bitcoiny?” w sekcji Cykle (ETF-y, Strategy, inne spółki, państwa, firmy prywatne, utracone, ulica i reszta), przedziały zamiast jednej liczby, źródła i data, aktualizacja raz w miesiącu. Nowy krok w oprowadzaniu (15 kroków).
 - Nowe oprowadzanie po stronie (14 kroków, PL/EN): odczyt na dziś, Brief, odczyty, wyniki, historia i faza, zegar cyklu, sygnały, gospodarka i kalendarz, eksperci, aktualności, edukacja, portfel, Premium, stopka. Przyciski „Jak korzystać ze strony?” na górze, „Oprowadź mnie” w karcie pierwszej wizyty i „Oprowadzanie po stronie” w stopce. Krok „Wstecz”.

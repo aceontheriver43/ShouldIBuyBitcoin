@@ -10,11 +10,11 @@
   "data": [
    "sib-shell.js",
    "sib-pricing.js",
-   "sib-survey.js",
    "sib-engine.js",
    "sib.js",
    "sib-view.js",
    "sib-brief.js",
+   "sib-survey.js",
    "sib-extra.js",
    "sib-ux.js"
   ],

@@ -44,7 +44,7 @@
       skip_btn: "Pomiń", back: "Wstecz", next: "Dalej", done: "Gotowe",
       wl_sending: "Wysyłam…", wl_bad: "Podaj poprawny adres e-mail.", wl_consent: "Zaznacz zgodę, abyśmy mogli napisać o starcie aplikacji.", wl_fail: "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.",
       msg_confirmed: "Dziękujemy! Adres potwierdzony. Jesteś na liście oczekujących.", msg_already: "Ten adres był już potwierdzony.", msg_expired: "Link wygasł. Zapisz się ponownie, wyślemy nowy.", msg_invalid: "Link jest nieprawidłowy.", msg_removed: "Twój adres został usunięty z listy.", msg_saved: "Dziękujemy! Sprawdź skrzynkę e-mail.",
-      price: "Cena BTC", h24: "w 24 h", ath: "Najwyższa cena (ATH)", from_ath: "Od szczytu", days_ath: "Dni od szczytu", fg: "Nastroje (Fear & Greed)", updated: "Aktualizacja", stale: "NIEAKTUALNE", nodata: "brak danych",
+      price: "Cena BTC", h24: "w 24 h", ath: "Najwyższa cena (ATH)", from_ath: "Od szczytu", days_ath: "Dni od szczytu", fg: "Nastroje (Fear & Greed)", updated: "Aktualizacja", stale: "opóźnione", nodata: "brak danych",
       opp: "Atrakcyjność historyczna", risk: "Ryzyko względne", withheld: "Wynik wstrzymany: za mało aktualnych danych", completeness: "Pokrycie danych", experimental: "eksperymentalny",
       score_note: "Wyniki 0–100 to porównanie z historią według jawnych reguł, a nie prawdopodobieństwo zysku. Wysoka atrakcyjność nie oznacza „kupuj”.",
       bottom_h: "Warunki dawnych dołków", top_h: "Warunki przegrzania i szczytu", met: "spełniony", near: "blisko", notmet: "niespełniony", unknown: "brak danych",
@@ -67,7 +67,7 @@
       skip_btn: "Skip", back: "Back", next: "Next", done: "Done",
       wl_sending: "Sending…", wl_bad: "Please enter a valid e-mail address.", wl_consent: "Please tick the consent box.", wl_fail: "Sending failed. Check your connection and try again.",
       msg_confirmed: "Thank you! Your address is confirmed. You are on the waitlist.", msg_already: "This address was already confirmed.", msg_expired: "The link has expired. Sign up again and we will send a new one.", msg_invalid: "The link is invalid.", msg_removed: "Your address has been removed from the list.", msg_saved: "Thank you! Check your inbox.",
-      price: "BTC price", h24: "in 24 h", ath: "All-time high (ATH)", from_ath: "From the top", days_ath: "Days since the top", fg: "Sentiment (Fear & Greed)", updated: "Updated", stale: "STALE", nodata: "no data",
+      price: "BTC price", h24: "in 24 h", ath: "All-time high (ATH)", from_ath: "From the top", days_ath: "Days since the top", fg: "Sentiment (Fear & Greed)", updated: "Updated", stale: "delayed", nodata: "no data",
       opp: "Historical opportunity", risk: "Relative risk", withheld: "Score withheld: not enough fresh data", completeness: "Data coverage", experimental: "experimental",
       score_note: "0–100 scores compare today with history using published rules; they are not a probability of profit. High opportunity does not mean “buy”.",
       bottom_h: "Conditions of past bottoms", top_h: "Overheating and top conditions", met: "met", near: "close", notmet: "not met", unknown: "no data",
@@ -437,7 +437,7 @@
       if (b.hasAttribute("data-cancel")) { pfEdit = null; renderPortfolio(); }
       if (b.dataset.manual) { var k = b.dataset.manual, v = num(prompt(pick("Cena 1 ", "Price of 1 ") + k + " (" + U.cur + "):")); if (v > 0) { U.manual[k] = { p: v, cur: U.cur, at: new Date().toISOString() }; saveU(); renderPortfolio(); } }
       if (b.id === "sib-export") { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "should-i-buy-bitcoin", exported: new Date().toISOString(), data: U }, null, 1)], { type: "application/json" })); a.download = "should-i-buy-bitcoin-dane.json"; document.body.appendChild(a); a.click(); a.remove(); }
-      if (b.id === "sib-wipe") { if (confirm(pick("Usunąć wszystkie Twoje dane z tej przeglądarki (portfel, eksperci, ustawienia)? Tego nie da się cofnąć.", "Delete all your data from this browser (portfolio, experts, settings)? This cannot be undone."))) { try { localStorage.removeItem(UKEY); } catch (er) {} U = Object.assign({}, DEF, { lang: U.lang }); renderAll(); } }
+      if (b.id === "sib-wipe") { if (confirm(pick("Usunąć wszystkie Twoje dane z tej przeglądarki (portfel, eksperci, ustawienia)? Tego nie da się cofnąć.", "Delete all your data from this browser (portfolio, experts, settings)? This cannot be undone."))) { wipeAll(); } }
     });
     el.addEventListener("change", function (e) {
       if (e.target.id === "sib-budget") { U.budget = num(e.target.value) ? num(e.target.value) : null; saveU(); renderPortfolio(); }
@@ -652,6 +652,14 @@
 
   /* ================= eksperci ================= */
   var ACT = { buy: [["Kupuje", "Buying"], "met"], wait: [["Czeka niżej", "Waiting lower"], "near"], cautious: [["Ostrożny", "Cautious"], "near"], out: [["Wyszedł z BTC", "Exited BTC"], "notmet"], none: [["Brak notatki", "No note"], "unknown"] };
+  /* Usuwa wszystko, co strona zapisała w tej przeglądarce (klucze sib:), zostawia tylko język. */
+  function wipeAll() {
+    [localStorage, sessionStorage].forEach(function (st) { try { Object.keys(st).forEach(function (k) { if (k.indexOf("sib:") === 0) st.removeItem(k); }); } catch (er) {} });
+    try { localStorage.setItem(UKEY, JSON.stringify({ lang: U.lang })); } catch (er) {}
+    var go = function () { location.reload(); };
+    if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistration) return go();
+    navigator.serviceWorker.getRegistration(CFG.root || "./").then(function (r) { return r && r.pushManager ? r.pushManager.getSubscription() : null; }).then(function (s) { return s ? s.unsubscribe() : null; }).then(go, go);
+  }
   function experts() { return (S.st && S.st.experts) || []; }
   function defaultFollow() { return experts().filter(function (e) { return e.recommended; }).map(function (e) { return e.key; }); }
   function follow() { return U.follow || defaultFollow(); }
@@ -718,7 +726,7 @@
       (fol.length ? fol.map(function (k, i) { return expertCard(byKey[k], true, i, fol.length); }).join("") : '<p class="sib-muted">' + pick("Nikogo nie obserwujesz. Wybierz osoby z listy proponowanych.", "You follow no one. Pick people from the suggested list.") + "</p>") +
       U.custom.map(function (c, i) { var cs = S.custom[c.id || c.url]; var st = c.type !== "yt" ? ["link", pick("tylko link", "link only")] : cs && cs.error ? ["error", pick("błąd", "error")] : cs ? ["auto", pick("automatycznie", "automatic")] : ["pending", pick("oczekuje", "pending")]; return '<div class="sib-ex on"><div class="sib-ex-head"><b>' + esc(c.title || c.url) + '</b><span class="sib-tag">' + pick("własne", "custom") + '</span><span class="sib-tag sib-s-' + st[0] + '">' + st[1] + '</span><span class="sib-ex-acts"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-rmc="' + i + '">' + pick("Usuń", "Remove") + '</button></span></div><div class="sib-small">' + link(c.url, c.url) + (cs && cs.error ? " · " + esc(cs.error) : "") + "</div></div>"; }).join("") +
       '<h3 class="sib-h3 sib-mt">' + t("exp_add") + '</h3><form id="sib-addsrc" class="sib-wl-row" novalidate><input name="u" placeholder="https://www.youtube.com/@nazwa · https://x.com/… · https://…" aria-label="' + t("exp_add") + '"><button class="sib-btn" type="submit">' + pick("Dodaj", "Add") + '</button></form><p class="sib-msg" id="sib-addmsg" role="status"></p>' +
-      '<p class="sib-small">' + pick("YouTube: filmy pobiera serwer z oficjalnego kanału RSS (co najwyżej co 3 h). X i strony: zapisujemy tylko link (brak darmowego, legalnego dostępu do treści). Własne źródła zapisują się tylko w tej przeglądarce.", "YouTube: videos are fetched by the server from the official RSS feed (at most every 3 h). X and websites: we only save the link (no free, legal access to content). Custom sources are stored only in this browser.") + "</p></div>" +
+      '<p class="sib-small">' + pick("YouTube: filmy pobiera serwer z oficjalnego kanału RSS (mniej więcej co godzinę). X i strony: zapisujemy tylko link (brak darmowego, legalnego dostępu do treści). Własne źródła zapisują się tylko w tej przeglądarce.", "YouTube: videos are fetched by the server from the official RSS feed (about hourly). X and websites: we only save the link (no free, legal access to content). Custom sources are stored only in this browser.") + "</p></div>" +
       "<div><h3 class=\"sib-h3\">" + t("exp_suggest") + "</h3>" + (sugg.length ? sugg.map(function (e) { return expertCard(e, false); }).join("") : '<p class="sib-muted">' + pick("Wszystkich polecanych już obserwujesz.", "You already follow all suggestions.") + "</p>") + '<p><button type="button" class="sib-link" data-xt="' + (L() === "en" ? "global" : "pl") + '">' + pick("Zobacz cały katalog →", "See the full catalogue →") + "</button></p></div></div>" +
       (notes.length ? '<details class="sib-more"><summary>' + t("notes") + " (" + notes.length + ')</summary><div class="sib-card"><p class="sib-small">' + pick("Krótkie notatki redakcji (nasze słowa, nie opis autora) z datą i linkiem. Oznaczone „historyczna” dotyczą minionych analiz.", "Short editorial notes (our words, not the author's) with a date and link. “Historical” ones refer to past analyses.") + "</p>" +
         notes.map(function (n) { return '<div class="sib-note-i"><div class="sib-small"><b>' + esc(n.expert) + "</b> · " + esc(n.date) + (n.historical ? ' · <span class="sib-tag">' + pick("historyczna", "historical") + "</span>" : "") + "</div><div><b>" + esc(n.title) + "</b></div><div class=\"sib-plain\">" + esc(n.text) + "</div>" + (n.url ? '<div class="sib-small">' + link(n.url) + "</div>" : "") + "</div>"; }).join("") + "</div></details>" : "") +
@@ -857,6 +865,9 @@
 
   /* ================= lista oczekujących ================= */
   async function getJSON(url, ms) {
+    /* plik zamówiony już w nagłówku strony: używamy go raz, a przy błędzie pobieramy normalnie */
+    var nm = url.split("?")[0].split("/").pop(), pre = window.SIB_PRE && window.SIB_PRE[nm];
+    if (pre) { delete window.SIB_PRE[nm]; try { return await pre; } catch (e) {} }
     var c = new AbortController(), to = setTimeout(function () { c.abort(); }, ms || 12000);
     try { var r = await fetch(url, { signal: c.signal, credentials: "same-origin" }); var j = await r.json(); if (!r.ok) throw new Error(j && j.message || r.status); return j; } finally { clearTimeout(to); }
   }
@@ -1379,7 +1390,7 @@ $$("[data-set-lang]").forEach(function (b) { b.textContent = t("lang_btn"); b.se
     var dots = ""; if (!lite) for (var d = 0; d < 18; d++) dots += '<i style="left:' + ((d * 53) % 97 + 1.5) + "%;top:" + ((d * 37) % 64 + 6) + "%;opacity:" + (0.15 + (d % 5) * 0.07).toFixed(2) + '"></i>';
     fx.innerHTML = '<div class="fx-sky"></div><svg class="fx-arcs" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">' + arcs + '</svg><div class="fx-dots">' + dots + '</div><div class="fx-sun"></div>' +
       '<div class="fx-coin"><div class="fx-intro"><div class="fx-c">' + edges +
-      '<div class="fx-f"><img src="' + base + 'coin-glyph.png" alt="" decoding="async"></div>' +
+      '<div class="fx-f"><img src="' + base + 'coin-glyph.webp" alt="" decoding="async" fetchpriority="low"></div>' +
       '<div class="fx-b"><svg viewBox="0 0 64 64"><path fill="none" stroke="#FF8A47" stroke-width="1.6" stroke-linejoin="round" d="M24 10h4v6h4v-6h4v6.3c6 .9 10 4 10 9 0 3.3-1.8 5.6-4.6 6.7 4 1.1 6.6 3.9 6.6 7.8 0 6-4.8 9.2-12 9.6V56h-4v-6.6h-4V56h-4v-6.6h-8v-4h4V18.6h-4v-4h8z M28 22v9h7c3 0 5-1.6 5-4.5S38 22 35 22z M28 35.4V45h8c3.6 0 5.8-1.8 5.8-4.8S39.6 35.4 36 35.4z"/></svg></div>' +
       '</div></div></div><div class="fx-horizon"></div><div class="fx-veil"></div>';
     root.insertBefore(fx, root.querySelector(".sib-main"));

@@ -7,7 +7,8 @@
   var url = function (p) { return CFG.root + p; };
   var P = function (pl, en) { return S().pick(pl, en); };
   function set(q, html) { var el = $(q); if (!el) return null; el.innerHTML = html; el.classList.remove("v-skel", "v-skel-l"); return el; }
-  function get(u) { return fetch(u + "?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function get(u) { var nm = u.split("/").pop(), pre = window.SIB_PRE && window.SIB_PRE[nm]; if (pre) { return pre.catch(function () { return net(u); }); } return net(u); }
+  function net(u) { return fetch(u + "?t=" + Math.floor(Date.now() / 6e5), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   var days = function (iso) { return Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / DAY)); };
   var dayWord = function (n) { return P(n === 1 ? "dzień" : "dni", n === 1 ? "day" : "days"); };
   var name = function (k) { var s = S(); return s.PH[k] ? s.PH[k][0][s.L() === "en" ? 1 : 0] : "—"; };
@@ -319,10 +320,17 @@
   }
 
   /* ================= podpięcie ================= */
+  /* najpierw pierwszy ekran, reszta w następnej kolejce, żeby na telefonie nie czekać na całość */
+  var later = 0;
   function render() {
     if (!window.SIB || !S().S.st) return;
-    var x = state(); if (HOME || homeErr) { renderPhase(x); renderClock(x); renderKeys(x); renderIndicators(x); renderWatch(x); }
-    renderScores(x); renderNumbers(x); renderSummary(x); renderSignals(x); renderCycles(); renderVideos(); renderNews();
+    var x = state(), ready = HOME || homeErr;
+    if (ready) { renderPhase(x); renderWatch(x); }
+    renderScores(x); renderNumbers(x); renderSummary(x);
+    clearTimeout(later); later = setTimeout(function () {
+      if (ready) { renderClock(x); renderKeys(x); renderIndicators(x); }
+      renderSignals(x); renderCycles(); renderVideos(); renderNews();
+    }, 0);
   }
   function start(q, u, ok, bad) { if (q.some(function (z) { return $(z); })) get(u).then(ok).catch(bad).then(render); }
   start(["#v-phase", "#v-clock", "#v-keys", "#v-indicators", "#v-cycles"], CFG.home, function (j) { if (!j || !j.phase || !j.phase.runs) throw new Error("home.json"); HOME = j; }, function () { homeErr = true; });

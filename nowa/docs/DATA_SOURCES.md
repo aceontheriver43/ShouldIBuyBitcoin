@@ -1,6 +1,6 @@
 # Źródła danych
 
-Stan na **16 grudnia 2026** (metodologia 1.1). Licencje i warunki: [LICENSE_AUDIT.md](LICENSE_AUDIT.md). „Auto” = workflow `update-and-deploy.yml` co godzinę (cron `17 * * * *`) i przy każdym pushu na `main`.
+Stan na **29 grudnia 2026** (metodologia 1.2). Licencje i warunki: [LICENSE_AUDIT.md](LICENSE_AUDIT.md). „Auto” = workflow `update-and-deploy.yml` co godzinę (cron `17 * * * *`) i przy każdym pushu na `main`.
 
 | Dane | Źródło | Tryb | Status licencji | Plik |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Stan na **16 grudnia 2026** (metodologia 1.1). Licencje i warunki: [LICENSE_AUDI
 | Filmy ekspertów | RSS YouTube | auto | 🟡 | `state.json` (`feeds`) |
 | Aktualności, alerty bezpieczeństwa | RSS ~40 wydawców i instytucji | auto | 🟡 tylko tytuł + link | `news.json` |
 | Kalendarz makro | federalreserve.gov, bls.gov | ręcznie 1×/rok | 🟢 | `events.json` |
+| Historia potwierdzonych faz i uproszczone cykle | obliczenie własne (`build_home.mjs`) | auto | jak Bitstamp | `home.json` |
 | Symulator „co by było gdyby” | Bitstamp + NBP (złoto, USD) | auto | 🟡/🟢 | `compare.json` |
 
 ## Wyłączone w wersji 1.1
