@@ -436,8 +436,8 @@
       if (b.dataset.del) { if (confirm(pick("Usunąć tę transakcję?", "Delete this transaction?"))) { U.tx = U.tx.filter(function (y) { return y.id !== b.dataset.del; }); saveU(); renderPortfolio(); } }
       if (b.hasAttribute("data-cancel")) { pfEdit = null; renderPortfolio(); }
       if (b.dataset.manual) { var k = b.dataset.manual, v = num(prompt(pick("Cena 1 ", "Price of 1 ") + k + " (" + U.cur + "):")); if (v > 0) { U.manual[k] = { p: v, cur: U.cur, at: new Date().toISOString() }; saveU(); renderPortfolio(); } }
-      if (b.id === "sib-export") { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "should-i-buy-bitcoin", exported: new Date().toISOString(), data: U }, null, 1)], { type: "application/json" })); a.download = "should-i-buy-bitcoin-dane.json"; document.body.appendChild(a); a.click(); a.remove(); }
-      if (b.id === "sib-wipe") { if (confirm(pick("Usunąć wszystkie Twoje dane z tej przeglądarki (portfel, eksperci, ustawienia)? Tego nie da się cofnąć.", "Delete all your data from this browser (portfolio, experts, settings)? This cannot be undone."))) { wipeAll(); } }
+      if (b.id === "sib-export") { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "should-i-buy-bitcoin", exported: new Date().toISOString(), data: U, library: window.SIBN ? window.SIBN.dump() : null }, null, 1)], { type: "application/json" })); a.download = "should-i-buy-bitcoin-dane.json"; document.body.appendChild(a); a.click(); a.remove(); }
+      if (b.id === "sib-wipe") { if (confirm(pick("Usunąć wszystkie Twoje dane z tej przeglądarki (portfel, notatki, zapisane filmy, eksperci, ustawienia)? Tego nie da się cofnąć.", "Delete all your data from this browser (portfolio, notes, saved videos, experts, settings)? This cannot be undone."))) { wipeAll(); } }
     });
     el.addEventListener("change", function (e) {
       if (e.target.id === "sib-budget") { U.budget = num(e.target.value) ? num(e.target.value) : null; saveU(); renderPortfolio(); }
@@ -474,7 +474,9 @@
       if (x.qty != null) { if (ASSET_RE.test(x.asset) && x.qty > 0 && x.price > 0) tx.push({ id: String(x.id || "i" + i), asset: x.asset, side: x.side === "sell" ? "sell" : "buy", qty: +x.qty, price: +x.price, cur: ["PLN", "USD", "EUR"].indexOf(x.cur) >= 0 ? x.cur : "USD", fee: +x.fee || 0, date: String(x.date || "").slice(0, 10), note: String(x.note || "").slice(0, 140), fx: +x.fx || 1, fxDate: x.fxDate || "" }); }
       else if (x.amount > 0 && x.price > 0) { var c = d.currency === "USD" ? "USD" : "PLN"; tx.push({ id: "old" + i, asset: "BTC", side: "buy", qty: x.amount / x.price, price: +x.price, cur: c, fee: 0, date: String(x.date || "").slice(0, 10) || "2020-01-01", note: pick("import ze starej wersji", "imported from old version"), fx: 1 / perUsd(c), fxDate: "" }); }
     });
-    if (!confirm(pick("Zaimportować " + tx.length + " transakcji? Obecne transakcje zostaną zastąpione.", "Import " + tx.length + " transactions? Current transactions will be replaced."))) return;
+    var lib = j && j.library && window.SIBN ? j.library : null, nl = lib && Array.isArray(lib.notes) ? lib.notes.length : 0;
+    if (!confirm((nl ? pick("Plik ma też notatki (" + nl + "). Dodamy je do obecnych.\n\n", "The file also has notes (" + nl + "). They will be added to your current ones.\n\n") : "") + pick("Zaimportować " + tx.length + " transakcji? Obecne transakcje zostaną zastąpione.", "Import " + tx.length + " transactions? Current transactions will be replaced."))) return;
+    if (lib) window.SIBN.load(lib);
     U.tx = tx;
     if (Array.isArray(d.follow)) U.follow = d.follow.filter(function (k) { return typeof k === "string"; }).slice(0, 50);
     else if (Array.isArray(d.experts)) U.follow = d.experts.filter(function (k) { return typeof k === "string"; }).slice(0, 50);

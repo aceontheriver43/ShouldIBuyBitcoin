@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.0-beta (nieopublikowane)
+- Widok filmu z notatkami: czas filmu wstawia się sam, zapis bez przycisku, klik w czas przewija film. Panel można ukryć.
+- Strona „Moje notatki” (`panel/notatki/`): szukanie, #tagi, przypinanie, listy zadań, przypomnienia, kosz na 30 dni, eksport MD, TXT i PDF, zapisane filmy i ostatnio oglądane.
+- Eksport i import danych w Moim panelu obejmuje notatki i filmy.
+
 ## 2.5.1-beta (29.12.2026)
 - Nastroje na pulpicie: oś od 0 do 100 z kropką w miejscu odczytu Fear & Greed.
 

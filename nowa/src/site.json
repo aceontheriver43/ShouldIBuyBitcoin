@@ -16,6 +16,7 @@
    "sib-brief.js",
    "sib-press.js",
    "sib-survey.js",
+   "sib-notes.js",
    "sib-extra.js",
    "sib-ux.js"
   ],
@@ -208,6 +209,17 @@
    "crumb": "nav.panel",
    "title": "Mój panel: portfel Bitcoina zapisany tylko u Ciebie | Should I Buy Bitcoin?",
    "desc": "Wpisz zakupy i zobacz średni koszt oraz wynik. Dane zostają w Twojej przeglądarce i nie trafiają na serwer.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "notes",
+   "path": "panel/notatki/",
+   "src": "notes.html",
+   "nav": "panel.notes",
+   "crumb": "nav.notes",
+   "title": "Moje notatki z filmów o Bitcoinie | Should I Buy Bitcoin?",
+   "desc": "Notatki ze znacznikami czasu, zapisane filmy i przypomnienia. Dane zostają w Twojej przeglądarce.",
    "bundle": "data",
    "main": "v-page"
   },

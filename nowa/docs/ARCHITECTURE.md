@@ -15,6 +15,7 @@ nowa/src/*.html + site.json + i18n.json → build_pages.py → 13 gotowych stron
 | Widoki | `sib-view.js` (pulpit, zegar, wskaźniki), `sib.js` (wykresy, eksperci, wiadomości, panel), `sib-brief.js`, `sib-app.js` (Premium), `sib-shell.js` (menu, widok, język) |
 | Dane pulpitu | `scripts/build_home.mjs` liczy historię potwierdzonych faz tym samym silnikiem i zapisuje `data/home.json` |
 | Poranna prasówka | `scripts/build_press.mjs` składa raz dziennie wydanie z gotowych danych i zapisuje `data/press.json` (7 wydań), pokazuje je `assets/sib-press.js` |
+| Notatki i filmy | `assets/sib-notes.js`: zapis w `sib:notes` i `sib:videos` (tylko przeglądarka), panel w oknie filmu (`sib-extra.js`) i strona `panel/notatki/`. Czas filmu z komunikatów odtwarzacza (`enablejsapi=1`), bez skryptu Google |
 
 **Strony HTML są generowane.** Zmieniaj pliki w `nowa/src/`, potem uruchom `python3 nowa/scripts/build_pages.py`. Ręczna zmiana `index.html` zniknie. Przy konflikcie gałęzi wygeneruj strony od nowa.
 

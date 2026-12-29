@@ -422,5 +422,29 @@
  "pr.lead": [
   "Jedno wydanie dziennie: co zmieniło się na rynku i pięć wiadomości z linkami do źródeł. Czytasz w minutę lub dwie.",
   "One edition a day: what changed in the market and five stories linked to their sources. A one or two minute read."
+ ],
+ "nav.notes": [
+  "Moje notatki",
+  "My notes"
+ ],
+ "nt.h1": [
+  "Moje notatki",
+  "My notes"
+ ],
+ "nt.lead": [
+  "Notatki do filmów ekspertów, zapisane filmy i własne przemyślenia. Są tylko w tej przeglądarce i nikt inny ich nie widzi.",
+  "Notes on expert videos, saved videos and your own thoughts. They stay in this browser and nobody else can see them."
+ ],
+ "nt.note": [
+  "Dane nie przenoszą się same na inne urządzenie. Kopię notatek i portfela zrobisz w Moim panelu przyciskiem „Eksportuj”. Wyczyszczenie danych przeglądarki usuwa notatki.",
+  "Data does not move to another device by itself. Make a copy of your notes and portfolio in My panel with “Export”. Clearing browser data deletes the notes."
+ ],
+ "pn.t5": [
+  "Moje notatki i filmy",
+  "My notes and videos"
+ ],
+ "pn.t5d": [
+  "Notatki z filmów, zapisane filmy i przypomnienia",
+  "Video notes, saved videos and reminders"
  ]
 }
