@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.4.1-beta (29.12.2026)
+- Wyraźna hierarchia na całej stronie: nagłówki sekcji pomarańczowe i oddzielone linią, tytuły bloków piaskowe, wyniki białe. Faza rynku na własnym tle.
+
 ## 2.4.0-beta (29.12.2026)
 - Nowy pulpit i 12 podstron zamiast jednej długiej strony. Stare adresy kierują na nowe miejsca.
 - Widok podstawowy i zaawansowany.

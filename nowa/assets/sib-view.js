@@ -24,6 +24,7 @@
   function renderPhase(x) {
     if (!$("#v-phase")) return;
     var s = S(), st = x.st, k = st.ph, kick = P("Aktualna szacowana faza rynku", "Current estimated market phase");
+    $("#v-phase").setAttribute("data-now", k || "");
     if (!k) { set("#v-phase", '<p class="v-kick">' + kick + '</p><p class="v-phase-n">' + P("Brak danych", "No data") + '</p><p class="v-phase-s">' + P("Nie mamy aktualnej ceny, więc nie zgadujemy fazy.", "We have no current price, so we do not guess the phase.") + "</p>"); return; }
     var d = st.since ? days(st.since) : null, state =
       st.state === "confirmed" ? '<span class="v-chip ok"><i aria-hidden="true">✓</i>' + P("potwierdzona", "confirmed") + "</span>" :
@@ -154,7 +155,7 @@
   function phaseInfo(k) {
     var s = S(), ix = s.L() === "en" ? 1 : 0, T = TXT[k], runs = (HOME && HOME.phase.runs) || [], row = function (h, i) { return "<dt>" + h + "</dt><dd>" + s.esc(T[i][ix]) + "</dd>"; };
     var own = runs.map(function (r, i) { return { d: r.d, end: runs[i + 1] && runs[i + 1].d, ph: r.ph }; }).filter(function (r) { return r.ph === k; });
-    return '<h3 class="sib-h3">' + s.esc(name(k)) + '</h3><p class="v-pi-lead">' + s.esc(T[0][ix]) + "</p>" +
+    return '<h3 class="sib-h3 v-res">' + s.esc(name(k)) + '</h3><p class="v-pi-lead">' + s.esc(T[0][ix]) + "</p>" +
       '<dl class="v-pi">' + row(P("Jak zachowują się inwestorzy", "How investors behave"), 1) + row(P("Kiedy tak było", "When it happened"), 2) + "</dl>" +
       '<details class="v-det"><summary>' + P("Wskaźniki, ograniczenia i typowy błąd", "Indicators, limits and a common mistake") + '</summary><dl class="v-pi">' + row(P("Charakterystyczne odczyty", "Typical readings"), 3) + row(P("Ograniczenie", "Limitation"), 4) + row(P("Typowy błąd", "Common mistake"), 5) +
       (own.length ? "<dt>" + P("Potwierdzone okresy od 2018 r.", "Confirmed periods since 2018") + "</dt><dd>" + own.slice(-4).map(function (r) { return s.dfmt(r.d) + " – " + (r.end ? s.dfmt(r.end) : P("dziś", "today")); }).join("<br>") + "</dd>" : "") + "</dl></details>" +

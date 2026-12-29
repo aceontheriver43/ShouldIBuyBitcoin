@@ -303,3 +303,37 @@ html{scroll-padding-top:120px}
   .v2 #sib-scores:empty{min-height:591px}.v2 #sib-price-card:empty{min-height:621px}.v2 #sib-cyc-chart:empty{min-height:1354px}
   .v2 #ev-cal:empty{min-height:1072px}.v2 #sib-rep-mini:empty{min-height:286px}.v2 #sib-pf:empty{min-height:1201px}
 }
+
+/* ---------- hierarchia: nagłówek = kolor, wynik = biel, treść = szarość (docs/DESIGN_SYSTEM.md) ----------
+   1. tytuł strony i sekcji: pomarańczowy, sekcja oddzielona linią   2. tytuł bloku: piaskowy z kreską pod spodem
+   3. wynik i liczba: biały, na własnym tle                          4. treść: jasnoszara */
+.sib{--h-sec:#F7931A;--h-card:#FFCB8F;--body:#D5D9E0}
+.v2.v2 .v-head h1,.v2.v2 .v-doc h1,.v2.v2 .v-hero h1,.v2.v2 .ap-h1,.v2.v2 main .sib-h2,.v2.v2 main h2,.v2.v2 h2.br-h{color:var(--h-sec)}
+.v2.v2 .ap-h1 span{color:var(--tx)}
+.v2.v2 .v-hero h1{font-size:clamp(28px,3.4vw,40px)}
+.v2.v2 main .sib-h2,.v2.v2 h2.br-h{font:800 clamp(25px,3vw,32px)/1.18 var(--hd);letter-spacing:-.02em}
+.v2.v2 .sib-sec+.sib-sec{position:relative}
+.v2.v2 .sib-sec+.sib-sec::after{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--line2)}
+.v2.v2 main .sib-lead{color:var(--body)}
+.v2.v2 .v-more{color:var(--tx);text-decoration:underline;text-decoration-color:var(--mu);text-underline-offset:4px}
+/* tytuły bloków */
+.v2.v2 main .sib-h3,.v2.v2 main h3.br-h,.v2.v2 main .ap-feat h3,.v2.v2 main .ap-price h3{color:var(--h-card);font-family:var(--hd);font-weight:750;font-size:20px;line-height:1.25}
+.v2.v2 main .sib-card>.sib-h3:first-child{padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line2)}
+.v2.v2 main h4{color:var(--h-card)}
+.v2.v2 .v-ind h3{color:var(--h-card)}
+/* wynik: faza na własnym tle w kolorze fazy */
+.v2.v2 .v-phase{--ph:var(--line2);border:1px solid var(--line2);border-left:6px solid var(--ph);border-radius:16px;background:var(--card);padding:16px 20px}
+.v2 .v-phase[data-now=bull]{--ph:var(--p-bull)}.v2 .v-phase[data-now=dist]{--ph:var(--p-dist)}.v2 .v-phase[data-now=bear]{--ph:var(--p-bear)}.v2 .v-phase[data-now=accum]{--ph:var(--p-accum)}.v2 .v-phase[data-now=mixed]{--ph:var(--p-mixed)}
+.v2.v2 .v-phase-n{color:var(--tx)}
+/* dokumenty */
+.v2.v2 .v-doc h2{font:800 clamp(22px,2.6vw,27px)/1.2 var(--hd);margin:38px 0 12px;padding-top:26px;border-top:1px solid var(--line2)}
+.v2.v2 .v-doc p,.v2.v2 .v-doc li{color:var(--body)}
+.v2.v2 .v-doc li b,.v2.v2 .v-doc p b{color:var(--tx)}
+@media (max-width:760px){.v2.v2 .sib-sec+.sib-sec::after{left:16px;right:16px}.v2.v2 .v-phase{padding:14px 16px}.v2.v2 main .sib-h3,.v2.v2 main h3.br-h{font-size:19px}.v2 .v-phase.v-skel{min-height:146px}}
+/* tytuł poza kartą dzieli stronę, więc wygląda jak nagłówek sekcji; nazwa fazy to wynik, więc jest biała */
+.v2.v2 main .sib-h3:not(.sib-card *,#v-clock *){color:var(--h-sec);font-weight:800;font-size:clamp(22px,2.4vw,26px);margin-bottom:12px}
+.v2.v2 main .sib-h3.v-res{color:var(--tx)}
+.v2.v2 main .sib-h2{margin-bottom:10px}.v2.v2 #v-clock .sib-h2{margin-bottom:16px}.v2.v2 main .sib-h3{margin-bottom:10px}
+.v2.v2 .v-score-t,.v2.v2 .v-score-t *,.v2.v2 .ux-ruler>.sib-row-between b:not(.sib-or),.v2.v2 .v-first b{color:var(--h-card)}
+.v2.v2 .v-score-t{font-family:var(--hd);font-weight:700}
+.v2.v2 .sib-card>.sib-h3+.sib-ruler{border-top:0;padding-top:4px}

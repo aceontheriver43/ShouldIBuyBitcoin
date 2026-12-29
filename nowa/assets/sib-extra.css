@@ -37,8 +37,8 @@
 .sib-risk b{color:var(--or,#FF7029)}
 /* strony prawne */
 .sib-doc{max-width:820px;margin:0 auto;padding:28px 18px 60px;line-height:1.65}
-.sib-doc h1{font-size:clamp(26px,4vw,36px);margin:10px 0 6px}
-.sib-doc h2{font-size:20px;margin:30px 0 8px;color:var(--or,#FF7029)}
+.sib-doc h1{color:var(--or,#FF7029);font-size:clamp(26px,4vw,36px);margin:10px 0 6px}
+.sib-doc h2{font-size:23px;margin:34px 0 10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);color:var(--or,#FF7029)}
 .sib-doc h3{font-size:16px;margin:18px 0 6px}
 .sib-doc table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
 .sib-doc th,.sib-doc td{border:1px solid var(--line,#232327);padding:7px 9px;text-align:left;vertical-align:top}
