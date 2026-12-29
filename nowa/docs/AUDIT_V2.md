@@ -1,6 +1,6 @@
 # Audyt i plan wersji 2.0 (Etap 0)
 
-Stan na 29 grudnia 2026. Punkty odpowiadają sekcji 52 specyfikacji. Kopia działającej wersji: tag `v1-przed-przebudowa` (commit 93cc733).
+Stan na 29 grudnia 2026. Punkty odpowiadają sekcji 52 specyfikacji. Kopia poprzedniej wersji: gałąź `v1-przed-przebudowa` (commit 93cc733).
 
 ## 1. Diagnoza
 
@@ -60,7 +60,7 @@ Szczegóły i porównanie w [ARCHITECTURE.md](ARCHITECTURE.md). W skrócie: publ
 1. Nowa wersja powstaje na gałęzi `v2-strona-glowna`. Publikacja dopiero po obejrzeniu przez właściciela.
 2. Stare adresy z kotwicami (`#cykle`, `#portfel` i inne) kierują na nowe podstrony.
 3. Klucze w pamięci przeglądarki zostają bez zmian, więc portfel i ustawienia obecnych użytkowników działają dalej.
-4. Powrót do starej wersji: przywrócenie plików z tagu `v1-przed-przebudowa` jednym commitem.
+4. Powrót do starej wersji: przywrócenie plików z gałęzi `v1-przed-przebudowa` jednym commitem.
 5. W Etapie 2 dane lokalne trafią na konto tylko po wyraźnej zgodzie użytkownika, z podglądem i możliwością rezygnacji.
 
 ## 7. Kolejność

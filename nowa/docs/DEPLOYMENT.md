@@ -11,4 +11,4 @@
 4. Sprawdź stronę na żywo i status danych.
 
 ## Powrót do starej wersji
-Tag `v1-przed-przebudowa`: przywróć z niego `nowa/` poza `nowa/data/` i workflow, zapisz nowym commitem. Nie przepisuj historii `main`.
+Gałąź `v1-przed-przebudowa`: przywróć z niego `nowa/` poza `nowa/data/` i workflow, zapisz nowym commitem. Nie przepisuj historii `main`.
