@@ -25,7 +25,7 @@ const lastLink = async (to, kind) => { for (let i = 0; i < 40; i++) { const m = 
   check("bez hasła i potwierdzenia nie da się zalogować", (await api(null, "/auth/v1/token?grant_type=password", "POST", { email: A, password: P1 })).s === 400);
   await go(p, l1); check("klucz znika z adresu", !p.url().includes("dokoncz"), p.url()); await shot(p, "3-haslo");
   await p.fill("#k-sp", "aaaaaaaaaaaa"); await p.click('[data-form="set"] [type=submit]'); check("słabe hasło odrzucone", await msg(p, /łatwo zgadnąć/), await text(p));
-  await setpass(p, P1); check("konto gotowe", await msg(p, /Konto jest gotowe/), await text(p)); check("widać adres konta", (await p.textContent("#k-email")) === A); check("zgoda zapisana", /2026-12-15/.test(await p.textContent("#k-cons")));
+  await setpass(p, P1); check("konto gotowe", await msg(p, /Konto jest gotowe/), await text(p)); check("widać adres konta", (await p.textContent("#k-email")) === A); check("zgoda zapisana", /2026-12-29/.test(await p.textContent("#k-cons")));
   await p.reload(); await p.waitForSelector("#k-email"); check("po odświeżeniu nadal zalogowany", await inside(p));
   const p2 = await dev(); await go(p2, l1); await setpass(p2, P2); check("link działa tylko raz", await msg(p2, /nieprawidłowy albo wygasł/), await text(p2));
 

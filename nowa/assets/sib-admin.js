@@ -6,7 +6,7 @@ window.SIB_ADMIN = {
   email: "",           // e-mail kontaktowy, np. "kontakt@twojadomena.pl"
   nip: "",             // NIP – tylko jeśli prowadzisz działalność gospodarczą
   holdsBtc: null,      // true = posiadam bitcoina, false = nie posiadam (ujawnienie konfliktu interesów)
-  updated: "15.12.2026"
+  updated: "29.12.2026"
 };
 (function () {
   var A = window.SIB_ADMIN || {};

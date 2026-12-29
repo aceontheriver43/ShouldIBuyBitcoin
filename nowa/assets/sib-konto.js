@@ -5,7 +5,7 @@
   "use strict";
   var root = document.getElementById("sib-app"), box = document.getElementById("konto"), C = (window.SIB_CFG || {}).accounts;
   if (!root || !box || !C || !window.SibAuth) return;
-  var TERMS = "2026-12-15"; /* data wersji regulaminu i polityki prywatności, zapisywana przy zgodzie */
+  var TERMS = "2026-12-29"; /* data wersji regulaminu i polityki prywatności, zapisywana przy zgodzie */
   var KEYS = ["sib:wp:v1", "sib:app:dca", "sib:app:exit", "sib:mode", "sib:phase-watch"];
   var $ = function (s) { return box.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(box.querySelectorAll(s)); };
   var en = function () { return root.getAttribute("data-lang") === "en"; }, T = function (pl, e) { return en() ? e : pl; };
