@@ -775,6 +775,10 @@
   "Pełne wzory, wagi, progi, reguły faz i test na historii.",
   "Full formulas, weights, thresholds, phase rules and the backtest."
  ],
+ "ex.mine": [
+  "Twoi eksperci",
+  "Your experts"
+ ],
  "mb.experts.b": [
   "Najnowsze filmy i lista osób, które obserwujesz.",
   "Latest videos and the people you follow."

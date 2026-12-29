@@ -67,7 +67,7 @@ FIRST = {"sib-pricing.js", "sib-engine.js", "sib.js", "sib-view.js", "sib-app.js
 
 def preload(page):
     """Pliki danych pobierane od razu z nagłówka strony (nazwy w nowa/data/)."""
-    if page.get("bundle", "data") != "data":
+    if page.get("bundle", "data") not in ("data", "experts"):
         return ""
     return "state.json static.json daily.json" + (" press.json" if page["id"] in ("home", "news", "press") else "") + (" home.json" if 'id="v-' in read("pages", page["src"]) else "")
 

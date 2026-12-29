@@ -351,8 +351,8 @@
         "<h4>" + T2("Bezpieczeństwo", "Security") + "</h4><p>" + (R.alerts && R.alerts.length ? T2("Aktywne alerty z oficjalnych źródeł: ", "Active alerts from official sources: ") + R.alerts.length : T2("Brak aktywnych alertów z oficjalnych źródeł.", "No active alerts from official sources.")) + "</p>" +
         (R.sec_top && R.sec_top.length ? '<p class="sib-small">' + T2("Najczęściej opisywane tematy bezpieczeństwa:", "Most covered security stories:") + "</p>" + li(R.sec_top, function (x) { return "<li>" + a(x.u, x.t) + "<small>" + esc(x.s) + " · " + T2("źródła: ", "sources: ") + x.n + "</small></li>"; }) : "") +
         "<h4>" + T2("Najważniejsze wiadomości tygodnia", "Top news of the week") + "</h4>" + li(R.news, function (x) { return "<li>" + a(x.u, x.t) + "<small>" + esc(x.s) + " · " + T2("źródła: ", "sources: ") + x.n + "</small></li>"; }) +
-        "<h4>" + T2("Nowe filmy polecanych ekspertów", "New videos from suggested experts") + "</h4>" + li(R.videos, function (v) { return "<li>" + a(v.u, v.t) + "<small>" + esc(v.a) + " · " + esc(v.d) + "</small></li>"; }) +
         '<p class="sib-small">' + T2("Raport tworzy się sam w każdą niedzielę o 8:00 (czas polski) z jawnych reguł, bez AI. Opisuje dane i Twój plan – nie jest poradą inwestycyjną.", "The report builds itself every Sunday at 8:00 (Polish time) from open rules, without AI. It describes data and your plan – it is not investment advice.") + "</p></article>";
+      el.insertAdjacentHTML("beforeend", '<div class="wk sib-mt" data-week></div>'); document.dispatchEvent(new CustomEvent("sib:follow"));
     });
   }
   function dfmt2(s) { var d = new Date(s); return isNaN(d) ? esc(s || "") : d.toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); }

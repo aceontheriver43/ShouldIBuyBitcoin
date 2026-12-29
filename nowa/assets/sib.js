@@ -695,13 +695,30 @@
   function expertCard(e, on, idx, n) {
     var a = ACT[e.stance_action] || ACT.none, s = chStatus(e);
     var url = e.channel_id ? (e.handle ? "https://www.youtube.com/" + e.handle : "https://www.youtube.com/channel/" + e.channel_id) : e.handle ? "https://www.youtube.com/results?search_query=" + encodeURIComponent(e.name) : e.x_url;
-    return '<div class="sib-ex' + (on ? " on" : "") + '"><div class="sib-ex-head"><b>' + esc(e.name) + "</b>" + (e.recommended ? '<span class="sib-tag sib-tag-or">' + pick("polecany", "suggested") + "</span>" : "") + '<span class="sib-tag">' + esc(String(e.lang).toUpperCase()) + "</span>" + '<span class="sib-tag sib-s-' + s[0] + '">' + esc(s[1]) + "</span>" +
+    return '<div class="sib-ex' + (on ? " on" : "") + '"><div class="sib-ex-head"><b>' + esc(e.name) + "</b>" + (on ? '<span class="ex-on">✓ ' + pick("obserwujesz", "following") + "</span>" : "") + (e.recommended ? '<span class="sib-tag sib-tag-or">' + pick("polecany", "suggested") + "</span>" : "") + '<span class="sib-tag">' + esc(String(e.lang).toUpperCase()) + "</span>" + '<span class="sib-tag sib-s-' + s[0] + '">' + esc(s[1]) + "</span>" +
       '<span class="sib-ex-acts">' + (on ? '<button type="button" class="sib-icon" data-mv="' + idx + '" data-d="-1" ' + (idx === 0 ? "disabled" : "") + ' aria-label="' + pick("W górę", "Up") + '">▲</button><button type="button" class="sib-icon" data-mv="' + idx + '" data-d="1" ' + (idx === n - 1 ? "disabled" : "") + ' aria-label="' + pick("W dół", "Down") + '">▼</button><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-unf="' + esc(e.key) + '">' + pick("Przestań obserwować", "Unfollow") + "</button>" : '<button type="button" class="sib-btn sib-btn-sm" data-fol="' + esc(e.key) + '">' + pick("Obserwuj", "Follow") + "</button>") + "</span></div>" +
       '<div class="sib-small"><span class="sib-st sib-st-' + a[1] + '">' + esc(e.stance_label || a[0][L() === "en" ? 1 : 0]) + "</span>" + (e.stance_date ? " · " + dfmt(e.stance_date) : "") + (e.stance_src ? " · " + link(e.stance_src, pick("źródło", "source")) : "") + (L() === "en" && e.stance_label ? " · (PL)" : "") + "</div>" +
       '<details><summary>' + pick("Jak myśli", "Approach") + "</summary>" + exThink(e) + (e.note ? '<p class="sib-small">' + esc(e.note) + "</p>" : "") + (url ? "<p>" + link(url, pick("Otwórz kanał / stronę", "Open channel / site")) + "</p>" : "") + "</details></div>";
   }
+  /* „Twoi eksperci”: lista z boku, na telefonie pasek nad treścią */
+  function renderMine() {
+    var el = $("#sib-mine"); if (!el) return; var all = experts(), fol = follow().map(function (k) { return all.filter(function (e) { return e.key === k; })[0]; }).filter(Boolean);
+    var last = {}, own = !!U.follow; (S.st.feeds.videos || []).forEach(function (v) { if (!v.short && (!last[v.channel] || v.published > last[v.channel])) last[v.channel] = v.published; });
+    var had = el.contains(document.activeElement), n = fol.length + U.custom.length;
+    el.innerHTML = '<div class="ex-mine-h"><h2>' + (own ? pick("Twoi eksperci", "Your experts") : pick("Eksperci na start", "Starter experts")) + "</h2><b>" + n + "</b></div>" +
+      (own ? "" : '<p class="ex-mine-n">' + pick("To nasza propozycja. Dodaj lub usuń kogoś, a lista będzie Twoja.", "This is our suggestion. Add or remove someone to make the list yours.") + "</p>") +
+      (n ? '<ul>' + fol.map(function (e) {
+        var on = exTab === "fol" && !exQ && vf === e.key, a = ACT[e.stance_action] || ACT.none;
+        return '<li' + (on ? ' class="on"' : "") + '><button type="button" class="ex-mine-b" data-mine="' + esc(e.key) + '" aria-pressed="' + on + '"><i aria-hidden="true">' + esc(e.name.replace(/[^\p{L}\p{N} ]/gu, "").split(" ").slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase()) + "</i><span><b>" + esc(e.name) + "</b><small>" + (last[e.key] ? pick("film ", "video ") + ago(last[e.key]) : e.channel_id ? pick("brak nowych filmów", "no new videos") : pick("tylko link do strony", "link only")) + '</small></span></button><button type="button" class="ex-mine-x" data-unf="' + esc(e.key) + '" aria-label="' + pick("Przestań obserwować: ", "Unfollow: ") + esc(e.name) + '">×</button></li>';
+      }).join("") + U.custom.map(function (c, i) { return '<li><a class="ex-mine-b" href="' + esc(c.url) + '" target="_blank" rel="noopener nofollow"><i aria-hidden="true">↗</i><span><b>' + esc(c.title || c.url) + "</b><small>" + pick("własne źródło", "your own source") + '</small></span></a><button type="button" class="ex-mine-x" data-rmc="' + i + '" aria-label="' + pick("Usuń: ", "Remove: ") + esc(c.title || c.url) + '">×</button></li>'; }).join("") + "</ul>"
+        : '<p class="ex-mine-n">' + pick("Nikogo jeszcze nie obserwujesz.", "You follow no one yet.") + "</p>") +
+      '<button type="button" class="sib-btn sib-ghost sib-btn-sm" data-xt="' + (L() === "en" ? "global" : "pl") + '">' + pick("+ Dodaj eksperta", "+ Add an expert") + "</button>";
+    if (had) { var f = $("#sib-mine button"); if (f) f.focus({ preventScroll: true }); }
+  }
   function renderExperts() {
     var el = $("#sib-experts"); if (!el) return; var ex = experts(), fol = follow(), byKey = {};
+    if (vf !== "all" && fol.indexOf(vf) < 0) vf = "all";
+    renderMine(); document.dispatchEvent(new CustomEvent("sib:follow"));
     ex.forEach(function (e) { byKey[e.key] = e; });
     fol = fol.filter(function (k) { return byKey[k]; });
     var rest = ex.filter(function (e) { return fol.indexOf(e.key) < 0; });
@@ -772,11 +789,12 @@
       '</tbody></table></div><p class="sib-small">' + esc(tr.description || "") + " " + pick("Stan z ", "As of ") + dfmt(tr.updated) + ".</p></div></details>";
   }
   function expEvents() {
-    var el = $("#sib-experts"); if (!el) return;
-    el.addEventListener("click", function (e) {
+    var el = $("#sib-experts"), side = $("#sib-mine"); if (!el) return;
+    var click = function (e) {
       var b = e.target.closest("button"); if (!b) return;
-      var fol = follow().slice();
-      if (b.dataset.xt) { exTab = b.dataset.xt; exQ = ""; renderExperts(); return; }
+      var fol = follow().slice(), aside = side && side.contains(b), show = function () { var r = el.getBoundingClientRect(); if (aside && (r.top < 0 || r.top > innerHeight * 0.6)) window.scrollBy(0, r.top - 80); };
+      if (b.dataset.xt) { exTab = b.dataset.xt; exQ = ""; renderExperts(); show(); return; }
+      if (b.dataset.mine) { vf = exTab === "fol" && vf === b.dataset.mine ? "all" : b.dataset.mine; exTab = "fol"; exQ = ""; renderExperts(); show(); return; }
       if (b.dataset.fol) { fol.push(b.dataset.fol); U.follow = fol; saveU(); renderExperts(); var nx = experts().filter(function (x) { return x.key === b.dataset.fol; })[0]; toast((nx ? nx.name : "") + pick(" – dodano do obserwowanych. Nowe filmy pojawią się w zakładce Obserwowani.", " – added to followed. Their videos will appear under Following.")); }
       else if (b.dataset.unf) { U.follow = fol.filter(function (k) { return k !== b.dataset.unf; }); saveU(); renderExperts(); }
       else if (b.dataset.mv != null) { var i = +b.dataset.mv, j = i + (+b.dataset.d); if (j >= 0 && j < fol.length) { var x = fol[i]; fol[i] = fol[j]; fol[j] = x; U.follow = fol; saveU(); renderExperts(); } }
@@ -784,7 +802,8 @@
       else if (b.dataset.vf) { vf = b.dataset.vf; renderExperts(); }
       else if (b.hasAttribute("data-shorts")) { hideShorts = !hideShorts; renderExperts(); }
       else if (b.dataset.trf) { trf = b.dataset.trf; renderExperts(); var d = $("#sib-experts details.sib-more:last-of-type"); if (d) d.open = true; }
-    });
+    };
+    el.addEventListener("click", click); if (side) side.addEventListener("click", click);
     el.addEventListener("submit", async function (e) {
       if (e.target.id !== "sib-addsrc") return; e.preventDefault();
       var raw = e.target.elements.u.value.trim(), msg = $("#sib-addmsg"), u;

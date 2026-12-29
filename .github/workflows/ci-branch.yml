@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nowa/data/metrics_hist.json nowa/data/daily.json nowa/data/data_status.json
+          git add nowa/data/metrics_hist.json nowa/data/daily.json nowa/data/data_status.json nowa/data/week.json
           git commit -m "Dane próbne z gałęzi (CI)" || exit 0
           git push
       - uses: actions/upload-artifact@v4
