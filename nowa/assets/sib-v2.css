@@ -402,3 +402,7 @@ html{scroll-padding-top:120px}
 @media print{.v2:has(#v-notes) :is(header:not(.v-head),.v-foot,.v-tabs,.v-crumbs,.v-n-tabs,.v-n-form,.v-n-bar,.v-n-ex,.v-n-f .sib-link,.v-note,.v-head .sib-lead,.sib-skip){display:none!important}
   .v2:has(#v-notes),.v2:has(#v-notes) *{background:none!important;color:#000!important;box-shadow:none!important}.v2:has(#v-notes) .v-n-i{break-inside:avoid;border-color:#bbb}}
 @media print{html:has(#v-notes),html:has(#v-notes) body{background:#fff!important}html:has(#v-notes) body::before,html:has(#v-notes) body::after{display:none!important}}
+/* Premium w menu: złoto, inne niż pomarańcz marki */
+.v2 .v-nav a.v-prem span{color:#E3CB91}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.v2 .v-nav a.v-prem span{background:linear-gradient(100deg,#FBF1D3,#E3CB91 45%,#C7A268);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.v2 .v-nav a.v-prem[aria-current]{box-shadow:inset 0 -2px 0 #E3CB91}

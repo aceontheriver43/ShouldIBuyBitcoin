@@ -29,6 +29,18 @@ const lastLink = async (to, kind) => { for (let i = 0; i < 40; i++) { const m = 
   await p.reload(); await p.waitForSelector("#k-email"); check("po odświeżeniu nadal zalogowany", await inside(p));
   const p2 = await dev(); await go(p2, l1); await setpass(p2, P2); check("link działa tylko raz", await msg(p2, /nieprawidłowy albo wygasł/), await text(p2));
 
+  /* testowe Premium: 30 dni, daty tylko z bazy */
+  { const t0 = await token(p), uid = JSON.parse(Buffer.from(t0.split(".")[1], "base64url")).sub, pr = (await api(t0, "/rest/v1/rpc/my_premium", "POST", {})).j, again = (await api(t0, "/rest/v1/rpc/my_premium", "POST", {})).j;
+    check("Premium trwa 30 dni", pr.active && Date.parse(pr.ends_at) - Date.parse(pr.started_at) === 30 * 864e5, pr); check("ponowne wejście nie przedłuża Premium", again.ends_at === pr.ends_at); check("konto pokazuje Premium", /Masz Premium do/.test(await p.textContent("#k-prem-t")));
+    for (const [n, m, d] of [["odczyt tabeli", "GET"], ["zmiana daty", "PATCH", { ends_at: "2099-01-01" }], ["usunięcie wpisu", "DELETE"], ["dopisanie wpisu", "POST", { user_id: uid, ends_at: "2099-01-01" }]]) { const r = await api(t0, "/rest/v1/premium" + (m === "POST" ? "" : "?user_id=eq." + uid), m, d); check("odmowa Premium: " + n, r.s >= 400, r); }
+    check("odmowa Premium: gość", (await api(null, "/rest/v1/rpc/my_premium", "POST", {})).s >= 400); check("daty bez zmian po próbach", (await api(t0, "/rest/v1/rpc/my_premium", "POST", {})).j.ends_at === pr.ends_at);
+    const pass = re => p.waitForFunction(s => new RegExp(s).test(document.querySelector("#pr-pass").textContent), re.source, { timeout: 8000 }).then(() => true, () => false);
+    await p.goto(BASE + "aplikacja/"); check("strona Premium zna konto", await pass(/Masz Premium do .*pozostało dni: 30/), await p.textContent("#pr-pass")); await shot(p, "3a-premium");
+    await p.click(".v-lang"); check("strona Premium po angielsku", await pass(/You have Premium until .*30 days left/)); await p.click(".v-lang");
+    const g = await dev(); await g.goto(BASE + "aplikacja/"); check("gość widzi zaproszenie do konta", /Premium na 30 dni za darmo/.test(await g.textContent("#pr-pass"))); await g.context().close();
+    if (process.env.PSQL) { const sql = q => require("child_process").execSync(process.env.PSQL + " -c " + JSON.stringify(q)); sql("update public.premium set started_at = started_at - interval '31 days', ends_at = ends_at - interval '31 days' where user_id = '" + uid + "'"); await p.reload(); check("po 30 dniach Premium jest zakończone", await pass(/skończyło się/), await p.textContent("#pr-pass")); await go(p); check("logowanie po terminie nie odnawia Premium", /skończyło się/.test(await p.textContent("#k-prem-t"))); }
+    await go(p); }
+
   /* kopia danych */
   const wp = JSON.stringify({ lang: "pl", tx: [{ id: "1", asset: "BTC", side: "buy", qty: 0.1, price: 60000, cur: "USD", fee: 0, date: "2026-11-02", note: "O'Brien \\ \"x\" ż" }], follow: ["a", "b"] });
   let sentCopy = 0; p.on("request", r => { if (/save_copy/.test(r.url())) sentCopy++; });

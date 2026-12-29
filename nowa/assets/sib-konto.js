@@ -70,9 +70,9 @@
       return un(auth.getSession()).then(function (d) {
         if (!d.session) throw "login_required";
         var u = d.session.user;
-        return Promise.all([rpc("my_sessions"), rest("consents?select=doc,version,accepted_at&order=accepted_at"), rest("user_copies?select=rev,updated_at"), rpc("my_login")]).then(function (x) {
+        return Promise.all([rpc("my_sessions"), rest("consents?select=doc,version,accepted_at&order=accepted_at"), rest("user_copies?select=rev,updated_at"), rpc("my_login"), rpc("my_premium").catch(function () { return null; })]).then(function (x) {
           if (!x[0].length) return S.logout("local").catch(function () {}).then(function () { throw "login_required"; }); /* sesję zamknięto z innego urządzenia */
-          return { email: u.email, created: u.created_at, sessions: x[0], consents: x[1], copy: x[2][0] || null, login: x[3] || {} };
+          return { email: u.email, created: u.created_at, sessions: x[0], consents: x[1], copy: x[2][0] || null, login: x[3] || {}, premium: x[4] };
         });
       });
     },
@@ -122,6 +122,8 @@
     paintMsg(); if (view !== "in" || !me) return;
     $$("[data-pw]").forEach(function (e) { e.hidden = !me.login.password; }); $$("[data-nopw]").forEach(function (e) { e.hidden = !!me.login.password; }); $('[data-act="gdelete"]').disabled = !me.login.google;
     $("#k-email").textContent = me.email; $("[data-user]").value = me.email; $("#k-since").textContent = T("Konto od ", "Member since ") + when(me.created);
+    var pr = me.premium; $("#k-prem").hidden = !pr;
+    if (pr) $("#k-prem-t").textContent = pr.active ? T("Masz Premium do ", "You have Premium until ") + when(pr.ends_at) + T(". Potem nic nie zapłacisz.", ". You will not be charged afterwards.") : T("Testowe Premium skończyło się ", "Your test Premium ended on ") + when(pr.ends_at) + ".";
     var dl = $("#k-copy"), add = function (t, d) { var w = el("div"); w.appendChild(el("dt", t)); w.appendChild(el("dd", d)); dl.appendChild(w); };
     dl.textContent = ""; add(T("W tej przeglądarce", "In this browser"), sum(local())); add(T("Na koncie", "On your account"), me.copy ? T("Kopia z ", "Copy from ") + when(me.copy.updated_at) : T("Brak kopii", "No copy yet"));
     $('[data-act="get"]').hidden = $('[data-act="drop"]').hidden = !me.copy;

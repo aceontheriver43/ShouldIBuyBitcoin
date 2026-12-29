@@ -180,16 +180,16 @@
   "Your portfolio, only on your device"
  ],
  "home.acc.txt": [
-  "Wpisz zakupy i zobacz średni koszt oraz wynik. Konta z synchronizacją są w przygotowaniu, więc dziś wszystko zostaje w tej przeglądarce.",
-  "Add your purchases to see your average cost and result. Accounts with sync are in preparation, so today everything stays in this browser."
+  "Wpisz zakupy i zobacz średni koszt oraz wynik. Dane zostają w tej przeglądarce, a po zalogowaniu możesz zapisać ich kopię na koncie.",
+  "Add your purchases to see your average cost and result. The data stays in this browser, and once you log in you can save a copy to your account."
  ],
  "home.acc.btn": [
   "Otwórz Mój panel",
   "Open My panel"
  ],
  "home.acc.btn2": [
-  "Co będzie w Premium",
-  "What Premium will offer"
+  "Zobacz Premium",
+  "See Premium"
  ],
  "an.h1": [
   "Przegląd rynku",
@@ -590,6 +590,14 @@
  "acc.never": [
   "Nigdy nie prosimy o seed phrase, klucze prywatne ani hasła do giełd.",
   "We never ask for your seed phrase, private keys or exchange passwords."
+ ],
+ "acc.premh": [
+  "Premium na testy",
+  "Test Premium"
+ ],
+ "acc.prembtn": [
+  "Otwórz Premium",
+  "Open Premium"
  ],
  "acc.logout": [
   "Wyloguj się",

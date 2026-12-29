@@ -1060,8 +1060,8 @@ $$("[data-set-lang]").forEach(function (b) { b.textContent = t("lang_btn"); b.se
       "Słownik pojęć i odpowiedzi na częste pytania, bez żargonu. Zajrzyj tu, jeśli coś na stronie jest niejasne.",
       "A glossary and answers to common questions, without jargon. Look here if something on the site is unclear."],
     ["panel", "panel/", "#sib-pf", "Mój panel", "My panel",
-      "Wpisz swoje zakupy, a zobaczysz średni koszt i wynik. Dane zostają tylko w tej przeglądarce, więc zrób eksport, zanim ją wyczyścisz. Premium jest w przygotowaniu i nic teraz nie sprzedajemy.",
-      "Enter your purchases to see your average cost and result. The data stays only in this browser, so export before clearing it. Premium is in preparation and nothing is on sale now."],
+      "Wpisz swoje zakupy, a zobaczysz średni koszt i wynik. Dane zostają tylko w tej przeglądarce, więc zrób eksport, zanim ją wyczyścisz. Premium jest w testach i nic teraz nie sprzedajemy.",
+      "Enter your purchases to see your average cost and result. The data stays only in this browser, so export before clearing it. Premium is being tested and nothing is on sale now."],
     ["panel", "panel/", ".v-foot", "Stopka: dane, metoda, opinia", "Footer: data, method, feedback",
       "Na dole każdej strony sprawdzisz, jak świeże są dane (Status danych), przeczytasz „Jak liczymy?” i przekażesz nam opinię. Stąd też uruchomisz to oprowadzanie ponownie.",
       "At the bottom of every page you can check how fresh the data is (Data status), read “How we calculate” and send us feedback. You can also restart this tour from here."]

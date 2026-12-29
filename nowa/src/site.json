@@ -32,6 +32,7 @@
    "sib-app.js",
    "sib-extra.js",
    "sib-alerts.js",
+   "sib-premium.js",
    "sib-ux.js"
   ],
   "account": [
@@ -255,9 +256,10 @@
    "src": "premium.html",
    "nav": "premium",
    "crumb": null,
-   "title": "Premium: plan DCA, plan wyjścia i PIT-38 (w przygotowaniu) | Should I Buy Bitcoin?",
-   "desc": "Przyszła wersja Premium: plan zakupów i sprzedaży według własnych zasad, alerty i pomoc przy PIT-38. Wypróbuj dema i zapisz się na listę oczekujących.",
+   "title": "Premium: plan DCA, plan wyjścia i PIT-38 (wersja testowa) | Should I Buy Bitcoin?",
+   "desc": "Testowa wersja Premium: plan zakupów i sprzedaży według własnych zasad, powiadomienia i pomoc przy PIT-38. 30 dni za darmo, bez karty.",
    "bundle": "premium",
+   "css": ["sib-premium.css"],
    "main": "sib-apppage"
   }
  ],

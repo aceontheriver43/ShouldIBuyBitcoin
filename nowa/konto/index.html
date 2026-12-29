@@ -32,8 +32,8 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <link rel="stylesheet" href="../assets/sib-extra.css?v=9e8f2a50c4">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="../assets/sib-v2.css?v=6c60267f80">
-<link rel="stylesheet" href="../assets/sib-konto.css?v=ca7f567a46">
+<link rel="stylesheet" href="../assets/sib-v2.css?v=93a846af35">
+<link rel="stylesheet" href="../assets/sib-konto.css?v=2a5dd453cb">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
 <body class="sib-full v2 ">
@@ -58,7 +58,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 			<a href="../aktualnosci/" data-ux-en="News">Aktualności</a>
 			<a href="../akademia/" data-ux-en="Academy">Akademia</a>
 			<a href="../panel/" data-ux-en="My panel">Mój panel</a>
-			<a href="../aplikacja/">Premium</a>
+			<a class="v-prem" href="../aplikacja/"><span>Premium</span></a>
 		</nav>
 		<div class="v-tools">
 			<div class="v-mode" role="group" aria-label="Poziom szczegółowości" data-ux-en-label="Level of detail"><button type="button" data-set-mode="basic" aria-pressed="true" data-ux-en="Basic">Podstawowy</button><button type="button" data-set-mode="adv" aria-pressed="false" data-ux-en="Advanced">Zaawansowany</button></div>
@@ -133,6 +133,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 
 	<div data-k="in" hidden>
 		<div class="sib-card k-row"><p><span class="sib-small" data-ux-en="Logged in as">Zalogowano jako</span><b id="k-email"></b><span class="sib-small" id="k-since"></span></p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-act="logout" data-ux-en="Log out">Wyloguj się</button></div>
+		<div class="sib-card sib-mt k-row k-prem" id="k-prem" hidden><p><b data-ux-en="Test Premium">Premium na testy</b><span class="sib-small" id="k-prem-t"></span></p><a class="sib-btn sib-btn-sm" href="../aplikacja/" data-ux-en="Open Premium">Otwórz Premium</a></div>
 		<div class="sib-card sib-mt">
 			<h2 class="sib-h3" data-ux-en="Portfolio and settings on your account">Portfel i ustawienia na koncie</h2><p class="sib-muted" data-ux-en="We send nothing until you click. The copy covers your portfolio, followed experts, DCA plan, exit plan and settings. Notes and saved videos stay in this browser only. Later changes are not added to the account automatically.">Nic nie wysyłamy bez Twojego kliknięcia. Kopia obejmuje portfel, obserwowanych ekspertów, plan DCA, plan wyjścia i ustawienia. Notatki i zapisane filmy zostają tylko w tej przeglądarce. Późniejsze zmiany nie trafiają na konto same.</p>
 			<dl class="k-dl" id="k-copy"></dl>
@@ -211,6 +212,6 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <script src="../assets/sib-extra.js?v=8e391b31d5" defer fetchpriority="low"></script>
 <script src="../assets/sib-ux.js?v=58a581332a" defer fetchpriority="low"></script>
 <script src="../assets/vendor/supabase-auth.min.js?v=bb6745e4da" defer fetchpriority="low"></script>
-<script src="../assets/sib-konto.js?v=bcc9329c44" defer fetchpriority="low"></script>
+<script src="../assets/sib-konto.js?v=b701bfbf17" defer fetchpriority="low"></script>
 </body>
 </html>

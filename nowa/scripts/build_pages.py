@@ -110,7 +110,7 @@ def render(page, cfg, tr):
         "LD": json.dumps(ld(page), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "CRUMBS": crumbs, "SUBNAV": sub, "BODY": read("pages", page["src"]), "SCRIPTS": scripts, "BODYCLASS": page.get("cls", ""), "PRE": preload(page),
         "MAINCLASS": page.get("main", ""), "CFG": json.dumps(js, ensure_ascii=False).replace("</", "<\\/"), "PAGE": page["id"],
-        "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"] + (["sib-konto.css"] if accounts else [])),
+        "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"] + (["sib-konto.css"] if accounts else []) + page.get("css", [])),
     }
     for _ in range(2):
         out = re.sub(r"%([A-Z]+)%", lambda m: rep.get(m[1], m[0]), out)

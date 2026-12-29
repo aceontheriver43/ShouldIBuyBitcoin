@@ -90,6 +90,26 @@ begin
   return jsonb_build_object('rev', r.rev, 'updated_at', r.updated_at);
 end $$;
 
+-- ---------- testowe Premium: 30 dni od pierwszego logowania, daty ustala tylko baza ----------
+create table if not exists public.premium (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  started_at timestamptz not null default now(),
+  ends_at timestamptz not null default now() + interval '30 days'
+);
+alter table public.premium enable row level security; -- bez polityk i uprawnień: dostęp tylko przez my_premium
+revoke all on public.premium from anon, authenticated;
+
+-- Pierwsze wywołanie zaczyna 30 dni, kolejne tylko je odczytują. Bez zgody na regulamin zwraca null.
+create or replace function public.my_premium() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if me is null or not public.session_alive() then raise exception 'login_required'; end if;
+  if not exists (select 1 from public.consents where user_id = me) then return null; end if;
+  insert into public.premium (user_id) values (me) on conflict (user_id) do nothing;
+  return (select jsonb_build_object('started_at', p.started_at, 'ends_at', p.ends_at, 'active', p.ends_at > now()) from public.premium p where p.user_id = me);
+end $$;
+
 -- ---------- zalogowane urządzenia ----------
 create or replace function public.my_sessions() returns table (id uuid, current boolean, seen timestamptz, ua text)
 language sql stable security definer set search_path = '' as $$
@@ -113,8 +133,8 @@ begin
   delete from auth.users where id = auth.uid(); -- zgody, kopia i sesje znikają razem z kontem
 end $$;
 
-revoke all on function public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.accept_terms(text), public.my_login(), public.on_new_user() from public, anon, authenticated;
-grant execute on function public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.accept_terms(text), public.my_login() to authenticated;
+revoke all on function public.my_premium(), public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.accept_terms(text), public.my_login(), public.on_new_user() from public, anon, authenticated;
+grant execute on function public.my_premium(), public.session_alive(), public.save_copy(integer, jsonb), public.my_sessions(), public.revoke_session(uuid), public.delete_my_account(), public.accept_terms(text), public.my_login() to authenticated;
 
 commit;
 

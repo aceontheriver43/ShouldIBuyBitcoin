@@ -33,3 +33,6 @@
 .k-google{display:flex;width:100%;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:0 14px;border:1px solid #8e918f;border-radius:999px;background:#131314;color:#e3e3e3;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
 .k-google:hover{background:#1f1f21}.k-google svg{flex:none}
 .k-or{display:flex;align-items:center;gap:12px;margin:14px 0 0;color:var(--mu);font-size:14px}.k-or:before,.k-or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.k-prem{border-color:#B8935A!important;background:linear-gradient(135deg,rgba(227,203,145,.15),rgba(227,203,145,.03) 60%),var(--card)!important}
+.k-prem p>b{font:800 18px/1.3 var(--hd);color:#FBF1D3}
+.v2 .k-prem .sib-btn{background:linear-gradient(100deg,#FBF1D3,#E3CB91 45%,#B8935A)}

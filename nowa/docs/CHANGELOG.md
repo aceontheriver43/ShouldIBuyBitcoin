@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0-beta (29.12.2026)
+- Testowe Premium: każde konto dostaje 30 dni od pierwszego logowania. Daty ustala baza (tabela `premium`, funkcja `my_premium`), strona tylko je pokazuje. Narzędzia są nadal otwarte dla wszystkich.
+- Strona Premium: przy każdej funkcji widać, czy działa i czego brakuje. Zniknęły ranking ekspertów na zmyślonych danych i makieta powiadomień. Złoty wygląd (`sib-premium.css`).
+- Import z giełd: transakcje w USDT i innych kryptowalutach nie trafiają już do PIT-38 jako dolary.
+
 ## 2.7.1-beta (29.12.2026)
 - Ikona konta w nagłówku każdej podstrony pokazuje, czy jesteś zalogowany.
 - Logowanie przez Google, bez skryptów Google na stronie. Identyfikator klienta jest w `site.json` (`accounts.google`), sekret nie jest potrzebny.

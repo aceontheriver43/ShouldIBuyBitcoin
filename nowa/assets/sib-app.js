@@ -57,7 +57,7 @@
     } catch (er) { msg(L === "en" ? "Could not send. Try again later." : "Nie udało się wysłać. Spróbuj później.", "warn"); }
     finally { btn.disabled = false; }
   });
-  /* ---------- symulator planu DCA (podgląd funkcji Premium) ---------- */
+  /* ---------- plan DCA ---------- */
   var DKEY = "sib:app:dca", D = { cur: U.cur || "PLN", levels: null }, MK = null;
   try { var dd = JSON.parse(localStorage.getItem(DKEY)); if (dd && Array.isArray(dd.levels)) D = dd; } catch (e) {}
   function dsave() { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {} try { window.dispatchEvent(new CustomEvent("sib:dca")); } catch (e) {} }
@@ -136,7 +136,7 @@
       .catch(function () { try { MK = JSON.parse(localStorage.getItem("sib:app:mk")); } catch (e) {} }).then(function () { topPrice(); renderDca(); if (DEMO.started) renderDemo(DEMO.tab); });
   }
   loadMk(); setInterval(function () { if (document.visibilityState === "visible") loadMk(); }, 5 * 60 * 1000);
-  /* =================== DEMA FUNKCJI PREMIUM =================== */
+  /* =================== NARZĘDZIA PREMIUM =================== */
   var T2 = function (pl, en) { return L === "en" ? en : pl; };
   var DEMO = { tab: "whatif", done: {} };
   var LS = function (k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } };
@@ -156,7 +156,7 @@
     renderDemo(k);
     if (scroll) { var s = root.querySelector("#dema"); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
-  function renderDemo(k) { DEMO.started = true; var f = { whatif: dWhatif, exit: dExit, pit: dPit, "import": dImport, report: dReport, experts: dExperts, check: dCheck, push: dPush }[k]; if (f) f(); }
+  function renderDemo(k) { DEMO.started = true; var f = { whatif: dWhatif, exit: dExit, pit: dPit, "import": dImport, report: dReport, check: dCheck }[k]; if (f) f(); }
 
   /* ---------- 1. co by było gdyby ---------- */
   var WI = LS("sib:app:whatif", { start: "2020-01", mode: "dca", amt: 500, once: 10000, rate: 4 });
@@ -224,7 +224,7 @@
       (EX.ex ? '<p class="sib-small dca-ex">' + T2("Przykładowe progi (1,5×, 2×, 2,5× i 3× dzisiejszej ceny) – zmień je na własne.", "Example thresholds (1.5×, 2×, 2.5× and 3× today’s price) – change them to your own.") + "</p>" : "") +
       '<ul class="dca-list">' + rows + "</ul>" +
       '<dl class="dca-dl ex-sum"><dt>' + T2("Gdy wszystkie progi zostaną osiągnięte, otrzymasz", "If all thresholds are reached you get") + "</dt><dd>" + money(got) + "</dd><dt>" + T2("Zostanie Ci", "You keep") + "</dt><dd>" + fmt(left, 4) + " BTC</dd></dl>" +
-      '<p class="sib-small">' + T2("W aplikacji progi ustawisz też według wskaźników (np. Puell Multiple powyżej 3) i dostaniesz powiadomienie, gdy próg zostanie osiągnięty. To Twoje zasady, nie nasza rekomendacja.", "In the app you can also set thresholds by indicators (e.g. Puell Multiple above 3) and get a notification when one is reached. These are your rules, not our recommendation.") + "</p>";
+      '<p class="sib-small">' + T2("Progów wyjścia nie obejmują jeszcze powiadomienia, więc sprawdzaj je tutaj. To Twoje zasady, nie nasza rekomendacja.", "Alerts do not cover exit thresholds yet, so check them here. These are your rules, not our recommendation.") + "</p>";
   }
 
   /* ---------- 3. PIT-38 ---------- */
@@ -280,21 +280,21 @@
       var c = splitCsv(l, sep), side = (c[iS] || "").toLowerCase(), amtRaw = c[iA] || "", m = amtRaw.replace(/\s/g, "").match(/^([\d.,]+)([A-Za-z]*)$/);
       if (!m) return null;
       var a = parseFloat(m[1].replace(/,(?=\d{1,2}$)/, ".").replace(/,/g, "")), cur = (m[2] || (c[iP] || "").replace(/^BTC/i, "") || "PLN").toUpperCase();
-      if (/USDT|USDC|BUSD|FDUSD/.test(cur)) cur = "USD";
       var d = (c[iD] || "").slice(0, 10).replace(/\./g, "-");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isFinite(a)) return null;
-      return { d: d, t: /sell|sprzed|ask/.test(side) ? "sell" : "buy", a: a, c: ["PLN", "USD", "EUR"].indexOf(cur) >= 0 ? cur : "?" , pair: c[iP] || "" };
+      return { d: d, t: /sell|sprzed|ask/.test(side) ? "sell" : "buy", a: a, c: ["PLN", "USD", "EUR"].indexOf(cur) >= 0 ? cur : "?", raw: cur, pair: c[iP] || "" };
     }).filter(Boolean);
     return { rows: rows, cols: h.length, sep: sep };
   }
   function dImport() {
     var el = root.querySelector("#d-import"); if (!el) return;
-    var t = IMP && IMP.rows;
-    el.innerHTML = '<div class="imp-drop"><label class="sib-btn"><input type="file" accept=".csv,text/csv" data-impfile hidden>' + T2("Wybierz plik CSV", "Choose a CSV file") + '</label><button type="button" class="sib-btn sib-ghost" data-impsample>' + T2("Wczytaj przykładowy plik", "Load sample file") + '</button><p class="sib-small">' + T2("Obsługiwane w demo: pliki z kolumnami daty, rodzaju transakcji i kwoty (np. eksport historii z Binance, Kangi, Zondy). Do 2 MB i 2000 wierszy. Bez haseł i kluczy API.", "Demo supports files with date, side and amount columns (e.g. trade history exports from Binance, Kanga, Zonda). Up to 2 MB and 2000 rows. No passwords or API keys.") + "</p></div>" +
+    var t = IMP && IMP.rows, skip = t ? t.filter(function (x) { return x.c === "?"; }).length : 0;
+    el.innerHTML = '<div class="imp-drop"><label class="sib-btn"><input type="file" accept=".csv,text/csv" data-impfile hidden>' + T2("Wybierz plik CSV", "Choose a CSV file") + '</label><button type="button" class="sib-btn sib-ghost" data-impsample>' + T2("Wczytaj przykładowy plik", "Load sample file") + '</button><p class="sib-small">' + T2("Obsługiwane są pliki z kolumnami daty, rodzaju transakcji i kwoty. Porównaj wynik z plikiem, bo giełdy zapisują historię na różne sposoby. Do 2 MB i 2000 wierszy. Bez haseł i kluczy API.", "Files with date, side and amount columns are supported. Compare the result with your file, because exchanges save history in different ways. Up to 2 MB and 2000 rows. No passwords or API keys.") + "</p></div>" +
       '<p class="sib-msg" id="imp-msg" role="status">' + (IMP && IMP.err ? esc(IMP.err) : "") + "</p>" +
       (t ? '<p><b>' + T2("Rozpoznano transakcji: ", "Transactions recognised: ") + t.length + "</b> · " + T2("zakupy: ", "purchases: ") + t.filter(function (x) { return x.t === "buy"; }).length + " · " + T2("sprzedaże: ", "sales: ") + t.filter(function (x) { return x.t === "sell"; }).length + (IMP.name ? " · " + esc(IMP.name) : "") + "</p>" +
-        '<div class="ap-table-wrap"><table class="ap-table"><thead><tr><th>' + T2("Data", "Date") + "</th><th>" + T2("Para", "Pair") + "</th><th>" + T2("Rodzaj", "Type") + "</th><th>" + T2("Kwota", "Amount") + "</th></tr></thead><tbody>" + t.slice(0, 10).map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td>" + esc(x.pair) + "</td><td>" + (x.t === "sell" ? T2("sprzedaż", "sale") : T2("zakup", "purchase")) + "</td><td>" + fmt(x.a, 2) + " " + esc(x.c) + "</td></tr>"; }).join("") + "</tbody></table></div>" + (t.length > 10 ? '<p class="sib-small">' + T2("…i jeszcze ", "…and ") + (t.length - 10) + "</p>" : "") +
-        '<p><button type="button" class="sib-btn" data-imptopit>' + T2("Przenieś do PIT-38 (demo) →", "Send to PIT-38 (demo) →") + "</button></p>" : "");
+        '<div class="ap-table-wrap"><table class="ap-table"><thead><tr><th>' + T2("Data", "Date") + "</th><th>" + T2("Para", "Pair") + "</th><th>" + T2("Rodzaj", "Type") + "</th><th>" + T2("Kwota", "Amount") + "</th></tr></thead><tbody>" + t.slice(0, 10).map(function (x) { return "<tr><td>" + esc(x.d) + "</td><td>" + esc(x.pair) + "</td><td>" + (x.t === "sell" ? T2("sprzedaż", "sale") : T2("zakup", "purchase")) + "</td><td>" + fmt(x.a, 2) + " " + esc(x.raw) + "</td></tr>"; }).join("") + "</tbody></table></div>" + (t.length > 10 ? '<p class="sib-small">' + T2("…i jeszcze ", "…and ") + (t.length - 10) + "</p>" : "") +
+        (skip ? '<p class="sib-warn">' + T2("Pominiemy w PIT-38 transakcje w innej walucie niż PLN, USD i EUR: ", "PIT-38 will skip transactions in currencies other than PLN, USD and EUR: ") + skip + ". " + T2("Wymiana kryptowaluty na inną, także na USDT lub USDC, nie jest przychodem ani kosztem.", "Swapping one crypto for another, including USDT or USDC, is neither income nor a cost.") + "</p>" : "") +
+        (skip === t.length ? "" : '<p><button type="button" class="sib-btn" data-imptopit>' + T2("Przenieś do PIT-38 →", "Send to PIT-38 →") + "</button></p>") : "");
   }
   function impLoad(txt, name) {
     try { if (txt.length > 2e6) throw new Error(T2("plik większy niż 2 MB", "file larger than 2 MB")); IMP = parseCsv(txt); IMP.name = name; if (!IMP.rows.length) IMP.err = T2("Nie znaleziono transakcji w pliku.", "No transactions found in the file."); }
@@ -340,15 +340,6 @@
     });
   }
   function dfmt2(s) { var d = new Date(s); return isNaN(d) ? esc(s || "") : d.toLocaleDateString(loc(), { day: "numeric", month: "short", year: "numeric" }); }
-  function dExperts() {
-    var el = root.querySelector("#d-experts"); if (!el) return;
-    var rows = [["A", 42, 9, 4, 5], ["B", 31, 6, 4, 2], ["C", 18, 5, 1, 4], ["D", 25, 3, 2, 1]];
-    el.innerHTML = '<p class="ap-mock">' + T2("Przykład wyglądu – dane fikcyjne, eksperci zanonimizowani. To nie jest prawdziwy ranking.", "Layout example – fictional data, anonymised experts. This is not a real ranking.") + "</p>" +
-      '<div class="ap-table-wrap"><table class="ap-table"><thead><tr><th>' + T2("Ekspert", "Expert") + "</th><th>" + T2("Filmy z poziomami cen", "Videos with price levels") + "</th><th>" + T2("Poziomy do oceny", "Levels to assess") + "</th><th>" + T2("Osiągnięte w 90 dni", "Reached within 90 days") + "</th><th>" + T2("Nieosiągnięte", "Not reached") + "</th></tr></thead><tbody>" +
-      rows.map(function (x) { var share = x[3] / x[2] * 100; return "<tr><th scope=\"row\">" + T2("Ekspert ", "Expert ") + x[0] + "</th><td>" + x[1] + "</td><td>" + x[2] + '</td><td><span class="ex-bar"><i style="width:' + share + '%"></i></span> ' + x[3] + " (" + fmt(share) + "%)</td><td>" + x[4] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
-      '<p class="sib-small">' + T2("Metoda w aplikacji: z tytułów i opisów filmów odczytujemy poziomy cen, a po 90 dniach sprawdzamy, czy cena je osiągnęła. Mała liczba prognoz oznacza mało wiarygodny wynik – pokażemy to obok. Historia trafności nie gwarantuje przyszłych wyników.", "Method in the app: we read price levels from video titles and descriptions and check after 90 days whether the price reached them. Few forecasts mean an unreliable score – we will show that. A track record does not guarantee future results.") + "</p>";
-  }
-
   /* ---------- 7. checklista bezpieczeństwa ---------- */
   var CK = LS("sib:app:check", {});
   var STEPS = [
@@ -371,32 +362,6 @@
       (done === STEPS.length ? '<p class="ck-done">✓ ' + T2("Wszystkie kroki zrobione. Wracaj do listy raz w roku.", "All steps done. Come back to the list once a year.") + "</p>" : "");
   }
 
-  /* ---------- 8. powiadomienia push ---------- */
-  function dPush() {
-    var el = root.querySelector("#d-push"); if (!el) return;
-    Promise.all([getJ(DATA + "news.json").catch(function () { return null; }), getJ((CFG.state || "../data/state.json")).catch(function () { return null; })]).then(function (r) {
-      var N = r[0] || {}, S = r[1] || {}, p = priceCur(), list = [];
-      var lv = (D.levels || []).map(function (x) { return x.p * rate(D.cur) / rate(x.c || D.cur); });
-      var near = p ? lv.filter(function (v) { return v < p; }).sort(function (a, b) { return b - a; })[0] : null, hit = p ? lv.filter(function (v) { return p <= v; }) : [];
-      if (hit.length) list.push(["⬇", T2("Poziom zakupu osiągnięty", "Buying level reached"), T2("Cena BTC " + money(p) + " – osiągnięty poziom " + money(Math.min.apply(null, hit)) + " z Twojego planu.", "BTC price " + money(p) + " – level " + money(Math.min.apply(null, hit)) + " from your plan reached."), T2("teraz", "now")]);
-      else if (near) list.push(["◷", T2("Plan DCA", "DCA plan"), T2("Do najbliższego poziomu (" + money(near) + ") brakuje " + fmt((p - near) / p * 100, 1) + "%.", "Nearest level (" + money(near) + ") is " + fmt((p - near) / p * 100, 1) + "% away."), T2("teraz", "now")]);
-      var day = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
-      list.push(["🗓", T2("Dzień zakupu", "Purchase day"), T2("Dziś Twój dzień zakupu według planu DCA. Kwota wynika z Twoich zasad.", "Today is your DCA purchase day. The amount follows your rules."), T2("pon. 8:00", "Mon 8:00")]);
-      var al = (N.alerts || []).filter(function (x) { return x.status === "active"; })[0];
-      if (al) list.push(["⛨", T2("Alert bezpieczeństwa", "Security alert"), al.title + " · " + (al.src_name || ""), ago(al.published)]);
-      var sec = (N.items || []).filter(function (x) { return x.c === "sec" && x.y !== "spons" && Date.now() - Date.parse(x.p) < 3 * 864e5; }).sort(function (a, b) { return (b.n || 1) - (a.n || 1) || Date.parse(b.p) - Date.parse(a.p); })[0];
-      if (sec) list.push(["!", T2("Bezpieczeństwo", "Security"), sec.t, ago(sec.p)]);
-      var names = {}; (S.experts || []).forEach(function (e) { names[e.key] = e.name; });
-      var v = ((S.feeds && S.feeds.videos) || []).filter(function (x) { return !x.short; })[0];
-      if (v) list.push(["▶", T2("Nowy film: ", "New video: ") + (names[v.channel] || ""), v.title, ago(v.published)]);
-      if (MK && MK.fng) list.push(["◐", "Fear & Greed: " + MK.fng.value, T2("Skrajny strach na rynku. Sprawdź swój plan, zanim podejmiesz decyzję pod wpływem emocji.", "Extreme fear in the market. Check your plan before making an emotional decision."), T2("dziś", "today")]);
-      el.innerHTML = '<div class="push-wrap"><div class="push-phone"><div class="push-time">' + new Date().toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" }) + "</div><div class=\"push-date\">" + new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }) + "</div>" +
-        list.map(function (x, i) { return '<div class="push-n" style="--i:' + i + '"><span class="push-ic">' + x[0] + "</span><div><div class=\"push-t\"><b>" + esc(x[1]) + "</b><small>" + esc(x[3]) + "</small></div><p>" + esc(x[2]) + "</p></div></div>"; }).join("") + "</div>" +
-        '<div class="push-set"><h4>' + T2("Ustawienia powiadomień (w aplikacji)", "Notification settings (in the app)") + "</h4>" + [[T2("Zmiana fazy rynku", "Market phase change"), 1], [T2("Poziomy z planu DCA i wyjścia", "DCA and exit plan levels"), 1], [T2("Alerty bezpieczeństwa", "Security alerts"), 1], [T2("Nowe filmy obserwowanych ekspertów", "New videos from followed experts"), 1], [T2("Raport tygodniowy", "Weekly report"), 1], [T2("Ważne wiadomości", "Important news"), 0]].map(function (s) { return '<label class="push-sw"><span>' + esc(s[0]) + '</span><input type="checkbox"' + (s[1] ? " checked" : "") + "><i></i></label>"; }).join("") +
-        '<p class="sib-small">' + T2("Cisza nocna i limit powiadomień dziennie – bez spamu.", "Quiet hours and a daily limit – no spam.") + "</p></div></div>";
-    });
-  }
-
   /* ---------- zdarzenia dem ---------- */
   root.addEventListener("click", function (e) {
     var tb = e.target.closest("[data-demo]"); if (tb) { showDemo(tb.dataset.demo); return; }
@@ -406,8 +371,9 @@
     if (e.target.closest("[data-impsample]")) { impLoad(SAMPLE, T2("przyklad.csv", "sample.csv")); return; }
     if (e.target.closest("[data-imptopit]") && IMP && IMP.rows) {
       if (PIT.ex) { PIT.tx = []; PIT.ex = false; }
-      IMP.rows.filter(function (x) { return x.c !== "?"; }).forEach(function (x, i) { PIT.tx.push({ id: "i" + Date.now().toString(36) + i, d: x.d, t: x.t, a: x.a, c: x.c }); });
-      PIT.year = +IMP.rows[0].d.slice(0, 4) || PIT.year; LSset("sib:app:pit", PIT); showDemo("pit", true); return;
+      var fiat = IMP.rows.filter(function (x) { return x.c !== "?"; });
+      fiat.forEach(function (x, i) { PIT.tx.push({ id: "i" + Date.now().toString(36) + i, d: x.d, t: x.t, a: x.a, c: x.c }); });
+      PIT.year = +fiat[0].d.slice(0, 4) || PIT.year; LSset("sib:app:pit", PIT); showDemo("pit", true); return;
     }
     if (e.target.closest("[data-ckreset]")) { CK = {}; LSset("sib:app:check", CK); dCheck(); return; }
   });
