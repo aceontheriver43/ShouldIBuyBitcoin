@@ -35,6 +35,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <link rel="stylesheet" href="../assets/sib-v2.css?v=55ee61bd06">
 <link rel="stylesheet" href="../assets/sib-konto.css?v=2a5dd453cb">
 <link rel="stylesheet" href="../assets/sib-premium.css?v=34a4ce338f">
+<link rel="stylesheet" href="../assets/sib-track.css?v=97eaaa1bae">
 <link rel="stylesheet" href="../assets/sib-week.css?v=9b7172d7cf">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
@@ -120,8 +121,14 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 	</div>
 </section>
 
+<section class="sib-sec" id="trafnosc">
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">03</span><span data-en="Expert track record">Trafność ekspertów</span></p><h2 class="sib-h2" data-en="What experts said and what happened">Co mówili eksperci, a co się stało</h2><p class="sib-lead" data-en="Past Bitcoin forecasts with a date and source, compared with the later price. Updated every six months.">Dawne prognozy dla Bitcoina z datą i źródłem, porównane z późniejszą ceną. Nowy raport co 6 miesięcy.</p></div>
+	<div class="pr-pass pr-lock" data-lock></div>
+	<div data-tools hidden><div id="sib-track" aria-live="polite"></div></div>
+</section>
+
 <section class="sib-sec" id="funkcje">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">03</span><span data-en="What works">Co działa</span></p><h2 class="sib-h2" data-en="What works today and what is still missing">Co działa dziś, a czego jeszcze nie ma</h2><p class="sib-lead" data-en="Checked on 29 December 2026. If something does not work for you, tell us in the &lt;a href=&quot;#opinia&quot; data-feedback&gt;feedback form&lt;/a&gt;.">Stan sprawdzony 29 grudnia 2026. Jeśli coś u Ciebie nie działa, napisz w <a href="#opinia" data-feedback>ankiecie opinii</a>.</p></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">04</span><span data-en="What works">Co działa</span></p><h2 class="sib-h2" data-en="What works today and what is still missing">Co działa dziś, a czego jeszcze nie ma</h2><p class="sib-lead" data-en="Checked on 29 December 2026. If something does not work for you, tell us in the &lt;a href=&quot;#opinia&quot; data-feedback&gt;feedback form&lt;/a&gt;.">Stan sprawdzony 29 grudnia 2026. Jeśli coś u Ciebie nie działa, napisz w <a href="#opinia" data-feedback>ankiecie opinii</a>.</p></div>
 	<div class="ap-feats">
 		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">✉</span><span class="pr-st pr-ok" data-en="Works">Działa</span><h3 data-en="Weekly report">Raport tygodniowy</h3><p data-en="Every Sunday: price, market phase, indicators, news and a comparison with your DCA plan. Plus the week of the experts you follow, updated all the time.">Co tydzień w niedzielę: cena, faza rynku, wskaźniki, wiadomości i porównanie z Twoim planem DCA. Do tego tydzień Twoich ekspertów, aktualizowany na bieżąco.</p><a class="ap-demo-link" href="#dema" data-demo-go="report" data-en="Open →">Otwórz →</a></article>
 		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">⛨</span><span class="pr-st pr-ok" data-en="Works">Działa</span><h3 data-en="Security checklist">Checklista bezpieczeństwa</h3><p data-en="10 steps from an exchange to your own wallet. Progress is saved in your browser. We never ask for your seed phrase.">10 kroków od giełdy do własnego portfela. Postęp zapisuje się w przeglądarce. Nigdy nie prosimy o seed phrase.</p><a class="ap-demo-link" href="#dema" data-demo-go="check" data-en="Open →">Otwórz →</a></article>
@@ -131,13 +138,13 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">%</span><span class="pr-st pr-part" data-en="Works in part">Działa częściowo</span><h3 data-en="PIT-38 in PLN">PIT-38 w PLN</h3><p data-en="Converts purchases and sales at the NBP rate and works out the profit and the 19% tax. Calculation help, not tax advice.">Przelicza zakupy i sprzedaże po kursie NBP i liczy dochód oraz podatek 19%. To pomoc w obliczeniach, nie doradztwo podatkowe.</p><p class="pr-next"><b data-en="Not yet:">Jeszcze nie ma:</b> <span data-en="Export to a file.">Eksport do pliku.</span></p><a class="ap-demo-link" href="#dema" data-demo-go="pit" data-en="Open →">Otwórz →</a></article>
 		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">⇩</span><span class="pr-st pr-part" data-en="Works in part">Działa częściowo</span><h3 data-en="Exchange import">Import z giełd</h3><p data-en="Loads a CSV file with the date, side and amount of each transaction and sends them to PIT-38. We have not checked files from every exchange yet.">Wczytuje plik CSV z datą, rodzajem i kwotą transakcji i przenosi je do PIT-38. Nie sprawdziliśmy jeszcze plików z każdej giełdy.</p><p class="pr-next"><b data-en="Not yet:">Jeszcze nie ma:</b> <span data-en="Import to the portfolio.">Import do portfela.</span></p><a class="ap-demo-link" href="#dema" data-demo-go="import" data-en="Open →">Otwórz →</a></article>
 		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">⟲</span><span class="pr-st pr-part" data-en="Works in part">Działa częściowo</span><h3 data-en="What if">Co by było gdyby</h3><p data-en="Compares regular or one-off purchases of Bitcoin and gold with a deposit, in PLN, on real historical prices.">Porównuje regularne lub jednorazowe zakupy Bitcoina i złota z lokatą, w złotówkach, na prawdziwych cenach historycznych.</p><p class="pr-next"><b data-en="Not yet:">Jeszcze nie ma:</b> <span data-en="The S&amp;P 500, once we find a licensed data source.">S&amp;P 500, gdy znajdziemy źródło danych z licencją.</span></p><a class="ap-demo-link" href="#dema" data-demo-go="whatif" data-en="Open →">Otwórz →</a></article>
-		<article class="ap-feat pr-off"><span class="ap-ico" aria-hidden="true">★</span><span class="pr-st pr-soon" data-en="Not built yet">Jeszcze nie ma</span><h3 data-en="Expert track record">Trafność ekspertów</h3><p data-en="A comparison of past forecasts from videos with what happened.">Porównanie dawnych prognoz z filmów z tym, co się wydarzyło.</p></article>
+		<article class="ap-feat"><span class="ap-ico" aria-hidden="true">★</span><span class="pr-st pr-ok" data-en="Works">Działa</span><h3 data-en="Expert track record">Trafność ekspertów</h3><p data-en="Past forecasts with a date and source, compared with what happened. A new report every six months.">Dawne prognozy z datą i źródłem, porównane z tym, co się wydarzyło. Nowy raport co 6 miesięcy.</p><a class="ap-demo-link" href="#trafnosc" data-en="Open →">Otwórz →</a></article>
 		<article class="ap-feat pr-off"><span class="ap-ico" aria-hidden="true">▢</span><span class="pr-st pr-soon" data-en="Not built yet">Jeszcze nie ma</span><h3 data-en="Mobile app">Aplikacja mobilna</h3><p data-en="A separate phone app. For now you can add the site to your Home Screen.">Osobna aplikacja na telefon. Dziś możesz dodać stronę do ekranu początkowego.</p></article>
 	</div>
 </section>
 
 <section class="sib-sec" id="porownanie">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">04</span><span data-en="Pricing">Cennik</span></p><h2 class="sib-h2" data-en="Free during the tests">W czasie testów za darmo</h2><p class="sib-lead" data-en="Each account gets Premium for 30 days. No card and no automatic switch to a paid plan. The prices below are only planned.">Każde konto dostaje Premium na 30 dni. Bez karty i bez automatycznego przejścia na płatny plan. Ceny poniżej są dopiero planowane.</p></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">05</span><span data-en="Pricing">Cennik</span></p><h2 class="sib-h2" data-en="Free during the tests">W czasie testów za darmo</h2><p class="sib-lead" data-en="Each account gets Premium for 30 days. No card and no automatic switch to a paid plan. The prices below are only planned.">Każde konto dostaje Premium na 30 dni. Bez karty i bez automatycznego przejścia na płatny plan. Ceny poniżej są dopiero planowane.</p></div>
 	<div class="ux-promo" data-ux-promo hidden>
 		<span class="ux-promo-tag" data-ux-promo-tag></span>
 		<b data-ux-promo-title></b>
@@ -152,7 +159,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 </section>
 
 <section class="sib-sec sib-cta-bottom" id="lista">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">05</span><span data-en="Waitlist">Lista oczekujących</span></p><h2 class="sib-h2" data-en="Get notified when full Premium launches">Daj znać, gdy ruszy pełne Premium</h2><p class="sib-lead" data-en="Leave your e-mail and we will write once, when the full version launches. Want to tell us what to build? Use the &lt;a href=&quot;#opinia&quot; data-feedback&gt;feedback form&lt;/a&gt; – it is separate and anonymous.">Zostaw e-mail, a napiszemy raz, gdy ruszy pełna wersja. Chcesz powiedzieć, co zbudować? Wypełnij <a href="#opinia" data-feedback>ankietę opinii</a> – jest osobna i nie łączymy jej z adresem e-mail.</p></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">06</span><span data-en="Waitlist">Lista oczekujących</span></p><h2 class="sib-h2" data-en="Get notified when full Premium launches">Daj znać, gdy ruszy pełne Premium</h2><p class="sib-lead" data-en="Leave your e-mail and we will write once, when the full version launches. Want to tell us what to build? Use the &lt;a href=&quot;#opinia&quot; data-feedback&gt;feedback form&lt;/a&gt; – it is separate and anonymous.">Zostaw e-mail, a napiszemy raz, gdy ruszy pełna wersja. Chcesz powiedzieć, co zbudować? Wypełnij <a href="#opinia" data-feedback>ankietę opinii</a> – jest osobna i nie łączymy jej z adresem e-mail.</p></div>
 	<form class="sib-card ap-form" id="ap-form" novalidate>
 		<div class="sib-wl-row"><label class="sib-sr" for="ap-email">E-mail</label><input id="ap-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="twoj@email.pl"><button type="submit" class="sib-btn" data-en="Join the list">Zapisz mnie</button></div>
 		<label class="sib-cb"><input type="checkbox" name="consent" value="1" required> <span data-en="I agree to receive one e-mail about the app launch. I can unsubscribe at any time.">Zgadzam się na wiadomość e-mail o starcie aplikacji. Mogę wypisać się w każdej chwili.</span></label>
@@ -163,7 +170,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 </section>
 
 <section class="sib-sec" id="faq-app">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">06</span><span>FAQ</span></p><h2 class="sib-h2" data-en="Questions">Pytania</h2></div>
+	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">07</span><span>FAQ</span></p><h2 class="sib-h2" data-en="Questions">Pytania</h2></div>
 	<div class="ap-faq">
 		<details><summary data-en="Will Premium tell me when to buy or sell?">Czy Premium powie mi, kiedy kupić albo sprzedać?</summary><p data-en="No. It shows data in plain words and reminds you of rules you set yourself. It does not give “buy now / sell now” signals and is not investment advice.">Nie. Pokazuje dane prostymi słowami i przypomina o zasadach, które ustalasz. Nie daje sygnałów „kup teraz / sprzedaj teraz” i nie jest poradą inwestycyjną.</p></details>
 		<details><summary data-en="Will I have to give my keys or exchange passwords?">Czy będę musieć podać klucze albo hasła do giełdy?</summary><p data-en="Never. No seed phrase, private keys or exchange passwords. Import works from a CSV file downloaded from your exchange.">Nigdy. Żadnej frazy seed, kluczy prywatnych ani haseł do giełd. Import działa z pliku CSV pobranego z Twojej giełdy.</p></details>
@@ -221,6 +228,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <script src="../assets/sib-week.js?v=13fb9be413" defer fetchpriority="low"></script>
 <script src="../assets/sib-extra.js?v=8e391b31d5" defer fetchpriority="low"></script>
 <script src="../assets/sib-premium.js?v=0edc792dda" defer fetchpriority="low"></script>
+<script src="../assets/sib-track.js?v=7382da0d96" defer fetchpriority="low"></script>
 <script src="../assets/sib-alerts.js?v=4f4a32339a" defer fetchpriority="low"></script>
 <script src="../assets/sib-ux.js?v=58a581332a" defer fetchpriority="low"></script>
 </body>

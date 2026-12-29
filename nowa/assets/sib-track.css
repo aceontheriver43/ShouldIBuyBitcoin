@@ -1,0 +1,31 @@
+/* Trafność ekspertów (strona Premium) */
+#sib-track{max-width:920px}
+.tr-meta,.tr-note,.tr-src{font-size:14px;color:var(--mu);line-height:1.5;margin:10px 0}
+.tr-warn{margin:16px 0;color:var(--body);line-height:1.55}
+.tr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tr-kpis div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tr-kpis b{display:block;font:800 26px/1.2 var(--hd);color:var(--g1)}
+.tr-kpis span{font-size:13.5px;color:var(--mu)}
+.tr-h{margin:24px 0 10px;font-size:18px}
+.tr-card{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tr-card[open]{border-color:var(--g3)}
+.tr-card>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:44px;padding:12px 16px;cursor:pointer;list-style:none}
+.tr-card>summary::-webkit-details-marker{display:none}
+.tr-card>summary::after{content:"+";order:2;margin-left:4px;color:var(--g2);font-weight:700;font-size:18px}
+.tr-card[open]>summary::after{content:"–"}
+.tr-card>summary:focus-visible{outline:2px solid var(--g2);outline-offset:2px;border-radius:14px}
+.tr-name{font-weight:700;color:var(--tx);flex:1 1 auto}
+.tr-sum{font-size:14px;color:var(--mu)}.tr-sum.ok{color:var(--g1);font-size:16px}
+.tr-chips{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px}
+.tr-st{font-size:12.5px;font-weight:600;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--body);white-space:nowrap}
+.tr-hit{color:var(--green);border-color:var(--green)}.tr-part{color:var(--g1);border-color:var(--g3)}.tr-miss{color:var(--red);border-color:var(--red)}.tr-none{border-style:dashed;color:var(--mu)}
+.tr-card>.tr-note{margin:0 16px 12px}
+.tr-list,.tr-rules ul{margin:0;padding:0 16px 8px}
+.tr-list{list-style:none}
+.tr-rules{margin-top:24px}.tr-rules ul{padding:0 20px 14px 36px}.tr-rules li{margin:0 0 8px;color:var(--body);line-height:1.5}
+.tr-row{padding:14px 0;border-top:1px solid var(--line)}
+.tr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mu)}
+.tr-row p{margin:6px 0 0}.tr-claim{color:var(--tx);font-weight:600;line-height:1.45}
+.tr-row blockquote{margin:8px 0 0;padding:2px 0 2px 12px;border-left:2px solid var(--g3);color:var(--body);font-style:italic;line-height:1.5}
+.tr-fact{color:var(--body);line-height:1.5}
+@media (max-width:640px){.tr-kpis{grid-template-columns:1fr 1fr}.tr-sum{flex:1 0 100%;order:2}.tr-card>summary::after{order:1}}

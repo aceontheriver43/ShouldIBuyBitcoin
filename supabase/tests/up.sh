@@ -23,6 +23,7 @@ sleep 1
 auth/auth migrate >auth.log 2>&1 || tail -3 auth.log
 $P -f $REPO/supabase/konta.sql && $P -f $REPO/supabase/konta.sql
 $P -f $REPO/supabase/powiadomienia.sql && $P -f $REPO/supabase/powiadomienia.sql
+$P -f $REPO/supabase/trafnosc.sql && $P -f $REPO/supabase/trafnosc.sql
 nohup python3 -I $REPO/supabase/tests/gate.py >gate.log 2>&1 &
 nohup auth/auth serve >>auth.log 2>&1 &
 PGRST_DB_URI="postgres://authenticator@localhost:5455/postgres" PGRST_DB_SCHEMAS=public PGRST_DB_ANON_ROLE=anon PGRST_JWT_SECRET=$SECRET PGRST_SERVER_PORT=3001 nohup ./postgrest >rest.log 2>&1 &

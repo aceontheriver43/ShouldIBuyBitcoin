@@ -749,7 +749,7 @@
       "<div><h3 class=\"sib-h3\">" + t("exp_suggest") + "</h3>" + (sugg.length ? sugg.map(function (e) { return expertCard(e, false); }).join("") : '<p class="sib-muted">' + pick("Wszystkich polecanych już obserwujesz.", "You already follow all suggestions.") + "</p>") + '<p><button type="button" class="sib-link" data-xt="' + (L() === "en" ? "global" : "pl") + '">' + pick("Zobacz cały katalog →", "See the full catalogue →") + "</button></p></div></div>" +
       (notes.length ? '<details class="sib-more adv"><summary>' + t("notes") + " (" + notes.length + ')</summary><div class="sib-card"><p class="sib-small">' + pick("Krótkie notatki redakcji (nasze słowa, nie opis autora) z datą i linkiem. Oznaczone „historyczna” dotyczą minionych analiz.", "Short editorial notes (our words, not the author's) with a date and link. “Historical” ones refer to past analyses.") + "</p>" +
         notes.map(function (n) { return '<div class="sib-note-i"><div class="sib-small"><b>' + esc(n.expert) + "</b> · " + esc(n.date) + (n.historical ? ' · <span class="sib-tag">' + pick("historyczna", "historical") + "</span>" : "") + "</div><div><b>" + esc(n.title) + "</b></div><div class=\"sib-plain\">" + esc(n.text) + "</div>" + (n.url ? '<div class="sib-small">' + link(n.url) + "</div>" : "") + "</div>"; }).join("") + "</div></details>" : "") +
-      trackRecord();
+      (STATIC ? '<p class="sib-small sib-mt"><a href="' + CFG.root + 'aplikacja/#trafnosc">' + pick("Jak sprawdziły się dawne prognozy? Zestawienie w Premium →", "How did past forecasts turn out? See the Premium report →") + "</a></p>" : "");
   }
   function myVideos() {
     var fol = follow(), vids = (S.st.feeds.videos || []).filter(function (v) { return fol.indexOf(v.channel) >= 0; });
@@ -773,21 +773,6 @@
       (v.levels && v.levels.length ? '<div class="sib-small">' + pick("Poziomy cen w tytule: ", "Price levels in title: ") + v.levels.map(function (l) { return "$" + nf(l); }).join(", ") + "</div>" : "") +
       '<div class="sib-small"><a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + pick("Otwórz na YouTube ↗", "Open on YouTube ↗") + "</a></div></div></div>";
   }
-  var trf = "mine";
-  function trackRecord() {
-    var tr = S.stat && S.stat.track_record; if (!tr || !tr.rows) return "";
-    var MAP = [["Trader21", "t21"], ["Tonie Kapitał", "tk"], ["Phil Konieczny", "phil"], ["Crypto Stasiak", "stasiak"], ["Stanek", "stanek"], ["Kamil Jarz", "jarzombek"], ["Benjamin Cowen", "cowen"], ["Michael Saylor", "strategy"], ["Pifagor", "pifagor"]];
-    var key = function (n) { var m = MAP.filter(function (x) { return String(n).indexOf(x[0]) === 0; })[0]; return m ? m[1] : null; };
-    var fol = follow(), mine = tr.rows.filter(function (r) { return fol.indexOf(key(r.expert)) >= 0; });
-    var sel = trf === "mine" && mine.length ? mine : tr.rows;
-    var stt = tr.stats || {};
-    return '<details class="sib-more adv"><summary>' + t("track") + '</summary><div class="sib-card"><p class="sib-plain">' + esc(tr.lesson || "") + "</p>" +
-      '<div class="sib-kpis sib-kpis4"><div><div class="sib-k">' + pick("Prognozy szczytu za wysokie", "Top forecasts too high") + '</div><div class="sib-v">' + (stt.n_top_too_high != null ? stt.n_top_too_high : "—") + " / " + (stt.n_top != null ? stt.n_top : "—") + '</div></div><div><div class="sib-k">' + pick("Mediana błędu szczytu", "Median top error") + '</div><div class="sib-v">+' + nf(stt.median_error_top_pct, 0) + '%</div></div><div><div class="sib-k">' + pick("Mediana błędu dołka", "Median bottom error") + '</div><div class="sib-v">' + nf(stt.median_abs_error_low_pct, 0) + '%</div></div><div><div class="sib-k">' + pick("Prognoz", "Forecasts") + '</div><div class="sib-v">' + tr.rows.length + "</div></div></div>" +
-      '<div class="sib-chips"><button type="button" class="sib-chip' + (trf === "mine" ? " on" : "") + '" data-trf="mine"' + (mine.length ? "" : " disabled") + ">" + pick("Moi eksperci", "My experts") + " (" + mine.length + ')</button><button type="button" class="sib-chip' + (trf === "all" ? " on" : "") + '" data-trf="all">' + pick("Wszyscy", "All") + " (" + tr.rows.length + ")</button></div>" +
-      '<div class="sib-scroll"><table class="sib-table"><thead><tr><th>' + pick("Autor", "Author") + "</th><th>" + pick("Cykl", "Cycle") + "</th><th>" + pick("Prognoza", "Forecast") + "</th><th>" + pick("Wynik", "Actual") + "</th><th>" + pick("Błąd", "Error") + "</th><th>Status</th></tr></thead><tbody>" +
-      sel.map(function (r) { return "<tr><td>" + esc(r.expert) + '<div class="sib-small">' + esc(r.claim) + "</div></td><td>" + esc(r.cycle) + " · " + esc(r.type) + "</td><td>" + esc(r.forecast_display) + "</td><td>" + esc(r.actual_display) + '</td><td class="n">' + (r.error_pct == null ? "—" : pct(r.error_pct, 0)) + "</td><td>" + esc(r.status) + (r.source_url ? " · " + link(r.source_url) : "") + "</td></tr>"; }).join("") +
-      '</tbody></table></div><p class="sib-small">' + esc(tr.description || "") + " " + pick("Stan z ", "As of ") + dfmt(tr.updated) + ".</p></div></details>";
-  }
   function expEvents() {
     var el = $("#sib-experts"), side = $("#sib-mine"); if (!el) return;
     var click = function (e) {
@@ -801,7 +786,6 @@
       else if (b.dataset.rmc != null) { U.custom.splice(+b.dataset.rmc, 1); saveU(); renderExperts(); }
       else if (b.dataset.vf) { vf = b.dataset.vf; renderExperts(); }
       else if (b.hasAttribute("data-shorts")) { hideShorts = !hideShorts; renderExperts(); }
-      else if (b.dataset.trf) { trf = b.dataset.trf; renderExperts(); var d = $("#sib-experts details.sib-more:last-of-type"); if (d) d.open = true; }
     };
     el.addEventListener("click", click); if (side) side.addEventListener("click", click);
     el.addEventListener("submit", async function (e) {

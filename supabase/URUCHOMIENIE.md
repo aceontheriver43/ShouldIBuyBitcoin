@@ -31,6 +31,11 @@ W `nowa/src/site.json` wpisz w `accounts` adres projektu (`url`) i klucz **publi
 2. Wdróż funkcję `alerts` z katalogu `supabase/functions/alerts` z wyłączonym `verify_jwt`. Uprawnienia sprawdza sama funkcja.
 3. Klucze do podpisywania powiadomień tworzy pierwsze wywołanie funkcji z nagłówkiem `x-cron` (hasło jest w `private.push_config`). Dopóki ich nie ma, przycisk włączania jest nieaktywny.
 
+## 6. Raport „Trafność ekspertów”
+1. **SQL Editor**: uruchom `supabase/trafnosc.sql` (po `konta.sql`). Raport oddaje tylko funkcja `expert_report` i tylko kontu z aktywnym Premium.
+2. Lista prognoz jest poza repozytorium, bo repozytorium jest publiczne. Raport tworzy `python3 nowa/scripts/build_track.py prognozy.json raport.json raport.sql`.
+3. Uruchom w bazie zawartość `raport.sql`. Zapis się udał, gdy `uszkodzone` jest puste, a `zapisano` pokazuje datę. Strona zawsze bierze najnowszy raport, zmiana kodu nie jest potrzebna.
+
 ## Przed włączeniem publicznie
 - Polityka prywatności i regulamin mówią dziś, że serwis nie ma kont. Trzeba dopisać konta, Supabase i Google jako dostawców oraz dane administratora (dziś są tam puste pola w nawiasach). Potem ustaw nową datę dokumentów w `TERMS` w `nowa/assets/sib-konto.js`.
 - W Moim panelu, w bloku „Twoje dane” (`sib.js`), jest zdanie „Wszystko jest zapisane tylko w tej przeglądarce”. Po włączeniu kont trzeba dopisać, że wyjątkiem jest kopia zapisana na koncie.

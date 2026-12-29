@@ -33,6 +33,7 @@
    "sib-week.js",
    "sib-extra.js",
    "sib-premium.js",
+   "sib-track.js",
    "sib-alerts.js",
    "sib-ux.js"
   ],
@@ -194,7 +195,7 @@
    "nav": "experts",
    "crumb": "nav.experts",
    "title": "Eksperci o Bitcoinie: najnowsze filmy i stanowiska | Should I Buy Bitcoin?",
-   "desc": "Wybierz ekspertów, których chcesz obserwować. Najnowsze filmy z YouTube, stanowiska z datą i linkiem oraz historia trafności prognoz.",
+   "desc": "Wybierz ekspertów, których chcesz obserwować. Najnowsze filmy z YouTube, stanowiska z datą i linkiem.",
    "bundle": "experts",
    "main": "v-page",
    "css": [
@@ -279,6 +280,7 @@
    "bundle": "premium",
    "css": [
     "sib-premium.css",
+    "sib-track.css",
     "sib-week.css"
    ],
    "main": "sib-apppage"

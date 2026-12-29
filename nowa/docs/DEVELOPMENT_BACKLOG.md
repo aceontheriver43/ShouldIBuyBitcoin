@@ -36,7 +36,7 @@ Ankieta z zapisem do prywatnego arkusza, pasek BETA, status danych, „Twój Bit
 | Pomysł | Wartość | Koszt / ryzyko | Uwagi |
 |---|---|---|---|
 | **Weekly Brief + newsletter** | wysoka (powrót użytkowników) | dostawca e‑mail (np. Brevo, darmowy próg), obowiązki RODO | Tylko podwójne potwierdzenie (double opt‑in), osobna zgoda, nie łączyć z ankietą ani listą oczekujących, bez wysyłki masowej przed konfiguracją i akceptacją. Treść: automatyczny raport z `build_report.py` + 2–3 zdania od autora. |
-| **Archiwum trafności ekspertów (track record)** | średnia | ręczna weryfikacja cytatów, ryzyko sporów | Tylko cytat z datą i linkiem, ocena po 6/12 miesiącach według jawnej reguły. Bez rankingu „kto jest głupi”. |
+| **Archiwum trafności ekspertów (track record)** | średnia | ręczna weryfikacja cytatów, ryzyko sporów | Zrobione 29.12.2026 w Premium (`supabase/trafnosc.sql`, `build_track.py`). Nowy raport co 6 miesięcy. Do zrobienia: osoby jeszcze niesprawdzone. |
 | Time Machine (ocena z wybranego dnia) | średnia | niski, silnik to umie (`evalAt`) | tylko ocena okazji; ryzyko bez historii |
 | Premium: alerty e‑mail/push przy zmianie fazy | wysoka | rozszerzenie `supabase/functions/alerts` | push działa dla planu użytkownika, brakuje zmiany fazy i e‑maili |
 | Premium: plan DCA z backtestem i raportem PDF | wysoka | średni | dane cen własne (Bitstamp – licencja do wyjaśnienia) |
