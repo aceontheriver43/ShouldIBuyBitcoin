@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:17:11+00:00",
+ "updated": "2026-12-29T06:02:12+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
@@ -7,59 +7,60 @@
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "stanek",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
-   "count": 4,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "ok": true,
+   "count": 10,
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "jarzombek",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "cowen",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   },
   {
    "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-29T04:17:11+00:00"
+   "checked": "2026-12-29T06:02:12+00:00"
   }
  ],
  "videos": [
@@ -74,7 +75,7 @@
    "updated": "2026-12-28T21:42:57+00:00",
    "url": "https://www.youtube.com/shorts/ae21P6siE-Q",
    "short": true,
-   "views": 2501,
+   "views": 2848,
    "thumb": "https://i2.ytimg.com/vi/ae21P6siE-Q/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -92,7 +93,7 @@
    "updated": "2026-12-28T22:25:43+00:00",
    "url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
    "short": false,
-   "views": 90198,
+   "views": 102363,
    "thumb": "https://i3.ytimg.com/vi/z_O4cqnNHv0/hqdefault.jpg",
    "desc": "Join the ITC Investor Network: *Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, …",
    "levels": [],
@@ -146,7 +147,7 @@
    "updated": "2026-12-28T07:40:51+00:00",
    "url": "https://www.youtube.com/shorts/RiqzUhFbVNU",
    "short": true,
-   "views": 18426,
+   "views": 18598,
    "thumb": "https://i3.ytimg.com/vi/RiqzUhFbVNU/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -164,7 +165,7 @@
    "updated": "2026-12-28T14:37:33+00:00",
    "url": "https://www.youtube.com/watch?v=ZmyRiN7nago",
    "short": false,
-   "views": 210468,
+   "views": 211734,
    "thumb": "https://i3.ytimg.com/vi/ZmyRiN7nago/hqdefault.jpg",
    "desc": "Join the ITC Investor Network: *Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, …",
    "levels": [],
@@ -236,7 +237,7 @@
    "updated": "2026-12-26T06:50:40+00:00",
    "url": "https://www.youtube.com/shorts/hek1zzwkNRw",
    "short": true,
-   "views": 3058,
+   "views": 3075,
    "thumb": "https://i1.ytimg.com/vi/hek1zzwkNRw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -254,7 +255,7 @@
    "updated": "2026-12-27T23:50:34+00:00",
    "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
    "short": false,
-   "views": 201400,
+   "views": 201521,
    "thumb": "https://i2.ytimg.com/vi/Y9GgouRfpk0/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -308,7 +309,7 @@
    "updated": "2026-12-27T21:47:57+00:00",
    "url": "https://www.youtube.com/shorts/aZK1UcF2liE",
    "short": true,
-   "views": 3026,
+   "views": 3034,
    "thumb": "https://i2.ytimg.com/vi/aZK1UcF2liE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -326,7 +327,7 @@
    "updated": "2026-12-27T21:43:20+00:00",
    "url": "https://www.youtube.com/watch?v=nV7tjtX9bRE",
    "short": false,
-   "views": 187896,
+   "views": 187990,
    "thumb": "https://i3.ytimg.com/vi/nV7tjtX9bRE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -452,7 +453,7 @@
    "updated": "2026-12-24T23:55:53+00:00",
    "url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
    "short": false,
-   "views": 181919,
+   "views": 181997,
    "thumb": "https://i1.ytimg.com/vi/XxW1KzUENe4/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -868,7 +869,7 @@
    "updated": "2026-12-19T01:12:45+00:00",
    "url": "https://www.youtube.com/watch?v=1uCPi3BNpLY",
    "short": false,
-   "views": 38232,
+   "views": 38234,
    "thumb": "https://i2.ytimg.com/vi/1uCPi3BNpLY/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami narodzin AGI? Tempo rozwoju sztucznej inteligencji zaczyna przekraczać najśmielsze oczekiwania. Premiera GPT 6.3 od OpenAI, kolejne przełomy w matematyce, imponujące możliw…",
    "levels": [],
@@ -1192,7 +1193,7 @@
    "updated": "2026-12-08T22:23:54+00:00",
    "url": "https://www.youtube.com/watch?v=0B_AfOd9awQ",
    "short": false,
-   "views": 11639,
+   "views": 11649,
    "thumb": "https://i1.ytimg.com/vi/0B_AfOd9awQ/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
@@ -1318,7 +1319,7 @@
    "updated": "2026-12-25T14:17:04+00:00",
    "url": "https://www.youtube.com/watch?v=uW-glLqdRXY",
    "short": false,
-   "views": 9286,
+   "views": 9290,
    "thumb": "https://i2.ytimg.com/vi/uW-glLqdRXY/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
@@ -1480,7 +1481,7 @@
    "updated": "2026-12-20T15:20:48+00:00",
    "url": "https://www.youtube.com/watch?v=wscVPtGXosU",
    "short": false,
-   "views": 7960,
+   "views": 7961,
    "thumb": "https://i4.ytimg.com/vi/wscVPtGXosU/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
@@ -1570,7 +1571,7 @@
    "updated": "2026-12-20T14:56:03+00:00",
    "url": "https://www.youtube.com/watch?v=B_GCz4X8v9s",
    "short": false,
-   "views": 9012,
+   "views": 9014,
    "thumb": "https://i3.ytimg.com/vi/B_GCz4X8v9s/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
