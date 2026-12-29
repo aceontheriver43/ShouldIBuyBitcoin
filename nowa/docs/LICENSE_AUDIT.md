@@ -120,7 +120,7 @@ Puell Multiple (cena Bitstamp × nagroda za blok × 144 / średnia 365 dni), śr
 Średni koszt BTC spółki Strategy z publicznych raportów spółki. Fakt z raportu publicznej spółki, wpisywany ręcznie z datą i linkiem. 🟢.
 
 ### 10–11. YouTube
-- **RSS kanałów** (`youtube.com/feeds/videos.xml`) – oficjalny kanał danych, nie scraping. Wyświetlamy tytuł, datę, link.
+- **RSS kanałów** (`youtube.com/feeds/videos.xml`) – oficjalny kanał danych, nie scraping. Wyświetlamy tytuł, datę, link. Od 29.12.2026 w raporcie tygodniowym także rozdziały filmu i najwyżej jedno zdanie opisu (do 220 znaków) jako cytat z linkiem do filmu. Reklamy i powtarzane formułki odrzuca skrypt, pełnych opisów nie publikujemy. Napisów (transkrypcji) nie pobieramy: oficjalne API daje je tylko właścicielowi filmu. 🟡
 - **Miniatury** z `i.ytimg.com` – materiał autorów; wyświetlanie przy linku do filmu jest powszechną praktyką, ale formalnie 🟡.
 - **Odtwarzacz** (`youtube-nocookie.com`) – oficjalny embed, ładowany dopiero po zgodzie użytkownika.
 - **Wyłączone:** pobieranie stron `youtube.com/@nazwa` i `/about` (regulamin YouTube zabrania automatycznego dostępu poza API i wyszukiwarkami). **Korekta 17.12.2026:** 34 z 36 kanałów mają ID zapisane w `resolved.json` i działają przez RSS. Komunikaty o 17+ brakujących kanałach w logach CI pochodziły z testu jednostkowego (pusty katalog tymczasowy), nie z prawdziwego przebiegu. Bez ID są tylko Lyn Alden (celowo, brak kanału – tylko link do strony) i Instytut Kryptografii (niezweryfikowana nazwa kanału). Klucz YouTube Data API nie jest potrzebny; wystarczy ręcznie wpisać jedno ID w `site.json`.

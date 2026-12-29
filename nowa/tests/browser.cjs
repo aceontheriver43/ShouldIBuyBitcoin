@@ -49,6 +49,25 @@ const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || inf
     await p.goto("about:blank"); await p.goto(BASE + "#" + h); await p.waitForTimeout(250); check("stary adres #" + h, p.url() === BASE + to, p.url());
   }
   await p.goto(BASE + "?x=1#zegar"); await p.waitForTimeout(900); check("#zegar zostaje na pulpicie", await p.evaluate(() => Math.abs(document.querySelector("#zegar").getBoundingClientRect().top) < 300));
+  /* eksperci: lista z boku i raport tygodniowy */
+  { const q = await open(1440, "pl"); const now = Date.now(), iso = d => new Date(now - d * 864e5).toISOString();
+    const vid = (id, k, d, o) => Object.assign({ id, k, t: "Film " + id, p: iso(d), u: "https://www.youtube.com/watch?v=" + id }, o);
+    await q.route("**/data/week.json", r => r.fulfill({ json: { updated: iso(0), px: 47000, experts: [["tk", "Tonie Kapitał"], ["cowen", "Benjamin Cowen"], ["phil", "Phil Konieczny"]].map(([k, n]) => ({ k, n, r: 1, st: "auto", sl: "", sd: "", sb: "", ss: "" })),
+      videos: [vid("aaaaaaaaaaa", "tk", 1, { c: [[30, "Dołek <b>34k</b>"]], l: [34000], o: ["bottom"] }), vid("bbbbbbbbbbb", "cowen", 2, { q: "Cytat autora.", o: ["bottom"] }), vid("ccccccccccc", "phil", 3), vid("ddddddddddd", "tk", 9)] } }));
+    await q.goto(BASE + "eksperci/"); await q.waitForTimeout(900);
+    check("raport ekspertów zamknięty bez logowania", (await q.innerText("[data-week]")).includes("dla zalogowanych") && !(await q.innerText("[data-week]")).includes("Film"));
+    check("lista na start opisana jako propozycja", (await q.innerText("#sib-mine h2")) === "Eksperci na start");
+    await q.evaluate(() => { localStorage.setItem("sib:auth", JSON.stringify({ user: { email: "test@example.com" } })); const u = JSON.parse(localStorage.getItem("sib:wp:v1")); u.follow = ["tk", "cowen"]; localStorage.setItem("sib:wp:v1", JSON.stringify(u)); });
+    await q.reload(); await q.waitForTimeout(900); let w = await q.innerText("[data-week]");
+    check("raport tylko o wybranych", w.includes("Tonie Kapitał") && w.includes("Cytat autora.") && !w.includes("Phil") && !w.includes("ddddddddddd"), w.slice(0, 300));
+    check("raport: wspólny temat, kwota, minuta filmu", w.includes("dołek (Tonie Kapitał, Benjamin Cowen)") && w.includes("34") && await q.locator('[data-week] a[href$="v=aaaaaaaaaaa&t=30s"]').count() === 2, w.slice(0, 400));
+    check("raport nie wstawia obcego HTML", w.includes("<b>34k</b>"));
+    check("„Twoi eksperci” z boku", (await q.innerText("#sib-mine h2")) === "Twoi eksperci" && await q.evaluate(() => document.querySelector("#sib-mine").getBoundingClientRect().left > document.querySelector("#sib-experts").getBoundingClientRect().right));
+    await q.click('[data-mine="cowen"]'); check("klik w eksperta filtruje filmy", await q.evaluate(() => document.querySelector('[data-vf="cowen"]').classList.contains("on")));
+    await q.click('#sib-mine [data-unf="cowen"]'); w = await q.innerText("[data-week]"); check("usunięcie eksperta zmienia listę i raport", await q.locator("#sib-mine li").count() === 1 && !w.includes("Cowen"));
+    await q.click('[data-wk="1"]'); check("poprzedni tydzień", (await q.innerText("[data-week]")).includes("ddddddddddd"));
+    await q.click("#sib-mine [data-xt]"); check("„Dodaj eksperta” otwiera katalog", await q.locator('#sib-experts [data-fol="phil"]').count() === 1);
+    check("eksperci bez błędów JS", !q.errs.length, q.errs); await q.context().close(); }
   await p.goto(BASE); await p.waitForTimeout(600);
   await p.click("[data-menu]"); check("menu na telefonie się otwiera", await p.isVisible(".v-nav")); await p.keyboard.press("Escape"); check("Escape zamyka menu", !(await p.isVisible(".v-nav")));
   await p.click("[data-menu]"); await p.click("[data-sub] > button"); check("podmenu Analizy", await p.isVisible("#v-sub-an a")); await p.click('.v-tools [data-set-mode="adv"]');

@@ -80,7 +80,7 @@ class T(unittest.TestCase):
         it = lambda i, raw="", short=False: {"id": i, "title": "Film " + i, "published": t, "url": "https://www.youtube.com/watch?v=" + i, "short": short, "raw": raw}
         ex = [{"key": "a", "name": "A", "recommended": True}, {"key": "z", "name": "Z"}]
         same = "To jest stała formułka powtarzana przez autora pod każdym kolejnym filmem na kanale."
-        w = b.build_week({}, {"a": [it("1", same), it("2", same), it("3", "0:00 Wstęp\n1:00 Dołek 34k\n2:00 ETF"), it("4", short=True)]}, ex, {"a": {"status": "auto"}}, 47000)
+        w = b.build_week({}, {"a": [it("1", same), it("2", same), it("3", "0:00 Wstęp i cykl\n1:00 Dołek 34k\n2:00 ETF"), it("4", short=True)]}, ex, {"a": {"status": "auto"}}, 47000)
         v = {x["id"]: x for x in w["videos"]}
         self.assertNotIn("q", v["1"])
         self.assertEqual((v["3"]["c"], v["3"]["l"], v["3"]["o"]), ([[60, "Dołek 34k"], [120, "ETF"]], [34000], ["bottom", "etf"]))

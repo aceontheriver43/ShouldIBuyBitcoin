@@ -309,7 +309,7 @@ WEEK_DAYS, MAX_CH, QUOTE = 15, 12, 220
 CH_RE = re.compile(r"^\W*((?:\d{1,2}:)?\d{1,2}:\d{2})\W+(.{2,})$")
 CH_SKIP = re.compile(r"^(wst[ęe]p|intro\w*|outro|start|pocz[ąa]tek|zako[ńn]czenie|koniec|powitanie|podsumowanie|conclusion|summary|вступление|введение|итоги?)\W*$", re.I)
 AD_RE = re.compile(r"https?:|www\.|@|\bkod\b|rabat|bonus|promo|reklam|partner|sponsor|afiliac|affiliate|referral|discord|telegram|instagram|patreon|newsletter|kurs\b|szkoleni|rejestr|sign up|join |giveaway|konkurs|zni[żz]k|"
-                   r"skorzystaj|kup(isz|uj)?\b|darmow|dost[ęe]p do|subskryb|subscribe|подпи|скидк|disclaimer|financial advice|porad|rekomendacj|ryzyk|scam|fake|kontakt|charytatyw|apartament|zapraszam|do[łl][ąa]cz|zagra[ńn]", re.I)
+                   r"skorzystaj|kup(isz|uj)?\b|darmow|dost[ęe]p do|subskryb|subscribe|подпи|скидк|disclaimer|financial advice|porad|rekomendacj|ryzyk|scam|fake|kontakt|charytatyw|apartament|zapraszam|do[łl][ąa]cz|zagra[ńn]|pifagor\.|discount|my link|trading fees|special offers|fill out|(?<!\w)uid(?!\w)|prize", re.I)
 TOPICS = (("bottom", r"do[łl]e?k|(?<!\w)dno|(?<!\w)dna(?!\w)|bottom|(?<!\w)дно"), ("top", r"szczyt|(?<!\w)ath(?!\w)|all.time high|market top|cycle top"),
           ("bear", r"bess[ayęą]|bear market|медвеж"), ("bull", r"hoss[ayęą]|bull ?(market|run)|бычь"),
           ("fed", r"(?<!\w)fed(?!\w)|fomc|powell|st[óo]p(y|ach|ami)? proc|rate (cut|hike)|interest rate"), ("etf", r"(?<!\w)etf"),
@@ -330,6 +330,7 @@ def chapters(desc):
         out.append([sec, m[2].strip()[:90]])
     if len(out) < 3 or [c[0] for c in out] != sorted({c[0] for c in out}):  # YouTube uznaje rozdziały od trzech, rosnąco
         return []
+    out = [c for c in out if c[0] or not re.match(r"wst[ęe]p|intro", c[1], re.I)]
     return [c for c in out if not CH_SKIP.match(c[1]) and not AD_RE.search(c[1])][:MAX_CH]
 
 
@@ -337,12 +338,12 @@ def quote(desc):
     """Pierwsze zdanie opisu, które wygląda na treść filmu. Lepiej nic niż reklama."""
     for line in re.split(r"\r\n|\r|\n", desc or "")[:8]:
         s = line.strip(" -–—*\t")
-        if len(s) < 60 or s[0] == "#" or AD_RE.search(s) or CH_RE.match(s) or not re.match(r"\w", s):
+        if len(s) < 60 or s[0] == "#" or s[-1] == ":" or AD_RE.search(s) or CH_RE.match(s) or not re.match(r"\w", s):
             continue
         if len(s) <= QUOTE:
             return s
-        cut = max(s.rfind(x, 0, QUOTE) for x in (". ", "? ", "! "))
-        return s[: cut + 1] if cut > 50 else s[: s.rfind(" ", 0, QUOTE)] + "…"
+        cut = max([m.end() for m in re.finditer(r"(?<!\b[A-Z])[.?!](?=\s)", s[:QUOTE])] or [0])  # kropka w „U.S.” nie kończy zdania
+        return s[:cut] if cut > 50 else s[: s.rfind(" ", 0, QUOTE)] + "…"
     return ""
 
 

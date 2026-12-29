@@ -15,6 +15,7 @@ Stan na **29 grudnia 2026** (metodologia 1.2). Licencje i warunki: [LICENSE_AUDI
 | Kierunek stóp Fed (EFFR) | NY Fed Markets API | auto, najwyżej co 6 h | 🟢 | `metrics_auto.json` |
 | Średni koszt BTC Strategy | strategy.com | **ręcznie** | 🟢 | `site.json` (`metrics`) |
 | Filmy ekspertów | RSS YouTube | auto | 🟡 | `state.json` (`feeds`) |
+| Tydzień ekspertów (rozdziały, jedno zdanie opisu) | RSS YouTube | auto | 🟡 | `week.json` |
 | Aktualności, alerty bezpieczeństwa | RSS ~40 wydawców i instytucji | auto | 🟡 tylko tytuł + link | `news.json` |
 | Kalendarz makro | federalreserve.gov, bls.gov | ręcznie 1×/rok | 🟢 | `events.json` |
 | Historia potwierdzonych faz i uproszczone cykle | obliczenie własne (`build_home.mjs`) | auto | jak Bitstamp | `home.json` |

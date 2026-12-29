@@ -53,18 +53,23 @@
     if (best.length) out.push(T("Wspólne tematy w tytułach i rozdziałach: ", "Shared topics in titles and chapters: ") + best.map(function (k) { return "<b>" + TOP[k][en() ? 1 : 0] + "</b> (" + names(tp[k]) + ")"; }).join(", ") + ".");
     var lv = []; act.forEach(function (x) { x.v.forEach(function (v) { (v.l || []).forEach(function (l) { if ((!D.px || (l >= D.px * 0.3 && l <= D.px * 4)) && !lv.some(function (z) { return z.l === l && z.n === x.e.n; })) lv.push({ l: l, n: x.e.n, u: v.u }); }); }); });
     if (lv.length) out.push(T("Kwoty w tytułach i rozdziałach: ", "Amounts in titles and chapters: ") + lv.slice(0, 5).map(function (z) { return a(z.u, "<b>" + usd(z.l) + "</b>") + " (" + esc(z.n) + ")"; }).join(", ") + ".");
+    act.forEach(function (x) {
+      var v = x.v.filter(function (z) { return (z.c || []).length; })[0]; if (!v) return;
+      out.push("<b>" + esc(x.e.n) + "</b>" + T(" – najnowszy film z rozdziałami, ", " – latest video with chapters, ") + day(v.p) + ": " + v.c.slice(0, 5).map(function (c) { return a("https://www.youtube.com/watch?v=" + encodeURIComponent(v.id) + "&t=" + c[0] + "s", esc(c[1])); }).join(" · ") + (v.c.length > 5 ? " · …" : ""));
+    });
     var quiet = W.list.filter(function (x) { return !x.v.length && x.e.st === "auto"; }); if (quiet.length) out.push(T("Bez nowych filmów: ", "No new videos: ") + names(quiet.map(function (x) { return x.e.n; })) + ".");
     return out;
   }
+  var has = function (v) { return (v.c || []).length ? 2 : v.q ? 1 : 0; };
   function video(v) {
     var pts = (v.c || []).map(function (c) { return "<li>" + a("https://www.youtube.com/watch?v=" + encodeURIComponent(v.id) + "&t=" + c[0] + "s", "<time>" + clock(c[0]) + "</time>" + esc(c[1])) + "</li>"; });
     return '<li class="wk-v">' + a(v.u, esc(v.t), "wk-t") + "<small>" + day(v.p) + "</small>" +
       (pts.length ? '<ul class="wk-c">' + pts.slice(0, 5).join("") + "</ul>" + (pts.length > 5 ? "<details><summary>" + T("Pozostałe rozdziały: ", "More chapters: ") + (pts.length - 5) + '</summary><ul class="wk-c">' + pts.slice(5).join("") + "</ul></details>" : "")
-        : v.q ? '<p class="wk-q">' + T("„", "“") + esc(v.q) + "”</p>" : '<p class="wk-0">' + T("Autor nie podał rozdziałów ani opisu treści.", "The author gave no chapters or description of the content.") + "</p>") + "</li>";
+        : v.q ? '<p class="wk-q">' + T("„", "“") + esc(v.q) + "”</p>" : "") + "</li>";
   }
   function expert(x) {
-    var rich = x.v.slice().sort(function (p, q) { return ((q.c || []).length ? 2 : q.q ? 1 : 0) - ((p.c || []).length ? 2 : p.q ? 1 : 0) || (q.p > p.p ? 1 : -1); });
-    return '<article class="wk-e"><h3>' + esc(x.e.n) + "<small>" + plural(x.v.length, "film", "filmy", "filmów", "video", "videos") + (x.s ? " · " + plural(x.s, "short", "shorty", "shortów", "short", "shorts") : "") + "</small></h3><ul>" + rich.slice(0, 3).map(video).join("") + "</ul>" +
+    var rich = x.v.slice().sort(function (p, q) { return has(q) - has(p) || (q.p > p.p ? 1 : -1); });
+    return '<article class="wk-e"><h3>' + esc(x.e.n) + "<small>" + plural(x.v.length, "film", "filmy", "filmów", "video", "videos") + (x.s ? " · " + plural(x.s, "short", "shorty", "shortów", "short", "shorts") : "") + "</small></h3>" + (rich.some(has) ? "" : '<p class="wk-0">' + T("Autor nie dodał rozdziałów, a z opisów nie wynika treść, więc pokazujemy same tytuły.", "The author added no chapters and the descriptions do not say what is inside, so we only show the titles.") + "</p>") + "<ul>" + rich.slice(0, 3).map(video).join("") + "</ul>" +
       (rich.length > 3 ? "<details><summary>" + T("Pozostałe filmy: ", "More videos: ") + (rich.length - 3) + "</summary><ul>" + rich.slice(3).map(video).join("") + "</ul></details>" : "") + "</article>";
   }
   function html() {
@@ -73,6 +78,7 @@
     if (!logged()) return head(T("Najważniejsze punkty z całego tygodnia, tylko od osób, które obserwujesz.", "The key points of the whole week, only from the people you follow.")) + '<p class="wk-n">' + T("Raport jest dla zalogowanych. Konto jest darmowe.", "The report is for logged-in users. The account is free.") + '</p><div class="sib-row-btns"><a class="sib-btn" href="' + K + '#rejestracja">' + T("Załóż darmowe konto", "Create a free account") + '</a><a class="sib-btn sib-ghost" href="' + K + '#logowanie">' + T("Zaloguj się", "Log in") + "</a></div>";
     if (!D) { if (!failed) load(); return head() + '<p class="wk-n">' + (failed ? T("Nie udało się wczytać raportu. Odśwież stronę za chwilę.", "The report could not be loaded. Refresh the page in a moment.") : T("Wczytuję raport…", "Loading the report…")) + "</p>"; }
     var W = pickWeek(off), b = bullets(W), act = W.list.filter(function (x) { return x.v.length; });
+    act = act.filter(function (x) { return x.v.some(has); }).concat(act.filter(function (x) { return !x.v.some(has); }));
     var tools = '<div class="sib-seg" role="group" aria-label="' + T("Zakres raportu", "Report range") + '">' + [T("Ostatnie 7 dni", "Last 7 days"), T("Poprzednie 7 dni", "Previous 7 days")].map(function (t, i) { return '<button type="button" data-wk="' + i + '" aria-pressed="' + (off === i) + '" class="' + (off === i ? "on" : "") + '">' + t + "</button>"; }).join("") + "</div>";
     return head(day(W.from) + " – " + day(W.to), tools) +
       (!W.list.length ? '<p class="wk-n">' + T("Wybierz ekspertów do obserwowania, a raport ułoży się z ich filmów.", "Choose experts to follow and the report will be built from their videos.") + "</p>"
