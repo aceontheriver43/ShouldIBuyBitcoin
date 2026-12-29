@@ -3,7 +3,7 @@
 window.SIB_ADMIN = {
   name: "",            // imię i nazwisko albo nazwa firmy, np. "Jan Kowalski" lub "Kowalski Media Jan Kowalski"
   address: "",         // adres do korespondencji (przy działalności: adres firmy)
-  email: "",           // e-mail kontaktowy, np. "kontakt@twojadomena.pl"
+  email: "sibbitcoin@gmail.com",           // e-mail kontaktowy, np. "kontakt@twojadomena.pl"
   nip: "",             // NIP – tylko jeśli prowadzisz działalność gospodarczą
   holdsBtc: null,      // true = posiadam bitcoina, false = nie posiadam (ujawnienie konfliktu interesów)
   updated: "29.12.2026"
