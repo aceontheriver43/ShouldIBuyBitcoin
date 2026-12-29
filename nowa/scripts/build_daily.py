@@ -31,10 +31,10 @@ FNG = "https://api.alternative.me/fng/?limit=0&format=json"
 KEEP_DAYS = 400
 METRIC_KEYS = ("id", "value", "date", "source")
 
-# maksymalny wiek odczytu (dni), po którym centrum statusu pokazuje „nieaktualne” – te same progi co silnik w sib.js
-METHODOLOGY = "1.1"  # zmiana wag/wejść = nowa wersja; zapis dnia pamięta, według której liczono
+# maksymalny wiek odczytu (dni), po którym centrum statusu pokazuje „nieaktualne” – te same progi co silnik w assets/sib-engine.js (test: test_engine_sync.py)
+METHODOLOGY = "1.2"  # zmiana wag/wejść = nowa wersja; zapis dnia pamięta, według której liczono
 MAX_AGE = {"price": 0.125, "fng": 2, "fx": 4, "chain": 1, "history": 2,
-           "puell": 3, "ma200w": 14, "ma200d": 14, "fedTrend": 60, "cpi": 45, "strategyAvgCost": 30, "news": 0.25, "videos": 0.25}
+           "puell": 3, "ma200w": 14, "ma200d": 14, "fedTrend": 60, "cpi": 80, "strategyAvgCost": 30, "news": 0.25, "videos": 0.25}
 
 
 def now():

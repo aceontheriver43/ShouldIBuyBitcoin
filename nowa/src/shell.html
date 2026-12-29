@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%TITLE%</title>
+<meta name="description" content="%DESC%">
+<meta name="theme-color" content="#090A0D">
+%ROBOTS%
+<link rel="canonical" href="%URL%">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Should I Buy Bitcoin?">
+<meta property="og:title" content="%OGTITLE%">
+<meta property="og:description" content="%DESC%">
+<meta property="og:url" content="%URL%">
+<meta property="og:image" content="%SITE%assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">%LD%</script>
+<script>/* stare adresy z kotwicami i widok: przed rysowaniem strony, żeby nic nie skakało */
+(function(d,r){var h=location.hash.slice(1),m={rynek:"analizy/",cykle:"analizy/cykle/",sygnaly:"analizy/dolek-czy-szczyt/",makro:"analizy/gospodarka/","ev-cal":"analizy/gospodarka/#ev-cal",eksperci:"eksperci/",aktualnosci:"aktualnosci/",akademia:"akademia/",faq:"akademia/#faq",portfel:"panel/",zapis:"aplikacja/#lista"};
+if(d.documentElement&&"%PAGE%"==="home"&&m.hasOwnProperty(h)){location.replace(r+m[h].split("#")[0]+location.search+(m[h].indexOf("#")>0?"#"+m[h].split("#")[1]:""));return}
+var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"%ROOT%")</script>
+<link rel="icon" href="%ROOT%assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="%ROOT%assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="%ROOT%assets/apple-touch-icon.png">
+<link rel="preload" href="%ROOT%assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+%CSS%
+<link rel="manifest" href="%ROOT%manifest.webmanifest">
+</head>
+<body class="sib-full v2 %BODYCLASS%">
+<div class="sib" id="sib-app" data-lang="pl" data-page="%PAGE%">
+<a class="sib-skip" href="#tresc">{{skip}}</a>
+<header class="sib-top v-top">
+	<div class="v-top-in">
+		<a class="v-brand" href="%ROOT%" aria-label="{{a:brand.home}}"><img decoding="async" src="%ROOT%assets/logo.png" width="32" height="32" alt=""><span>Should I Buy <b>Bitcoin?</b></span><em class="v-beta">BETA</em></a>
+		<nav class="v-nav" id="v-nav" aria-label="{{a:nav.main}}">
+			<a href="%ROOT%" data-nav="home">{{nav.home}}</a>
+			<div class="v-sub" data-sub><button type="button" aria-expanded="false" aria-controls="v-sub-an" data-nav="analysis"><span>{{nav.analysis}}</span><i aria-hidden="true"></i></button>
+				<div class="v-sub-in" id="v-sub-an">
+					<a href="%ROOT%analizy/" data-nav="analysis.overview">{{nav.overview}}</a>
+					<a href="%ROOT%analizy/zegar-cyklu/" data-nav="analysis.clock">{{nav.clock}}</a>
+					<a href="%ROOT%analizy/wskazniki/" data-nav="analysis.indicators">{{nav.indicators}}</a>
+					<a href="%ROOT%analizy/cykle/" data-nav="analysis.cycles">{{nav.cycles}}</a>
+					<a href="%ROOT%analizy/dolek-czy-szczyt/" data-nav="analysis.signals">{{nav.signals}}</a>
+					<a href="%ROOT%analizy/gospodarka/" data-nav="analysis.macro">{{nav.macro}}</a>
+					<a href="%ROOT%metodologia/" data-nav="analysis.method">{{nav.method}}</a>
+				</div></div>
+			<a href="%ROOT%eksperci/" data-nav="experts">{{nav.experts}}</a>
+			<a href="%ROOT%aktualnosci/" data-nav="news">{{nav.news}}</a>
+			<a href="%ROOT%akademia/" data-nav="academy">{{nav.academy}}</a>
+			<a href="%ROOT%panel/" data-nav="panel">{{nav.panel}}</a>
+			<a href="%ROOT%aplikacja/" data-nav="premium">Premium</a>
+		</nav>
+		<div class="v-tools">
+			<div class="v-mode" role="group" aria-label="{{a:mode.label}}"><button type="button" data-set-mode="basic" aria-pressed="true">{{mode.basic}}</button><button type="button" data-set-mode="adv" aria-pressed="false">{{mode.adv}}</button></div>
+			<label class="v-cur"><span class="sib-sr">{{currency}}</span><select data-set-cur><option>PLN</option><option>USD</option><option>EUR</option></select></label>
+		</div>
+		<div class="v-now">
+			<span class="v-price"><span>BTC</span> <b id="sib-top-price">—</b></span>
+			<button type="button" class="v-lang" data-set-lang aria-label="Switch language to English">EN</button>
+			<button type="button" class="v-burger" aria-expanded="false" aria-controls="v-nav" aria-label="{{a:menu}}" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+		</div>
+	</div>
+</header>
+
+<main class="sib-main %MAINCLASS%" id="tresc" tabindex="-1">
+%CRUMBS%
+%SUBNAV%
+<p class="v-fail sib-warn" id="sib-fail" role="alert" hidden></p>
+%BODY%
+</main>
+
+<footer class="sib-foot v-foot">
+	<div class="v-foot-in">
+		<div class="v-foot-a">
+			<div class="sib-foot-brand"><img decoding="async" src="%ROOT%assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
+			<p>{{foot.promise}}</p>
+			<p id="sib-data-info"></p>
+			<p class="v-foot-b"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-feedback>{{foot.feedback}}</button></p>
+		</div>
+		<nav aria-label="{{a:foot.site}}"><b>{{foot.site}}</b><a href="%ROOT%analizy/">{{nav.analysis}}</a><a href="%ROOT%eksperci/">{{nav.experts}}</a><a href="%ROOT%aktualnosci/">{{nav.news}}</a><a href="%ROOT%akademia/">{{nav.academy}}</a><a href="%ROOT%panel/">{{nav.panel}}</a><a href="%ROOT%aplikacja/">Premium</a></nav>
+		<nav aria-label="{{a:foot.how}}"><b>{{foot.how}}</b><a href="%ROOT%metodologia/">{{foot.method}}</a><a class="v-need-data" href="%ROOT%#status" data-status-open id="ds-foot">{{foot.status}}</a><a href="%ROOT%akademia/#faq">{{foot.faq}}</a><a href="%ROOT%#oprowadzanie" data-tour="start">{{foot.tour}}</a><button type="button" class="sib-link v-only-home" data-fx-toggle>{{foot.fx}}</button></nav>
+		<nav aria-label="{{a:foot.legal}}"><b>{{foot.legal}}</b><a href="%ROOT%prawne/nota-prawna.html">{{legal.note}}</a><a href="%ROOT%prawne/regulamin.html">{{legal.terms}}</a><a href="%ROOT%prawne/prywatnosc.html">{{legal.privacy}}</a><a href="%ROOT%prawne/cookies.html">{{legal.cookies}}</a><button type="button" class="sib-link" data-privacy-open>{{legal.settings}}</button></nav>
+	</div>
+	<p class="v-foot-src">{{foot.src}}</p>
+	<p class="v-foot-src">{{foot.risk}}</p>
+	<noscript><p>Ta strona potrzebuje JavaScript, żeby pokazać dane.</p></noscript>
+</footer>
+
+<nav class="v-tabs" aria-label="{{a:nav.quick}}">
+	<a href="%ROOT%" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>{{nav.home}}</span></a>
+	<a href="%ROOT%analizy/" data-nav="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 8"/></svg><span>{{nav.analysis}}</span></a>
+	<a href="%ROOT%eksperci/" data-nav="experts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1-3.6 3.6-5.2 7-5.2s6 1.600 7 5.200"/></svg><span>{{nav.experts}}</span></a>
+	<a href="%ROOT%aktualnosci/" data-nav="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"/></svg><span>{{nav.news}}</span></a>
+	<a href="%ROOT%panel/" data-nav="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM4 8l2.500-3h11L20 8M15 13.500h2"/></svg><span>{{nav.panel}}</span></a>
+</nav>
+<div class="sib-toast" id="sib-toast" role="status" aria-live="polite" hidden></div>
+<div class="sib-tour" id="sib-tour" hidden role="dialog" aria-live="polite"></div>
+<div class="sib-modal" id="sib-guide" hidden role="dialog" aria-modal="true" aria-labelledby="sib-g-title">
+	<div class="sib-sheet">
+		<div class="sib-g-top"><div class="sib-progress"><span id="sib-g-bar"></span></div><button type="button" class="sib-link" id="sib-g-skip" data-i18n="skip_btn">Pomiń</button></div>
+		<div id="sib-g-body"></div>
+		<div class="sib-g-nav"><button type="button" class="sib-btn sib-ghost" id="sib-g-back" data-i18n="back">Wstecz</button><button type="button" class="sib-btn" id="sib-g-next" data-i18n="next">Dalej</button></div>
+	</div>
+</div>
+<div class="sib-modal" id="sib-term" hidden role="dialog" aria-modal="true" aria-labelledby="sib-term-title">
+	<div class="sib-sheet"><button type="button" class="sib-x" data-close aria-label="{{a:close}}">×</button><div id="sib-term-body"></div></div>
+</div>
+</div>
+<script>window.SIB_CFG=%CFG%;</script>
+%SCRIPTS%
+</body>
+</html>

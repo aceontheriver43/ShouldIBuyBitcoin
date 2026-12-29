@@ -1,228 +1,164 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+<!-- Plik generowany: zmieniaj nowa/src i uruchom python3 nowa/scripts/build_pages.py -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Should I Buy Bitcoin? – Czy Bitcoin jest teraz tani? (wersja podglądowa)</title>
-<meta name="description" content="Darmowa strona dla początkujących: szacowana faza rynku Bitcoina, porównanie cykli na prawdziwych danych, eksperci z YouTube, edukacja i lokalny portfel. Materiał edukacyjny, nie porada inwestycyjna.">
-<meta name="theme-color" content="#09090B">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Czy Bitcoin jest teraz tani? Faza rynku i wyniki 0–100 | Should I Buy Bitcoin?</title>
+<meta name="description" content="Sprawdź, w jakiej fazie cyklu jest Bitcoin, jak wypada na tle historii i jakie jest ryzyko. Prosty język, jawne reguły, źródła i daty danych. Materiał edukacyjny.">
+<meta name="theme-color" content="#090A0D">
 <meta name="robots" content="noindex">
-<!-- Wersja podglądowa: noindex celowo. Po starcie na własnej domenie usuń noindex i podmień adresy poniżej. -->
 <link rel="canonical" href="https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="Should I Buy Bitcoin?">
-<meta property="og:title" content="Czy Bitcoin jest teraz tani? – Should I Buy Bitcoin?">
-<meta property="og:description" content="Faza rynku, spadek od ATH, zegar cyklu i wyniki 0–100 prostym językiem. Darmowe centrum wiedzy o Bitcoinie dla początkujących. Materiał edukacyjny.">
+<meta property="og:title" content="Czy Bitcoin jest teraz tani?">
+<meta property="og:description" content="Sprawdź, w jakiej fazie cyklu jest Bitcoin, jak wypada na tle historii i jakie jest ryzyko. Prosty język, jawne reguły, źródła i daty danych. Materiał edukacyjny.">
 <meta property="og:url" content="https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/">
 <meta property="og:image" content="https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/assets/icon-512.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Should I Buy Bitcoin?","inLanguage":"pl","url":"https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/","description":"Darmowe centrum wiedzy o Bitcoinie dla początkujących: faza rynku, cykle, eksperci i portfel. Materiał edukacyjny, nie porada inwestycyjna."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Should I Buy Bitcoin?","inLanguage":["pl","en"],"url":"https://aceontheriver43.github.io/ShouldIBuyBitcoin/nowa/","description":"Sprawdź, w jakiej fazie cyklu jest Bitcoin, jak wypada na tle historii i jakie jest ryzyko. Prosty język, jawne reguły, źródła i daty danych. Materiał edukacyjny."}</script>
+<script>/* stare adresy z kotwicami i widok: przed rysowaniem strony, żeby nic nie skakało */
+(function(d,r){var h=location.hash.slice(1),m={rynek:"analizy/",cykle:"analizy/cykle/",sygnaly:"analizy/dolek-czy-szczyt/",makro:"analizy/gospodarka/","ev-cal":"analizy/gospodarka/#ev-cal",eksperci:"eksperci/",aktualnosci:"aktualnosci/",akademia:"akademia/",faq:"akademia/#faq",portfel:"panel/",zapis:"aplikacja/#lista"};
+if(d.documentElement&&"home"==="home"&&m.hasOwnProperty(h)){location.replace(r+m[h].split("#")[0]+location.search+(m[h].indexOf("#")>0?"#"+m[h].split("#")[1]:""));return}
+var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"")</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/sib.css?v=bd8560f5f8">
-<link rel="stylesheet" href="assets/sib-extra.css?v=1">
-<link rel="stylesheet" href="assets/sib-ux.css?v=5">
-<link rel="stylesheet" href="assets/sib-beta.css?v=3">
+<link rel="stylesheet" href="assets/sib.css?v=df8ed7fb99">
+<link rel="stylesheet" href="assets/sib-extra.css?v=11996d5514">
+<link rel="stylesheet" href="assets/sib-ux.css?v=da0c970bcd">
+<link rel="stylesheet" href="assets/sib-beta.css?v=e2905dbbfa">
+<link rel="stylesheet" href="assets/sib-v2.css?v=7384ded861">
 <link rel="manifest" href="manifest.webmanifest">
-<style>.sib-preview{background:#FF7029;color:#09090B;font:600 13.5px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 </head>
-<body class="sib-full">
-<div class="sib-preview"><span class="sv-beta">BETA</span><span>Wersja testowa przed premierą. Dane i funkcje mogą się zmieniać.</span></div>
-<div class="sib" id="sib-app" data-lang="pl">
-<a class="sib-skip" href="#rynek" data-i18n="skip">Przejdź do treści</a>
-<header class="sib-top">
-	<div class="sib-top-in">
-		<a class="sib-brand" href="#start" aria-label="Should I Buy Bitcoin? – start"><img decoding="async" src="assets/logo.png" width="34" height="34" alt=""><span>Should I Buy <b>Bitcoin?</b></span></a>
-		<a class="ux-top-cta" href="aplikacja/" data-ux-en="Premium">Premium</a>
-		<button type="button" class="sib-menu-btn" aria-expanded="false" aria-controls="sib-nav" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="menu">Menu</span></button>
-		<nav class="sib-nav" id="sib-nav" aria-label="Sekcje">
-			<a href="#start" data-i18n="nav_start">Start</a>
-			<a href="#rynek" data-i18n="nav_market">Rynek</a>
-			<a href="#cykle" data-i18n="nav_cycles">Cykle</a>
-			<a href="#sygnaly" data-i18n="nav_signals">Dołek czy szczyt</a>
-			<a href="#makro" data-i18n="nav_macro">Gospodarka</a>
-			<a href="#eksperci" data-i18n="nav_experts">Eksperci</a>
-			<a href="#aktualnosci" data-i18n="nav_news">Aktualności</a>
-			<a href="#akademia" data-i18n="nav_academy">Edukacja</a>
-			<a href="#portfel" data-i18n="nav_pf">Portfel</a>
-			<a href="aplikacja/" class="sib-nav-cta" data-i18n="nav_app">Aplikacja Premium</a>
+<body class="sib-full v2 v-home">
+<div class="sib" id="sib-app" data-lang="pl" data-page="home">
+<a class="sib-skip" href="#tresc" data-ux-en="Skip to content">Przejdź do treści</a>
+<header class="sib-top v-top">
+	<div class="v-top-in">
+		<a class="v-brand" href="./" aria-label="Should I Buy Bitcoin? Pulpit" data-ux-en-label="Should I Buy Bitcoin? Dashboard"><img decoding="async" src="assets/logo.png" width="32" height="32" alt=""><span>Should I Buy <b>Bitcoin?</b></span><em class="v-beta">BETA</em></a>
+		<nav class="v-nav" id="v-nav" aria-label="Menu główne" data-ux-en-label="Main menu">
+			<a href="./" aria-current="page" data-ux-en="Dashboard">Pulpit</a>
+			<div class="v-sub" data-sub><button type="button" aria-expanded="false" aria-controls="v-sub-an"><span data-ux-en="Analysis">Analizy</span><i aria-hidden="true"></i></button>
+				<div class="v-sub-in" id="v-sub-an">
+					<a href="analizy/" data-ux-en="Market overview">Przegląd rynku</a>
+					<a href="analizy/zegar-cyklu/" data-ux-en="Cycle clock">Zegar cyklu</a>
+					<a href="analizy/wskazniki/" data-ux-en="Indicators">Wskaźniki</a>
+					<a href="analizy/cykle/" data-ux-en="Cycle comparison">Porównanie cykli</a>
+					<a href="analizy/dolek-czy-szczyt/" data-ux-en="Bottom or top">Dołek czy szczyt</a>
+					<a href="analizy/gospodarka/" data-ux-en="Economy">Gospodarka</a>
+					<a href="metodologia/" data-ux-en="Methodology">Metodologia</a>
+				</div></div>
+			<a href="eksperci/" data-ux-en="Experts">Eksperci</a>
+			<a href="aktualnosci/" data-ux-en="News">Aktualności</a>
+			<a href="akademia/" data-ux-en="Academy">Akademia</a>
+			<a href="panel/" data-ux-en="My panel">Mój panel</a>
+			<a href="aplikacja/">Premium</a>
 		</nav>
-		<div class="sib-prefs">
-			<span class="sib-live" aria-live="polite"><span>BTC</span> <b id="sib-top-price">—</b></span>
-			<button type="button" class="sib-chip" data-set-lang aria-label="Language / Język">EN</button>
-			<select data-set-cur aria-label="Waluta / Currency"><option>PLN</option><option>USD</option><option>EUR</option></select>
+		<div class="v-tools">
+			<div class="v-mode" role="group" aria-label="Poziom szczegółowości" data-ux-en-label="Level of detail"><button type="button" data-set-mode="basic" aria-pressed="true" data-ux-en="Basic">Podstawowy</button><button type="button" data-set-mode="adv" aria-pressed="false" data-ux-en="Advanced">Zaawansowany</button></div>
+			<label class="v-cur"><span class="sib-sr" data-ux-en="Currency">Waluta</span><select data-set-cur><option>PLN</option><option>USD</option><option>EUR</option></select></label>
+		</div>
+		<div class="v-now">
+			<span class="v-price"><span>BTC</span> <b id="sib-top-price">—</b></span>
+			<button type="button" class="v-lang" data-set-lang aria-label="Switch language to English">EN</button>
+			<button type="button" class="v-burger" aria-expanded="false" aria-controls="v-nav" aria-label="Menu" data-ux-en-label="Menu" data-menu><span class="sib-burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 		</div>
 	</div>
 </header>
 
-<main class="sib-main">
-<section id="start" class="sib-sec sib-hero" aria-labelledby="sib-h1">
-	<div class="sib-hero-bg" aria-hidden="true">
-		<div class="sib-gridbg"></div>
-		<div class="sib-horizon"></div>
-		<div class="sib-coin-stage"><div class="sib-coin"><i class="sib-coin-edge" style="--i:1"></i><i class="sib-coin-edge" style="--i:2"></i><i class="sib-coin-edge" style="--i:3"></i><i class="sib-coin-edge" style="--i:4"></i><i class="sib-coin-edge" style="--i:5"></i><i class="sib-coin-edge" style="--i:6"></i><i class="sib-coin-edge" style="--i:7"></i><i class="sib-coin-edge" style="--i:8"></i><i class="sib-coin-edge" style="--i:9"></i><i class="sib-coin-edge" style="--i:10"></i><i class="sib-coin-edge" style="--i:11"></i><i class="sib-coin-edge" style="--i:12"></i><div class="sib-coin-face"><div class="sib-coin-dark"></div><div class="sib-coin-art"><svg viewBox="0 0 64 64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M25 19v26M25 19h8.5a6.5 6.5 0 0 1 0 13H25m0 0h10a6.5 6.5 0 0 1 0 13H25" stroke-width="4.6"/><path d="M28.5 14.5V19M33 14.5V19M28.5 45v4.5M33 45v4.5" stroke-width="3.2"/></g></svg></div></div></div></div>
-	</div>
-	<div class="sib-hero-in">
-		<p class="sib-eyebrow"><span class="sib-num">01</span><span data-i18n="s1_label">Gdzie jesteśmy w cyklu?</span></p>
-		<h1 id="sib-h1" data-t="hero_title">Czy Bitcoin jest teraz tani?</h1>
-		<p class="sib-lead" data-t="hero_lead">Zrozum rynek, zanim zainwestujesz.</p>
-		<div class="sib-hero-kpi" id="sib-hero-kpi"><p class="sib-muted" data-i18n="loading">Ładowanie danych…</p></div>
-		<div class="sib-row-btns sib-hero-btns"><button type="button" class="sib-btn" data-guide data-i18n="guide_open">Pierwszy raz? Poznaj Bitcoin</button><button type="button" class="sib-btn sib-ghost" data-tour="start" data-ux-en="How to use the site">Jak korzystać ze strony?</button><a class="sib-btn sib-ghost" href="#rynek" data-ux-en="See the market today">Zobacz dzisiejszy rynek</a></div>
-		<ul class="ux-trust" aria-label="Dlaczego warto"><li data-ux-en="Free, no account">Za darmo, bez konta</li><li data-ux-en="No ads or affiliate links">Bez reklam i linków afiliacyjnych</li><li data-ux-en="Your portfolio stays on your device">Portfel tylko na Twoim urządzeniu</li></ul>
-	</div>
-	<div class="sib-verdict" id="sib-verdict"></div>
-	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
-	<p class="sib-disc"><a href="prawne/nota-prawna.html">Nota prawna i ostrzeżenie o ryzyku</a></p>
-</section>
+<main class="sib-main " id="tresc" tabindex="-1">
 
-<section id="rynek" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">02</span><span data-i18n="s2_label">Rynek</span></p><h2 class="sib-h2" data-i18n="market_h">Aktualna sytuacja Bitcoina</h2><p class="sib-lead" data-i18n="market_lead">Pięć najważniejszych odczytów prostymi słowami. Każde podkreślone pojęcie można kliknąć.</p></div>
-	<div id="br-brief" class="sib-mb"></div>
-	<div class="sib-hint" data-hint="rynek" hidden></div>
-	<div class="sib-keys" id="sib-keys"></div>
-	<div class="sib-grid2 sib-mt">
-		<div class="sib-card" id="sib-price-card"></div>
-		<div class="sib-card" id="sib-scores"></div>
-	</div>
-	<div class="sib-card sib-mt rh-card" id="rh-hist"></div>
-	<details class="sib-more"><summary data-i18n="details">Pokaż szczegóły</summary><div id="sib-market-details"></div></details>
-</section>
 
-<section id="cykle" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">03</span><span data-i18n="s3_label">Historia</span></p><h2 class="sib-h2" data-i18n="cyc_h">Cykle Bitcoina – porównanie historyczne</h2><p class="sib-lead" data-i18n="cyc_lead">Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba – historia nie musi się powtórzyć.</p></div>
-	<div class="sib-card ux-clock-card" id="zegar"><div id="sib-clock"></div></div>
-	<div class="sib-card sib-chartcard sib-mt" id="sib-cyc-chart"></div>
-	<div id="sib-cycles"></div>
-	<div class="sib-card sib-mt" id="sib-holders"></div>
-</section>
-
-<section id="sygnaly" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">04</span><span data-i18n="s4_label">Sygnalizatory</span></p><h2 class="sib-h2" data-i18n="sig_h">Dołek czy szczyt?</h2><p class="sib-lead" data-i18n="sig_lead">Które warunki z dawnych dołków i szczytów są dziś spełnione, a których nie da się sprawdzić bez danych.</p></div>
-	<div class="sib-grid2">
-		<div class="sib-card" id="sib-bottom-sig"></div>
-		<div class="sib-card" id="sib-top-sig"></div>
-	</div>
-	<div id="sib-sig-more"></div>
-</section>
-
-<section id="makro" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">05</span><span data-i18n="s5_label">Makro</span></p><h2 class="sib-h2" data-i18n="mac_h">Gospodarka i cykl 18-letni</h2><p class="sib-lead" data-i18n="mac_lead">Stopy procentowe, inflacja, kredyt i przepływy ETF. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.</p></div>
-	<div id="sib-macro"></div>
-	<div class="sib-card sib-mt" id="ev-cal"></div>
-</section>
-
-<section id="eksperci" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">06</span><span data-i18n="s6_label">Twoje źródła</span></p><h2 class="sib-h2" data-i18n="ex_h">Moi eksperci</h2><p class="sib-lead" data-i18n="ex_lead">Sam wybierasz, kogo obserwujesz. Najnowsze filmy obserwowanych są na górze. Lista to propozycje, nie ranking jakości.</p></div>
-	<div class="sib-hint" data-hint="eksperci" hidden></div>
-	<div id="sib-experts"></div>
-</section>
-
-<section id="aktualnosci" class="sib-sec sib-news-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">07</span><span data-i18n="sn_label">Aktualności i bezpieczeństwo</span></p><h2 class="sib-h2" data-i18n="news_h">Bądź na bieżąco</h2><p class="sib-lead" data-i18n="news_lead">Najważniejsze informacje o Bitcoinie, gospodarce i bezpieczeństwie Twoich kryptowalut</p></div>
-	<div id="sib-rep-mini"></div>
-	<div id="sib-news"></div>
-</section>
-
-<section id="akademia" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">08</span><span data-i18n="s7_label">Edukacja</span></p><h2 class="sib-h2" data-i18n="ac_h">Zrozum Bitcoin</h2><p class="sib-lead" data-i18n="ac_lead">Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia.</p></div>
-	<div id="sib-academy"></div>
-	<div id="faq"></div>
-</section>
-
-<section id="portfel" class="sib-sec">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">09</span><span data-i18n="s8_label">Tylko w Twojej przeglądarce</span></p><h2 class="sib-h2" data-i18n="pf_h">Mój portfel</h2><p class="sib-lead" data-i18n="pf_lead">Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer i nie mamy kont.</p></div>
-	<div class="sib-hint" data-hint="portfel" hidden></div>
-	<div id="sib-pf"></div>
-</section>
-
-<section id="zapis" class="sib-sec sib-cta-bottom">
-	<div class="sib-sec-head"><p class="sib-eyebrow"><span class="sib-num">10</span><span data-i18n="s9_label">Aplikacja mobilna</span></p></div>
-	<div class="ux-band-card" aria-labelledby="ux-band-h">
-		<div class="ux-band-txt">
-			<p class="ux-kicker"><span class="ux-pill">Premium</span> <span data-ux-en="In preparation">W przygotowaniu</span></p>
-			<h2 class="sib-h2" id="ux-band-h" data-ux-en="You know the market. Now set your own plan.">Znasz już rynek. Teraz ustal własny plan.</h2>
-			<p class="sib-lead" data-ux-en="Everything from this website stays free. The app adds tools that help you stick to your own rules instead of reacting to headlines. You set the rules, not us.">Wszystko, co widzisz na stronie, zostaje darmowe. Aplikacja doda narzędzia, które pomagają trzymać się własnych zasad zamiast reagować na nagłówki. Zasady ustalasz Ty, nie my.</p>
-			<ul class="ux-benefits">
-				<li><b data-ux-en="Price alerts">Alerty cenowe</b><span data-ux-en="A notification when the price hits your level.">Powiadomienie, gdy cena dojdzie do Twojego poziomu.</span></li>
-				<li><b data-ux-en="DCA buying plan">Plan zakupów DCA</b><span data-ux-en="Your budget and levels, a reminder on purchase day.">Twój budżet i poziomy, przypomnienie w dniu zakupu.</span></li>
-				<li><b data-ux-en="Selling plan">Plan sprzedaży</b><span data-ux-en="Sell in parts by your own thresholds, without emotions.">Sprzedaż w częściach według Twoich progów, bez emocji.</span></li>
-				<li><b data-ux-en="Portfolio">Portfel</b><span data-ux-en="Average cost, result and exchange CSV import.">Średni koszt, wynik i import CSV z giełd.</span></li>
-				<li><b data-ux-en="PIT-38 settlement">Rozliczenie PIT-38</b><span data-ux-en="NBP rates and a yearly summary ready to copy.">Kursy NBP i roczne podsumowanie gotowe do przepisania.</span></li>
-			</ul>
-			<div class="sib-row-btns ux-band-btns"><a class="sib-btn" href="aplikacja/#plan-dca" data-ux-en="Try the DCA plan for free">Wypróbuj plan DCA za darmo</a><a class="sib-btn sib-ghost" href="aplikacja/" data-ux-en="See all features">Zobacz wszystkie funkcje</a></div>
+<p class="v-fail sib-warn" id="sib-fail" role="alert" hidden></p>
+<section id="start" class="sib-sec v-hero" aria-labelledby="v-h1">
+	<div class="v-hero-grid">
+		<div class="v-hero-l">
+			<h1 id="v-h1" data-ux-en="Is Bitcoin cheap right now?">Czy Bitcoin jest teraz tani?</h1>
+			<p class="v-promise" data-ux-en="Understand where we are in the Bitcoin cycle.">Zrozum, gdzie jesteśmy w cyklu Bitcoina.</p>
+			<div id="v-phase" class="v-phase v-skel" aria-live="polite"></div>
 		</div>
-		<div class="ux-price" aria-label="Cennik">
-			<div class="ux-promo" data-ux-promo hidden>
-				<span class="ux-promo-tag" data-ux-promo-tag></span>
-				<b data-ux-promo-title></b>
-				<span data-ux-promo-text></span>
-			</div>
-			<div class="ux-price-row"><span data-ux-en="Website">Strona</span><b>0 zł</b></div>
-			<div class="ux-price-row"><span data-ux-en="Free app">Aplikacja</span><b>0 zł</b></div>
-			<div class="ux-price-row ux-price-prem"><span data-ux-en="Premium monthly">Premium miesięczne</span><b data-ux-en="&lt;span data-price=&quot;monthly&quot;&gt;29.90 zł&lt;/span&gt;&lt;small&gt;/mo&lt;/small&gt;"><span data-price="monthly">29,90 zł</span><small>/mies.</small></b></div>
-			<div class="ux-price-row ux-price-prem ux-price-year"><span data-ux-en="Premium yearly &lt;em class=&quot;ux-save&quot;&gt;You save &lt;span data-price=&quot;savingPct&quot;&gt;17%&lt;/span&gt; a year&lt;/em&gt;">Premium roczne <em class="ux-save">Oszczędzasz <span data-price="savingPct">17%</span> w skali roku</em></span><b data-ux-en="&lt;span data-price=&quot;yearly&quot;&gt;299 zł&lt;/span&gt;&lt;small&gt;/yr&lt;/small&gt;"><span data-price="yearly">299 zł</span><small>/rok</small></b></div>
-			<p class="sib-small" data-ux-en="Planned pricing – Premium is not on sale yet and we take no payments. The yearly plan works out to &lt;span data-price=&quot;yearlyMonthly&quot;&gt;24.92 zł&lt;/span&gt; a month.">Cennik planowany – Premium nie jest jeszcze w sprzedaży i nie pobieramy płatności. Pakiet roczny to średnio <span data-price="yearlyMonthly">24,92 zł</span> miesięcznie.</p>
-			<a class="ux-price-link" href="aplikacja/#porownanie" data-ux-en="Compare Free and Premium →">Porównaj wersję darmową i Premium →</a>
-		</div>
+		<div id="v-scores" class="v-scores v-skel"></div>
 	</div>
-	<div class="sib-card sib-cta-card sib-mt">
-		<div class="sib-cta-txt">
-			<h2 class="sib-h2" data-t="cta">Chcesz aplikację na telefon? Zostaw e-mail, a powiadomimy Cię jako jednego z pierwszych.</h2>
-			<ul class="ux-checks"><li data-ux-en="Early access to the app tests">Wcześniejszy dostęp do testów aplikacji</li><li data-ux-en="A say in the Premium price and features">Wpływ na cenę i funkcje Premium</li><li data-ux-en="One e-mail at launch – no newsletter">Jeden e-mail o starcie – bez newslettera</li></ul>
-			<p class="sib-muted" data-i18n="wl_info">Jeden wymagany adres e-mail. Bez karty, konta i płatności. Napiszemy wyłącznie o starcie aplikacji.</p><p><a class="sib-btn sib-ghost sib-btn-sm" href="aplikacja/" data-i18n="app_more">Zobacz, co będzie w aplikacji →</a></p>
-				<form class="sib-wl" method="post" action="#zapis" data-wl novalidate>
-		<input type="hidden" name="stamp" value="">
-		<input type="hidden" name="lang" value="pl" data-lang-field>
-		<div class="sib-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-		<div class="sib-wl-row">
-			<label class="sib-sr" for="sib-wl-bottom-email" data-i18n="wl_email">Adres e-mail</label>
-			<input id="sib-wl-bottom-email" type="email" name="email" required maxlength="190" autocomplete="email" inputmode="email" placeholder="twoj@email.pl" data-i18n-ph="wl_ph">
-			<button type="submit" class="sib-btn" data-i18n="wl_btn">Zapisz mnie</button>
-		</div>
-		<label class="sib-cb"><input type="checkbox" name="consent" value="1" required>
-			<span><span data-t="consent">Zgadzam się na przetwarzanie mojego adresu e-mail wyłącznie w celu powiadomienia mnie o starcie aplikacji mobilnej Should I Buy Bitcoin?. Zgodę mogę wycofać w każdej chwili.</span>
-			</span>
-		</label>
-		<p class="sib-small"><a href="prawne/prywatnosc.html">Polityka prywatności</a> · <a href="prawne/regulamin.html">Regulamin</a></p>
-		<p class="sib-small" data-t="priority_note">Zapis jest darmowy i nie jest subskrypcją newslettera. Możesz wypisać się w każdej chwili.</p>
-		<p class="sib-msg" role="status" aria-live="polite"></p>
-	</form>
-			</div>
-		<div class="sib-phone" aria-hidden="true"><div class="sib-phone-in"><img decoding="async" src="assets/logo.png" alt="" width="72" height="72"></div></div>
+	<div id="v-numbers" class="v-numbers v-skel"></div>
+	<div class="v-hero-sum">
+		<div id="v-summary"></div>
+		<div class="v-btns"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why" data-ux-en="Why this reading?">Dlaczego taka ocena?</button><a class="sib-btn sib-ghost" href="analizy/wskazniki/" data-ux-en="See all indicators">Zobacz wszystkie wskaźniki</a><button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span data-ux-en="Tell me when the market phase changes">Powiadom mnie o zmianie fazy rynku</span></button></div>
+		<div id="v-watch-txt" class="v-watch-txt" hidden></div>
 	</div>
-	<div class="sib-card sib-mt" id="sib-install">
-		<span class="ux-inst-ico" aria-hidden="true"><img src="assets/icon-192.png" alt="" width="48" height="48"></span>
-		<h3 class="sib-h3" data-i18n="inst_h">Dodaj stronę do ekranu telefonu</h3>
-		<p class="sib-muted" data-i18n="inst_txt">Android (Chrome): menu ⋮ → Zainstaluj aplikację. iPhone (Safari): Udostępnij → Do ekranu początkowego.</p>
-		<button type="button" class="sib-btn" id="sib-install-btn" hidden data-i18n="inst_btn">Zainstaluj teraz</button>
-	</div>
+	<div id="v-why" class="v-why sib-card" hidden></div>
+	<p class="v-note" data-ux-en="Educational material. Not investment advice or a recommendation. You can lose all the money you put in.">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Możesz stracić całość wpłaconych pieniędzy.</p>
+	<div class="v-first" id="sib-first" hidden></div>
 </section>
+
+<section id="zegar" class="sib-sec">
+	<div class="sib-sec-head"><h2 class="sib-h2" data-ux-en="Bitcoin cycle clock">Zegar cyklu Bitcoina</h2><p class="sib-lead" data-ux-en="Click a phase to see what it means. We show the calendar and the market data separately because they do not always agree.">Kliknij fazę, aby zobaczyć, co oznacza. Kalendarz i dane rynkowe pokazujemy osobno, bo nie zawsze się zgadzają.</p></div>
+	<div id="v-clock" class="v-skel v-skel-l"></div>
+</section>
+
+<section id="skrot" class="sib-sec">
+	<div id="br-brief" data-short></div>
+</section>
+
+<section id="odczyty" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2" data-ux-en="Key indicators">Najważniejsze wskaźniki</h2><a class="v-more" href="analizy/wskazniki/" data-ux-en="All indicators">Wszystkie wskaźniki</a></div>
+	<div id="v-keys" class="v-keys v-skel v-skel-l"></div>
+</section>
+
+<section id="warunki" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2" data-ux-en="Bottom or overheating?">Dołek czy przegrzanie?</h2><a class="v-more" href="analizy/dolek-czy-szczyt/" data-ux-en="All conditions">Wszystkie warunki</a></div>
+	<div id="v-signals" class="sib-grid2 v-skel v-skel-l"></div>
+</section>
+
+<section id="porownanie" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2" data-ux-en="This cycle versus past ones">Ten cykl na tle poprzednich</h2><a class="v-more" href="analizy/cykle/" data-ux-en="Full comparison">Pełne porównanie</a></div>
+	<div id="v-cycles" class="sib-card v-skel v-skel-l"></div>
+</section>
+
+<section id="filmy" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2" data-ux-en="New videos from your experts">Nowe filmy Twoich ekspertów</h2><a class="v-more" href="eksperci/" data-ux-en="All experts">Wszyscy eksperci</a></div>
+	<div id="v-videos" class="v-videos v-skel"></div>
+</section>
+
+<section id="wiadomosci" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2" data-ux-en="Three top stories">Trzy najważniejsze wiadomości</h2><a class="v-more" href="aktualnosci/" data-ux-en="All news">Wszystkie aktualności</a></div>
+	<div id="v-news" class="v-news v-skel"></div>
+</section>
+
+<section id="konto" class="sib-sec">
+	<div class="sib-card v-account"><div><h2 class="sib-h2" data-ux-en="Your portfolio, only on your device">Twój portfel, tylko u Ciebie</h2><p data-ux-en="Add your purchases to see your average cost and result. Accounts with sync are in preparation, so today everything stays in this browser.">Wpisz zakupy i zobacz średni koszt oraz wynik. Konta z synchronizacją są w przygotowaniu, więc dziś wszystko zostaje w tej przeglądarce.</p></div><div class="v-btns"><a class="sib-btn" href="panel/" data-ux-en="Open My panel">Otwórz Mój panel</a><a class="sib-btn sib-ghost" href="aplikacja/" data-ux-en="What Premium will offer">Co będzie w Premium</a></div></div>
+</section>
+
 </main>
 
-<footer class="sib-foot">
-	<div class="sib-foot-brand"><img decoding="async" src="assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
-	<p id="sib-data-info"></p>
-	<p><span data-i18n="foot_src">Dane: alternative.me (cena, Fear &amp; Greed), Bitstamp (historia cen dziennych), mempool.space (wysokość bloku), NBP (kursy walut), YouTube RSS (filmy). Wskaźniki on-chain i makro wpisywane ręcznie, zawsze z datą i źródłem.</span>
-		· <button type="button" class="sib-link" data-guide data-i18n="guide_again">Samouczek od nowa</button> · <button type="button" class="sib-link" data-tour="start" data-ux-en="Site tour">Oprowadzanie po stronie</button> · <button type="button" class="sib-link" data-fx-toggle>Wyłącz animowane tło</button> · <button type="button" class="sib-link" data-status-open id="ds-foot">Status danych</button></p>
-	<p><button type="button" class="sib-btn sib-ghost sib-btn-sm sv-fbtn" data-feedback id="sv-foot">Przekaż swoją opinię</button></p>
-	<p class="sib-disc" data-i18n="disc">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków.</p>
-	<noscript><p>Ta strona do pokazania danych potrzebuje JavaScript. Formularz zapisu działa także bez niego.</p></noscript>
-	<nav class="sib-legal-links" aria-label="Informacje prawne"><a href="metodologia/">Jak liczymy? (metodologia)</a><a href="prawne/nota-prawna.html">Nota prawna i ryzyko</a><a href="prawne/regulamin.html">Regulamin</a><a href="prawne/prywatnosc.html">Polityka prywatności (RODO)</a><a href="prawne/cookies.html">Cookies</a><button type="button" class="sib-link" data-privacy-open>Ustawienia prywatności</button></nav>
-	<p class="sib-risk"><b>Ryzyko:</b> kurs bitcoina jest bardzo zmienny i możesz stracić całość wpłaconych pieniędzy. Kryptoaktywa nie są objęte gwarancjami BFG ani systemem rekompensat. Treści są edukacyjne: nie są doradztwem inwestycyjnym, doradztwem w zakresie kryptoaktywów (MiCA) ani rekomendacją. Strona nie ma reklam ani linków afiliacyjnych.</p>
+<footer class="sib-foot v-foot">
+	<div class="v-foot-in">
+		<div class="v-foot-a">
+			<div class="sib-foot-brand"><img decoding="async" src="assets/logo.png" width="28" height="28" alt=""> Should I Buy <b>Bitcoin?</b></div>
+			<p data-ux-en="Understand where we are in the Bitcoin cycle. Pre-release test version.">Zrozum, gdzie jesteśmy w cyklu Bitcoina. Wersja testowa przed premierą.</p>
+			<p id="sib-data-info"></p>
+			<p class="v-foot-b"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-feedback data-ux-en="Share your feedback">Przekaż swoją opinię</button></p>
+		</div>
+		<nav aria-label="Serwis" data-ux-en-label="Site"><b data-ux-en="Site">Serwis</b><a href="analizy/" data-ux-en="Analysis">Analizy</a><a href="eksperci/" data-ux-en="Experts">Eksperci</a><a href="aktualnosci/" data-ux-en="News">Aktualności</a><a href="akademia/" data-ux-en="Academy">Akademia</a><a href="panel/" data-ux-en="My panel">Mój panel</a><a href="aplikacja/">Premium</a></nav>
+		<nav aria-label="Jak to działa" data-ux-en-label="How it works"><b data-ux-en="How it works">Jak to działa</b><a href="metodologia/" data-ux-en="How we calculate">Jak liczymy?</a><a class="v-need-data" href="#status" data-status-open id="ds-foot" data-ux-en="Data status">Status danych</a><a href="akademia/#faq" data-ux-en="FAQ">Częste pytania</a><a href="#oprowadzanie" data-tour="start" data-ux-en="Site tour">Oprowadzanie po stronie</a><button type="button" class="sib-link v-only-home" data-fx-toggle data-ux-en="Turn off animated background">Wyłącz animowane tło</button></nav>
+		<nav aria-label="Informacje prawne" data-ux-en-label="Legal"><b data-ux-en="Legal">Informacje prawne</b><a href="prawne/nota-prawna.html" data-ux-en="Legal notice and risk">Nota prawna i ryzyko</a><a href="prawne/regulamin.html" data-ux-en="Terms">Regulamin</a><a href="prawne/prywatnosc.html" data-ux-en="Privacy (GDPR)">Prywatność (RODO)</a><a href="prawne/cookies.html" data-ux-en="Cookies">Cookies</a><button type="button" class="sib-link" data-privacy-open data-ux-en="Privacy settings">Ustawienia prywatności</button></nav>
+	</div>
+	<p class="v-foot-src" data-ux-en="Data: alternative.me (price, Fear &amp;amp; Greed), Bitstamp (price history), mempool.space (block), NBP (FX rates), YouTube RSS (videos), BLS (inflation), New York Fed (EFFR rate; content from the New York Fed subject to the Terms of Use at newyorkfed.org). We compute Puell Multiple and averages ourselves. The Strategy average cost is entered by hand with a date and source.">Dane: alternative.me (cena, Fear &amp; Greed), Bitstamp (historia cen), mempool.space (blok), NBP (kursy walut), YouTube RSS (filmy), BLS (inflacja), New York Fed (stopa EFFR; content from the New York Fed subject to the Terms of Use at newyorkfed.org). Puell Multiple i średnie liczymy sami. Średni koszt Strategy wpisujemy ręcznie z datą i źródłem.</p>
+	<p class="v-foot-src" data-ux-en="&lt;b&gt;Risk:&lt;/b&gt; the bitcoin price is very volatile and you can lose all the money you put in. Crypto-assets are not covered by deposit guarantee or investor compensation schemes. The content is educational: it is not investment advice, crypto-asset advice (MiCA) or a recommendation. The site has no ads or affiliate links."><b>Ryzyko:</b> kurs bitcoina jest bardzo zmienny i możesz stracić całość wpłaconych pieniędzy. Kryptoaktywa nie są objęte gwarancjami BFG ani systemem rekompensat. Treści są edukacyjne: nie są doradztwem inwestycyjnym, doradztwem w zakresie kryptoaktywów (MiCA) ani rekomendacją. Strona nie ma reklam ani linków afiliacyjnych.</p>
+	<noscript><p>Ta strona potrzebuje JavaScript, żeby pokazać dane.</p></noscript>
 </footer>
 
-<div class="ux-sticky" id="ux-sticky" hidden>
-	<a class="ux-sticky-main" href="#zapis"><img src="assets/logo.png" alt="" width="34" height="34"><span><b data-ux-en="Premium app">Aplikacja Premium</b><small data-ux-en="DCA plan · alerts · PIT-38">Plan DCA · alerty · PIT-38</small></span></a>
-	<a class="sib-btn ux-sticky-btn" href="#zapis" data-ux-en="Join">Zapisz się</a>
-	<button type="button" class="ux-sticky-x" data-ux-close aria-label="Zamknij">×</button>
-</div>
+<nav class="v-tabs" aria-label="Szybkie menu" data-ux-en-label="Quick menu">
+	<a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span data-ux-en="Dashboard">Pulpit</span></a>
+	<a href="analizy/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L20 8"/></svg><span data-ux-en="Analysis">Analizy</span></a>
+	<a href="eksperci/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1-3.6 3.6-5.2 7-5.2s6 1.600 7 5.200"/></svg><span data-ux-en="Experts">Eksperci</span></a>
+	<a href="aktualnosci/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"/></svg><span data-ux-en="News">Aktualności</span></a>
+	<a href="panel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM4 8l2.500-3h11L20 8M15 13.500h2"/></svg><span data-ux-en="My panel">Mój panel</span></a>
+</nav>
 <div class="sib-toast" id="sib-toast" role="status" aria-live="polite" hidden></div>
-<div class="sib-firstvisit" id="sib-first" hidden></div>
 <div class="sib-tour" id="sib-tour" hidden role="dialog" aria-live="polite"></div>
-
 <div class="sib-modal" id="sib-guide" hidden role="dialog" aria-modal="true" aria-labelledby="sib-g-title">
 	<div class="sib-sheet">
 		<div class="sib-g-top"><div class="sib-progress"><span id="sib-g-bar"></span></div><button type="button" class="sib-link" id="sib-g-skip" data-i18n="skip_btn">Pomiń</button></div>
@@ -231,17 +167,18 @@
 	</div>
 </div>
 <div class="sib-modal" id="sib-term" hidden role="dialog" aria-modal="true" aria-labelledby="sib-term-title">
-	<div class="sib-sheet"><button type="button" class="sib-x" data-close aria-label="Zamknij">×</button><div id="sib-term-body"></div></div>
+	<div class="sib-sheet"><button type="button" class="sib-x" data-close aria-label="Zamknij" data-ux-en-label="Close">×</button><div id="sib-term-body"></div></div>
 </div>
 </div>
-
-<script>window.SIB_CFG={"mode": "static", "state": "data/state.json", "static": "data/static.json?v=2.2.0", "history": "data/history.json", "assets": "assets/", "stamp": "", "privacy": "prawne/prywatnosc.html", "pwa": false, "version": "2.2.0-beta", "news": "data/news.json", "engine": "0.2.0-experimental", "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}};</script>
-<script src="assets/sib-pricing.js?v=1" defer></script>
-<script src="assets/sib-survey.js?v=3" defer></script>
-<script src="assets/sib.js?v=7" defer></script>
-<script src="assets/sib-brief.js?v=2" defer></script>
-<script src="assets/sib-extra.js?v=2" defer></script>
-<script src="assets/sib-alerts.js?v=4" defer></script>
-<script src="assets/sib-ux.js?v=3" defer></script>
+<script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "data/state.json", "static": "data/static.json", "history": "data/history.json", "news": "data/news.json", "home": "data/home.json", "root": "./", "assets": "assets/", "privacy": "prawne/prywatnosc.html", "page": "home"};</script>
+<script src="assets/sib-shell.js?v=c663531888" defer></script>
+<script src="assets/sib-pricing.js?v=f7e9b75310" defer></script>
+<script src="assets/sib-survey.js?v=771429db41" defer></script>
+<script src="assets/sib-engine.js?v=81c02589d4" defer></script>
+<script src="assets/sib.js?v=b2935114fd" defer></script>
+<script src="assets/sib-view.js?v=2c29810869" defer></script>
+<script src="assets/sib-brief.js?v=dff448e120" defer></script>
+<script src="assets/sib-extra.js?v=c00e6ed7c6" defer></script>
+<script src="assets/sib-ux.js?v=58a581332a" defer></script>
 </body>
 </html>

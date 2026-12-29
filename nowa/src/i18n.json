@@ -1,0 +1,414 @@
+{
+ "skip": [
+  "Przejdź do treści",
+  "Skip to content"
+ ],
+ "brand.home": [
+  "Should I Buy Bitcoin? Pulpit",
+  "Should I Buy Bitcoin? Dashboard"
+ ],
+ "nav.main": [
+  "Menu główne",
+  "Main menu"
+ ],
+ "nav.quick": [
+  "Szybkie menu",
+  "Quick menu"
+ ],
+ "nav.analysis.sub": [
+  "Podstrony analiz",
+  "Analysis pages"
+ ],
+ "crumbs": [
+  "Ścieżka",
+  "Breadcrumbs"
+ ],
+ "nav.home": [
+  "Pulpit",
+  "Dashboard"
+ ],
+ "nav.analysis": [
+  "Analizy",
+  "Analysis"
+ ],
+ "nav.experts": [
+  "Eksperci",
+  "Experts"
+ ],
+ "nav.news": [
+  "Aktualności",
+  "News"
+ ],
+ "nav.academy": [
+  "Akademia",
+  "Academy"
+ ],
+ "nav.panel": [
+  "Mój panel",
+  "My panel"
+ ],
+ "nav.overview": [
+  "Przegląd rynku",
+  "Market overview"
+ ],
+ "nav.clock": [
+  "Zegar cyklu",
+  "Cycle clock"
+ ],
+ "nav.indicators": [
+  "Wskaźniki",
+  "Indicators"
+ ],
+ "nav.cycles": [
+  "Porównanie cykli",
+  "Cycle comparison"
+ ],
+ "nav.signals": [
+  "Dołek czy szczyt",
+  "Bottom or top"
+ ],
+ "nav.macro": [
+  "Gospodarka",
+  "Economy"
+ ],
+ "nav.method": [
+  "Metodologia",
+  "Methodology"
+ ],
+ "mode.label": [
+  "Poziom szczegółowości",
+  "Level of detail"
+ ],
+ "mode.basic": [
+  "Podstawowy",
+  "Basic"
+ ],
+ "mode.adv": [
+  "Zaawansowany",
+  "Advanced"
+ ],
+ "mode.turn": [
+  "Włącz widok zaawansowany",
+  "Turn on the advanced view"
+ ],
+ "currency": [
+  "Waluta",
+  "Currency"
+ ],
+ "menu": [
+  "Menu",
+  "Menu"
+ ],
+ "close": [
+  "Zamknij",
+  "Close"
+ ],
+ "home.h1": [
+  "Czy Bitcoin jest teraz tani?",
+  "Is Bitcoin cheap right now?"
+ ],
+ "home.promise": [
+  "Zrozum, gdzie jesteśmy w cyklu Bitcoina.",
+  "Understand where we are in the Bitcoin cycle."
+ ],
+ "home.why": [
+  "Dlaczego taka ocena?",
+  "Why this reading?"
+ ],
+ "home.all": [
+  "Zobacz wszystkie wskaźniki",
+  "See all indicators"
+ ],
+ "home.watch": [
+  "Powiadom mnie o zmianie fazy rynku",
+  "Tell me when the market phase changes"
+ ],
+ "home.edu": [
+  "Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Możesz stracić całość wpłaconych pieniędzy.",
+  "Educational material. Not investment advice or a recommendation. You can lose all the money you put in."
+ ],
+ "home.clock.h": [
+  "Zegar cyklu Bitcoina",
+  "Bitcoin cycle clock"
+ ],
+ "home.clock.lead": [
+  "Kliknij fazę, aby zobaczyć, co oznacza. Kalendarz i dane rynkowe pokazujemy osobno, bo nie zawsze się zgadzają.",
+  "Click a phase to see what it means. We show the calendar and the market data separately because they do not always agree."
+ ],
+ "home.keys.h": [
+  "Najważniejsze wskaźniki",
+  "Key indicators"
+ ],
+ "home.keys.more": [
+  "Wszystkie wskaźniki",
+  "All indicators"
+ ],
+ "home.sig.h": [
+  "Dołek czy przegrzanie?",
+  "Bottom or overheating?"
+ ],
+ "home.sig.more": [
+  "Wszystkie warunki",
+  "All conditions"
+ ],
+ "home.cyc.h": [
+  "Ten cykl na tle poprzednich",
+  "This cycle versus past ones"
+ ],
+ "home.cyc.more": [
+  "Pełne porównanie",
+  "Full comparison"
+ ],
+ "home.vid.h": [
+  "Nowe filmy Twoich ekspertów",
+  "New videos from your experts"
+ ],
+ "home.vid.more": [
+  "Wszyscy eksperci",
+  "All experts"
+ ],
+ "home.news.h": [
+  "Trzy najważniejsze wiadomości",
+  "Three top stories"
+ ],
+ "home.news.more": [
+  "Wszystkie aktualności",
+  "All news"
+ ],
+ "home.acc.h": [
+  "Twój portfel, tylko u Ciebie",
+  "Your portfolio, only on your device"
+ ],
+ "home.acc.txt": [
+  "Wpisz zakupy i zobacz średni koszt oraz wynik. Konta z synchronizacją są w przygotowaniu, więc dziś wszystko zostaje w tej przeglądarce.",
+  "Add your purchases to see your average cost and result. Accounts with sync are in preparation, so today everything stays in this browser."
+ ],
+ "home.acc.btn": [
+  "Otwórz Mój panel",
+  "Open My panel"
+ ],
+ "home.acc.btn2": [
+  "Co będzie w Premium",
+  "What Premium will offer"
+ ],
+ "an.h1": [
+  "Przegląd rynku",
+  "Market overview"
+ ],
+ "an.lead": [
+  "Dwa wyniki 0–100, cena i historia oceny. Wyniki porównują dziś z przeszłością i nie są prawdopodobieństwem zysku.",
+  "Two 0–100 scores, the price and the history of the reading. Scores compare today with the past; they are not a probability of profit."
+ ],
+ "an.adv": [
+  "Wagi, progi i daty każdego składnika są w widoku zaawansowanym.",
+  "Weights, thresholds and dates of every component are in the advanced view."
+ ],
+ "an.next.h": [
+  "Sprawdź dokładniej",
+  "Look closer"
+ ],
+ "an.l.clock": [
+  "Faza z kalendarza i faza z danych",
+  "The calendar phase and the data phase"
+ ],
+ "an.l.ind": [
+  "Odczyt, znaczenie i ograniczenia",
+  "Reading, meaning and limits"
+ ],
+ "an.l.cyc": [
+  "2013, 2017, 2021 i obecny",
+  "2013, 2017, 2021 and the current one"
+ ],
+ "an.l.sig": [
+  "Warunki z dawnych dołków i szczytów",
+  "Conditions from past bottoms and tops"
+ ],
+ "an.l.mac": [
+  "Stopy, inflacja, najbliższe daty",
+  "Rates, inflation, upcoming dates"
+ ],
+ "an.l.met": [
+  "Jawne reguły, test na historii, ograniczenia",
+  "Open rules, historical test, limits"
+ ],
+ "ck.h1": [
+  "Zegar cyklu Bitcoina",
+  "Bitcoin cycle clock"
+ ],
+ "ck.lead": [
+  "Gdzie jesteśmy według kalendarza, a gdzie według danych rynkowych. Zegar tłumaczy cykliczność, nie przewiduje dat ani cen.",
+  "Where we are by the calendar and where we are by market data. The clock explains cycles; it does not predict dates or prices."
+ ],
+ "ind.h1": [
+  "Wskaźniki",
+  "Indicators"
+ ],
+ "ind.lead": [
+  "Każdy wskaźnik z odczytem, prostym wyjaśnieniem, ograniczeniami, źródłem i datą. Na dole są te, których dziś nie pokazujemy, i powody.",
+  "Every indicator with its reading, a plain explanation, limits, source and date. At the bottom are the ones we do not show today, and why."
+ ],
+ "cy.h1": [
+  "Porównanie cykli",
+  "Cycle comparison"
+ ],
+ "cy.lead": [
+  "Prawdziwe ceny dzienne poprzednich cykli nałożone na obecny. Kilka cykli to mała próba, więc historia nie musi się powtórzyć.",
+  "Real daily prices of past cycles overlaid on the current one. A few cycles are a small sample, so history need not repeat."
+ ],
+ "sg.h1": [
+  "Dołek czy szczyt?",
+  "Bottom or top?"
+ ],
+ "sg.lead": [
+  "Dwie niezależne listy warunków z dawnych cykli: co jest dziś spełnione, co jest blisko, a czego nie da się sprawdzić bez danych.",
+  "Two independent checklists from past cycles: what is met today, what is close and what cannot be checked without data."
+ ],
+ "mc.h1": [
+  "Gospodarka i kalendarz",
+  "Economy and calendar"
+ ],
+ "mc.lead": [
+  "Stopy procentowe i inflacja w USA oraz najbliższe ważne daty. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
+  "US interest rates and inflation plus the next important dates. The 18-year cycle is a hypothesis, not a crisis calendar."
+ ],
+ "ex.h1": [
+  "Eksperci",
+  "Experts"
+ ],
+ "ex.lead": [
+  "Wybierasz, kogo obserwujesz, a najnowsze filmy pojawiają się na górze. To propozycje, nie ranking jakości. Opinie nie wpływają na wyniki 0–100.",
+  "You choose whom to follow and the newest videos come first. These are suggestions, not a quality ranking. Opinions do not affect the 0–100 scores."
+ ],
+ "nw.h1": [
+  "Aktualności i bezpieczeństwo",
+  "News and security"
+ ],
+ "nw.lead": [
+  "Najważniejsze informacje o Bitcoinie, gospodarce i bezpieczeństwie Twoich kryptowalut, zawsze z linkiem do oryginału.",
+  "The most important news on Bitcoin, the economy and the security of your crypto, always with a link to the original."
+ ],
+ "ac.h1": [
+  "Akademia",
+  "Academy"
+ ],
+ "ac.lead": [
+  "Najważniejsze pojęcia bez żargonu: definicja, jak czytać odczyt, przykład i ograniczenia. Niżej odpowiedzi na częste pytania.",
+  "Key terms without jargon: definition, how to read it, an example and the limits. Common questions are answered below."
+ ],
+ "ac.guide": [
+  "Pierwszy raz? Poznaj Bitcoin",
+  "First time? Meet Bitcoin"
+ ],
+ "pn.h1": [
+  "Mój panel",
+  "My panel"
+ ],
+ "pn.lead": [
+  "Dane zapisują się tylko w tej przeglądarce. Nie wysyłamy ich na serwer. Zrób eksport, zanim wyczyścisz przeglądarkę albo zmienisz telefon.",
+  "Your data is saved only in this browser. We do not send it to a server. Export it before you clear the browser or change phones."
+ ],
+ "pn.tools": [
+  "Narzędzia i ustawienia",
+  "Tools and settings"
+ ],
+ "pn.t1": [
+  "Plan zakupów DCA",
+  "DCA buying plan"
+ ],
+ "pn.t1d": [
+  "Twoje poziomy cen i kwoty",
+  "Your price levels and amounts"
+ ],
+ "pn.t2": [
+  "Alerty cenowe",
+  "Price alerts"
+ ],
+ "pn.t2d": [
+  "Działają, gdy strona jest otwarta",
+  "They work while the site is open"
+ ],
+ "pn.t3": [
+  "Obserwowani eksperci",
+  "Followed experts"
+ ],
+ "pn.t3d": [
+  "Wybierz, czyje filmy widzisz",
+  "Choose whose videos you see"
+ ],
+ "pn.t4": [
+  "Moje ustawienia",
+  "My settings"
+ ],
+ "pn.t4d": [
+  "Język, waluta, doświadczenie i cel",
+  "Language, currency, experience and goal"
+ ],
+ "foot.promise": [
+  "Zrozum, gdzie jesteśmy w cyklu Bitcoina. Wersja testowa przed premierą.",
+  "Understand where we are in the Bitcoin cycle. Pre-release test version."
+ ],
+ "foot.feedback": [
+  "Przekaż swoją opinię",
+  "Share your feedback"
+ ],
+ "foot.site": [
+  "Serwis",
+  "Site"
+ ],
+ "foot.how": [
+  "Jak to działa",
+  "How it works"
+ ],
+ "foot.legal": [
+  "Informacje prawne",
+  "Legal"
+ ],
+ "foot.method": [
+  "Jak liczymy?",
+  "How we calculate"
+ ],
+ "foot.status": [
+  "Status danych",
+  "Data status"
+ ],
+ "foot.faq": [
+  "Częste pytania",
+  "FAQ"
+ ],
+ "foot.tour": [
+  "Oprowadzanie po stronie",
+  "Site tour"
+ ],
+ "foot.fx": [
+  "Wyłącz animowane tło",
+  "Turn off animated background"
+ ],
+ "foot.src": [
+  "Dane: alternative.me (cena, Fear &amp; Greed), Bitstamp (historia cen), mempool.space (blok), NBP (kursy walut), YouTube RSS (filmy), BLS (inflacja), New York Fed (stopa EFFR; content from the New York Fed subject to the Terms of Use at newyorkfed.org). Puell Multiple i średnie liczymy sami. Średni koszt Strategy wpisujemy ręcznie z datą i źródłem.",
+  "Data: alternative.me (price, Fear &amp; Greed), Bitstamp (price history), mempool.space (block), NBP (FX rates), YouTube RSS (videos), BLS (inflation), New York Fed (EFFR rate; content from the New York Fed subject to the Terms of Use at newyorkfed.org). We compute Puell Multiple and averages ourselves. The Strategy average cost is entered by hand with a date and source."
+ ],
+ "foot.risk": [
+  "<b>Ryzyko:</b> kurs bitcoina jest bardzo zmienny i możesz stracić całość wpłaconych pieniędzy. Kryptoaktywa nie są objęte gwarancjami BFG ani systemem rekompensat. Treści są edukacyjne: nie są doradztwem inwestycyjnym, doradztwem w zakresie kryptoaktywów (MiCA) ani rekomendacją. Strona nie ma reklam ani linków afiliacyjnych.",
+  "<b>Risk:</b> the bitcoin price is very volatile and you can lose all the money you put in. Crypto-assets are not covered by deposit guarantee or investor compensation schemes. The content is educational: it is not investment advice, crypto-asset advice (MiCA) or a recommendation. The site has no ads or affiliate links."
+ ],
+ "legal.note": [
+  "Nota prawna i ryzyko",
+  "Legal notice and risk"
+ ],
+ "legal.terms": [
+  "Regulamin",
+  "Terms"
+ ],
+ "legal.privacy": [
+  "Prywatność (RODO)",
+  "Privacy (GDPR)"
+ ],
+ "legal.cookies": [
+  "Cookies",
+  "Cookies"
+ ],
+ "legal.settings": [
+  "Ustawienia prywatności",
+  "Privacy settings"
+ ]
+}

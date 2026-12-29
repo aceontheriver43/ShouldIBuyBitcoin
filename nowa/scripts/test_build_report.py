@@ -24,7 +24,9 @@ class T(unittest.TestCase):
         self.assertEqual(r.phase(64, 430, 5, 0.9), "accum")
         self.assertEqual(r.phase(64, 100, 5, 0.9), "bear")
         self.assertEqual(r.phase(30, 100, 50, 1.5), "mixed")
-        self.assertEqual(r.phase(5, 10, 80, 3.5), "dist")
+        # metodologia 1.2: jak na stronie, dystrybucja wymaga 3 z 5 warunków przegrzania (wcześniej raport brał sam Puell)
+        self.assertEqual(r.phase(5, 10, 80, 3.5), "bull")
+        self.assertEqual(r.phase(5, 10, 85, 3.5), "dist")
         self.assertEqual(r.phase(None, None, None, None), "mixed")
 
     def test_build_and_crossing(self):

@@ -50,17 +50,34 @@ def due(t, reports):
 
 
 # ---------- reguły (te same co na stronie) ----------
-def phase(dd, days, fg, pu):
-    """Metodologia 1.1: zamiast MVRV (Coin Metrics, CC BY-NC) – Puell Multiple (szacunek własny)."""
+LAST_HALVING = dt.date(2024, 4, 20)
+
+
+def phase(dd, days, fg, pu, vs200w=None, since_halving=None):
+    """Zapasowa kopia reguł fazy z assets/sib-engine.js (phase2), używana tylko, gdy brakuje data/home.json.
+    Zgodność z silnikiem pilnuje test_engine_sync.py."""
     if dd is None:
         return "mixed"
     if dd < 20:
-        return "dist" if dd <= 10 and pu is not None and pu >= 3.5 else "bull"
+        hot = [dd <= 5, fg is not None and fg >= 85, pu is not None and pu >= 3.5, vs200w is not None and vs200w >= 250,
+               since_halving is not None and 365 <= since_halving <= 550]
+        return "dist" if dd <= 10 and sum(hot) >= 3 else "bull"
     if dd < 40:
         return "mixed"
     if days is not None and days >= 365 and ((fg is not None and fg <= 25) or (pu is not None and pu <= 0.6)):
         return "accum"
     return "bear"
+
+
+def confirmed_phase(home, t):
+    """Faza potwierdzona (14 dni z rzędu) policzona silnikiem strony: scripts/build_home.mjs -> data/home.json."""
+    try:
+        if (t.date() - dt.date.fromisoformat(home["as_of"])).days > 3:
+            return None
+        k = home["phase"]["runs"][-1]["ph"]
+        return k if k in PHASE_PL else None
+    except (KeyError, IndexError, TypeError, ValueError):
+        return None
 
 
 PHASE_PL = {"bear": "Bessa", "accum": "Akumulacja", "bull": "Hossa", "dist": "Dystrybucja", "mixed": "Niejednoznaczna"}
@@ -86,7 +103,7 @@ def signals(price, m, metrics):
     return out
 
 
-def build(t, state, hist, news, prev):
+def build(t, state, hist, news, prev, home=None):
     m = state.get("market") or {}
     metrics = {x.get("id"): x for x in state.get("metrics") or []}
     price = (m.get("price") or {}).get("usd")
@@ -100,7 +117,8 @@ def build(t, state, hist, news, prev):
     fh = fng.get("hist") or []
     fg_wk = fh[-8][1] if len(fh) >= 8 else None
     pu = metrics.get("puell", {}).get("value")
-    ph = phase(dd, days, fng.get("value"), pu)
+    w = (m.get("ma200w") or {}).get("value")
+    ph = confirmed_phase(home, t) or phase(dd, days, fng.get("value"), pu, (price / w - 1) * 100 if price and w else None, (t.date() - LAST_HALVING).days)
     sig = signals(price, m, metrics)
 
     crossed = []
@@ -191,7 +209,7 @@ def main(argv):
         print("[raport] brak danych rynkowych – pomijam")
         return 0
     prev = next((r for r in reports if r.get("id") != week_id(t)), None)
-    rep = build(t, state, load("history.json", {}), load("news.json", {}), prev)
+    rep = build(t, state, load("history.json", {}), load("news.json", {}), prev, load("home.json", {}))
     reports = [rep] + [r for r in reports if r.get("id") != rep["id"]]
     store = {"updated": rep["generated"], "schedule": "niedziela 8:00 (czas polski)", "reports": reports[:KEEP]}
     with open(os.path.join(DATA, "reports.json"), "w", encoding="utf-8") as f:

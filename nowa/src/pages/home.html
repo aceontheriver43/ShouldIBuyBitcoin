@@ -1,0 +1,57 @@
+<section id="start" class="sib-sec v-hero" aria-labelledby="v-h1">
+	<div class="v-hero-grid">
+		<div class="v-hero-l">
+			<h1 id="v-h1">{{home.h1}}</h1>
+			<p class="v-promise">{{home.promise}}</p>
+			<div id="v-phase" class="v-phase v-skel" aria-live="polite"></div>
+		</div>
+		<div id="v-scores" class="v-scores v-skel"></div>
+	</div>
+	<div id="v-numbers" class="v-numbers v-skel"></div>
+	<div class="v-hero-sum">
+		<div id="v-summary"></div>
+		<div class="v-btns"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why">{{home.why}}</button><a class="sib-btn sib-ghost" href="analizy/wskazniki/">{{home.all}}</a><button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span>{{home.watch}}</span></button></div>
+		<div id="v-watch-txt" class="v-watch-txt" hidden></div>
+	</div>
+	<div id="v-why" class="v-why sib-card" hidden></div>
+	<p class="v-note">{{home.edu}}</p>
+	<div class="v-first" id="sib-first" hidden></div>
+</section>
+
+<section id="zegar" class="sib-sec">
+	<div class="sib-sec-head"><h2 class="sib-h2">{{home.clock.h}}</h2><p class="sib-lead">{{home.clock.lead}}</p></div>
+	<div id="v-clock" class="v-skel v-skel-l"></div>
+</section>
+
+<section id="skrot" class="sib-sec">
+	<div id="br-brief" data-short></div>
+</section>
+
+<section id="odczyty" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2">{{home.keys.h}}</h2><a class="v-more" href="analizy/wskazniki/">{{home.keys.more}}</a></div>
+	<div id="v-keys" class="v-keys v-skel v-skel-l"></div>
+</section>
+
+<section id="warunki" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2">{{home.sig.h}}</h2><a class="v-more" href="analizy/dolek-czy-szczyt/">{{home.sig.more}}</a></div>
+	<div id="v-signals" class="sib-grid2 v-skel v-skel-l"></div>
+</section>
+
+<section id="porownanie" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2">{{home.cyc.h}}</h2><a class="v-more" href="analizy/cykle/">{{home.cyc.more}}</a></div>
+	<div id="v-cycles" class="sib-card v-skel v-skel-l"></div>
+</section>
+
+<section id="filmy" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2">{{home.vid.h}}</h2><a class="v-more" href="eksperci/">{{home.vid.more}}</a></div>
+	<div id="v-videos" class="v-videos v-skel"></div>
+</section>
+
+<section id="wiadomosci" class="sib-sec">
+	<div class="sib-sec-head v-row"><h2 class="sib-h2">{{home.news.h}}</h2><a class="v-more" href="aktualnosci/">{{home.news.more}}</a></div>
+	<div id="v-news" class="v-news v-skel"></div>
+</section>
+
+<section id="konto" class="sib-sec">
+	<div class="sib-card v-account"><div><h2 class="sib-h2">{{home.acc.h}}</h2><p>{{home.acc.txt}}</p></div><div class="v-btns"><a class="sib-btn" href="panel/">{{home.acc.btn}}</a><a class="sib-btn sib-ghost" href="aplikacja/">{{home.acc.btn2}}</a></div></div>
+</section>

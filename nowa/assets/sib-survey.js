@@ -336,10 +336,7 @@
   /* ---------- statystyki: wejścia do sekcji (raz na wizytę), tylko przy zgodzie ---------- */
   if (statsAllowed()) {
     track("visit", true);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) track("section_" + x.target.id, true); }); }, { threshold: 0.35 });
-      ["rynek", "cykle", "sygnaly", "makro", "eksperci", "aktualnosci", "akademia", "portfel", "zapis"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
-    }
-    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href$="#zapis"], a[href*="aplikacja/"]')) track("waitlist_click"); });
+    if (CFG.page) track("section_" + ({ analysis: "rynek", clock: "cykle", cycles: "cykle", signals: "sygnaly", macro: "makro", experts: "eksperci", news: "aktualnosci", academy: "akademia", panel: "portfel", premium: "zapis" }[CFG.page] || "start"), true); /* nazwy jak wcześniej, żeby serwer je przyjął */
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest('a[href$="#lista"], a[href*="aplikacja/"]')) track("waitlist_click"); });
   }
 })();

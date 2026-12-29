@@ -5,22 +5,18 @@
   var CFG = window.SIB_CFG || {}, KEY = "sib:wp:v1", U = {};
   try { U = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   var L = U.lang === "en" ? "en" : (U.lang ? "pl" : ((navigator.language || "pl").slice(0, 2) === "pl" ? "pl" : "en"));
-  var NAV = { nav_start: "Start", nav_market: "Market", nav_cycles: "Cycles", nav_signals: "Bottom or top", nav_macro: "Economy", nav_experts: "Experts", nav_news: "News", nav_academy: "Learn", nav_pf: "Portfolio", nav_app: "Premium app", menu: "Menu" };
-  Array.prototype.forEach.call(root.querySelectorAll("[data-i18n]"), function (el) { var k = el.getAttribute("data-i18n"); if (NAV[k]) el.setAttribute("data-en", NAV[k]); });
   var els = Array.prototype.slice.call(root.querySelectorAll("[data-en]"));
   els.forEach(function (el) { el.setAttribute("data-pl", el.innerHTML); });
   function apply() {
     els.forEach(function (el) { el.innerHTML = L === "en" ? el.getAttribute("data-en") : el.getAttribute("data-pl"); });
     document.documentElement.lang = L; root.setAttribute("data-lang", L);
-    var b = root.querySelector("[data-set-lang]"); if (b) b.textContent = L === "en" ? "PL" : "EN";
+    Array.prototype.forEach.call(root.querySelectorAll("[data-set-lang]"), function (b) { b.textContent = L === "en" ? "PL" : "EN"; b.setAttribute("aria-label", L === "en" ? "Zmień język na polski" : "Switch language to English"); });
     var em = root.querySelector("#ap-email"); if (em) em.placeholder = L === "en" ? "you@email.com" : "twoj@email.pl";
   }
   function save() { try { U.lang = L; localStorage.setItem(KEY, JSON.stringify(U)); } catch (e) {} }
   function msg(t, c) { var m = root.querySelector("#ap-msg"); m.textContent = t; m.className = "sib-msg " + (c || ""); }
   root.addEventListener("click", function (e) {
-    if (e.target.closest("[data-set-lang]")) { L = L === "en" ? "pl" : "en"; save(); apply(); renderDca(); if (DEMO.started) renderDemo(DEMO.tab); return; }
-    var mb = e.target.closest("[data-menu]"); if (mb) { var top = root.querySelector(".sib-top"), op = !top.classList.contains("sib-nav-open"); top.classList.toggle("sib-nav-open", op); mb.setAttribute("aria-expanded", op); return; }
-    if (e.target.closest(".sib-nav a")) root.querySelector(".sib-top").classList.remove("sib-nav-open");
+    if (e.target.closest("[data-set-lang]")) { L = L === "en" ? "pl" : "en"; save(); apply(); topPrice(); renderDca(); if (DEMO.started) renderDemo(DEMO.tab); return; }
   });
   root.addEventListener("change", function (e) {
     if (e.target.name !== "feat") return;
@@ -66,6 +62,11 @@
   try { var dd = JSON.parse(localStorage.getItem(DKEY)); if (dd && Array.isArray(dd.levels)) D = dd; } catch (e) {}
   function dsave() { try { localStorage.setItem(DKEY, JSON.stringify(D)); } catch (e) {} try { window.dispatchEvent(new CustomEvent("sib:dca")); } catch (e) {} }
   function rate(cur) { var f = (MK && MK.fx) || { USD: 4, EUR: 4.3 }; return cur === "USD" ? 1 : cur === "PLN" ? f.USD : f.USD / f.EUR; }
+  /* cena w nagłówku, w walucie wybranej na stronie */
+  function topPrice() {
+    var el = root.querySelector("#sib-top-price"), u = U.cur || "PLN", p = MK && MK.price && MK.price.usd ? MK.price.usd * rate(u) : null; if (!el) return;
+    el.textContent = p ? (u === "USD" ? "$" : "") + Math.round(p).toLocaleString(L === "en" ? "en-US" : "pl-PL") + (u === "EUR" ? " €" : u === "PLN" ? " zł" : "") : "—";
+  }
   function priceCur() { return MK && MK.price && MK.price.usd ? MK.price.usd * rate(D.cur) : null; }
   function loc() { return L === "en" ? "en-US" : "pl-PL"; }
   function fmt(x, d) { return x == null || !isFinite(x) ? "—" : Number(x).toLocaleString(loc(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
@@ -132,7 +133,7 @@
   function loadMk() {
     var url = (CFG.state || "../data/state.json") + "?t=" + Math.floor(Date.now() / 3e5);
     return fetch(url, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { MK = j.market; try { localStorage.setItem("sib:app:mk", JSON.stringify(MK)); } catch (e) {} })
-      .catch(function () { try { MK = JSON.parse(localStorage.getItem("sib:app:mk")); } catch (e) {} }).then(function () { renderDca(); if (DEMO.started) renderDemo(DEMO.tab); });
+      .catch(function () { try { MK = JSON.parse(localStorage.getItem("sib:app:mk")); } catch (e) {} }).then(function () { topPrice(); renderDca(); if (DEMO.started) renderDemo(DEMO.tab); });
   }
   loadMk(); setInterval(function () { if (document.visibilityState === "visible") loadMk(); }, 5 * 60 * 1000);
   /* =================== DEMA FUNKCJI PREMIUM =================== */

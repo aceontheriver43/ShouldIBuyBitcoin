@@ -1,0 +1,220 @@
+{
+ "css": [
+  "sib.css",
+  "sib-extra.css",
+  "sib-ux.css",
+  "sib-beta.css",
+  "sib-v2.css"
+ ],
+ "bundles": {
+  "data": [
+   "sib-shell.js",
+   "sib-pricing.js",
+   "sib-survey.js",
+   "sib-engine.js",
+   "sib.js",
+   "sib-view.js",
+   "sib-brief.js",
+   "sib-extra.js",
+   "sib-ux.js"
+  ],
+  "premium": [
+   "sib-shell.js",
+   "sib-pricing.js",
+   "sib-survey.js",
+   "sib-app.js",
+   "sib-extra.js",
+   "sib-alerts.js",
+   "sib-ux.js"
+  ],
+  "text": [
+   "sib-shell.js",
+   "sib-pricing.js",
+   "sib-survey.js",
+   "sib-extra.js",
+   "sib-ux.js"
+  ]
+ },
+ "js": {
+  "mode": "static",
+  "stamp": "",
+  "pwa": false,
+  "wlApi": "",
+  "feedback": {
+   "endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec",
+   "backend": "gas",
+   "version": "beta-1",
+   "analytics": false,
+   "waitlist": true
+  },
+  "promo": {
+   "enabled": false,
+   "pl": {
+    "title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy",
+    "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."
+   },
+   "en": {
+    "title": "First year of Premium free for the first 100 people on the list",
+    "text": "For people who join before the app launches. Full terms in the regulations."
+   }
+  },
+  "version": "2.3.0-beta",
+  "state": "data/state.json",
+  "static": "data/static.json",
+  "history": "data/history.json",
+  "news": "data/news.json",
+  "home": "data/home.json"
+ },
+ "pages": [
+  {
+   "id": "home",
+   "path": "",
+   "src": "home.html",
+   "nav": "home",
+   "crumb": null,
+   "title": "Czy Bitcoin jest teraz tani? Faza rynku i wyniki 0–100 | Should I Buy Bitcoin?",
+   "desc": "Sprawdź, w jakiej fazie cyklu jest Bitcoin, jak wypada na tle historii i jakie jest ryzyko. Prosty język, jawne reguły, źródła i daty danych. Materiał edukacyjny.",
+   "bundle": "data",
+   "cls": "v-home",
+   "og": "Czy Bitcoin jest teraz tani?"
+  },
+  {
+   "id": "analysis",
+   "path": "analizy/",
+   "src": "analysis.html",
+   "nav": "analysis.overview",
+   "crumb": "nav.analysis",
+   "title": "Analizy Bitcoina: wyniki 0–100, cena i historia oceny | Should I Buy Bitcoin?",
+   "desc": "Przegląd rynku Bitcoina: atrakcyjność historyczna, ryzyko rynkowe, składniki obu wyników i ich historia od 2018 roku.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "clock",
+   "path": "analizy/zegar-cyklu/",
+   "src": "clock.html",
+   "nav": "analysis.clock",
+   "crumb": "nav.clock",
+   "title": "Zegar cyklu Bitcoina: faza rynku i dni od halvingu | Should I Buy Bitcoin?",
+   "desc": "W której fazie cyklu jest Bitcoin według kalendarza i według danych, od kiedy ona trwa i co mogłoby ją zmienić. Historia faz od 2018 roku.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "indicators",
+   "path": "analizy/wskazniki/",
+   "src": "indicators.html",
+   "nav": "analysis.indicators",
+   "crumb": "nav.indicators",
+   "title": "Wskaźniki Bitcoina: Puell Multiple, średnia 200 tygodni i inne | Should I Buy Bitcoin?",
+   "desc": "Wszystkie wskaźniki w jednym miejscu: aktualny odczyt, jak go czytać, ograniczenia, źródło i data. Zaznaczamy też te, których nie możemy pokazać.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "cycles",
+   "path": "analizy/cykle/",
+   "src": "cycles.html",
+   "nav": "analysis.cycles",
+   "crumb": "nav.cycles",
+   "title": "Porównanie cykli Bitcoina 2013, 2017, 2021 i 2025 | Should I Buy Bitcoin?",
+   "desc": "Obecny cykl Bitcoina na tle poprzednich: spadki od szczytu, czas trwania bessy, halvingi oraz kto dziś trzyma bitcoiny.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "signals",
+   "path": "analizy/dolek-czy-szczyt/",
+   "src": "signals.html",
+   "nav": "analysis.signals",
+   "crumb": "nav.signals",
+   "title": "Dołek czy szczyt? Warunki z dawnych cykli Bitcoina | Should I Buy Bitcoin?",
+   "desc": "Które warunki z dawnych dołków i szczytów Bitcoina są dziś spełnione, które są blisko, a dla których brakuje danych.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "macro",
+   "path": "analizy/gospodarka/",
+   "src": "macro.html",
+   "nav": "analysis.macro",
+   "crumb": "nav.macro",
+   "title": "Stopy procentowe, inflacja i kalendarz wydarzeń a Bitcoin | Should I Buy Bitcoin?",
+   "desc": "Stopy Fed, inflacja w USA i najbliższe ważne daty w czasie polskim. Wyjaśniamy, dlaczego mają znaczenie dla Bitcoina.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "method",
+   "path": "metodologia/",
+   "src": "methodology.html",
+   "nav": "analysis.method",
+   "crumb": "nav.method",
+   "title": "Jak liczymy? Metodologia 1.2 | Should I Buy Bitcoin?",
+   "desc": "Jawne reguły wyników „Atrakcyjność historyczna” i „Ryzyko rynkowe”, fazy rynku, źródła danych, wagi, ograniczenia i wyniki testu na historii 2015–2026.",
+   "bundle": "text",
+   "main": "sib-doc v-doc"
+  },
+  {
+   "id": "experts",
+   "path": "eksperci/",
+   "src": "experts.html",
+   "nav": "experts",
+   "crumb": "nav.experts",
+   "title": "Eksperci o Bitcoinie: najnowsze filmy i stanowiska | Should I Buy Bitcoin?",
+   "desc": "Wybierz ekspertów, których chcesz obserwować. Najnowsze filmy z YouTube, stanowiska z datą i linkiem oraz historia trafności prognoz.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "news",
+   "path": "aktualnosci/",
+   "src": "news.html",
+   "nav": "news",
+   "crumb": "nav.news",
+   "title": "Aktualności o Bitcoinie, gospodarce i bezpieczeństwie | Should I Buy Bitcoin?",
+   "desc": "Najważniejsze wiadomości o Bitcoinie z polskich i zagranicznych źródeł, z linkiem do oryginału, oraz ostrzeżenia o bezpieczeństwie.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "academy",
+   "path": "akademia/",
+   "src": "academy.html",
+   "nav": "academy",
+   "crumb": "nav.academy",
+   "title": "Akademia Bitcoina: pojęcia bez żargonu i częste pytania | Should I Buy Bitcoin?",
+   "desc": "Słownik najważniejszych pojęć o Bitcoinie: prosta definicja, jak czytać odczyt, przykład i ograniczenia. Plus odpowiedzi na częste pytania.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "panel",
+   "path": "panel/",
+   "src": "panel.html",
+   "nav": "panel",
+   "crumb": "nav.panel",
+   "title": "Mój panel: portfel Bitcoina zapisany tylko u Ciebie | Should I Buy Bitcoin?",
+   "desc": "Wpisz zakupy i zobacz średni koszt oraz wynik. Dane zostają w Twojej przeglądarce i nie trafiają na serwer.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "premium",
+   "path": "aplikacja/",
+   "src": "premium.html",
+   "nav": "premium",
+   "crumb": null,
+   "title": "Premium: plan DCA, plan wyjścia i PIT-38 (w przygotowaniu) | Should I Buy Bitcoin?",
+   "desc": "Przyszła wersja Premium: plan zakupów i sprzedaży według własnych zasad, alerty i pomoc przy PIT-38. Wypróbuj dema i zapisz się na listę oczekujących.",
+   "bundle": "premium",
+   "main": "sib-apppage"
+  }
+ ],
+ "sitemap_extra": [
+  "prawne/nota-prawna.html",
+  "prawne/regulamin.html",
+  "prawne/prywatnosc.html",
+  "prawne/cookies.html"
+ ]
+}
