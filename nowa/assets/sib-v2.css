@@ -39,6 +39,7 @@ html[data-mode=adv] .v2 [data-adv-hint]{display:none}
 .v2 .v-price{font-size:13px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}.v2 .v-price b{color:var(--tx);font-size:15px}
 .v2 .v-lang,.v2 .v-burger{min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--tx);font-family:inherit;font-weight:700;font-size:13px;line-height:1;cursor:pointer}
 .v2 .v-burger{display:none;place-items:center}
+.v2 .sib-burger{display:inline-grid;gap:3px}.v2 .sib-burger i{display:block;width:15px;height:2px;border-radius:2px;background:currentColor}
 .v2 .v-noprice .v-price,.v2 .v-lite:not(.v-noprice) .v-cur,.v2 .v-noprice .v-cur{display:none}
 .v2 .v-lite .v-need-data{display:inline-flex}
 @media (min-width:1024px){
