@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.11.0-beta (29.12.2026)
+- Pulpit od nowa ułożony: pytanie, odpowiedź jednym akapitem, jeden panel (faza, dwa wyniki, trzy liczby) i najwyżej dwa przyciski. Porównanie cykli na pulpicie tylko w widoku zaawansowanym.
+- Część darmowa ma pomarańczowy gradient (nagłówki, przyciski, paski, karty), Premium zostaje złote. Zamiast monety w tle jest spokojna poświata.
+- Nagłówek ma szerokość treści i jeden wiersz od 1200 px. Przełącznik widoku na komputerze jest tylko nad treścią.
+- Oba wyniki mają te same nazwy i kolory na pulpicie i w Analizach.
+
 ## 2.10.0-beta (29.12.2026)
 - Narzędzia Premium (plan DCA, plan wyjścia, symulator, PIT-38, import, raport, checklista) są tylko dla zalogowanych. Dane zapisane wcześniej w przeglądarce zostają i można je pobrać bez logowania. Zamek działa po stronie przeglądarki.
 - Powiadomienia push o poziomach zakupu, progach wyjścia i dniu zakupu, także przy zamkniętej stronie. Wysyła je funkcja `supabase/functions/alerts`, budzona co 5 minut przez bazę.

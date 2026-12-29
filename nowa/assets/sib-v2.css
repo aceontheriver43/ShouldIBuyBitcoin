@@ -46,7 +46,7 @@ html[data-mode=adv] .v2 [data-adv-hint]{display:none}
   .v2 .v-sub-in{position:absolute;top:48px;left:0;min-width:220px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.55);z-index:5}
   .v2 .v-sub-in a[aria-current]{box-shadow:none;background:var(--bg2);border-radius:10px}
 }
-@media (min-width:1024px) and (max-width:1559px){
+@media (min-width:1024px) and (max-width:1199px){
   .v2 .v-top-in{flex-wrap:wrap;padding-bottom:0}.v2 .v-nav{order:5;flex-basis:100%;margin:0 -11px}.v2 .v-tools{margin-left:auto}
 }
 @media (max-width:1023px){
@@ -63,7 +63,7 @@ html[data-mode=adv] .v2 [data-adv-hint]{display:none}
   .v2 .sib-nav-open{max-height:100dvh;overflow-y:auto}
   .v2 .v-menu-open{overflow:hidden}
 }
-@media (min-width:1560px){.v2 .v-top-in{max-width:1500px}}
+@media (min-width:1200px){.v2 .v-top-in{flex-wrap:nowrap;padding-bottom:8px;gap:8px 10px}.v2 .v-nav{order:0;flex-basis:auto;margin:0 auto}.v2 .v-tools{margin-left:0}.v2 .v-nav a,.v2 .v-nav .v-sub>button{padding:0 9px;font-size:14px}}
 @media (max-width:560px){.v2 .v-brand span{display:none}}
 @media (max-width:360px){.v2 .v-beta{display:none}}
 
@@ -438,3 +438,74 @@ html[data-mode=adv] .v2 .v-comp{min-height:563px}
 .v2 #sib-macro{min-height:145px}html[data-mode=adv] .v2 #sib-macro{min-height:829px}
 .v2 .v-comp-t .g :is(th,td){vertical-align:baseline;padding-top:16px}
 @media (max-width:760px){html[data-mode=adv] .v2 .v-comp{min-height:595px}.v2 #sib-macro{min-height:254px}html[data-mode=adv] .v2 #sib-macro{min-height:1335px}}
+
+/* ---------- część darmowa: pomarańczowy gradient (Premium ma szampańskie złoto w sib-premium.css) ----------
+   Stopnie w pikselach: krótki i długi nagłówek mają ten sam przebieg koloru. */
+.v2{--sun:linear-gradient(96deg,#FFC163 0,#FF962B 190px,#F4641E 460px);--sun-b:linear-gradient(100deg,#FFB457,#FF8A2A 50%,#F4641E)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.v2.v2 .v-hero h1,.v2.v2 main:not(.sib-apppage) :is(.v-head h1,.v-doc h1,.sib-h2,h2.br-h){background:var(--sun);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v2 .v-brand b{background:var(--sun-b);-webkit-background-clip:text;background-clip:text;color:transparent}}
+@media (forced-colors:active){.v2.v2 main :is(h1,.sib-h2,h2.br-h),.v2 .v-brand b{background:none!important;color:CanvasText!important}}
+.v2 .sib-btn{background:var(--sun-b)}.v2 .sib-btn:hover{background:linear-gradient(100deg,#FFC67E,#FF9C48 50%,#FA7A38)}
+.v2 .v-nav [aria-current]:not(.v-prem),.v2 .v-nav .on{box-shadow:none;background:var(--sun-b) 50% 100%/calc(100% - 22px) 3px no-repeat}
+.v2 main:not(.sib-apppage) .sib-card{background:linear-gradient(180deg,rgba(255,138,42,.06),transparent 220px),var(--card)}
+.v2 .v-subnav [aria-current]{background:linear-gradient(100deg,rgba(255,180,87,.2),rgba(244,100,30,.16)),var(--bg2)}
+.v2 .risk .v-bar>span,.v2 .v-fgx i{background:var(--sun-b)}
+.v2 .v-mb{border-left-color:#FF8A2A}
+/* spokojna poświata zamiast monety i łuków, które przebijały między kartami */
+.v2 .sib-fx :is(.fx-coin,.fx-arcs,.fx-horizon){display:none}
+.v2 main:not(.sib-apppage) :is(.v-hero,.v-head){position:relative;isolation:isolate}
+.v2 .v-hero::before{content:"";position:absolute;z-index:-1;inset:-34px 0 auto;height:600px;pointer-events:none;background:radial-gradient(34% 48% at 66% 48%,rgba(255,138,42,.13),transparent),radial-gradient(32% 40% at 32% 40%,rgba(244,100,30,.11),transparent)}
+
+/* ---------- pulpit: pytanie, odpowiedź, jeden panel, dwa przyciski ---------- */
+.v2 .v-hero{padding-top:34px}
+.v2.v2 .v-hero h1{font-size:clamp(29px,3.6vw,44px);padding-bottom:.08em}
+.v2 .v-hero-o{display:flex;flex-direction:column}
+.v2 #v-summary{margin:10px 0 26px}.v2 #v-summary .v-sum{font-size:19px;line-height:1.5;max-width:68ch;color:var(--body)}.v2 #v-summary:empty{min-height:57px}
+.v2 .v-panel{border:1px solid transparent;border-radius:22px;background:linear-gradient(180deg,#17181D,#121318) padding-box,linear-gradient(120deg,rgba(255,180,87,.75),rgba(244,100,30,.4) 35%,var(--line2) 70%) border-box}
+.v2 .v-panel-t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.v2 .v-panel-p{padding:28px 30px 18px;display:flex;flex-direction:column;align-items:flex-start}
+.v2.v2 .v-panel .v-phase{border:0;border-radius:0;background:none;padding:0;width:100%}
+.v2 .v-panel .v-phase-n{margin:8px 0 10px;font-size:clamp(34px,4.4vw,52px)}
+.v2 .v-panel .v-phase-n::before{content:"";width:6px;align-self:stretch;min-height:36px;border-radius:3px;background:var(--ph);margin-right:2px}
+.v2 .v-panel .v-watch{padding:0;margin-top:auto;color:var(--body)}
+.v2 .v-panel .v-scores{gap:0;border-left:1px solid var(--line)}
+.v2 .v-panel .v-score{background:none;border:0;border-radius:0;padding:28px 26px 12px}.v2 .v-panel .v-score+.v-score{border-left:1px solid var(--line)}
+.v2 .v-panel .v-score-v b{font-size:38px}
+.v2 .v-panel .v-scores-f{padding:10px 26px 16px;margin:0}.v2 .v-scores-f a{white-space:nowrap}
+.v2 .v-panel .v-watch-txt{margin:0 30px 20px;max-width:none}
+.v2 .v-panel .v-numbers{margin:0;border-top:1px solid var(--line)}
+.v2 .v-panel .v-numbers dl{grid-template-columns:1.35fr 1fr 1.35fr;border:0;border-radius:0;background:none}
+.v2 .v-panel .v-numbers dl>div{padding:18px 26px 20px;border-top:0}.v2 .v-panel .v-numbers dl>div:first-child{padding-left:30px}
+.v2 .v-numbers .v-chg{font-size:16px;margin-left:8px;white-space:nowrap}.v2 .v-numbers .v-chg small{font-weight:500}
+.v2 .v-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.v2 .v-hero .v-acts .v-mb{flex:1;margin:0;padding:0;border:0;background:none;justify-content:flex-start;gap:8px 16px}
+.v2 .v-acts .v-mb>div{order:2}.v2 .v-acts .v-mb p{font-size:14.5px;color:var(--mu)}.v2 .v-acts .v-mb p b{color:var(--body)}
+.v2 .v-acts .sib-btn{min-height:48px;padding:0 22px;font-size:15.5px}
+.v2 .v-hero .v-press-go{margin-top:22px}.v2 .v-press-go a{background:linear-gradient(100deg,rgba(255,180,87,.09),rgba(244,100,30,.03) 60%),var(--card);border-color:var(--line)}
+.v2 .v-hero .v-note{margin:18px 0 0}
+/* przełącznik widoku jest na każdej stronie nad treścią, więc na komputerze nie powtarzamy go w nagłówku */
+@media (min-width:1024px){.v2 .v-top .v-mode{display:none}}
+.v2 .v-brand{flex:none}
+@media (max-width:900px){.v2 .v-panel-t{grid-template-columns:1fr}.v2 .v-panel .v-scores{border-left:0;border-top:1px solid var(--line)}.v2 .v-panel-p{padding-bottom:10px}}
+@media (max-width:760px){
+  .v2 .v-hero{padding-top:18px}.v2 .v-hero-o{flex-direction:column-reverse}.v2 #v-summary{margin:18px 0 0}.v2 #v-summary .v-sum{font-size:17px}.v2 #v-summary:empty{min-height:102px}
+  .v2.v2 .v-hero h1{margin-bottom:14px}
+  .v2 .v-panel{border-radius:18px}.v2 .v-panel-p{padding:16px 16px 4px}.v2 .v-panel .v-phase-n{margin:4px 0 6px}
+  .v2 .v-panel .v-score{padding:14px 14px 8px}.v2 .v-panel .v-score-v b{font-size:34px}.v2 .v-panel .v-scores-f{padding:6px 16px 12px}
+  .v2 .v-panel .v-numbers dl{grid-template-columns:1fr 1fr}.v2 .v-panel .v-numbers dl>div{padding:12px 14px}.v2 .v-panel .v-numbers dl>div:first-child{grid-column:1/-1;padding-left:16px}
+  .v2 .v-panel .v-numbers dl>div:nth-child(n+2){border-top:1px solid var(--line)}.v2 .v-panel .v-numbers dl>div:nth-child(2){border-left:0;padding-left:16px}.v2 .v-panel .v-numbers dl>div:last-child{grid-column:auto;border-left:1px solid var(--line)}
+  .v2 .v-panel .v-watch-txt{margin:0 16px 14px}
+  .v2 .v-acts>.bas,.v2 .v-acts .v-mb,.v2 .v-acts .v-mb>span,.v2 .v-acts .sib-btn{flex:1 1 100%;width:100%}
+}
+.v2.v2 main:not(.sib-apppage) :is(.v-head h1,.v-doc h1,.v-hero h1,.sib-h2,h2.br-h){padding-bottom:.12em}
+.v2 main:not(.sib-apppage) .sib-seg button.on{background:var(--sun-b)}
+/* w jednym wierszu na szerokość treści: stan konta pokazuje ikona z zieloną kropką, nazwa zostaje dla czytników */
+@media (min-width:1200px){.v2 .v-acc{padding:0}.v2 .v-acc>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.v2 .v-acc.on>i{left:auto;right:7px;top:26px}}
+.v2 .v-hero-o>.v-panel{min-width:0}
+.v2 .sib-gauge span{background:var(--blue)}.v2 .sib-gauge.inv span{background:var(--sun-b)}
+.v2 .v-panel .v-phase.v-skel{min-height:147px}.v2 .v-panel .v-scores.v-skel{min-height:251px}html[data-mode=adv] .v2 .v-panel .v-scores.v-skel{min-height:290px}.v2 .v-panel .v-numbers.v-skel{min-height:145px}.v2 #v-summary:empty{min-height:86px}
+@media (max-width:760px){.v2 .v-panel .v-phase.v-skel{min-height:151px}.v2 .v-panel .v-scores.v-skel{min-height:290px}html[data-mode=adv] .v2 .v-panel .v-scores.v-skel{min-height:361px}.v2 .v-panel .v-numbers.v-skel{min-height:235px}.v2 #v-summary:empty{min-height:128px}}
+.v2 :is(.v-foot-in,.v-foot-src){max-width:1160px;box-sizing:border-box;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0}
+@media (max-width:1023px){.v2 .v-acts{align-items:flex-start}}
+.v2 .v-panel .v-numbers dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.v2 .v-numbers .v-chg{margin-left:0}

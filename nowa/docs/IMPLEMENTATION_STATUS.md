@@ -4,6 +4,7 @@ Aktualizacja: 29 grudnia 2026. Etap 1 opublikowany 29 grudnia 2026 za zgodą wł
 
 ## Wdrożone
 - 13 podstron z jednego szablonu, menu na telefon i komputer, dolny pasek, przekierowania starych adresów.
+- Nowy układ pulpitu i pomarańczowa identyfikacja części darmowej (2.11.0-beta).
 - Pulpit: potwierdzona faza, dwa wyniki, liczby dnia, wyjaśnienie oceny, zegar cyklu, skrót dnia, wskaźniki, warunki dołka i szczytu, porównanie cykli, filmy, wiadomości.
 - Widok podstawowy i zaawansowany, zapamiętywany, z wyraźną różnicą na 10 stronach (2.9.0-beta).
 - Silnik w osobnym pliku, metodologia 1.2, historia faz w `home.json`.
