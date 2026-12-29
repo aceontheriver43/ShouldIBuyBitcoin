@@ -30,7 +30,7 @@ Pomiar: Chromium, ekran 390 px, łącze 1,6 Mb/s, opóźnienie 150 ms, procesor 
 | Raport tygodniowy używał innej reguły Dystrybucji | dwa miejsca mogły podać różne fazy | naprawione |
 | Teksty o aktualizacji „co 15 minut” i „co kilka minut” | nieprawda, serwer robi to mniej więcej co godzinę | naprawione |
 | Polityka cookies obiecywała usunięcie wszystkich danych, a przycisk usuwał część | niezgodność z obietnicą | naprawione |
-| Średni koszt Strategy wpisywany ręcznie (6.12.2026, ważny 30 dni) | po 5 stycznia „Ryzyko” straci składnik (79% kompletności) | **do aktualizacji** |
+| Średni koszt Strategy wpisywany ręcznie (6.12.2026, ważny 30 dni) | po 5 stycznia „Ryzyko” straciłoby składnik (79% kompletności) | na gałęzi wpisane 75 340 USD z 27.12.2026, dalej ręcznie |
 | Harmonogram GitHuba spóźnia się o kilka godzin | cena bywa opóźniona, strona to pokazuje | do rozwiązania przy zmianie hostingu |
 | YouTube odrzuca część zapytań RSS (błąd 503 dla 26 z 36 kanałów w ostatnim odczycie) | filmy pojawiają się z opóźnieniem | znane, zostają ostatnie poprawne dane |
 | Szczyt ceny z danych śróddziennych, wykres z zamknięć Bitstamp | drobne różnice (np. −67,7% i −66%) | opisane przy danych |
@@ -94,7 +94,7 @@ Na Etap 1 koszt wynosi 0 zł. Niczego nie kupiono ani nie założono. Ceny odczy
 
 ## 10. Zależności
 
-- **Od właściciela:** zgoda na publikację, domena, konta Cloudflare i Supabase, nowy średni koszt Strategy, konsultacja prawna przed sprzedażą.
+- **Od właściciela:** zgoda na publikację, domena, konta Cloudflare i Supabase, konsultacja prawna przed sprzedażą.
 - **Od dostawców:** alternative.me, Bitstamp, NBP, BLS, NY Fed, RSS YouTube, GitHub Actions, Google Apps Script.
 - **Kolejność techniczna:** hosting i domena przed kontami, konta przed synchronizacją i alertami, konta i dokumenty prawne przed płatnościami.
 

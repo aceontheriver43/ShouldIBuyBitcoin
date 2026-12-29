@@ -7,6 +7,7 @@
 - Faza na pulpicie i w raporcie tygodniowym to faza potwierdzona (14 dni).
 - „Usuń moje dane” usuwa wszystkie zapisy strony w przeglądarce.
 - Poprawione nieprawdziwe opisy częstotliwości aktualizacji. „NIEAKTUALNE” przy cenie zmienione na „opóźnione”.
+- Średni koszt Strategy: 75 340 USD (stan na 27.12.2026).
 - Strona główna waży 309 kB zamiast 577 kB.
 - Dokumentacja 2.0, start w `IMPLEMENTATION_STATUS.md`.
 

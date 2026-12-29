@@ -835,8 +835,8 @@
   {
    "id": "strategyAvgCost",
    "label": "Strategy: średni koszt BTC (USD)",
-   "value": 75409,
-   "date": "2026-12-06",
+   "value": 75340,
+   "date": "2026-12-27",
    "source": "https://www.strategy.com/purchases"
   }
  ],

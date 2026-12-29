@@ -26,7 +26,7 @@ Etapy 1a–8 z [ROADMAP.md](ROADMAP.md).
 Zgoda na publikację. Sekrety Cloudflare. Konto Supabase. Domena. Prawnik przed sprzedażą.
 
 ## Znane problemy
-- Średni koszt Strategy (`data/site.json`, z 6.12.2026) trzeba odświeżyć do 5 stycznia 2027.
+- Średni koszt Strategy (`data/site.json`) wpisujemy ręcznie co najmniej raz w miesiącu. Na gałęzi: 75 340 USD z 27.12.2026 (raport 8-K z 28.12). W `main` jest starsza wartość, ważna do 5 stycznia 2027.
 - YouTube okresowo odrzuca RSS, wtedy zostają ostatnie filmy.
 - Harmonogram GitHuba bywa spóźniony o kilka godzin.
 - Zadanie miesięczne „Kto trzyma bitcoiny?” po publikacji ma zmieniać tylko `static.json`. Numeru `?v=` w `index.html` już nie ma.
@@ -34,6 +34,6 @@ Zgoda na publikację. Sekrety Cloudflare. Konto Supabase. Domena. Prawnik przed 
 
 ## Najbliższe zadania
 1. Podgląd i zgoda właściciela, połączenie z `main`, kontrola na żywo.
-2. Nowy średni koszt Strategy.
+2. Automatyczny odczyt kosztu Strategy z raportów SEC, jeśli źródło na to pozwoli.
 3. Etap 1a: Cloudflare i domena.
 4. Etap 2: migracje SQL z [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) i logowanie.
