@@ -302,6 +302,90 @@ def levels_in(title):
     return found
 
 
+# ---------------- tygodniówka ekspertów: rozdziały i krótki cytat z opisu ----------------
+# Nie oglądamy filmów i nie pobieramy napisów (regulamin YouTube). Jedyna treść to słowa autora z oficjalnego RSS:
+# rozdziały z minutami (spis treści filmu) i jedno zdanie opisu jako cytat z linkiem. Reklamy i formułki odpadają.
+WEEK_DAYS, MAX_CH, QUOTE = 15, 12, 220
+CH_RE = re.compile(r"^\W*((?:\d{1,2}:)?\d{1,2}:\d{2})\W+(.{2,})$")
+CH_SKIP = re.compile(r"^(wst[ęe]p|intro\w*|outro|start|pocz[ąa]tek|zako[ńn]czenie|koniec|powitanie|podsumowanie|conclusion|summary|вступление|введение|итоги?)\W*$", re.I)
+AD_RE = re.compile(r"https?:|www\.|@|\bkod\b|rabat|bonus|promo|reklam|partner|sponsor|afiliac|affiliate|referral|discord|telegram|instagram|patreon|newsletter|kurs\b|szkoleni|rejestr|sign up|join |giveaway|konkurs|zni[żz]k|"
+                   r"skorzystaj|kup(isz|uj)?\b|darmow|dost[ęe]p do|subskryb|subscribe|подпи|скидк|disclaimer|financial advice|porad|rekomendacj|ryzyk|scam|fake|kontakt|charytatyw|apartament|zapraszam|do[łl][ąa]cz|zagra[ńn]", re.I)
+TOPICS = (("bottom", r"do[łl]e?k|(?<!\w)dno|(?<!\w)dna(?!\w)|bottom|(?<!\w)дно"), ("top", r"szczyt|(?<!\w)ath(?!\w)|all.time high|market top|cycle top"),
+          ("bear", r"bess[ayęą]|bear market|медвеж"), ("bull", r"hoss[ayęą]|bull ?(market|run)|бычь"),
+          ("fed", r"(?<!\w)fed(?!\w)|fomc|powell|st[óo]p(y|ach|ami)? proc|rate (cut|hike)|interest rate"), ("etf", r"(?<!\w)etf"),
+          ("alts", r"altcoin|(?<!\w)alt[yóa]?w?(?!\w)|альт"), ("eth", r"ethereum|(?<!\w)eth(?!\w)"), ("stocks", r"s&p|nasdaq|gie[łl]d[aęzy]|akcj[ei]|stock market"),
+          ("gold", r"z[łl]ot(o|a|em)(?!\w)|(?<!\w)gold(?!\w)"), ("quantum", r"kwantow|quantum"), ("law", r"(?<!\w)mica(?!\w)|ustaw[aęy]|regulacj|regulation|(?<!\w)sec(?!\w)"))
+TOPIC_RE = [(k, re.compile(r, re.I)) for k, r in TOPICS]
+
+
+def chapters(desc):
+    out = []
+    for line in re.split(r"\r\n|\r|\n", desc or ""):
+        m = CH_RE.match(line.strip())
+        if not m:
+            continue
+        sec = 0
+        for part in m[1].split(":"):
+            sec = sec * 60 + int(part)
+        out.append([sec, m[2].strip()[:90]])
+    if len(out) < 3 or [c[0] for c in out] != sorted({c[0] for c in out}):  # YouTube uznaje rozdziały od trzech, rosnąco
+        return []
+    return [c for c in out if not CH_SKIP.match(c[1]) and not AD_RE.search(c[1])][:MAX_CH]
+
+
+def quote(desc):
+    """Pierwsze zdanie opisu, które wygląda na treść filmu. Lepiej nic niż reklama."""
+    for line in re.split(r"\r\n|\r|\n", desc or "")[:8]:
+        s = line.strip(" -–—*\t")
+        if len(s) < 60 or s[0] == "#" or AD_RE.search(s) or CH_RE.match(s) or not re.match(r"\w", s):
+            continue
+        if len(s) <= QUOTE:
+            return s
+        cut = max(s.rfind(x, 0, QUOTE) for x in (". ", "? ", "! "))
+        return s[: cut + 1] if cut > 50 else s[: s.rfind(" ", 0, QUOTE)] + "…"
+    return ""
+
+
+def topics(video):
+    text = " \n ".join([video["t"]] + [c[1] for c in video.get("c", [])])
+    return [k for k, r in TOPIC_RE if r.search(text)]
+
+
+def build_week(old, fetched, experts, channels, px):
+    """fetched: {klucz: [filmy z RSS]}. Kanał, którego nie udało się pobrać, zachowuje poprzednie wpisy."""
+    keep = {e["key"] for e in experts if e.get("key")}
+    vids = {v["id"]: v for v in old.get("videos", []) if v.get("k") in keep}
+    for key, items in fetched.items():
+        for it in items:
+            v = {"id": it["id"], "k": key, "t": it["title"], "p": it["published"], "u": it["url"]}
+            if it["short"]:
+                v["s"] = 1
+            else:
+                v["c"], v["q"] = chapters(it.get("raw")), quote(it.get("raw"))
+                v["l"] = sorted({x for s in [it["title"]] + [c[1] for c in v["c"]] for x in levels_in(s)})
+                v["o"] = topics(v)
+            vids[v["id"]] = v
+    cut, fresh = now() - dt.timedelta(days=WEEK_DAYS), []
+    for v in vids.values():
+        try:
+            if dt.datetime.fromisoformat(v["p"]) >= cut:
+                fresh.append(v)
+        except ValueError:
+            pass
+    seen = {}
+    for v in fresh:  # to samo zdanie pod wieloma filmami to formułka, nie treść
+        if v.get("q"):
+            seen[(v["k"], v["q"])] = seen.get((v["k"], v["q"]), 0) + 1
+    for v in fresh:
+        if seen.get((v["k"], v.get("q")), 0) > 1:
+            v["q"] = ""
+    fresh = [{a: b for a, b in v.items() if b or a in ("id", "k", "t", "p", "u")} for v in fresh]
+    ex = [{"k": e["key"], "n": e["name"], "r": 1 if e.get("recommended") else 0, "st": (channels.get(e["key"]) or {}).get("status", "link"),
+           "sl": e.get("stance_label") or "", "sd": e.get("stance_date") or "", "sb": e.get("stance_bottom") or "", "ss": e.get("stance_src") or ""}
+          for e in experts if e.get("key")]
+    return {"updated": iso(now()), "px": px, "experts": ex, "videos": sorted(fresh, key=lambda v: v["p"], reverse=True)}
+
+
 def parse(xml):
     root = ET.fromstring(xml)  # ElementTree nie pobiera zewnętrznych encji
     items = []
@@ -319,11 +403,12 @@ def parse(xml):
         items.append({"id": vid, "title": title, "published": e.findtext("a:published", "", NS),
                       "url": url, "short": "/shorts/" in url,
                       "desc": "",  # opisów filmów nie publikujemy (cudze teksty, często z reklamami giełd)
-                      "levels": levels_in(title)})
+                      "levels": levels_in(title),
+                      "raw": e.findtext("m:group/m:description", "", NS) or ""})  # tylko do build_week, nie trafia do state.json
     return (root.findtext("a:title", "", NS) or "").strip(), items
 
 
-def refresh_feeds(prev, experts):
+def refresh_feeds(prev, experts, fetched=None):
     vids = {v["id"]: v for v in prev.get("videos", [])}
     chs, keys, t = {}, set(), iso(now())
     for ex in experts:
@@ -336,14 +421,19 @@ def refresh_feeds(prev, experts):
             chs[key] = {"status": "link"}
             continue
         try:
-            _, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid))
+            title, items = parse(get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid))
+            if title and not name_match(ex.get("name"), title):
+                print(f"[youtube:{key}] nazwa kanału w RSS: {title} (w katalogu: {ex.get('name')})")
         except Exception as e:  # noqa: BLE001
             chs[key] = {"status": "error", "error": str(e)[:200],
                         "last_ok": prev.get("channels", {}).get(key, {}).get("last_ok", "")}
             print(f"[youtube:{key}] błąd: {e}", file=sys.stderr)
             continue
+        if fetched is not None:
+            fetched[key] = [dict(it) for it in items]
         new = 0
         for it in items[:PER_CHANNEL]:
+            it.pop("raw", None)
             it["channel"] = key
             if it["id"] in vids:
                 it["first_seen"] = vids[it["id"]].get("first_seen", t)
@@ -384,7 +474,8 @@ def main():
     hist = refresh_history(market.setdefault("status", {}))
     res = resolve_handles(site.get("experts", []))
     all_ex = with_resolved(site.get("experts", []), res)
-    feeds = refresh_feeds(old.get("feeds", {}), all_ex)
+    fetched = {}
+    feeds = refresh_feeds(old.get("feeds", {}), all_ex, fetched)
     experts = [{k: v for k, v in e.items() if k != "enabled"} for e in all_ex if e.get("enabled") is not False]
     pub = public_market(market)
     pub.update(averages(hist))
@@ -405,6 +496,10 @@ def main():
     }
     with open(cache_path, "w", encoding="utf-8") as f:  # pełna historia do kolejnych uruchomień (nie dla przeglądarki)
         json.dump(market, f, ensure_ascii=False, separators=(",", ":"))
+    week_path = os.path.join(DATA, "week.json")
+    week = build_week(load(week_path, {}), fetched, experts, feeds["channels"], (market.get("price") or {}).get("usd"))
+    with open(week_path, "w", encoding="utf-8") as f:
+        json.dump(week, f, ensure_ascii=False, separators=(",", ":"))
     tmp = STATE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, separators=(",", ":"))

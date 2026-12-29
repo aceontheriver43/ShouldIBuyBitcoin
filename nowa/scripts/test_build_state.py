@@ -63,6 +63,33 @@ class T(unittest.TestCase):
         self.assertEqual(b.levels_in("BTC 40K czy $70,000? 38 000 USD"), [40000, 70000, 38000])
         self.assertEqual(b.clean_desc("Opis\n#tag\nhttps://x\nKod rabatowy"), "Opis")
 
+    def test_chapters_and_quote(self):
+        d = "Zarejestruj się na giełdzie i odbierz bonus, bo to najlepsza oferta w tym roku!\n0:00 Wstęp\n0:30 Realized Price\n4:02 34k\n05:10 - Midterm\n1:06:18 Mój partner BingX\n1:10:00 Fed i stopy procentowe"
+        self.assertEqual(b.chapters(d), [[30, "Realized Price"], [242, "34k"], [310, "Midterm"], [4200, "Fed i stopy procentowe"]])
+        self.assertEqual(b.quote(d), "")  # reklama to nie treść filmu
+        self.assertEqual(b.chapters("0:00 a1\n9:00 b1\n3:00 c1"), [])  # nierosnące: to nie spis treści
+        self.assertEqual(b.chapters("Live o 20:00 w środę"), [])
+        q = "Kiedy na giełdzie panuje euforia, warto zachować ostrożność, a spadki dają okazje."
+        self.assertEqual(b.quote(q + "\n#btc"), q)
+        self.assertEqual(b.quote("*Disclaimer: The information presented within this video is NOT financial advice.*"), "")
+        self.assertEqual(b.topics({"t": "CZY TO JUŻ DNO BITCOINA?", "c": [[1, "Co zrobi FED"]]}), ["bottom", "fed"])
+        self.assertEqual(b.topics({"t": "Wiadomości: podnosimy federację, alternatywa", "c": []}), [])
+
+    def test_week(self):
+        t = b.iso(b.now())
+        it = lambda i, raw="", short=False: {"id": i, "title": "Film " + i, "published": t, "url": "https://www.youtube.com/watch?v=" + i, "short": short, "raw": raw}
+        ex = [{"key": "a", "name": "A", "recommended": True}, {"key": "z", "name": "Z"}]
+        same = "To jest stała formułka powtarzana przez autora pod każdym kolejnym filmem na kanale."
+        w = b.build_week({}, {"a": [it("1", same), it("2", same), it("3", "0:00 Wstęp\n1:00 Dołek 34k\n2:00 ETF"), it("4", short=True)]}, ex, {"a": {"status": "auto"}}, 47000)
+        v = {x["id"]: x for x in w["videos"]}
+        self.assertNotIn("q", v["1"])
+        self.assertEqual((v["3"]["c"], v["3"]["l"], v["3"]["o"]), ([[60, "Dołek 34k"], [120, "ETF"]], [34000], ["bottom", "etf"]))
+        self.assertEqual(v["4"]["s"], 1)
+        self.assertNotIn("raw", json.dumps(w))
+        w2 = b.build_week(w, {}, ex, {"a": {"status": "error"}}, 47000)  # awaria RSS: wpisy zostają
+        self.assertEqual(len(w2["videos"]), 4)
+        self.assertEqual(b.build_week(w, {}, ex[1:], {}, 47000)["videos"], [])  # usunięty ekspert znika
+
     def test_full_run_and_failure_keeps_data(self):
         with tempfile.TemporaryDirectory() as d:
             for name in ("site.json", "static.json"):
@@ -93,6 +120,8 @@ class T(unittest.TestCase):
                 self.assertEqual(s["feeds"]["channels"]["tk"]["status"], "auto")
                 tk = [e for e in s["experts"] if e["key"] == "tk"][0]
                 self.assertNotIn("channel_desc", tk)  # 1.1: bez pobierania stron /about z youtube.com
+                self.assertTrue(all("raw" not in v and not v["desc"] for v in s["feeds"]["videos"]))
+                self.assertTrue(os.path.exists(os.path.join(d, "week.json")))
                 ids = [v["id"] for v in s["feeds"]["videos"]]
                 self.assertEqual(ids.count("abcDEF12345"), 1)  # bez duplikatów
                 self.assertNotIn("bad id!", ids)

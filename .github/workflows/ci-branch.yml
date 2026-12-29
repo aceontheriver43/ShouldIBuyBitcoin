@@ -47,5 +47,6 @@ jobs:
             nowa/data/daily.json
             nowa/data/data_status.json
             nowa/data/state.json
+            nowa/data/week.json
             nowa/data/history.json
           retention-days: 7
