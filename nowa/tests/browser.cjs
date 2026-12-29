@@ -116,6 +116,12 @@ const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || inf
   /* oś nastrojów: kropka w miejscu odczytu */
   p = await open(390, "pl"); await p.goto(BASE); await p.waitForTimeout(700); const fgx = await p.evaluate(() => { const t = document.querySelector(".v-fgx"), a = t.getBoundingClientRect(), i = t.firstElementChild.getBoundingClientRect(); return [100 * i.width / a.width, parseFloat(t.closest("div").querySelector("dd b").textContent)]; });
   check("nastroje: kropka na osi zgodna z liczbą", Math.abs(fgx[0] - fgx[1]) < 1, fgx); await p.context().close();
+  /* nagłówek: nic się nie styka, ta sama lewa krawędź co treść i stopka */
+  for (const l of ["pl", "en"]) for (const w of [1024, 1200, 1440, 1890]) {
+    p = await open(w, l); await p.goto(BASE); await p.waitForTimeout(700);
+    const g = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(), b = r(".v-beta"), n = r(".v-nav a"), t = r(".v-tools"), x = r(".v-prem"); return { gap: n.top < b.bottom ? Math.min(n.left - b.right, t.left - x.right) : 99, edge: Math.max(Math.abs(r(".v-brand").left - r("#v-h1").left), Math.abs(r(".v-foot-in").left + parseFloat(getComputedStyle(document.querySelector(".v-foot-in")).paddingLeft) - r("#v-h1").left)) }; });
+    check("nagłówek i krawędzie " + w + " " + l, g.gap >= 12 && g.edge <= 1, g); await p.context().close();
+  }
   /* widok podstawowy i zaawansowany: różnica na każdej stronie z przełącznikiem, brak przełącznika tam, gdzie nic nie zmienia */
   p = await open(1280, "pl"); const TWO = ["", "analizy/", "analizy/zegar-cyklu/", "analizy/wskazniki/", "analizy/cykle/", "analizy/dolek-czy-szczyt/", "analizy/gospodarka/", "metodologia/", "eksperci/", "aktualnosci/"], same = [], foc = [], hid = [];
   for (const u of TWO) {

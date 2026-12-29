@@ -32,7 +32,7 @@ window.SIB_PRE={};"state.json static.json daily.json press.json home.json".split
 <link rel="stylesheet" href="assets/sib-extra.css?v=9e8f2a50c4">
 <link rel="stylesheet" href="assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="assets/sib-v2.css?v=d2ff77418c">
+<link rel="stylesheet" href="assets/sib-v2.css?v=55ee61bd06">
 <link rel="stylesheet" href="assets/sib-konto.css?v=2a5dd453cb">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -78,26 +78,27 @@ window.SIB_PRE={};"state.json static.json daily.json press.json home.json".split
 
 <p class="v-fail sib-warn" id="sib-fail" role="alert" hidden></p>
 <section id="start" class="sib-sec v-hero" aria-labelledby="v-h1">
-	<div class="v-hero-grid">
-		<div class="v-hero-l">
-			<h1 id="v-h1" data-ux-en="Is Bitcoin cheap right now?">Czy Bitcoin jest teraz tani?</h1>
-			<p class="v-promise" data-ux-en="Understand where we are in the Bitcoin cycle.">Zrozum, gdzie jesteśmy w cyklu Bitcoina.</p>
-			<div id="v-phase" class="v-phase v-skel" aria-live="polite"></div>
+	<h1 id="v-h1" data-ux-en="Is Bitcoin cheap right now?">Czy Bitcoin jest teraz tani?</h1>
+	<div class="v-hero-o">
+		<div id="v-summary"></div>
+		<div class="v-panel">
+			<div class="v-panel-t">
+				<div class="v-panel-p">
+					<div id="v-phase" class="v-phase v-skel" aria-live="polite"></div>
+					<button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span data-ux-en="Tell me when the market phase changes">Powiadom mnie o zmianie fazy rynku</span></button>
+				</div>
+				<div id="v-scores" class="v-scores v-skel"></div>
+			</div>
+			<div id="v-watch-txt" class="v-watch-txt" hidden></div>
+			<div id="v-numbers" class="v-numbers v-skel"></div>
 		</div>
-		<div id="v-scores" class="v-scores v-skel"></div>
 	</div>
-	<div id="v-numbers" class="v-numbers v-skel"></div>
-	<div class="v-mb"><div aria-live="polite"><p class="bas"><b data-ux-en="Basic view">Widok podstawowy</b> <span data-ux-en="The main conclusions in plain words.">Najważniejsze wnioski prostymi słowami.</span></p><p class="adv"><b data-ux-en="Advanced view">Widok zaawansowany</b> <span data-ux-en="Score components and weights, all indicators, conditions and charts.">Składniki i wagi wyników, wszystkie wskaźniki, warunki i wykresy.</span></p></div><span class="bas"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv" data-ux-en="Show full data">Pokaż pełne dane</button></span><span class="adv"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="basic" data-ux-en="Back to basic">Wróć do podstawowego</button></span></div>
+	<div class="v-acts"><span class="bas"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why" data-ux-en="Why this reading?">Dlaczego taka ocena?</button></span><div class="v-mb"><div aria-live="polite"><p class="bas"><b data-ux-en="Basic view">Widok podstawowy</b> <span data-ux-en="The main conclusions in plain words.">Najważniejsze wnioski prostymi słowami.</span></p><p class="adv"><b data-ux-en="Advanced view">Widok zaawansowany</b> <span data-ux-en="Score components and weights, all indicators, conditions and charts.">Składniki i wagi wyników, wszystkie wskaźniki, warunki i wykresy.</span></p></div><span class="bas"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv" data-ux-en="Show full data">Pokaż pełne dane</button></span><span class="adv"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="basic" data-ux-en="Back to basic">Wróć do podstawowego</button></span></div></div>
+	<div id="v-why" class="v-why sib-card bas" hidden></div>
 	<div id="v-comp" class="v-comp adv"></div>
 	<div id="v-press" class="v-press-go" data-press-link></div>
-	<div class="v-hero-sum">
-		<div id="v-summary"></div>
-		<div class="v-btns"><span class="bas"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why" data-ux-en="Why this reading?">Dlaczego taka ocena?</button></span><a class="sib-btn sib-ghost" href="analizy/wskazniki/" data-ux-en="See all indicators">Zobacz wszystkie wskaźniki</a><button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span data-ux-en="Tell me when the market phase changes">Powiadom mnie o zmianie fazy rynku</span></button></div>
-		<div id="v-watch-txt" class="v-watch-txt" hidden></div>
-	</div>
-	<div id="v-why" class="v-why sib-card bas" hidden></div>
-	<p class="v-note" data-ux-en="Educational material. Not investment advice or a recommendation. You can lose all the money you put in.">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Możesz stracić całość wpłaconych pieniędzy.</p>
 	<div class="v-first" id="sib-first" hidden></div>
+	<p class="v-note" data-ux-en="Educational material. Not investment advice or a recommendation. You can lose all the money you put in.">Materiał edukacyjny. Nie jest poradą inwestycyjną ani rekomendacją. Możesz stracić całość wpłaconych pieniędzy.</p>
 </section>
 
 <section id="zegar" class="sib-sec">
@@ -119,7 +120,7 @@ window.SIB_PRE={};"state.json static.json daily.json press.json home.json".split
 	<div id="v-signals" class="sib-grid2 v-skel v-skel-l"></div>
 </section>
 
-<section id="porownanie" class="sib-sec">
+<section id="porownanie" class="sib-sec adv">
 	<div class="sib-sec-head v-row"><h2 class="sib-h2" data-ux-en="This cycle versus past ones">Ten cykl na tle poprzednich</h2><a class="v-more" href="analizy/cykle/" data-ux-en="Full comparison">Pełne porównanie</a></div>
 	<div id="v-cycles" class="sib-card v-skel v-skel-l"></div>
 </section>
@@ -181,8 +182,8 @@ window.SIB_PRE={};"state.json static.json daily.json press.json home.json".split
 <script src="assets/sib-shell.js?v=afeb4a4837" defer fetchpriority="low"></script>
 <script src="assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
 <script src="assets/sib-engine.js?v=81c02589d4" defer fetchpriority="high"></script>
-<script src="assets/sib.js?v=d1054902d8" defer fetchpriority="high"></script>
-<script src="assets/sib-view.js?v=94285f5047" defer fetchpriority="high"></script>
+<script src="assets/sib.js?v=c45089f098" defer fetchpriority="high"></script>
+<script src="assets/sib-view.js?v=71eb491532" defer fetchpriority="high"></script>
 <script src="assets/sib-brief.js?v=a417296d6c" defer fetchpriority="low"></script>
 <script src="assets/sib-press.js?v=cd09769dab" defer fetchpriority="low"></script>
 <script src="assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>

@@ -1,24 +1,25 @@
 <section id="start" class="sib-sec v-hero" aria-labelledby="v-h1">
-	<div class="v-hero-grid">
-		<div class="v-hero-l">
-			<h1 id="v-h1">{{home.h1}}</h1>
-			<p class="v-promise">{{home.promise}}</p>
-			<div id="v-phase" class="v-phase v-skel" aria-live="polite"></div>
+	<h1 id="v-h1">{{home.h1}}</h1>
+	<div class="v-hero-o">
+		<div id="v-summary"></div>
+		<div class="v-panel">
+			<div class="v-panel-t">
+				<div class="v-panel-p">
+					<div id="v-phase" class="v-phase v-skel" aria-live="polite"></div>
+					<button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span>{{home.watch}}</span></button>
+				</div>
+				<div id="v-scores" class="v-scores v-skel"></div>
+			</div>
+			<div id="v-watch-txt" class="v-watch-txt" hidden></div>
+			<div id="v-numbers" class="v-numbers v-skel"></div>
 		</div>
-		<div id="v-scores" class="v-scores v-skel"></div>
 	</div>
-	<div id="v-numbers" class="v-numbers v-skel"></div>
-	<!--widok:home-->
+	<div class="v-acts"><span class="bas"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why">{{home.why}}</button></span><!--widok:home--></div>
+	<div id="v-why" class="v-why sib-card bas" hidden></div>
 	<div id="v-comp" class="v-comp adv"></div>
 	<div id="v-press" class="v-press-go" data-press-link></div>
-	<div class="v-hero-sum">
-		<div id="v-summary"></div>
-		<div class="v-btns"><span class="bas"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why">{{home.why}}</button></span><a class="sib-btn sib-ghost" href="analizy/wskazniki/">{{home.all}}</a><button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span>{{home.watch}}</span></button></div>
-		<div id="v-watch-txt" class="v-watch-txt" hidden></div>
-	</div>
-	<div id="v-why" class="v-why sib-card bas" hidden></div>
-	<p class="v-note">{{home.edu}}</p>
 	<div class="v-first" id="sib-first" hidden></div>
+	<p class="v-note">{{home.edu}}</p>
 </section>
 
 <section id="zegar" class="sib-sec">
@@ -40,7 +41,7 @@
 	<div id="v-signals" class="sib-grid2 v-skel v-skel-l"></div>
 </section>
 
-<section id="porownanie" class="sib-sec">
+<section id="porownanie" class="sib-sec adv">
 	<div class="sib-sec-head v-row"><h2 class="sib-h2">{{home.cyc.h}}</h2><a class="v-more" href="analizy/cykle/">{{home.cyc.more}}</a></div>
 	<div id="v-cycles" class="sib-card v-skel v-skel-l"></div>
 </section>

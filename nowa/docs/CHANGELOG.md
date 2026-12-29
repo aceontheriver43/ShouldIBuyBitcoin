@@ -1,9 +1,15 @@
 # Changelog
 
-## 2.11.0-beta (29.12.2026)
+## 2.12.0-beta (29.12.2026)
 - Nowi eksperci: Maciej Tomczyk i Gotowy na Krypto. 321 Crypto był już w katalogu, ma teraz potwierdzony kanał i wyższą pozycję.
 - Lista „Twoi eksperci” z boku strony Eksperci, na telefonie jako pasek u góry. Kliknięcie osoby pokazuje jej filmy.
 - „Tydzień Twoich ekspertów” na stronie Eksperci i w raporcie Premium: tylko obserwowane osoby, tylko po zalogowaniu. Punkty pochodzą z rozdziałów i opisów w RSS YouTube (`data/week.json`, `assets/sib-week.js`). Bez AI, bez napisów i bez zgadywania treści.
+
+## 2.11.0-beta (29.12.2026)
+- Pulpit od nowa ułożony: pytanie, odpowiedź jednym akapitem, jeden panel (faza, dwa wyniki, trzy liczby) i najwyżej dwa przyciski. Porównanie cykli na pulpicie tylko w widoku zaawansowanym.
+- Część darmowa ma pomarańczowy gradient (nagłówki, przyciski, paski, karty), Premium zostaje złote. Zamiast monety w tle jest spokojna poświata.
+- Nagłówek ma szerokość treści i jeden wiersz od 1200 px. Przełącznik widoku na komputerze jest tylko nad treścią.
+- Oba wyniki mają te same nazwy i kolory na pulpicie i w Analizach.
 
 ## 2.10.0-beta (29.12.2026)
 - Narzędzia Premium (plan DCA, plan wyjścia, symulator, PIT-38, import, raport, checklista) są tylko dla zalogowanych. Dane zapisane wcześniej w przeglądarce zostają i można je pobrać bez logowania. Zamek działa po stronie przeglądarki.

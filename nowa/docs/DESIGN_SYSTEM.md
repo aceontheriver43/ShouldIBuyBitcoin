@@ -34,3 +34,9 @@ Nagłówek i wynik nigdy nie mają tego samego koloru.
 - Treść tylko dla zaawansowanych dostaje klasę `adv`. Widok podstawowy ma zostać zrozumiały bez niej.
 - Treść tylko dla widoku podstawowego dostaje klasę `bas`. Strona z dwoma widokami ma w źródle `<!--widok:KLUCZ-->` i teksty `mb.KLUCZ.b` oraz `mb.KLUCZ.a`; bez tego znacznika przełącznik się na niej nie pokazuje. Różnica ma być widoczna na pierwszym ekranie.
 - Bez poleceń „kup” i „sprzedaj”, bez gwarancji. Przy odczycie zawsze data i źródło.
+
+## Część darmowa i Premium
+- Darmowe: `--sun` (nagłówki, stopnie w pikselach) i `--sun-b` (przyciski, paski), od #FFC163 przez #FF962B do #F4641E. Premium: `--gold` tylko w `.sib-apppage`.
+- Gradient mają nagłówki stron i sekcji, główny przycisk i wypełnienia pasków. Wyniki zostają białe, treść jasnoszara.
+- Pulpit: jeden panel zamiast wielu kart, jedna największa rzecz (faza), najwyżej dwa przyciski obok siebie. Nowy element na pierwszym ekranie wymaga usunięcia innego.
+- Nagłówek, treść i stopka mają tę samą lewą krawędź.
