@@ -32,7 +32,7 @@ window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(functio
 <link rel="stylesheet" href="../../assets/sib-extra.css?v=9e8f2a50c4">
 <link rel="stylesheet" href="../../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../../assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="../../assets/sib-v2.css?v=93a846af35">
+<link rel="stylesheet" href="../../assets/sib-v2.css?v=d2ff77418c">
 <link rel="stylesheet" href="../../assets/sib-konto.css?v=2a5dd453cb">
 <link rel="manifest" href="../../manifest.webmanifest">
 </head>
@@ -86,10 +86,11 @@ window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(functio
 </div></nav>
 
 <p class="v-fail sib-warn" id="sib-fail" role="alert" hidden></p>
-<header class="v-head"><h1 data-ux-en="Economy and calendar">Gospodarka i kalendarz</h1><p class="sib-lead" data-ux-en="US interest rates and inflation plus the next important dates. The 18-year cycle is a hypothesis, not a crisis calendar.">Stopy procentowe i inflacja w USA oraz najbliższe ważne daty. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.</p></header>
+<header class="v-head"><h1 data-ux-en="Economy and calendar">Gospodarka i kalendarz</h1><p class="sib-lead" data-ux-en="US interest rates and inflation, plus the next important dates.">Stopy procentowe i inflacja w USA oraz najbliższe ważne daty.</p></header>
 <section class="sib-sec">
+	<div class="v-mb"><div aria-live="polite"><p class="bas"><b data-ux-en="Basic view">Widok podstawowy</b> <span data-ux-en="Key readings and the next dates.">Najważniejsze odczyty i najbliższe daty.</span></p><p class="adv"><b data-ux-en="Advanced view">Widok zaawansowany</b> <span data-ux-en="Plus the 18-year cycle, crisis history and authors&#x27; views.">Dodatkowo cykl 18-letni, historia kryzysów i opinie autorów.</span></p></div><span class="bas"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv" data-ux-en="Show full data">Pokaż pełne dane</button></span><span class="adv"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="basic" data-ux-en="Back to basic">Wróć do podstawowego</button></span></div>
+	<div id="sib-macro" class="sib-mb"></div>
 	<div class="sib-card" id="ev-cal"></div>
-	<div id="sib-macro" class="sib-mt"></div>
 </section>
 
 </main>
@@ -132,12 +133,12 @@ window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(functio
 </div>
 </div>
 <script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "../../data/state.json", "static": "../../data/static.json", "history": "../../data/history.json", "news": "../../data/news.json", "home": "../../data/home.json", "root": "../../", "assets": "../../assets/", "privacy": "../../prawne/prywatnosc.html", "page": "macro", "accounts": {"url": "https://uyircvfkoihumvpayvxv.supabase.co", "key": "sb_publishable_T7VVABJJTX0shMOBKY2vkA_s94xHhfI", "google": "99151855167-svkujsecfj7lm2bf9od53ncni7gv5aed.apps.googleusercontent.com"}};</script>
-<script src="../../assets/sib-shell.js?v=08d52cec2c" defer fetchpriority="low"></script>
+<script src="../../assets/sib-shell.js?v=afeb4a4837" defer fetchpriority="low"></script>
 <script src="../../assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
 <script src="../../assets/sib-engine.js?v=81c02589d4" defer fetchpriority="high"></script>
-<script src="../../assets/sib.js?v=9e325c8261" defer fetchpriority="high"></script>
-<script src="../../assets/sib-view.js?v=fb8c983805" defer fetchpriority="high"></script>
-<script src="../../assets/sib-brief.js?v=328656a837" defer fetchpriority="low"></script>
+<script src="../../assets/sib.js?v=e36d8feb93" defer fetchpriority="high"></script>
+<script src="../../assets/sib-view.js?v=94285f5047" defer fetchpriority="high"></script>
+<script src="../../assets/sib-brief.js?v=a417296d6c" defer fetchpriority="low"></script>
 <script src="../../assets/sib-press.js?v=cd09769dab" defer fetchpriority="low"></script>
 <script src="../../assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
 <script src="../../assets/sib-notes.js?v=452828c937" defer fetchpriority="low"></script>

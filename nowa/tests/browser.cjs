@@ -56,7 +56,7 @@ const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || inf
   await p.reload(); await p.waitForTimeout(500); check("widok pamiętany po odświeżeniu", await p.evaluate(() => document.documentElement.dataset.mode === "adv"));
   await p.click('.v-ck-b [data-ph="bear"]'); check("kliknięcie fazy zmienia opis", (await p.innerText(".v-pinfo h3")) === "Bessa"); check("fokus zostaje na fazie", await p.evaluate(() => document.activeElement.dataset.ph === "bear"));
   await p.click('path[data-ph="dist"]', { force: true, position: { x: 5, y: 40 } }).catch(() => {}); await p.locator('path[data-ph="bull"]').dispatchEvent("click"); check("klik w łuk zegara", (await p.innerText(".v-pinfo h3")) === "Hossa");
-  await p.click("[data-why]"); check("„Dlaczego taka ocena?”", await p.isVisible("#v-why .v-why-l"));
+  await p.click('.v-mb [data-set-mode="basic"]'); await p.click("[data-why]"); check("„Dlaczego taka ocena?”", await p.isVisible("#v-why .v-why-l"));
   await p.click("[data-watch]"); await p.click("[data-watch-set=on]"); check("zapamiętanie fazy", await p.evaluate(() => !!JSON.parse(localStorage.getItem("sib:phase-watch")).ph));
   await p.evaluate(() => localStorage.setItem("sib:phase-watch", JSON.stringify({ ph: "bull", d: "2026-10-01" }))); await p.reload(); await p.waitForTimeout(700); check("komunikat o zmianie fazy", await p.isVisible(".v-changed")); await p.click("[data-watch-ok]"); check("komunikat znika", !(await p.isVisible(".v-changed")));
   await p.click(".v-lang"); check("EN bez przeładowania", (await p.innerText("#v-h1")) === "Is Bitcoin cheap right now?" && /Accumulation|market|Unclear/i.test(await p.innerText("#v-phase")));
@@ -97,6 +97,20 @@ const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || inf
   /* oś nastrojów: kropka w miejscu odczytu */
   p = await open(390, "pl"); await p.goto(BASE); await p.waitForTimeout(700); const fgx = await p.evaluate(() => { const t = document.querySelector(".v-fgx"), a = t.getBoundingClientRect(), i = t.firstElementChild.getBoundingClientRect(); return [100 * i.width / a.width, parseFloat(t.closest("div").querySelector("dd b").textContent)]; });
   check("nastroje: kropka na osi zgodna z liczbą", Math.abs(fgx[0] - fgx[1]) < 1, fgx); await p.context().close();
+  /* widok podstawowy i zaawansowany: różnica na każdej stronie z przełącznikiem, brak przełącznika tam, gdzie nic nie zmienia */
+  p = await open(1280, "pl"); const TWO = ["", "analizy/", "analizy/zegar-cyklu/", "analizy/wskazniki/", "analizy/cykle/", "analizy/dolek-czy-szczyt/", "analizy/gospodarka/", "metodologia/", "eksperci/", "aktualnosci/"], same = [], foc = [], hid = [];
+  for (const u of TWO) {
+    await p.goto(BASE + u); await p.waitForTimeout(900); const txt = () => p.evaluate(() => document.querySelector("main").innerText.length), t0 = await txt();
+    await p.click('.v-mb [data-set-mode="adv"]'); await p.waitForTimeout(150); const t1 = await txt(), f1 = await p.evaluate(() => document.activeElement.dataset.setMode);
+    if (t1 - t0 < (u === "aktualnosci/" ? 100 : 400)) same.push([u, t0, t1]); if (await p.evaluate(() => [...document.querySelectorAll("main canvas")].some(c => c.offsetParent && c.offsetWidth < 200))) same.push([u, "wykres"]);
+    await p.click('.v-mb [data-set-mode="basic"]'); await p.waitForTimeout(100); if (f1 !== "basic" || await p.evaluate(() => document.activeElement.dataset.setMode) !== "adv" || await txt() !== t0) foc.push(u);
+  }
+  check("dwa widoki różnią się na każdej stronie z przełącznikiem", !same.length, same); check("przełączenie zachowuje fokus i wraca do tego samego", !foc.length, foc);
+  for (const u of PAGES.filter(x => !TWO.includes(x))) { await p.goto(BASE + u); if (await p.locator("[data-set-mode]:visible").count()) hid.push(u); }
+  check("bez przełącznika tam, gdzie nic nie zmienia", !hid.length, hid);
+  await p.goto(BASE); await p.waitForTimeout(700); await p.click('.v-mb [data-set-mode="adv"]');
+  const sums = await p.evaluate(() => [...document.querySelectorAll("#v-comp tbody")].map(b => { const r = [...b.rows]; return [+r[0].querySelector("b").textContent, r.slice(1).reduce((a, x) => a + (parseFloat(x.cells[3].textContent.replace(",", ".")) || 0), 0)]; }));
+  check("tabela składników sumuje się do wyniku", sums.length === 2 && sums.every(q => Math.abs(q[0] - q[1]) <= 1), sums); await p.context().close();
   /* poranna prasówka */
   const ED = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../data/press.json"), "utf8")), PR = "aktualnosci/prasowka/", body = j => r => r.fulfill({ contentType: "application/json", body: JSON.stringify(j) });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Warsaw" }), e0 = { ...ED.editions[0], id: today, at: new Date().toISOString() };

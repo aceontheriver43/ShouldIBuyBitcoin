@@ -41,8 +41,8 @@
   window.SIB_MODE = { get: function () { return mode; }, set: setMode };
   root.addEventListener("click", function (e) {
     var b = e.target.closest("[data-set-mode]"); if (!b) return;
-    var from = b.closest("[data-adv-hint]"); setMode(b.getAttribute("data-set-mode"));
-    var n = from && from.nextElementSibling; if (n) { n.tabIndex = -1; n.focus({ preventScroll: true }); }
+    var bar = b.closest(".v-mb"), top0 = bar && bar.getBoundingClientRect().top; setMode(b.getAttribute("data-set-mode"));
+    if (bar) { var o = bar.querySelector('[data-set-mode="' + (mode === "adv" ? "basic" : "adv") + '"]'); if (o) o.focus({ preventScroll: true }); window.scrollBy(0, bar.getBoundingClientRect().top - top0); }
   });
   paintMode();
 

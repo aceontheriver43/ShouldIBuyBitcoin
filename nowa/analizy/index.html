@@ -32,7 +32,7 @@ window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(functio
 <link rel="stylesheet" href="../assets/sib-extra.css?v=9e8f2a50c4">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="../assets/sib-v2.css?v=93a846af35">
+<link rel="stylesheet" href="../assets/sib-v2.css?v=d2ff77418c">
 <link rel="stylesheet" href="../assets/sib-konto.css?v=2a5dd453cb">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
@@ -88,12 +88,12 @@ window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(functio
 <p class="v-fail sib-warn" id="sib-fail" role="alert" hidden></p>
 <header class="v-head"><h1 data-ux-en="Market overview">Przegląd rynku</h1><p class="sib-lead" data-ux-en="Two 0–100 scores, the price and the history of the reading. Scores compare today with the past; they are not a probability of profit.">Dwa wyniki 0–100, cena i historia oceny. Wyniki porównują dziś z przeszłością i nie są prawdopodobieństwem zysku.</p></header>
 <section class="sib-sec" id="wyniki">
-	<div id="br-brief" class="sib-mb"></div>
+	<div class="v-mb"><div aria-live="polite"><p class="bas"><b data-ux-en="Basic view">Widok podstawowy</b> <span data-ux-en="Two scores, the reasons behind them and a chart.">Dwa wyniki, ich powody i wykres.</span></p><p class="adv"><b data-ux-en="Advanced view">Widok zaawansowany</b> <span data-ux-en="Components, weights, daily changes and the full score history.">Składniki, wagi, zmiany dzienne i pełna historia wyniku.</span></p></div><span class="bas"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv" data-ux-en="Show full data">Pokaż pełne dane</button></span><span class="adv"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="basic" data-ux-en="Back to basic">Wróć do podstawowego</button></span></div>
+	<div id="br-brief" class="sib-mb adv"></div>
 	<div class="sib-hint" data-hint="rynek" hidden></div>
 	<div class="sib-grid2"><div class="sib-card" id="sib-scores"></div><div class="sib-card" id="sib-price-card"></div></div>
-	<div class="sib-card sib-mt rh-card" id="rh-hist"></div>
-	<div class="v-adv-hint" data-adv-hint><p data-ux-en="Weights, thresholds and dates of every component are in the advanced view.">Wagi, progi i daty każdego składnika są w widoku zaawansowanym.</p><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv" data-ux-en="Turn on the advanced view">Włącz widok zaawansowany</button></div>
 	<div class="adv sib-mt" id="sib-market-details"></div>
+	<div class="sib-card sib-mt rh-card" id="rh-hist"></div>
 </section>
 <section class="sib-sec" id="dalej"><h2 class="sib-h2" data-ux-en="Look closer">Sprawdź dokładniej</h2>
 	<div class="v-links">
@@ -146,12 +146,12 @@ window.SIB_PRE={};"state.json static.json daily.json".split(" ").forEach(functio
 </div>
 </div>
 <script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "../data/state.json", "static": "../data/static.json", "history": "../data/history.json", "news": "../data/news.json", "home": "../data/home.json", "root": "../", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "page": "analysis", "accounts": {"url": "https://uyircvfkoihumvpayvxv.supabase.co", "key": "sb_publishable_T7VVABJJTX0shMOBKY2vkA_s94xHhfI", "google": "99151855167-svkujsecfj7lm2bf9od53ncni7gv5aed.apps.googleusercontent.com"}};</script>
-<script src="../assets/sib-shell.js?v=08d52cec2c" defer fetchpriority="low"></script>
+<script src="../assets/sib-shell.js?v=afeb4a4837" defer fetchpriority="low"></script>
 <script src="../assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
 <script src="../assets/sib-engine.js?v=81c02589d4" defer fetchpriority="high"></script>
-<script src="../assets/sib.js?v=9e325c8261" defer fetchpriority="high"></script>
-<script src="../assets/sib-view.js?v=fb8c983805" defer fetchpriority="high"></script>
-<script src="../assets/sib-brief.js?v=328656a837" defer fetchpriority="low"></script>
+<script src="../assets/sib.js?v=e36d8feb93" defer fetchpriority="high"></script>
+<script src="../assets/sib-view.js?v=94285f5047" defer fetchpriority="high"></script>
+<script src="../assets/sib-brief.js?v=a417296d6c" defer fetchpriority="low"></script>
 <script src="../assets/sib-press.js?v=cd09769dab" defer fetchpriority="low"></script>
 <script src="../assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
 <script src="../assets/sib-notes.js?v=452828c937" defer fetchpriority="low"></script>

@@ -82,6 +82,14 @@ def accounts_on(cfg):
     return a if a.get("url") and a.get("key") else None
 
 
+def modebar(m):
+    """Pasek „Widok podstawowy / zaawansowany”. Strona bez niego nie ma dwóch widoków, więc nie pokazuje też przełącznika."""
+    k = m[1]
+    return ('<div class="v-mb"><div aria-live="polite"><p class="bas"><b>{{mb.b}}</b> <span>{{mb.%s.b}}</span></p><p class="adv"><b>{{mb.a}}</b> <span>{{mb.%s.a}}</span></p></div>'
+            '<span class="bas"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv">{{mb.toa}}</button></span>'
+            '<span class="adv"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="basic">{{mb.tob}}</button></span></div>') % (k, k)
+
+
 def render(page, cfg, tr):
     path = page["path"]
     root = rel_root(path)
@@ -104,11 +112,12 @@ def render(page, cfg, tr):
         js[k] = root + cfg["js"][k]
     if accounts:
         js["accounts"] = accounts
+    body = re.sub(r"<!--widok:([a-z]+)-->", modebar, read("pages", page["src"]))
     rep = {
         "TITLE": html.escape(title), "DESC": html.escape(desc), "URL": SITE + path, "SITE": SITE,
         "OGTITLE": html.escape(page.get("og", title)), "ROBOTS": '<meta name="robots" content="noindex">' if NOINDEX else "",
         "LD": json.dumps(ld(page), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
-        "CRUMBS": crumbs, "SUBNAV": sub, "BODY": read("pages", page["src"]), "SCRIPTS": scripts, "BODYCLASS": page.get("cls", ""), "PRE": preload(page),
+        "CRUMBS": crumbs, "SUBNAV": sub, "BODY": body, "SCRIPTS": scripts, "BODYCLASS": (page.get("cls", "") + ("" if "v-mb" in body else " v-nomode")).strip(), "PRE": preload(page),
         "MAINCLASS": page.get("main", ""), "CFG": json.dumps(js, ensure_ascii=False).replace("</", "<\\/"), "PAGE": page["id"],
         "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"] + (["sib-konto.css"] if accounts else []) + page.get("css", [])),
     }

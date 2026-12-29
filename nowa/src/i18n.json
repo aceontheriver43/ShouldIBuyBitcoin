@@ -87,10 +87,6 @@
   "Zaawansowany",
   "Advanced"
  ],
- "mode.turn": [
-  "Włącz widok zaawansowany",
-  "Turn on the advanced view"
- ],
  "currency": [
   "Waluta",
   "Currency"
@@ -199,10 +195,6 @@
   "Dwa wyniki 0–100, cena i historia oceny. Wyniki porównują dziś z przeszłością i nie są prawdopodobieństwem zysku.",
   "Two 0–100 scores, the price and the history of the reading. Scores compare today with the past; they are not a probability of profit."
  ],
- "an.adv": [
-  "Wagi, progi i daty każdego składnika są w widoku zaawansowanym.",
-  "Weights, thresholds and dates of every component are in the advanced view."
- ],
  "an.next.h": [
   "Sprawdź dokładniej",
   "Look closer"
@@ -244,8 +236,8 @@
   "Indicators"
  ],
  "ind.lead": [
-  "Każdy wskaźnik z odczytem, prostym wyjaśnieniem, ograniczeniami, źródłem i datą. Na dole są te, których dziś nie pokazujemy, i powody.",
-  "Every indicator with its reading, a plain explanation, limits, source and date. At the bottom are the ones we do not show today, and why."
+  "Każdy wskaźnik z odczytem, prostym wyjaśnieniem, źródłem i datą.",
+  "Each indicator with its reading, a plain explanation, source and date."
  ],
  "cy.h1": [
   "Porównanie cykli",
@@ -268,8 +260,8 @@
   "Economy and calendar"
  ],
  "mc.lead": [
-  "Stopy procentowe i inflacja w USA oraz najbliższe ważne daty. Cykl 18-letni to hipoteza, nie kalendarz kryzysu.",
-  "US interest rates and inflation plus the next important dates. The 18-year cycle is a hypothesis, not a crisis calendar."
+  "Stopy procentowe i inflacja w USA oraz najbliższe ważne daty.",
+  "US interest rates and inflation, plus the next important dates."
  ],
  "ex.h1": [
   "Eksperci",
@@ -718,5 +710,101 @@
  "pn.t5d": [
   "Notatki z filmów, zapisane filmy i przypomnienia",
   "Video notes, saved videos and reminders"
+ ],
+ "mb.home.b": [
+  "Najważniejsze wnioski prostymi słowami.",
+  "The main conclusions in plain words."
+ ],
+ "mb.home.a": [
+  "Składniki i wagi wyników, wszystkie wskaźniki, warunki i wykresy.",
+  "Score components and weights, all indicators, conditions and charts."
+ ],
+ "mb.analysis.b": [
+  "Dwa wyniki, ich powody i wykres.",
+  "Two scores, the reasons behind them and a chart."
+ ],
+ "mb.analysis.a": [
+  "Składniki, wagi, zmiany dzienne i pełna historia wyniku.",
+  "Components, weights, daily changes and the full score history."
+ ],
+ "mb.clock.b": [
+  "Gdzie jesteśmy w cyklu i co to znaczy.",
+  "Where we are in the cycle and what it means."
+ ],
+ "mb.clock.a": [
+  "Liczby dni, warunki zmiany fazy, tabela historii i ograniczenia.",
+  "Day counts, phase change conditions, the history table and limits."
+ ],
+ "mb.indicators.b": [
+  "Sześć najważniejszych wskaźników i jak je czytać.",
+  "The six main indicators and how to read them."
+ ],
+ "mb.indicators.a": [
+  "Wszystkie wskaźniki, punkty, wagi, progi i ograniczenia.",
+  "All indicators, points, weights, thresholds and limits."
+ ],
+ "mb.cycles.b": [
+  "Jeden wykres i najważniejsze porównania.",
+  "One chart and the main comparisons."
+ ],
+ "mb.cycles.a": [
+  "Punkt odniesienia i skala wykresu, halvingi, tabele i scenariusze.",
+  "Chart reference point and scale, halvings, tables and scenarios."
+ ],
+ "mb.signals.b": [
+  "Ile warunków z dawnych dołków i szczytów jest dziś spełnionych.",
+  "How many conditions from past lows and tops are met today."
+ ],
+ "mb.signals.a": [
+  "Dodatkowo dokładne porównanie z każdym dawnym dołkiem.",
+  "Plus an exact comparison with every past low."
+ ],
+ "mb.macro.b": [
+  "Najważniejsze odczyty i najbliższe daty.",
+  "Key readings and the next dates."
+ ],
+ "mb.macro.a": [
+  "Dodatkowo cykl 18-letni, historia kryzysów i opinie autorów.",
+  "Plus the 18-year cycle, crisis history and authors' views."
+ ],
+ "mb.method.b": [
+  "Co liczymy, jak powstają punkty i czego nie wiemy.",
+  "What we calculate, how points work and what we do not know."
+ ],
+ "mb.method.a": [
+  "Pełne wzory, wagi, progi, reguły faz i test na historii.",
+  "Full formulas, weights, thresholds, phase rules and the backtest."
+ ],
+ "mb.experts.b": [
+  "Najnowsze filmy i lista osób, które obserwujesz.",
+  "Latest videos and the people you follow."
+ ],
+ "mb.experts.a": [
+  "Więcej filmów, trafność dawnych prognoz i notatki redakcji.",
+  "More videos, the record of past forecasts and editorial notes."
+ ],
+ "mb.news.b": [
+  "Najważniejsze wiadomości z ostatnich dni.",
+  "The most important news of recent days."
+ ],
+ "mb.news.a": [
+  "Sortowanie, wybór źródeł i punktacja ważności każdej wiadomości.",
+  "Sorting, source selection and the importance score of each story."
+ ],
+ "mb.b": [
+  "Widok podstawowy",
+  "Basic view"
+ ],
+ "mb.a": [
+  "Widok zaawansowany",
+  "Advanced view"
+ ],
+ "mb.toa": [
+  "Pokaż pełne dane",
+  "Show full data"
+ ],
+ "mb.tob": [
+  "Wróć do podstawowego",
+  "Back to basic"
  ]
 }

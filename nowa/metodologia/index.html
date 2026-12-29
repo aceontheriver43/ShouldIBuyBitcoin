@@ -32,7 +32,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <link rel="stylesheet" href="../assets/sib-extra.css?v=9e8f2a50c4">
 <link rel="stylesheet" href="../assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="../assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="../assets/sib-v2.css?v=93a846af35">
+<link rel="stylesheet" href="../assets/sib-v2.css?v=d2ff77418c">
 <link rel="stylesheet" href="../assets/sib-konto.css?v=2a5dd453cb">
 <link rel="manifest" href="../manifest.webmanifest">
 </head>
@@ -91,6 +91,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 
 <div class="sib-risk"><b>Najważniejsze.</b> Wyniki 0–100 to nie prawdopodobieństwo zysku, nie prognoza ceny i nie rekomendacja kupna ani sprzedaży. Pokazują tylko, jak dzisiejsze odczyty wypadają na tle historii bitcoina. Historia obejmuje 3–4 cykle, czyli bardzo małą próbę.</div>
 
+<div class="v-mb"><div aria-live="polite"><p class="bas"><b data-ux-en="Basic view">Widok podstawowy</b> <span data-ux-en="What we calculate, how points work and what we do not know.">Co liczymy, jak powstają punkty i czego nie wiemy.</span></p><p class="adv"><b data-ux-en="Advanced view">Widok zaawansowany</b> <span data-ux-en="Full formulas, weights, thresholds, phase rules and the backtest.">Pełne wzory, wagi, progi, reguły faz i test na historii.</span></p></div><span class="bas"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="adv" data-ux-en="Show full data">Pokaż pełne dane</button></span><span class="adv"><button type="button" class="sib-btn sib-ghost sib-btn-sm" data-set-mode="basic" data-ux-en="Back to basic">Wróć do podstawowego</button></span></div>
 <p class="v-plonly sib-risk" lang="en" hidden>This page is available in Polish only for now. The scores compare today with Bitcoin’s own history. They are not a forecast or a recommendation.</p>
 
 <h2>1. Co pokazujemy</h2>
@@ -102,6 +103,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 </ul>
 <p>Dwa wyniki celowo nie są sumowane. Mogą być jednocześnie wysokie: bitcoin bywa tani właśnie wtedy, gdy otoczenie jest najtrudniejsze.</p>
 
+<div class="adv">
 <h2>2. Wynik „Atrakcyjność historyczna”</h2>
 <div class="mt-wrap"><table class="mt">
 <tr><th>Wskaźnik</th><th>Definicja i wzór</th><th>Źródło</th><th>Waga</th><th>0 pkt przy</th><th>100 pkt przy</th><th>Ważny do</th></tr>
@@ -112,7 +114,9 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <tr><td>Cena vs średnia 200 tygodni</td><td>(cena / średnia z 1400 dziennych zamknięć − 1) × 100%</td><td>obliczenie własne z cen Bitstamp</td><td>7,6</td><td>+150%</td><td>−30%</td><td>14 dni</td></tr>
 </table></div>
 <p class="sib-small">Puell Multiple liczymy sami, bo nie mamy licencji na komercyjne dane on-chain. Zakładamy teoretyczne 144 bloki dziennie, a nie faktyczną liczbę bloków, i pomijamy opłaty transakcyjne. Dlatego to szacunek. Na latach 2018–2026 jego przebieg jest bardzo zbliżony do wersji liczonej z faktycznej emisji (korelacja 0,97), ale pojedyncze dni mogą się różnić o kilkanaście procent.</p>
+</div>
 
+<div class="adv">
 <h2>3. Wynik „Ryzyko”</h2>
 <div class="mt-wrap"><table class="mt">
 <tr><th>Wskaźnik</th><th>Definicja</th><th>Źródło</th><th>Waga</th><th>0 pkt przy</th><th>100 pkt przy</th><th>Ważny do</th></tr>
@@ -122,6 +126,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <tr><td>Strategy: cena vs średni koszt</td><td>(1 − cena / średni koszt BTC spółki Strategy) × 100%</td><td>strategy.com, wpisywane ręcznie</td><td>10</td><td>−50%</td><td>+30%</td><td>30 dni</td></tr>
 </table></div>
 <p class="sib-small">Od wersji 1.1 wynik ryzyka ma tylko cztery wejścia. Przepływy ETF, spread obligacji high yield, open interest i funding usunęliśmy, bo nie mamy licencji na publikację tych danych. Przez to wynik ryzyka jest uboższy niż w wersji 1.0 i mocniej zależy od trendu ceny.</p>
+</div>
 
 <h2>4. Jak z odczytu robimy punkty</h2>
 <p>Każdy odczyt przeliczamy liniowo na 0–100 między dwoma progami z tabel. Wartości poza progami przycinamy do 0 albo 100. Wynik to średnia ważona punktów, ale tylko z tych wskaźników, które mają aktualny odczyt. Wagi brakujących wskaźników nie przechodzą na pozostałe w ukryty sposób: strona zawsze pokazuje, jaki procent wag był dostępny.</p>
@@ -132,9 +137,12 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <li><b>Częstotliwość.</b> Cenę i wskaźniki rynkowe serwer pobiera mniej więcej co godzinę, czasem z opóźnieniem kilku godzin. Przy cenie zawsze widać, kiedy została pobrana. CPI zmienia się raz w miesiącu, EFFR codziennie w dni robocze.</li>
 </ul>
 
+<div class="adv">
 <h2>5. Skąd te wagi</h2>
 <p>Wagi ustaliliśmy ręcznie w wersji 1.0, na podstawie tego, które wskaźniki najczęściej towarzyszyły dawnym dołkom i szczytom. Nie były dopasowywane do danych przez optymalizację, żeby uniknąć „dopasowania do historii”. W wersjach 1.1 i 1.2 nie zmieniliśmy wag pozostałych wskaźników. Test wrażliwości pokazuje, że zmiana dowolnej wagi o ±20% przesuwa wynik średnio o mniej niż 1 punkt, a najwyżej o 4 punkty.</p>
+</div>
 
+<div class="adv">
 <h2>6. Szacowana faza rynku</h2>
 <div class="mt-wrap"><table class="mt">
 <tr><th>Faza</th><th>Reguła</th></tr>
@@ -145,10 +153,14 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <tr><td>Bessa</td><td>pozostałe przypadki ze spadkiem co najmniej 40%</td></tr>
 </table></div>
 <p>Faza liczona dzień po dniu potrafi przeskakiwać tam i z powrotem, gdy odczyt jest blisko progu. W teście na latach 2015–2026 dzienne reguły dały 242 zmiany fazy. Gdy liczymy zmianę dopiero po 14 dniach w nowej fazie, zostaje 31 zmian. Dlatego w historii faz pokazujemy fazy potwierdzone (co najmniej 14 dni), a dzisiejszą fazę zawsze jako szacunek.</p>
+</div>
 
+<div class="adv">
 <h2>7. Czy dwa wyniki mierzą różne rzeczy</h2>
 <p>Częściowo. „Atrakcyjność” opiera się na głębokości i długości spadku, nastrojach i przychodach górników. „Ryzyko” opiera się na polityce pieniężnej, inflacji i krótszym trendzie ceny. Oba wyniki zawierają jednak składniki liczone z ceny, więc nie są w pełni niezależne. Nie mamy wiarygodnej historii wyniku ryzyka (część danych nie ma darmowej historii), dlatego nie możemy jeszcze policzyć, jak bardzo są ze sobą powiązane. Zapisujemy go codziennie od grudnia 2026.</p>
+</div>
 
+<div class="adv">
 <h2>8. Test na historii (2015–2026)</h2>
 <p>Każdy dzień od 1.01.2015 policzyliśmy tym samym silnikiem co na żywo, tylko z danych dostępnych tamtego dnia (bez zaglądania w przyszłość). Wynik ryzyka nie ma historii, więc test dotyczy tylko „Atrakcyjności”. Fear &amp; Greed istnieje od lutego 2018, wcześniejsze dni liczą się bez niego.</p>
 <div class="mt-wrap"><table class="mt">
@@ -166,6 +178,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <li><b>Okres rozwojowy i walidacyjny.</b> W latach 2015–2019 związek wyniku z ceną rok później był praktycznie zerowy (korelacja −0,06), w latach 2020–2026 umiarkowany (0,49). Wynik nie działał tak samo w każdym cyklu.</li>
 </ul>
 <p>Pełny opis testu, w tym wrażliwość na wagi i brakujące dane, jest w dokumentacji projektu (<code>docs/METHODOLOGY_BACKTEST.md</code>).</p>
+</div>
 
 <h2>9. Ograniczenia</h2>
 <ul>
@@ -176,6 +189,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <li>Strona nie zna Twojej sytuacji finansowej. Decyzje podejmujesz sam, na własne ryzyko.</li>
 </ul>
 
+<div class="adv">
 <h2>10. Historia wersji</h2>
 <div class="mt-wrap"><table class="mt">
 <tr><th>Wersja</th><th>Od</th><th>Co się zmieniło i dlaczego</th></tr>
@@ -184,6 +198,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 <tr><td>1.0</td><td>do 15.12.2026</td><td>Pierwsza wersja: 6 wskaźników atrakcyjności (z MVRV o wadze 32,3) i 8 wskaźników ryzyka.</td></tr>
 </table></div>
 <p class="sib-small">Każda zmiana wag, progów albo listy wskaźników dostaje nowy numer wersji i wpis w tej tabeli. Drobne poprawki opisów nie zmieniają numeru.</p>
+</div>
 
 
 </main>
@@ -226,7 +241,7 @@ window.SIB_PRE={};"".split(" ").forEach(function(f){if(!f||!window.fetch)return;
 </div>
 </div>
 <script>window.SIB_CFG={"mode": "static", "stamp": "", "pwa": false, "wlApi": "", "feedback": {"endpoint": "https://script.google.com/macros/s/AKfycbx6rGL2xcVY1rIEkQkVt5R4uMEt3dbHAjjieqSfSqTVsZ12TKxGjff0rgbfqFlnjg1OoQ/exec", "backend": "gas", "version": "beta-1", "analytics": false, "waitlist": true}, "promo": {"enabled": false, "pl": {"title": "Pierwszy rok Premium za darmo dla pierwszych 100 osób z listy", "text": "Dotyczy osób zapisanych przed startem aplikacji. Szczegółowe warunki w regulaminie."}, "en": {"title": "First year of Premium free for the first 100 people on the list", "text": "For people who join before the app launches. Full terms in the regulations."}}, "version": "2.3.0-beta", "state": "../data/state.json", "static": "../data/static.json", "history": "../data/history.json", "news": "../data/news.json", "home": "../data/home.json", "root": "../", "assets": "../assets/", "privacy": "../prawne/prywatnosc.html", "page": "method", "accounts": {"url": "https://uyircvfkoihumvpayvxv.supabase.co", "key": "sb_publishable_T7VVABJJTX0shMOBKY2vkA_s94xHhfI", "google": "99151855167-svkujsecfj7lm2bf9od53ncni7gv5aed.apps.googleusercontent.com"}};</script>
-<script src="../assets/sib-shell.js?v=08d52cec2c" defer fetchpriority="low"></script>
+<script src="../assets/sib-shell.js?v=afeb4a4837" defer fetchpriority="low"></script>
 <script src="../assets/sib-pricing.js?v=f7e9b75310" defer fetchpriority="high"></script>
 <script src="../assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
 <script src="../assets/sib-extra.js?v=8e391b31d5" defer fetchpriority="low"></script>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.0-beta (29.12.2026)
+- Widok podstawowy i zaawansowany naprawdę się różnią na 10 stronach. Podstawowy: krótkie wnioski i kilka wskaźników. Zaawansowany: tabela składników i wag, wszystkie wskaźniki, progi, warunki, historia i ustawienia wykresów.
+- Pasek na górze strony mówi, który widok jest włączony i co pokazuje drugi. Przełącznik znika tam, gdzie nic nie zmienia.
+
 ## 2.8.0-beta (29.12.2026)
 - Testowe Premium: każde konto dostaje 30 dni od pierwszego logowania. Daty ustala baza (tabela `premium`, funkcja `my_premium`), strona tylko je pokazuje. Narzędzia są nadal otwarte dla wszystkich.
 - Strona Premium: przy każdej funkcji widać, czy działa i czego brakuje. Zniknęły ranking ekspertów na zmyślonych danych i makieta powiadomień. Złoty wygląd (`sib-premium.css`).

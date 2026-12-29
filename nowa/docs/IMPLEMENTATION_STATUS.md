@@ -5,7 +5,7 @@ Aktualizacja: 29 grudnia 2026. Etap 1 opublikowany 29 grudnia 2026 za zgodą wł
 ## Wdrożone
 - 13 podstron z jednego szablonu, menu na telefon i komputer, dolny pasek, przekierowania starych adresów.
 - Pulpit: potwierdzona faza, dwa wyniki, liczby dnia, wyjaśnienie oceny, zegar cyklu, skrót dnia, wskaźniki, warunki dołka i szczytu, porównanie cykli, filmy, wiadomości.
-- Widok podstawowy i zaawansowany, zapamiętywany.
+- Widok podstawowy i zaawansowany, zapamiętywany, z wyraźną różnicą na 10 stronach (2.9.0-beta).
 - Silnik w osobnym pliku, metodologia 1.2, historia faz w `home.json`.
 - Poranna prasówka (2.5.0-beta): wydanie raz dziennie z danych strony, bez AI. Testy w `tests/press.test.mjs`.
 - Notatki do filmów, znaczniki czasu, zapisane filmy, historia i przypomnienia na stronie (Etap 3, tylko w przeglądarce). Opublikowane 29.12.2026, czeka na sprawdzenie z prawdziwym odtwarzaczem YouTube. Brakuje: foldery, prognozy, synchronizacja z kontem.

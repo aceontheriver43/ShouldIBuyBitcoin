@@ -32,4 +32,5 @@ Nagłówek i wynik nigdy nie mają tego samego koloru.
 - Blok czekający na dane rezerwuje swoją wysokość, żeby strona nie skakała.
 - Animacje wyłączają się przy ustawieniu „ogranicz ruch”.
 - Treść tylko dla zaawansowanych dostaje klasę `adv`. Widok podstawowy ma zostać zrozumiały bez niej.
+- Treść tylko dla widoku podstawowego dostaje klasę `bas`. Strona z dwoma widokami ma w źródle `<!--widok:KLUCZ-->` i teksty `mb.KLUCZ.b` oraz `mb.KLUCZ.a`; bez tego znacznika przełącznik się na niej nie pokazuje. Różnica ma być widoczna na pierwszym ekranie.
 - Bez poleceń „kup” i „sprzedaj”, bez gwarancji. Przy odczycie zawsze data i źródło.
