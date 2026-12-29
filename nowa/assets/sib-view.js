@@ -60,7 +60,7 @@
       cell(P("Cena bitcoina", "Bitcoin price"), '<b data-price>' + s.money(pm.usd) + "</b>", (s.U.cur !== "USD" ? s.money(pm.usd, "USD") + " · " : "") + "alternative.me") +
       cell(P("Zmiana 24 h", "24h change"), ch == null ? "—" : '<b class="' + (ch >= 0 ? "up" : "dn") + '"><i aria-hidden="true">' + (ch >= 0 ? "▲" : "▼") + "</i> " + s.pct(ch, 1) + "</b>", P("w dolarach", "in US dollars")) +
       cell(s.term("drawdown", P("Od szczytu", "From the top")), m.drawdownPct ? "<b>−" + s.nf(m.drawdownPct.value, 0) + "%</b>" : "—", ath ? P("szczyt ", "top ") + s.money(ath.value, "USD") + ", " + s.dfmt(ath.date) : "") +
-      cell(s.term("fearGreed", P("Nastroje", "Sentiment")), fg ? "<b>" + fg.value + "<small>/100</small></b>" : "—", fg ? s.esc(s.fgName(fg.value)) + " · Fear & Greed" : P("brak odczytu", "no reading")) +
+      cell(s.term("fearGreed", P("Nastroje", "Sentiment")), fg ? "<b>" + fg.value + "<small>/100</small></b>" : "—", fg ? '<span class="v-fgx" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, fg.value)) + '%"></i></span><span class="v-fgl" aria-hidden="true"><span>0 ' + P("strach", "fear") + "</span><span>" + P("chciwość", "greed") + " 100</span></span>" + s.esc(s.fgName(fg.value)) + " · Fear &amp; Greed" : P("brak odczytu", "no reading")) +
       cell(P("Aktualizacja ceny", "Price updated"), "<b>" + s.ago(pm.at) + "</b>", (s.priceStale() ? '<span class="v-stale">' + P("dane mogą być opóźnione", "data may be delayed") + "</span>" : P("odświeżamy co ok. godzinę", "refreshed about hourly"))) + "</dl>");
   }
   function summary(x) {

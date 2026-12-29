@@ -71,6 +71,9 @@ const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || inf
   /* oprowadzanie: 15 kroków przez podstrony */
   await p.click('.v-foot [data-tour="start"]'); let n = 0; for (; n < 20; n++) { await p.waitForSelector("#sib-tour:not([hidden]) [data-tour=next]"); const t = await p.innerText("#sib-tour .sib-small"), on = await p.locator(".sib-tour-on").count(); if (!on) bad.push("oprowadzanie bez podświetlenia: " + t); await p.click("[data-tour=next]"); if (/15 \/ 15/.test(t)) { n++; break; } await p.waitForFunction(x => { const e = document.querySelector("#sib-tour .sib-small"); return e && !document.querySelector("#sib-tour").hidden && e.textContent !== x; }, t); }
   check("oprowadzanie ma 15 kroków", n === 15, n); await p.context().close();
+  /* oś nastrojów: kropka w miejscu odczytu */
+  p = await open(390, "pl"); await p.goto(BASE); await p.waitForTimeout(700); const fgx = await p.evaluate(() => { const t = document.querySelector(".v-fgx"), a = t.getBoundingClientRect(), i = t.firstElementChild.getBoundingClientRect(); return [100 * i.width / a.width, parseFloat(t.closest("div").querySelector("dd b").textContent)]; });
+  check("nastroje: kropka na osi zgodna z liczbą", Math.abs(fgx[0] - fgx[1]) < 1, fgx); await p.context().close();
   /* poranna prasówka */
   const ED = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../data/press.json"), "utf8")), PR = "aktualnosci/prasowka/", body = j => r => r.fulfill({ contentType: "application/json", body: JSON.stringify(j) });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Warsaw" }), e0 = { ...ED.editions[0], id: today, at: new Date().toISOString() };
