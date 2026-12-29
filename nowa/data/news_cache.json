@@ -1,31 +1,31 @@
 {
  "feeds": {
   "https://www.coindesk.com/arc/outboundfeeds/rss/": {
-   "etag": "\"S0v6vlcEXgUoErjLFPd60GQBWDY\"",
-   "lm": "Tue, 29 Dec 2026 05:10:02 GMT"
+   "etag": "\"Ptdr2P9j8nNcSf41oSMGdg_Y5xw\"",
+   "lm": "Tue, 29 Dec 2026 07:05:23 GMT"
   },
   "https://cointelegraph.com/rss/tag/bitcoin": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 06:00:04 GMT"
+   "lm": "Tue, 29 Dec 2026 09:08:41 GMT"
   },
   "https://bitcoinmagazine.com/feed": {
    "etag": "W/\"994734c531d11e67d86fa424978975ff\"",
    "lm": "Mon, 28 Dec 2026 17:36:00 GMT"
   },
   "https://www.theblock.co/rss.xml": {
-   "etag": "W/\"7c7f4c0f23bc4fae021297865be27594\"",
-   "lm": "Tue, 29 Dec 2026 04:36:52 GMT"
+   "etag": "W/\"802b8495a15fc36e0ce591b7fba2f4b6\"",
+   "lm": "Tue, 29 Dec 2026 08:12:31 GMT"
   },
   "https://decrypt.co/feed": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 06:00:51 GMT"
+   "lm": "Tue, 29 Dec 2026 09:11:27 GMT"
   },
   "https://cryptoslate.com/news/bitcoin/feed/": {
    "etag": null,
    "lm": null
   },
   "https://www.dlnews.com/arc/outboundfeeds/rss/": {
-   "etag": "\"db65742e7d9f303b\"",
+   "etag": "\"86b3de7f53e6588a\"",
    "lm": "Mon, 21 Dec 2026 17:02:52 GMT"
   },
   "https://blockworks.co/feed": {
@@ -41,28 +41,28 @@
    "lm": "Tue, 29 Dec 2026 00:51:48 GMT"
   },
   "https://beincrypto.com/feed/": {
-   "etag": "\"86280a9ef8fd0fe759ed8868b4146c49\"",
-   "lm": "Tue, 29 Dec 2026 04:00:00 GMT"
+   "etag": "\"a669e6cb9dc7f679b0a0f4a271ad3d8f\"",
+   "lm": "Tue, 29 Dec 2026 08:27:07 GMT"
   },
   "https://crypto.news/feed/": {
-   "etag": "W/\"b13017881633a054c814ab5a9e6d4b29\"",
-   "lm": "Tue, 29 Dec 2026 05:58:05 GMT"
+   "etag": "W/\"5833fb3df0072ceb3ff3e410c8784018\"",
+   "lm": "Tue, 29 Dec 2026 09:02:18 GMT"
   },
   "https://cryptonews.com/news/feed/": {
-   "etag": "W/\"8d7aa09b142b3d15f9aa7c51fac11f31\"",
-   "lm": "Tue, 29 Dec 2026 07:30:00 GMT"
+   "etag": "W/\"d7446578b8f7fc7657fd6852bd310702\"",
+   "lm": "Tue, 29 Dec 2026 08:08:09 GMT"
   },
   "https://bitcoinist.com/feed/": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 05:52:20 GMT"
+   "lm": "Tue, 29 Dec 2026 09:04:21 GMT"
   },
   "https://www.newsbtc.com/feed/": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 05:53:20 GMT"
+   "lm": "Tue, 29 Dec 2026 09:11:14 GMT"
   },
   "https://cryptopotato.com/feed/": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 05:05:42 GMT"
+   "lm": "Tue, 29 Dec 2026 09:09:34 GMT"
   },
   "https://dailyhodl.com/feed/": {
    "etag": "W/\"be9a1bcbce7e979b9b06281eae1fa2fa\"",
@@ -74,18 +74,18 @@
   },
   "https://u.today/rss": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 06:03:13 GMT"
+   "lm": "Tue, 29 Dec 2026 09:12:00 GMT"
   },
   "https://news.bitcoin.com/feed/": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 06:01:26 GMT"
+   "lm": "Tue, 29 Dec 2026 09:10:41 GMT"
   },
   "https://coinjournal.net/feed/": {
-   "etag": "W/\"602743d69591e6a91e65849748c34a18\"",
-   "lm": "Wed, 23 Dec 2026 08:07:20 GMT"
+   "etag": "W/\"e0a7aa38910474a295af3707296d2e30\"",
+   "lm": "Tue, 29 Dec 2026 08:42:55 GMT"
   },
   "https://thedefiant.io/api/feed": {
-   "etag": "\"2d8f8e88149ae5bae21642b450bf1e94120fb5c5804f3ae3a0d9c2dcbc7fdab9\"",
+   "etag": "\"662280ab4ab43b124d7d96c35981a791cd6b5b05388026b7bea0ed2932cba5c7\"",
    "lm": null
   },
   "https://bitcoin.pl/feed/": {
@@ -97,16 +97,16 @@
    "lm": null
   },
   "https://comparic.pl/feed/": {
-   "etag": "\"25fef932233c36edaa7af8133e7c9935\"",
-   "lm": "Tue, 29 Dec 2026 06:01:48 GMT"
+   "etag": "\"df35f05479855ab1169a4382e93691f0\"",
+   "lm": "Tue, 29 Dec 2026 09:05:27 GMT"
   },
   "https://pl.beincrypto.com/feed/": {
-   "etag": "\"86280a9ef8fd0fe759ed8868b4146c49\"",
-   "lm": "Tue, 29 Dec 2026 04:00:00 GMT"
+   "etag": "\"556529e758b32b53dcf5ac0b32718e80\"",
+   "lm": "Tue, 29 Dec 2026 07:53:38 GMT"
   },
   "https://cryptonews.com/pl/feed/": {
-   "etag": "W/\"c1f876abeb429b4655a246a32d64dbde\"",
-   "lm": "Mon, 28 Dec 2026 16:48:08 GMT"
+   "etag": "W/\"5bf9e10da6bd566c2200109351fa7e2f\"",
+   "lm": "Tue, 29 Dec 2026 08:46:57 GMT"
   },
   "https://independenttrader.pl/feed": {
    "etag": "W/\"129c65bacd7a47c21fd99b014bbe0fbf\"",
@@ -133,16 +133,16 @@
    "lm": "Fri, 25 Dec 2026 13:36:24 GMT"
   },
   "https://sekurak.pl/feed/": {
-   "etag": "\"0d0d7c1ad4c3d46e7a422cf09bf43d07\"",
-   "lm": "Mon, 28 Dec 2026 16:04:52 GMT"
+   "etag": "\"235412541bd95bc5c32a017dbb8e5c6d\"",
+   "lm": "Tue, 29 Dec 2026 07:34:33 GMT"
   },
   "https://www.bleepingcomputer.com/feed/": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 06:01:09 GMT"
+   "lm": "Tue, 29 Dec 2026 09:05:00 GMT"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
    "etag": null,
-   "lm": "Tue, 29 Dec 2026 05:49:27 GMT"
+   "lm": "Tue, 29 Dec 2026 08:18:45 GMT"
   },
   "https://krebsonsecurity.com/feed/": {
    "etag": null,
@@ -157,7 +157,7 @@
    "lm": "Wed, 23 Dec 2026 16:51:25 GMT"
   },
   "https://blog.bitbox.swiss/en/feed/": {
-   "etag": "W/\"3a019-QxG+W5tGaZLH/uCeROoCnpVFsaQ\"",
+   "etag": "W/\"3a019-+TfQqMZuemApXZy/fcXF3LQT3WM\"",
    "lm": null
   },
   "https://drops.scamsniffer.io/rss/": {
@@ -167,175 +167,175 @@
  },
  "robots": {
   "https://www.coindesk.com": {
-   "t": 1797930197.1333642,
+   "t": 1798535487.290817,
    "txt": "User-agent: *\nAllow: /api/og/\nDisallow: /pf/api/v3/*\nDisallow: /api/\nDisallow: /_vercel/\nDisallow: /exchange-api/\nDisallow: /?t=\nDisallow: /?s=\nDisallow: /?q=\nDisallow: /search?q=\nDisallow: /search?s=\nDisallow: /auth/login\nDisallow: /auth/*\nDisallow: /layer2/\nDisallow: /consensus-magazine/\nDisallow: /*/amp\nDisallow: /es/layer2/\nDisallow: /es/consensus-magazine/\nDisallow: /uk/layer2/\nDisallow: /uk/consensus-magazine/\nDisallow: /ru/layer2/\nDisallow: /ru/consensus-magazine/\nDisallow: /fil/layer2/\nDisallow: /fil/consensus-magazine/\nDisallow: /it/layer2/\nDisallow: /it/consensus-magazine/\nDisallow: /fr/layer2/\nDisallow: /fr/consensus-magazine/\nDisallow: /pt-br/layer2/\nDisallow: /pt-br/consensus-magazine/\nDisallow: /de/layer2/\nDisallow: /de/consensus-magazine/\nDisallow: /nl/layer2/\nDisallow: /nl/consensus-magazine/\nDisallow: /ko/layer2/\nDisallow: /ko/consensus-magazine/\nDisallow: /zh/layer2/\nDisallow: /zh/consensus-magazine/\nDisallow: /tr/layer2/\nDisallow: /tr/consensus-magazine/\nDisallow: /id/layer2/\nDisallow: /id/consensus-magazine/\nDisallow: /ja/layer2/\nDisallow: /ja/consensus-magazine/\nUser-agent: Amazonbot\nAllow: /price/\nDisallow: /\nUser-agent: anthropic-ai\nAllow: /price/\nDisallow: /\nUser-agent: Applebot-Extended\nAllow: /price/\nDisallow: /\nUser-agent: Bytespider\nAllow: /price/\nDisallow: /\nUser-agent: CCBot\nAllow: /price/\nDisallow: /\nUser-agent: ClaudeBot\nAllow: /price/\nDisallow: /\nUser-agent: Claude-Web\nAllow: /price/\nDisallow: /\nUser-agent: cohere-ai\nAllow: /price/\nDisallow: /\nUser-agent: DataForSeoBot\nAllow: /price/\nDisallow: /\nUser-agent: Diffbot\nAllow: /price/\nDisallow: /\nUser-agent: FacebookBot\nAllow: /price/\nDisallow: /\nUser-agent: FriendlyCrawler\nAllow: /price/\nDisallow: /\nUser-agent: Google-Extended\nAllow: /price/\nDisallow: /\nUser-agent: GPTBot\nAllow: /price/\nDisallow: /\nUser-agent: Meta-ExternalAgent\nUser-agent: meta-externalagent\nAllow: /price/\nDisallow: /\nUser-agent: omgili\nAllow: /price/\nDisallow: /\nUser-agent: omgilibot\nAllow: /price/\nDisallow: /\nUser-agent: PerplexityBot\nAllow: /price/\nDisallow: /\nUser-agent: Quora-Bot\nAllow: /price/\nDisallow: /\nUser-agent: Scrapy\nAllow: /price/\nDisallow: /\nUser-agent: TurnitinBot\nAllow: /price/\nDisallow: /"
   },
   "https://cointelegraph.com": {
-   "t": 1797930198.7706084,
+   "t": 1798535488.8354201,
    "txt": "User-Agent: *\nDisallow: /api/\nDisallow: /wp-admin/\nDisallow: /wp-signup.php\nDisallow: /public/index.php/\nDisallow: /*/wp-login.php\nDisallow: /profile\nDisallow: /*?ref=\nDisallow: /*_token=\nDisallow: /*from=\nDisallow: /*fbclid\nDisallow: /*portalId\nDisallow: /*_ga\nDisallow: /*_twitter\nDisallow: /*dates=*location=*\nDisallow: /*per_page"
   },
   "https://bitcoinmagazine.com": {
-   "t": 1797930200.4493408,
+   "t": 1798535490.5794828,
    "txt": "User-agent: Amazonbot\nUser-agent: bingbot\nUser-agent: AhrefsBot\nDisallow: /\nUser-agent: MJ12bot\nDisallow: /\nUser-agent: SemrushBot\nDisallow: /\nUser-agent: DotBot\nDisallow: /\nUser-agent: Sogou\nDisallow: /\nUser-agent: YandexBot\nDisallow: /\nUser-agent: Baiduspider\nDisallow: /\nUser-agent: PetalBot\nDisallow: /\nUser-agent: *\nAllow: /public-keys\nDisallow: /private-keys\nDisallow: /?s\nDisallow: /sitemap/20*\nDisallow: /json/\nDisallow: /wp-content/ajax-handler.php\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php"
   },
   "https://www.theblock.co": {
-   "t": 1797930202.038685,
+   "t": 1798535492.226528,
    "txt": "User-agent: *\nDisallow: /search\nDisallow: /api/\nAllow: /api/tbco/token/og/\nAllow: /api/tbco/data/og/\nDisallow: /preview/\nDisallow: /wp-json/\nDisallow: /ping\nDisallow: /ws/\nDisallow: /tbco/prebid.js\nDisallow: /metrics/\nDisallow: /mcp\nDisallow: /.well-known/assetlinks.json\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: CCBot\nUser-agent: PerplexityBot\nUser-agent: Amazonbot\nUser-agent: Meta-ExternalAgent\nUser-agent: Bytespider\nUser-agent: Applebot-Extended\nDisallow: /search\nDisallow: /api/\nDisallow: /preview/\nDisallow: /wp-json/\nDisallow: /ping\nDisallow: /ws/\nDisallow: /_tbp/\nDisallow: /tbco/\nDisallow: /metrics/\nDisallow: /mcp"
   },
   "https://decrypt.co": {
-   "t": 1797930204.9148097,
+   "t": 1798535493.817217,
    "txt": "User-agent: *"
   },
   "https://cryptoslate.com": {
-   "t": 1797930205.178416,
+   "t": 1798535495.311575,
    "txt": "User-agent: *\nDisallow: /*?s=*\nDisallow: /*?utm_*\nDisallow: /*?tribe_*"
   },
   "https://www.dlnews.com": {
-   "t": 1797930207.7466364,
+   "t": 1798535497.6817935,
    "txt": "User-Agent: *\nAllow: /"
   },
   "https://blockworks.co": {
-   "t": 1797930210.011055,
+   "t": 1798535499.8734226,
    "txt": "User-agent: *\nAllow: /\nUser-agent: Bytespider\nDisallow: /\nUser-agent: Diffbot\nDisallow: /\nUser-agent: ImagesiftBot\nDisallow: /\nUser-agent: Omgili\nDisallow: /\nUser-agent: Omgilibot\nDisallow: /"
   },
   "https://protos.com": {
-   "t": 1797930211.3405366,
+   "t": 1798535501.9758186,
    "txt": "User-agent: *\nDisallow: /*?s=\nDisallow: /*&s=\nDisallow: /*?tag=\nDisallow: /*&tag=\nDisallow: /*?category_name=\nDisallow: /*&category_name="
   },
   "https://unchainedcrypto.com": {
-   "t": 1797930213.0956979,
+   "t": 1798535502.872716,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /feed/yahoo-test\nDisallow: /wp-json/ajax-load-more/\nDisallow: /*roistat_visit=\nDisallow: /wp-content/plugins/gravityforms/assets/js/dist/$\nDisallow: /wp-json/pum/\nUser-agent: Barkrowler\nDisallow: /\nUser-agent: IbouBot\nDisallow: /"
   },
   "https://beincrypto.com": {
-   "t": 1797930214.6140337,
+   "t": 1798535504.4428144,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nDisallow: /wp-json/\nDisallow: /graphql\nDisallow: /api/\nDisallow: /wp-content/uploads/2026/10/BIC-Research_AI-Agent-Payments_2026.pdf\nDisallow: /wp-content/uploads/2026/12/Report_StocksPerpsvsCFDs.pdf\nAllow: /*.jpg\nAllow: /*.png\nAllow: /*.js\nAllow: /*.webp\nAllow: *?amount*\nAllow: /_next/\nUser-agent: VelenPublicWebCrawler\nDisallow: /"
   },
   "https://crypto.news": {
-   "t": 1797930216.2552798,
+   "t": 1798535506.0843327,
    "txt": "User-agent: *\nDisallow: /wp/wp-admin/\nDisallow: /wp/wp-admin/admin-ajax.php\nDisallow: /wp-json/ajax-load-more/single-posts/next-post\nDisallow: /?s=\nDisallow: /?amp=\nDisallow: /?q=\nDisallow: /search/\nDisallow: /cdn-cgi/\nDisallow: /download/\nDisallow: /wp/wp-login.php\nDisallow: /wp/wp-register.php\nDisallow: /trackback/\nDisallow: /*?p=*\nDisallow: /*?utm_*\nDisallow: /*?nonamp=*"
   },
   "https://cryptonews.com": {
-   "t": 1797930218.3461494,
+   "t": 1798535508.2980955,
    "txt": "User-agent: *\nDisallow:\nDisallow: *&sort\nDisallow: *&typ\nDisallow: *?paged=\nDisallow: *?s=\nDisallow: *?q\nDisallow: /ext/\nDisallow: /visit/\nDisallow: /de/ext/\nDisallow: /fr/ext/\nDisallow: /ru/ext/\nDisallow: /tr/ext/\nDisallow: /jp/ext/\nDisallow: /nl/ext/\nDisallow: /it/ext/\nDisallow: /ar/ext/\nDisallow: /fa/ext/\nDisallow: /cn/ext/\nDisallow: /es/ext/\nDisallow: /br/ext/\nDisallow: /se/ext/\nDisallow: /dk/ext/\nDisallow: /no/ext/\nDisallow: /fi/ext/\nDisallow: /kr/ext/\nDisallow: /id/ext/\nDisallow: /vn/ext/\nDisallow: /th/ext/\nDisallow: /sl/ext/\nDisallow: /cz/ext/\nDisallow: /de/visit/\nDisallow: /fr/visit/\nDisallow: /ru/visit/\nDisallow: /tr/visit/\nDisallow: /jp/visit/\nDisallow: /nl/visit/\nDisallow: /it/visit/\nDisallow: /ar/visit/\nDisallow: /fa/visit/\nDisallow: /cn/visit/\nDisallow: /es/visit/\nDisallow: /br/visit/\nDisallow: /se/visit/\nDisallow: /dk/visit/\nDisallow: /no/visit/\nDisallow: /fi/visit/\nDisallow: /kr/visit/\nDisallow: /id/visit/\nDisallow: /vn/visit/\nDisallow: /th/visit/\nDisallow: /sl/visit/\nDisallow: /cz/visit/"
   },
   "https://bitcoinist.com": {
-   "t": 1797930219.3962023,
+   "t": 1798535510.1957777,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /visit/"
   },
   "https://www.newsbtc.com": {
-   "t": 1797930221.045209,
+   "t": 1798535511.7833433,
    "txt": "User-agent: *\nDisallow: /*?*s=\nDisallow: /*?*p=\nDisallow: /*?*f[0]=\nDisallow: /search/\nDisallow: /account/\nDisallow: /visit/"
   },
   "https://cryptopotato.com": {
-   "t": 1797930222.717377,
+   "t": 1798535513.4580567,
    "txt": "User-agent: *\nDisallow: /search/\nDisallow: /language/tr/search/\nDisallow: /language/es/search/\nDisallow: /*?fbclid=\nDisallow: /*?s=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nUser-agent: AhrefsBot\nDisallow: /search/\nDisallow: /language/tr/search/\nDisallow: /language/es/search/\nDisallow: /*?fbclid=\nDisallow: /*?s=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nUser-agent: SemrushBot\nDisallow: /search/\nDisallow: /language/tr/search/\nDisallow: /language/es/search/\nDisallow: /*?fbclid=\nDisallow: /*?s=\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nUser-agent: Meta-ExternalAgent\nDisallow: /\nUser-agent: FacebookBot\nDisallow: /\nUser-agent: Baiduspider\nDisallow: /\nUser-agent: Baiduspider-image\nDisallow: /\nUser-agent: Baiduspider-render\nDisallow: /\nUser-agent: PetalBot\nDisallow: /\nUser-agent: PulseIngestion\nDisallow: /\nUser-agent: Reflectionbot\nDisallow: /"
   },
   "https://dailyhodl.com": {
-   "t": 1797930224.4231324,
+   "t": 1798535515.6994798,
    "txt": "User-agent: *\nDisallow: /wp/wp-admin/\nAllow: /wp/wp-admin/admin-ajax.php\nUser-agent: *\nDisallow:"
   },
   "https://cryptobriefing.com": {
-   "t": 1797930225.9787886,
+   "t": 1798535517.1990788,
    "txt": "User-agent: GPTBot\nUser-agent: ClaudeBot\nAllow: /api/\nAllow: /llms.txt\nDisallow: /\nUser-agent: CCBot\nUser-agent: anthropic-ai\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nUser-agent: meta-externalagent\nUser-agent: Bytespider\nUser-agent: cohere-training-data-crawler\nDisallow: /\nUser-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /markets/chart-embed/"
   },
   "https://ambcrypto.com": {
-   "t": 1797930227.6026673,
+   "t": 1798535518.8157618,
    "txt": "User-agent: *\nDisallow: /?s=\nDisallow: /category/*/page/\nDisallow: /tag/*/page/\nDisallow: /page/\nDisallow: /search/\nDisallow: /feed/\nDisallow: /enjoy.html\nDisallow: /predictions/_next/image?url=/predictions/_next/static/media/blog-img.d6c0ad98.png&w=3840&q=75\nDisallow: /predictions/_next/image?url=/predictions/_next/static/media/AMB-Logo-Light.251a9adc.png&w=1920&q=75\nDisallow: /predictions/_next/image\nDisallow: /wp-admin/admin-ajax.php\nDisallow: /public.html\nDisallow: /public.js\nDisallow: /author/*/page/\nDisallow: *ftp.ambcrypto.com*"
   },
   "https://u.today": {
-   "t": 1797930227.8542843,
+   "t": 1798535518.9510753,
    "txt": "User-agent: *\nAllow: /core/*.css$\nAllow: /core/*.css?\nAllow: /core/*.js$\nAllow: /core/*.js?\nAllow: /core/*.gif\nAllow: /core/*.jpg\nAllow: /core/*.jpeg\nAllow: /core/*.png\nAllow: /core/*.svg\nAllow: /profiles/*.css$\nAllow: /profiles/*.css?\nAllow: /profiles/*.js$\nAllow: /profiles/*.js?\nAllow: /profiles/*.gif\nAllow: /profiles/*.jpg\nAllow: /profiles/*.jpeg\nAllow: /profiles/*.png\nAllow: /profiles/*.svg\nDisallow: /core/\nDisallow: /profiles/\nDisallow: /README.txt\nDisallow: /web.config\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /user/register\nDisallow: /user/password\nDisallow: /user/login\nDisallow: /user/logout\nDisallow: /index.php/admin/\nDisallow: /index.php/comment/reply/\nDisallow: /index.php/filter/tips\nDisallow: /index.php/node/add/\nDisallow: /index.php/search/\nDisallow: /index.php/user/password\nDisallow: /index.php/user/register\nDisallow: /index.php/user/login\nDisallow: /index.php/user/logout\nUser-agent: *"
   },
   "https://news.bitcoin.com": {
-   "t": 1797930229.717515,
+   "t": 1798535520.7389705,
    "txt": "User-Agent: *\nDisallow: /tag/feed/\nDisallow: /*?*utm_\nDisallow: /*?*replytocom=\nDisallow: /*?*s="
   },
   "https://coinjournal.net": {
-   "t": 1797930231.4644625,
+   "t": 1798535522.5665557,
    "txt": "User-agent: *\nDisallow:"
   },
   "https://thedefiant.io": {
-   "t": 1797930233.1102097,
+   "t": 1798535524.3199708,
    "txt": "User-Agent: *\nAllow: /\nAllow: /_next/image/*\nAllow: /_next/static/css/*\nAllow: /_next/static/chunks/*\nDisallow: /login?redirect_uri=*\nDisallow: /*.json$\nDisallow: /*_buildManifest.js$\nDisallow: /*_middlewareManifest.js$\nDisallow: /*_ssgManifest.js$\nDisallow: /api/*\nUser-Agent: AISEO\nDisallow: /\nUser-Agent: python-requests\nDisallow: /"
   },
   "https://bitcoin.pl": {
-   "t": 1797930234.8015456,
+   "t": 1798535526.4216573,
    "txt": "User-agent: *\nDisallow: /admin/\nDisallow: /api/\nDisallow: /docs/\nDisallow: /draft/\nDisallow: /search/\nDisallow: /search$\nDisallow: /search?\nDisallow: /wyszukiwarka$\nDisallow: /wyszukiwarka?\nDisallow: /szkic/\nDisallow: /_scripts/\nDisallow: /wp-admin\nDisallow: /wp-content\nDisallow: /wp-includes\nDisallow: /wp-json\nDisallow: /wp-login.php\nDisallow: /xmlrpc.php\nDisallow: /webhooks\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nDisallow: /\nUser-agent: Nuclei\nUser-agent: WikiDo\nUser-agent: Riddler\nUser-agent: PetalBot\nUser-agent: Zoominfobot\nUser-agent: Go-http-client\nUser-agent: Node/simplecrawler\nUser-agent: CazoodleBot\nUser-agent: dotbot/1.0\nUser-agent: Gigabot\nUser-agent: Barkrowler\nUser-agent: BLEXBot\nUser-agent: magpie-crawler\nDisallow: /"
   },
   "https://bithub.pl": {
-   "t": 1797930237.2075512,
+   "t": 1798535528.138767,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nUser-agent: Googlebot\nDisallow: /polecamy/\nDisallow: /polecamy/*.png$\nDisallow: /polecamy/*.jpg$\nUser-agent: AdsBot-Google\nDisallow:\nUser-agent: Googlebot-Image\nDisallow: /polecamy/\nDisallow: /polecamy/*.png$\nDisallow: /polecamy/*.jpg$"
   },
   "https://comparic.pl": {
-   "t": 1797930238.8723252,
+   "t": 1798535529.7665417,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nDisallow: /obowiazek-informacyjny/\nDisallow: /polityka-prywatnosci/\nDisallow: /partnerzy/\nDisallow: /trackback/\nAllow: /wp-content/uploads/\nDisallow: /*?comments*\nDisallow: /*?s=*\nDisallow: /*?filter_by=*\nDisallow: /*?PageSpeed=noscript*\nDisallow: /*?fb_comment_id*\nDisallow: /*?fbclid*\nDisallow: /*?amp=*\nDisallow: /*?utm_source*\nUser-agent: SemrushBot\nDisallow: /\nUser-agent: Rogerbot\nDisallow: /\nUser-agent: Dotbot\nDisallow: /\nUser-agent: SemrushBot-SA\nDisallow: /\nUser-agent: MJ12bot\nDisallow: /\nUser-agent: SiteAuditBot\nDisallow: /\nUser-agent: SemrushBot-SI\nDisallow: /\nUser-agent: SemrushBot-SWA\nDisallow: /\nUser-agent: SemrushBot-CT\nDisallow: /\nUser-agent: SemrushBot-BM\nDisallow: /\nUser-agent: SplitSignalBot\nDisallow: /\nUser-agent: SemrushBot-COUB\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: FacebookBot\nDisallow: /\nUser-agent: cohere-ai\nDisallow: /\nUser-agent: ia_archiver\nDisallow: /\nUser-Agent: omgili\nDisallow: /\nUser-Agent: omgilibot\nDisallow: /\nUser-agent: MJ12bot\nDisallow: /\nUser-agent: PiplBot\nDisallow: /\nUser-agent: Amazonbot\nDisallow: /\nUser-agent: AwarioRssBot\nDisallow: /\nUser-agent: AwarioSmartBot\nDisallow: /\nUser-agent: Bytespider\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: DataForSeoBot\nDisallow: /\nUser-agent: magpie-crawler\nDisallow: /\nUser-agent: peer39_crawler\nDisallow: /"
   },
   "https://pl.beincrypto.com": {
-   "t": 1797930244.44451,
+   "t": 1798535535.2387552,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nDisallow: /wp-json/\nDisallow: *?*\nDisallow: /graphql\nDisallow: /api/\nAllow: /*.jpg\nAllow: /*.png\nAllow: /*.js\nAllow: /*.webp\nAllow: *?amount*\nAllow: /_next/\nUser-agent: VelenPublicWebCrawler\nDisallow: /"
   },
   "https://independenttrader.pl": {
-   "t": 1797930248.4719615,
+   "t": 1798535539.0953395,
    "txt": "User-agent: *\nAllow: /\nUser-agent: Amazonbot\nDisallow: /\nUser-agent: Applebot-Extended\nDisallow: /\nUser-agent: Bytespider\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: Diffbot\nDisallow: /\nUser-agent: Google-Extended\nDisallow: /\nUser-agent: GPTBot\nDisallow: /\nUser-agent: omgili\nDisallow: /\nUser-agent: anthropic-ai\nDisallow: /\nUser-agent: Claude-Web\nDisallow: /\nUser-agent: cohere-ai\nDisallow: /\nUser-agent: MistralAI-Training\nDisallow: /\nUser-agent: meta-externalagent\nDisallow: /\nUser-agent: GoogleOther\nDisallow: /\nUser-agent: Baiduspider\nDisallow: /\nUser-agent: PetalBot\nDisallow: /\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\nUser-agent: Google-CloudVertexBot\nDisallow: /\nUser-agent: QualifiedBot\nDisallow: /\nUser-agent: Cotoyogi\nDisallow: /\nUser-agent: ICC-Crawler\nDisallow: /\nUser-agent: atlassian-bot\nDisallow: /\nUser-agent: FishBot\nDisallow: /\nUser-agent: BorderxBot\nDisallow: /\nUser-agent: NavuBot\nDisallow: /\nUser-agent: SemrushBot-SWA\nDisallow: /\nUser-agent: WARDBot\nDisallow: /\nUser-agent: magpie-crawler\nDisallow: /\nUser-agent: KimiBot\nDisallow: /\nUser-agent: CitibotSiteCrawler\nDisallow: /\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /portfeo-pdf/\nAllow: /wp-admin/admin-ajax.php\nAllow: /wp-admin/load-scripts.php\nAllow: /wp-admin/load-styles.php"
   },
   "https://krypto-narod.pl": {
-   "t": 1797930251.7453635,
+   "t": 1798535542.6674726,
    "txt": ""
   },
   "https://bitcoincore.org": {
-   "t": 1797930256.6624758,
+   "t": 1798535547.2610614,
    "txt": "User-agent: *"
   },
   "https://bitcoinops.org": {
-   "t": 1797930258.461918,
+   "t": 1798535549.1302886,
    "txt": ""
   },
   "https://cert.pl": {
-   "t": 1797930260.562076,
+   "t": 1798535551.129676,
    "txt": "User-agent: *\nDisallow: /telefon/\nDisallow: /szukaj/\nDisallow: /en/search/"
   },
   "https://feeds.feedburner.com": {
-   "t": 1797930262.1954494,
+   "t": 1798535552.9950876,
    "txt": ""
   },
   "https://zaufanatrzeciastrona.pl": {
-   "t": 1797930264.158765,
+   "t": 1798535554.8665428,
    "txt": "User-agent: *\nAllow: /\nUser-agent: Amazonbot\nDisallow: /\nUser-agent: Applebot-Extended\nDisallow: /\nUser-agent: Bytespider\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: Diffbot\nDisallow: /\nUser-agent: Google-Extended\nDisallow: /\nUser-agent: GPTBot\nDisallow: /\nUser-agent: omgili\nDisallow: /\nUser-agent: anthropic-ai\nDisallow: /\nUser-agent: Claude-Web\nDisallow: /\nUser-agent: cohere-ai\nDisallow: /\nUser-agent: MistralAI-Training\nDisallow: /\nUser-agent: meta-externalagent\nDisallow: /\nUser-agent: GoogleOther\nDisallow: /\nUser-agent: Baiduspider\nDisallow: /\nUser-agent: PetalBot\nDisallow: /\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\nUser-agent: Google-CloudVertexBot\nDisallow: /\nUser-agent: QualifiedBot\nDisallow: /\nUser-agent: Cotoyogi\nDisallow: /\nUser-agent: ICC-Crawler\nDisallow: /\nUser-agent: atlassian-bot\nDisallow: /\nUser-agent: FishBot\nDisallow: /\nUser-agent: BorderxBot\nDisallow: /\nUser-agent: NavuBot\nDisallow: /\nUser-agent: SemrushBot-SWA\nDisallow: /\nUser-agent: WARDBot\nDisallow: /\nUser-agent: magpie-crawler\nDisallow: /\nUser-agent: KimiBot\nDisallow: /\nUser-agent: CitibotSiteCrawler\nDisallow: /"
   },
   "https://sekurak.pl": {
-   "t": 1797930267.1784039,
+   "t": 1798535557.450394,
    "txt": ""
   },
   "https://www.bleepingcomputer.com": {
-   "t": 1797930269.0191445,
+   "t": 1798535559.1979918,
    "txt": "User-agent: Slurp\nUser-agent: Applebot-Extended\nDisallow: /\nUser-agent: SeekportBot\nUser-agent: AhrefsBot\nUser-agent: StractBot\nUser-agent: AwarioRssBot\nUser-agent: AwarioSmartBot\nDisallow: /\nUser-agent: ias_crawler\nUser-Agent: MJ12bot\nUser-agent: Cliqzbot\nDisallow: /\nUser-agent: DotBot/1.1\nDisallow: /\nUser-agent: MauiBot\nDisallow: /\nUser-agent: NTENTbot\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: sentibot\nDisallow: /\nUser-Agent: trendictionbot\nDisallow: /\nUser-Agent: yacybot\nDisallow: /\nUser-Agent: iSec_Bot\nDisallow: /\nUser-Agent: DotBot/1.1\nDisallow: /\nUser-agent: BLEXBot\nDisallow: /\nUser-Agent: AhrefsBot/6.1\nDisallow: /\nUser-Agent: Qwantify/Bleriot/1.1\nDisallow: /\nUser-agent: BLEXBot\nDisallow: /\nUser-agent: DemandbasePublisherAnalyzer/0.1\nDisallow: /\nUser-agent: weborama-fetcher\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: *\nDisallow: /cgi-bin/\nDisallow: /forums/style_images/\nDisallow: /forums/index.php?act=Search\nDisallow: /forums/index.php?act=Login\nDisallow: /forums/index.php?act=Reg\nDisallow: /forums/index.php?act=calendar\nDisallow: /forums/index.php?act=Msg\nDisallow: /forums/index.php?act=Mail\nDisallow: /forums/index.php?act=Forward\nDisallow: /forums/index.php?act=forward\nDisallow: /forums/index.php?act=Track\nDisallow: /forums/index.php?act=Post\nDisallow: /forums/index.php?act=post\nDisallow: /forums/index.php?showuser\nDisallow: /forums/index.php?act=Print\nDisallow: /forums/index.php?act=ST\nDisallow: /forums/index.php?act=UserCP\nDisallow: /forums/index.php?act=usercp\nDisallow: /forums/index.php?act=Arcade\nDisallow: /forums/index.php?act=findpost\nDisallow: /forums/index.php?act=SF\nDisallow: /forums/index.php?act=Stats\nDisallow: /forums/index.php?&act=Online\nDisallow: /forums/index.php?act=Members\nDisallow: /forums/index.php?act=Help\nDisallow: /forums/index.php?act=Profile\nDisallow: /forums/index.php?act=profile\nDisallow: /forums/index.php?act=Attach\nDisallow: /forums/index.php?act=attach\nDisallow: /forums/index.php?app=core&attach_id\nDisallow: /forums/index.php?app=core&module=attach\nDisallow: /forums/index.php?act=Print\nDisallow: /forums/index.php?act=print\nDisallow: /forums/index.php?app=core&module=global&section=login&do=deleteCookies&k=*\nDisallow: /forums/index.php?app=core&module=global&section=login&do=logout*\nDisallow: /forums/index.php?app=forums&module=forums&section=markasread&marktype=all&k=*\nDisallow: /forums/index.php?app=forums&module=moderate&section=moderate&f=*\nDisallow: /forums/index.php?app=core&module=search*\nDisallow: /forums/index.php?sharelink=*\nDisallow: /forums/u/*\nDisallow: /forums/user-*\nDisallow: /forums/*&view=findpost*\nDisallow: /forums/*&view=old\nDisallow: /forums/*&view=new\nDisallow: /forums/*&mode=linear\nDisallow: /forums/*&mode=linearplus\nDisallow: /forums/*&mode=threaded\nDisallow: /forums/*&amp;mode=threaded\nDisallow: /forums/*&amp;mode=linearplus\nDisallow: /forums/*&amp;mode=linear\nDisallow: /forums/help.html\nDisallow: /forums/lastpost\nDisallow: /resources/link\nDisallow: /tutorials/index.php?act=print\nDisallow: /tutorials/index.php?act=friend\nDisallow: /logreply/\nDisallow: /download/search/*\nDisallow: /forums/interface/twitter/*\nDisallow: /forums/index.php?andor_type=&app=core&do=search*\nDisallow: /forums/index.php?app=core&module=global*\nDisallow: /forums/index.php?s=\nDisallow: /forums/*module=task\nDisallow: /forums/*module=search\nDisallow: /forums/*do=user_activity\nAllow: /ads.txt\nAllow: /\nUser-agent: AmazonAdBot\nAllow: /\nUser-agent: Amzn-SearchBot\nDisallow: /"
   },
   "https://krebsonsecurity.com": {
-   "t": 1797930270.9522424,
+   "t": 1798535561.5571234,
    "txt": "User-agent: *\nDisallow: /wp-admin/\nDisallow: /search/\nDisallow: *s=\nDisallow: /phoneinfo/\nUser-agent: YisouSpider\nDisallow: /\nUser-agent: PetalBot\nDisallow: /\nUser-agent: SemrushBot\nDisallow: /"
   },
   "https://slowmist.medium.com": {
-   "t": 1797930272.535391,
+   "t": 1798535562.7894986,
    "txt": "User-Agent: *\nDisallow: /m/\nDisallow: /me/\nDisallow: /@me$\nDisallow: /@me/\nDisallow: /*/edit$\nDisallow: /*/*/edit$\nDisallow: /media/\nDisallow: /p/*/share\nDisallow: /r/\nDisallow: /trending\nDisallow: /search?q$\nDisallow: /search?q=\nDisallow: /*/search?q=\nDisallow: /*/search/*?q=\nDisallow: /*/*source=\nAllow: /_/api/users/*/meta\nAllow: /_/api/users/*/profile/stream\nAllow: /_/api/posts/*/responses\nAllow: /_/api/posts/*/responsesStream\nAllow: /_/api/posts/*/related\nUser-Agent: Amazonbot\nUser-Agent: Applebot-Extended\nUser-Agent: Bytespider\nUser-Agent: ClaudeBot\nUser-Agent: FacebookBot\nUser-Agent: GoogleOther\nUser-Agent: GPTBot\nUser-Agent: meta-externalagent\nDisallow: /\nAllow: /about\nAllow: /business\nAllow: /earn\nAllow: /gift\nAllow: /membership\nAllow: /partner-program\nAllow: /verified-authors"
   },
   "https://www.chainalysis.com": {
-   "t": 1797930274.3351934,
+   "t": 1798535564.5274634,
    "txt": "User-agent: Twitterbot\nAllow: /wp-content/uploads/*.jpg\nAllow: /wp-content/uploads/*.jpeg\nAllow: /wp-content/uploads/*.png\nAllow: /wp-content/uploads/*.webp\nUser-agent: *\nDisallow: /wp-content/uploads/*.pdf$\nDisallow: /wp-content/uploads/"
   },
   "https://drops.scamsniffer.io": {
-   "t": 1797930278.2284405,
-   "txt": ""
+   "t": 1798535567.096411,
+   "txt": "User-agent: *\nDisallow:\nUser-agent: *\nDisallow: /imunify-bot-check"
   },
   "https://www.ledger.com": {
-   "t": 1797930283.5342875,
+   "t": 1798535568.6409686,
    "txt": "User-agent: *\nDisallow: */tag/\nDisallow: */category/\nAllow: */blog/category/\nDisallow: */supported-crypto-assets/*\nAllow: */supported-crypto-assets\nAllow: */supported-crypto-assets/page/\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /"
   },
   "https://bitbox.swiss": {
-   "t": 1797930287.6557212,
+   "t": 1798535572.124044,
    "txt": "user-agent: *\ndisallow: /blog/teaser-*\nuser-agent: AdsBot-Google\nuser-agent: AdsBot-Google-Mobile\nuser-agent: AdsBot-Google-Mobile-Apps\nuser-agent: Mediapartners-Google\ndisallow: /blog/teaser-*\nuser-agent: Yandex"
   },
   "https://blog.bitbox.swiss": {
-   "t": 1797930289.8201938,
+   "t": 1798535574.8055966,
    "txt": ""
   },
   "https://scamsniffer.io": {
