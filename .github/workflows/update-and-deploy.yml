@@ -46,6 +46,10 @@ jobs:
         run: node nowa/scripts/build_home.mjs
         timeout-minutes: 2
         continue-on-error: true
+      - name: Nowa wersja – poranna prasówka (raz dziennie, od 5:00 czasu polskiego, bez AI)
+        run: node nowa/scripts/build_press.mjs
+        timeout-minutes: 2
+        continue-on-error: true
       - name: Nowa wersja – dane do symulatora „co by było gdyby” (NBP, S&P 500)
         run: python3 nowa/scripts/build_compare.py
         timeout-minutes: 10

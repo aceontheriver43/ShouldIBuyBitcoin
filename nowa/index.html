@@ -23,7 +23,7 @@
 if(d.documentElement&&"home"==="home"&&m.hasOwnProperty(h)){location.replace(r+m[h].split("#")[0]+location.search+(m[h].indexOf("#")>0?"#"+m[h].split("#")[1]:""));return}
 var v=null;try{v=localStorage.getItem("sib:mode");if(!v){var u=JSON.parse(localStorage.getItem("sib:wp:v1")||"{}");v=u&&u.exp==="adv"?"adv":"basic"}}catch(e){}d.documentElement.setAttribute("data-mode",v==="adv"?"adv":"basic")})(document,"");
 /* dane rynkowe pobieramy od razu, równolegle ze skryptami */
-window.SIB_PRE={};"state.json static.json daily.json home.json".split(" ").forEach(function(f){if(!f||!window.fetch)return;var p=fetch("data/"+f+"?t="+Math.floor(Date.now()/3e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});p.catch(function(){});window.SIB_PRE[f]=p})</script>
+window.SIB_PRE={};"state.json static.json daily.json press.json home.json".split(" ").forEach(function(f){if(!f||!window.fetch)return;var p=fetch("data/"+f+"?t="+Math.floor(Date.now()/3e5)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});p.catch(function(){});window.SIB_PRE[f]=p})</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -32,7 +32,7 @@ window.SIB_PRE={};"state.json static.json daily.json home.json".split(" ").forEa
 <link rel="stylesheet" href="assets/sib-extra.css?v=9e8f2a50c4">
 <link rel="stylesheet" href="assets/sib-ux.css?v=da0c970bcd">
 <link rel="stylesheet" href="assets/sib-beta.css?v=e2905dbbfa">
-<link rel="stylesheet" href="assets/sib-v2.css?v=a3f0be0552">
+<link rel="stylesheet" href="assets/sib-v2.css?v=41a11b0cc5">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body class="sib-full v2 v-home">
@@ -85,6 +85,7 @@ window.SIB_PRE={};"state.json static.json daily.json home.json".split(" ").forEa
 		<div id="v-scores" class="v-scores v-skel"></div>
 	</div>
 	<div id="v-numbers" class="v-numbers v-skel"></div>
+	<div id="v-press" class="v-press-go" data-press-link></div>
 	<div class="v-hero-sum">
 		<div id="v-summary"></div>
 		<div class="v-btns"><button type="button" class="sib-btn" data-why aria-expanded="false" aria-controls="v-why" data-ux-en="Why this reading?">Dlaczego taka ocena?</button><a class="sib-btn sib-ghost" href="analizy/wskazniki/" data-ux-en="See all indicators">Zobacz wszystkie wskaźniki</a><button type="button" class="v-watch" data-watch aria-expanded="false" aria-controls="v-watch-txt"><span data-ux-en="Tell me when the market phase changes">Powiadom mnie o zmianie fazy rynku</span></button></div>
@@ -179,6 +180,7 @@ window.SIB_PRE={};"state.json static.json daily.json home.json".split(" ").forEa
 <script src="assets/sib.js?v=ee360c3742" defer fetchpriority="high"></script>
 <script src="assets/sib-view.js?v=5f6b8b22eb" defer fetchpriority="high"></script>
 <script src="assets/sib-brief.js?v=328656a837" defer fetchpriority="low"></script>
+<script src="assets/sib-press.js?v=cd09769dab" defer fetchpriority="low"></script>
 <script src="assets/sib-survey.js?v=771429db41" defer fetchpriority="low"></script>
 <script src="assets/sib-extra.js?v=c00e6ed7c6" defer fetchpriority="low"></script>
 <script src="assets/sib-ux.js?v=58a581332a" defer fetchpriority="low"></script>

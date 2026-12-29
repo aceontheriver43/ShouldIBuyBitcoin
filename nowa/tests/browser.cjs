@@ -4,7 +4,7 @@
    a potem zachowania: przekierowania starych adresów, menu, klawiaturę, zegar, zapamiętywanie widoku, brak danych, oprowadzanie. */
 const { chromium } = require("playwright");
 const BASE = process.argv[2] || "http://localhost:8080/nowa/", bad = [], ok = [];
-const PAGES = ["", "analizy/", "analizy/zegar-cyklu/", "analizy/wskazniki/", "analizy/cykle/", "analizy/dolek-czy-szczyt/", "analizy/gospodarka/", "metodologia/", "eksperci/", "aktualnosci/", "akademia/", "panel/", "aplikacja/"];
+const PAGES = ["", "analizy/", "analizy/zegar-cyklu/", "analizy/wskazniki/", "analizy/cykle/", "analizy/dolek-czy-szczyt/", "analizy/gospodarka/", "metodologia/", "eksperci/", "aktualnosci/", "aktualnosci/prasowka/", "akademia/", "panel/", "aplikacja/"];
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920];
 const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || info == null ? "" : ": " + JSON.stringify(info))); };
 (async () => {
@@ -71,6 +71,17 @@ const check = (name, cond, info) => { (cond ? ok : bad).push(name + (cond || inf
   /* oprowadzanie: 15 kroków przez podstrony */
   await p.click('.v-foot [data-tour="start"]'); let n = 0; for (; n < 20; n++) { await p.waitForSelector("#sib-tour:not([hidden]) [data-tour=next]"); const t = await p.innerText("#sib-tour .sib-small"), on = await p.locator(".sib-tour-on").count(); if (!on) bad.push("oprowadzanie bez podświetlenia: " + t); await p.click("[data-tour=next]"); if (/15 \/ 15/.test(t)) { n++; break; } await p.waitForFunction(x => { const e = document.querySelector("#sib-tour .sib-small"); return e && !document.querySelector("#sib-tour").hidden && e.textContent !== x; }, t); }
   check("oprowadzanie ma 15 kroków", n === 15, n); await p.context().close();
+  /* poranna prasówka */
+  const ED = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../data/press.json"), "utf8")), PR = "aktualnosci/prasowka/", body = j => r => r.fulfill({ contentType: "application/json", body: JSON.stringify(j) });
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Warsaw" }), e0 = { ...ED.editions[0], id: today, at: new Date().toISOString() };
+  p = await open(390, "pl"); await p.route(/press\.json/, body({ editions: [e0, { ...e0, id: "2026-01-02", at: "2026-01-02T05:00:00Z", prev: { ...e0.prev, phase: "bear" }, alerts: [{ t: "<img src=x onerror=alert(1)>", u: "javascript:alert(1)", s: "Test" }] }] }));
+  await p.goto(BASE); await p.waitForTimeout(700); check("prasówka: wejście na pulpicie", /Czytaj poranną prasówkę/.test(await p.innerText("#v-press"))); await p.click("#v-press a"); await p.waitForTimeout(700);
+  check("prasówka: otwiera się z pulpitu", p.url() === BASE + PR && /To wszystko na dziś/.test(await p.innerText("#v-press-page")), p.url());
+  await p.click('.v-pr-old a[href="#2026-01-02"]'); await p.waitForTimeout(300); const ot = await p.innerText("#v-press-page");
+  check("prasówka: starsze wydanie oznaczone, zmiana fazy w pierwszym zdaniu", /starsze wydanie/i.test(ot) && /Zmieniła się potwierdzona faza rynku: Bessa/.test(ot), ot.slice(0, 200));
+  check("prasówka: obca treść nie staje się kodem", await p.evaluate(() => !document.querySelector("#v-press-page img") && !document.querySelector('#v-press-page a[href^="javascript"]'))); await p.context().close();
+  p = await open(390, "pl"); await p.route(/press\.json/, r => r.abort()); await p.goto(BASE + PR); await p.waitForTimeout(900); check("prasówka: brak pliku, czytelny komunikat", /Nie udało się wczytać/.test(await p.innerText("#v-press-page")));
+  await p.goto(BASE); await p.waitForTimeout(700); check("prasówka: brak pliku ukrywa wejście na pulpicie", !(await p.isVisible("#v-press"))); await p.context().close();
   /* brak danych */
   p = await open(390, "pl"); await p.route(/home\.json/, r => r.abort()); await p.goto(BASE); await p.waitForTimeout(900); check("bez home.json: faza z jednego dnia", /odczyt z jednego dnia/.test(await p.innerText("#v-phase"))); check("bez home.json: brak pustych bloków", (await p.locator(".v-skel").count()) === 0); await p.context().close();
   p = await open(390, "pl"); await p.goto(BASE); await p.waitForTimeout(600); await p.route(/data\//, r => r.abort()); await p.reload(); await p.waitForTimeout(900); check("bez sieci: ostatnie zapisane dane", /91|\d\d/.test(await p.innerText("#v-scores")) && /OFFLINE/.test(await p.innerText("#sib-data-info"))); await p.context().close();

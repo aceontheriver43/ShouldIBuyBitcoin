@@ -5,6 +5,7 @@ Pomaga zrozumieć, w jakiej fazie cyklu jest Bitcoin. Statyczna strona bez serwe
 ```
 python3 nowa/scripts/build_pages.py     # strony z nowa/src
 node nowa/scripts/build_home.mjs        # historia faz do pulpitu
+node nowa/scripts/build_press.mjs       # poranna prasówka (raz dziennie)
 python3 -m http.server 8080             # podgląd: http://localhost:8080/nowa/
 ```
 

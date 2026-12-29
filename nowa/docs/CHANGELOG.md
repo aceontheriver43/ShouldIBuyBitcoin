@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.5.0-beta (29.12.2026)
+- Poranna prasówka (`aktualnosci/prasowka/`): jedno wydanie dziennie od 5:00 czasu polskiego. Rynek względem poprzedniego wydania, pięć wiadomości ze źródłami, alerty, kalendarz i nowe filmy. Bez AI i bez prognoz. Wejście z pulpitu i z Aktualności, 7 ostatnich wydań.
+
 ## 2.4.1-beta (29.12.2026)
 - Wyraźna hierarchia na całej stronie: nagłówki sekcji pomarańczowe i oddzielone linią, tytuły bloków piaskowe, wyniki białe. Faza rynku na własnym tle.
 

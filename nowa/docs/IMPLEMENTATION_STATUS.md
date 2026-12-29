@@ -7,6 +7,7 @@ Aktualizacja: 29 grudnia 2026. Etap 1 opublikowany 29 grudnia 2026 za zgodą wł
 - Pulpit: potwierdzona faza, dwa wyniki, liczby dnia, wyjaśnienie oceny, zegar cyklu, skrót dnia, wskaźniki, warunki dołka i szczytu, porównanie cykli, filmy, wiadomości.
 - Widok podstawowy i zaawansowany, zapamiętywany.
 - Silnik w osobnym pliku, metodologia 1.2, historia faz w `home.json`.
+- Poranna prasówka (2.5.0-beta): wydanie raz dziennie z danych strony, bez AI. Testy w `tests/press.test.mjs`.
 - Oprowadzanie przez podstrony (15 kroków, PL i EN).
 - Strony prawne, polskie litery w małych plikach, rezerwacja miejsca na dane.
 

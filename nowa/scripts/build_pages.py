@@ -65,7 +65,7 @@ def preload(page):
     """Pliki danych pobierane od razu z nagłówka strony (nazwy w nowa/data/)."""
     if page.get("bundle", "data") != "data":
         return ""
-    return "state.json static.json daily.json" + (" home.json" if 'id="v-' in read("pages", page["src"]) else "")
+    return "state.json static.json daily.json" + (" press.json" if page["id"] in ("home", "news", "press") else "") + (" home.json" if 'id="v-' in read("pages", page["src"]) else "")
 
 
 def render(page, cfg, tr):
@@ -78,7 +78,8 @@ def render(page, cfg, tr):
     crumbs = ""
     if page.get("crumb"):
         crumbs = f'<nav class="v-crumbs" aria-label="{{{{a:crumbs}}}}"><a href="%ROOT%">{{{{nav.home}}}}</a><i aria-hidden="true">/</i>' + (
-            '<a href="%ROOT%analizy/">{{nav.analysis}}</a><i aria-hidden="true">/</i>' if nav.startswith("analysis.") and nav != "analysis.overview" else "") + \
+            '<a href="%ROOT%analizy/">{{nav.analysis}}</a><i aria-hidden="true">/</i>' if nav.startswith("analysis.") and nav != "analysis.overview" else
+            '<a href="%ROOT%aktualnosci/">{{nav.news}}</a><i aria-hidden="true">/</i>' if nav.startswith("news.") else "") + \
             f'<span aria-current="page">{{{{{page["crumb"]}}}}}</span></nav>'
     sub = read("subnav.html") if nav.startswith("analysis") else ""
     js = dict(cfg["js"])

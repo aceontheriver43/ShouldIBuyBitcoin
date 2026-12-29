@@ -410,5 +410,17 @@
  "legal.settings": [
   "Ustawienia prywatności",
   "Privacy settings"
+ ],
+ "nav.press": [
+  "Poranna prasówka",
+  "Morning briefing"
+ ],
+ "pr.h1": [
+  "Poranna prasówka",
+  "Morning briefing"
+ ],
+ "pr.lead": [
+  "Jedno wydanie dziennie: co zmieniło się na rynku i pięć wiadomości z linkami do źródeł. Czytasz w minutę lub dwie.",
+  "One edition a day: what changed in the market and five stories linked to their sources. A one or two minute read."
  ]
 }

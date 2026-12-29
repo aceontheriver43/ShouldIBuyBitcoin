@@ -14,6 +14,7 @@
    "sib.js",
    "sib-view.js",
    "sib-brief.js",
+   "sib-press.js",
    "sib-survey.js",
    "sib-extra.js",
    "sib-ux.js"
@@ -174,6 +175,17 @@
    "crumb": "nav.news",
    "title": "Aktualności o Bitcoinie, gospodarce i bezpieczeństwie | Should I Buy Bitcoin?",
    "desc": "Najważniejsze wiadomości o Bitcoinie z polskich i zagranicznych źródeł, z linkiem do oryginału, oraz ostrzeżenia o bezpieczeństwie.",
+   "bundle": "data",
+   "main": "v-page"
+  },
+  {
+   "id": "press",
+   "path": "aktualnosci/prasowka/",
+   "src": "press.html",
+   "nav": "news.press",
+   "crumb": "nav.press",
+   "title": "Poranna prasówka o Bitcoinie: rynek i wiadomości na dziś | Should I Buy Bitcoin?",
+   "desc": "Codzienny krótki przegląd: co zmieniło się na rynku Bitcoina, pięć najważniejszych wiadomości ze źródłami, kalendarz i nowe filmy.",
    "bundle": "data",
    "main": "v-page"
   },
