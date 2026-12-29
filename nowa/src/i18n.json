@@ -544,8 +544,8 @@
   "Portfolio and settings on your account"
  ],
  "acc.copylead": [
-  "Nic nie wysyłamy bez Twojego kliknięcia. Kopia obejmuje portfel, obserwowanych ekspertów, plan DCA, plan wyjścia i ustawienia. Późniejsze zmiany w przeglądarce nie trafiają na konto same.",
-  "We send nothing until you click. The copy covers your portfolio, followed experts, DCA plan, exit plan and settings. Later changes in this browser are not added to the account automatically."
+  "Nic nie wysyłamy bez Twojego kliknięcia. Kopia obejmuje portfel, obserwowanych ekspertów, plan DCA, plan wyjścia i ustawienia. Notatki i zapisane filmy zostają tylko w tej przeglądarce. Późniejsze zmiany nie trafiają na konto same.",
+  "We send nothing until you click. The copy covers your portfolio, followed experts, DCA plan, exit plan and settings. Notes and saved videos stay in this browser only. Later changes are not added to the account automatically."
  ],
  "acc.copyput": [
   "Zapisz kopię na koncie",
@@ -630,5 +630,29 @@
  "acc.enterp": [
   "Kliknij, żeby się zalogować bez hasła.",
   "Click to log in without a password."
+ ],
+ "nav.notes": [
+  "Moje notatki",
+  "My notes"
+ ],
+ "nt.h1": [
+  "Moje notatki",
+  "My notes"
+ ],
+ "nt.lead": [
+  "Notatki do filmów ekspertów, zapisane filmy i własne przemyślenia. Są tylko w tej przeglądarce i nikt inny ich nie widzi.",
+  "Notes on expert videos, saved videos and your own thoughts. They stay in this browser and nobody else can see them."
+ ],
+ "nt.note": [
+  "Dane nie przenoszą się same na inne urządzenie. Kopię notatek i portfela zrobisz w Moim panelu przyciskiem „Eksportuj”. Wyczyszczenie danych przeglądarki usuwa notatki.",
+  "Data does not move to another device by itself. Make a copy of your notes and portfolio in My panel with “Export”. Clearing browser data deletes the notes."
+ ],
+ "pn.t5": [
+  "Moje notatki i filmy",
+  "My notes and videos"
+ ],
+ "pn.t5d": [
+  "Notatki z filmów, zapisane filmy i przypomnienia",
+  "Video notes, saved videos and reminders"
  ]
 }

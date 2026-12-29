@@ -8,6 +8,7 @@ Aktualizacja: 29 grudnia 2026. Etap 1 opublikowany 29 grudnia 2026 za zgodą wł
 - Widok podstawowy i zaawansowany, zapamiętywany.
 - Silnik w osobnym pliku, metodologia 1.2, historia faz w `home.json`.
 - Poranna prasówka (2.5.0-beta): wydanie raz dziennie z danych strony, bez AI. Testy w `tests/press.test.mjs`.
+- Notatki do filmów, znaczniki czasu, zapisane filmy, historia i przypomnienia na stronie (Etap 3, tylko w przeglądarce). Opublikowane 29.12.2026, czeka na sprawdzenie z prawdziwym odtwarzaczem YouTube. Brakuje: foldery, prognozy, synchronizacja z kontem.
 - Oprowadzanie przez podstrony (15 kroków, PL i EN).
 - Strony prawne, polskie litery w małych plikach, rezerwacja miejsca na dane.
 

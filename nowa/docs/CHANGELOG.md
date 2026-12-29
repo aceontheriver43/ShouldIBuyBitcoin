@@ -1,7 +1,13 @@
 # Changelog
 
-## Nieopublikowane
-- Konta użytkowników na Supabase (`konto/`). Wyłączone do czasu wpisania adresu i klucza w `site.json`, strona publiczna się nie zmienia.
+## 2.7.0-beta (29.12.2026)
+- Konta użytkowników na Supabase (`konto/`): rejestracja linkiem z e-maila, logowanie, reset i zmiana hasła, kopia portfela na życzenie, usunięcie konta. Notatki i filmy zostają w przeglądarce.
+
+## 2.6.0-beta (29.12.2026)
+- Widok filmu z notatkami: czas filmu wstawia się sam, zapis bez przycisku, klik w czas przewija film. Panel można ukryć.
+- Strona „Moje notatki” (`panel/notatki/`): szukanie, #tagi, przypinanie, listy zadań, przypomnienia, kosz na 30 dni, eksport MD, TXT i PDF, zapisane filmy i ostatnio oglądane.
+- Eksport i import danych w Moim panelu obejmuje notatki i filmy.
+
 ## 2.5.1-beta (29.12.2026)
 - Nastroje na pulpicie: oś od 0 do 100 z kropką w miejscu odczytu Fear & Greed.
 
