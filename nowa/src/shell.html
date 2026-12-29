@@ -56,6 +56,7 @@ window.SIB_PRE={};"%PRE%".split(" ").forEach(function(f){if(!f||!window.fetch)re
 		</nav>
 		<div class="v-tools">
 			<div class="v-mode" role="group" aria-label="{{a:mode.label}}"><button type="button" data-set-mode="basic" aria-pressed="true">{{mode.basic}}</button><button type="button" data-set-mode="adv" aria-pressed="false">{{mode.adv}}</button></div>
+			<!--konta--><a class="v-acc" href="%ROOT%konto/" data-nav="account">{{acc.nav}}</a><!--/konta-->
 			<label class="v-cur"><span class="sib-sr">{{currency}}</span><select data-set-cur><option>PLN</option><option>USD</option><option>EUR</option></select></label>
 		</div>
 		<div class="v-now">

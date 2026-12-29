@@ -20,6 +20,9 @@ Wyniki i polecenia w [TESTING.md](TESTING.md).
 - Mój panel: dane tylko w jednej przeglądarce.
 - Metodologia i strony prawne: tylko po polsku (metodologia mówi o tym po angielsku).
 
+## Gotowe, ale wyłączone
+- Konta: rejestracja linkiem, logowanie, reset i zmiana hasła, lista urządzeń, kopia portfela na życzenie, eksport, usunięcie konta. Włączenie: [URUCHOMIENIE.md](../../supabase/URUCHOMIENIE.md). Brakuje logowania Google, MFA, onboardingu i automatycznej synchronizacji.
+
 ## Oczekuje
 Etapy 1a–8 z [ROADMAP.md](ROADMAP.md).
 

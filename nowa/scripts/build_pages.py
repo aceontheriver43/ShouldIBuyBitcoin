@@ -8,8 +8,10 @@ Składnia w szablonach:
   <p>{{klucz}}</p>              tekst PL z i18n.json; angielski trafia do data-ux-en (podmienia go assets/sib-ux.js)
   <nav aria-label="{{a:klucz}}">  tekst w atrybucie; angielski trafia do data-ux-en-label
   %ROOT%                        droga do katalogu /nowa/ ("", "../" albo "../../")
+  <!--konta-->…<!--/konta-->    tylko gdy konta są włączone (adres i klucz w "accounts" w site.json); klucz z dopiskiem @konta zastępuje wtedy zwykły tekst
   %V:plik.js%                   adres pliku z assets/ ze skrótem treści (?v=…), żeby przeglądarka nie trzymała starej wersji
 """
+import base64
 import hashlib
 import html
 import json
@@ -37,8 +39,10 @@ def rel_root(path):
     return "../" * len([x for x in path.split("/") if x])
 
 
-def translate(src, tr, page):
+def translate(src, tr, page, accounts=False):
     def get(k):
+        if accounts and k + "@konta" in tr:
+            return tr[k + "@konta"]
         if k not in tr:
             raise SystemExit(f"[strony] {page}: brak klucza {k} w src/i18n.json")
         return tr[k]
@@ -68,9 +72,20 @@ def preload(page):
     return "state.json static.json daily.json" + (" press.json" if page["id"] in ("home", "news", "press") else "") + (" home.json" if 'id="v-' in read("pages", page["src"]) else "")
 
 
+def accounts_on(cfg):
+    """Konta działają dopiero po wpisaniu adresu i klucza publicznego Supabase w site.json."""
+    a = cfg.get("accounts") or {}
+    key = a.get("key", "")
+    role = key.split(".")[1] if key.count(".") == 2 else ""
+    if "secret" in key or b"service_role" in base64.urlsafe_b64decode(role + "=" * (-len(role) % 4)):
+        raise SystemExit("[strony] accounts.key: to jest klucz tajny, strona potrzebuje publicznego (publishable albo anon)")
+    return a if a.get("url") and a.get("key") else None
+
+
 def render(page, cfg, tr):
     path = page["path"]
     root = rel_root(path)
+    accounts = accounts_on(cfg)
     title, desc = page["title"], page["desc"]
     nav = page["nav"]
     out = read("shell.html")
@@ -86,17 +101,20 @@ def render(page, cfg, tr):
     js.update({"root": root or "./", "assets": root + "assets/", "privacy": root + "prawne/prywatnosc.html", "page": page["id"]})
     for k in ("state", "static", "history", "news", "home"):
         js[k] = root + cfg["js"][k]
+    if accounts:
+        js["accounts"] = accounts
     rep = {
         "TITLE": html.escape(title), "DESC": html.escape(desc), "URL": SITE + path, "SITE": SITE,
         "OGTITLE": html.escape(page.get("og", title)), "ROBOTS": '<meta name="robots" content="noindex">' if NOINDEX else "",
         "LD": json.dumps(ld(page), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"),
         "CRUMBS": crumbs, "SUBNAV": sub, "BODY": read("pages", page["src"]), "SCRIPTS": scripts, "BODYCLASS": page.get("cls", ""), "PRE": preload(page),
         "MAINCLASS": page.get("main", ""), "CFG": json.dumps(js, ensure_ascii=False).replace("</", "<\\/"), "PAGE": page["id"],
-        "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"]),
+        "CSS": "\n".join(f'<link rel="stylesheet" href="%V:{c}%">' for c in cfg["css"] + (["sib-konto.css"] if accounts else [])),
     }
     for _ in range(2):
         out = re.sub(r"%([A-Z]+)%", lambda m: rep.get(m[1], m[0]), out)
-    out = translate(out, tr, page["id"])
+    out = re.sub(r"<!--/?konta-->" if accounts else r"\s*<!--konta-->.*?<!--/konta-->", "", out, flags=re.S)
+    out = translate(out, tr, page["id"], bool(accounts))
     # aktywna pozycja menu
     keys = {nav, nav.split(".")[0]}
 
@@ -104,7 +122,7 @@ def render(page, cfg, tr):
         return (m[0].replace(f'data-nav="{m[1]}"', 'aria-current="page"' if m[1] == nav else 'class="on"') if m[1] in keys
                 else m[0].replace(f' data-nav="{m[1]}"', ""))
     out = re.sub(r'<(?:a|button)[^>]*data-nav="([\w.]+)"[^>]*>', mark, out)
-    out = re.sub(r"%V:([\w.-]+)%", lambda m: f"%ROOT%assets/{m[1]}?v={version(m[1])}", out)
+    out = re.sub(r"%V:([\w./-]+)%", lambda m: f"%ROOT%assets/{m[1]}?v={version(m[1])}", out)
     out = out.replace("%ROOT%", root).replace('href=""', 'href="./"')
     note = "<!-- Plik generowany: zmieniaj nowa/src i uruchom python3 nowa/scripts/build_pages.py -->\n"
     return out.replace("<head>\n", "<head>\n" + note, 1)
@@ -126,8 +144,9 @@ def sitemap(pages, extra):
 
 def outputs():
     cfg, tr = json.loads(read("site.json")), json.loads(read("i18n.json"))
-    out = {os.path.join(p["path"], "index.html"): render(p, cfg, tr) for p in cfg["pages"]}
-    out["sitemap.xml"] = sitemap(cfg["pages"], cfg["sitemap_extra"])
+    # None = strona wyłączona, pliku ma nie być
+    out = {os.path.join(p["path"], "index.html"): render(p, cfg, tr) if accounts_on(cfg) or not p.get("accounts") else None for p in cfg["pages"]}
+    out["sitemap.xml"] = sitemap([p for p in cfg["pages"] if not p.get("accounts")], cfg["sitemap_extra"])
     return out
 
 
@@ -142,7 +161,9 @@ def main(argv):
         if old == text:
             continue
         bad.append(name)
-        if "--check" not in argv:
+        if "--check" not in argv and text is None:
+            os.remove(path)
+        elif "--check" not in argv:
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)

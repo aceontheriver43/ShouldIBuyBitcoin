@@ -1,6 +1,6 @@
 # Schemat bazy (projekt na Etap 2)
 
-**Stan: projekt. Baza nie istnieje, migracje SQL powstaną w Etapie 2.**
+**Stan: konta, zgody i kopia portfela są gotowe w `supabase/konta.sql` (`consents`, `user_copies`), ale baza jeszcze nie działa. Reszta to projekt.**
 
 Zasady: PostgreSQL, klucze `uuid`, czas `timestamptz`, kwoty `numeric` (nigdy `float`), każda tabela użytkownika ma `user_id` z `on delete cascade` i RLS `user_id = auth.uid()`. Tabele rynkowe są publiczne tylko do odczytu. Plan i status subskrypcji zapisuje wyłącznie serwer.
 
