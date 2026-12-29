@@ -14,4 +14,4 @@ Test przeglądarkowy sprawdza 13 podstron na 8 szerokościach (320–1920 px), p
 
 Regresja silnika: stara i nowa wersja policzyły 3 253 dni od 2018 r. Różnic w atrakcyjności i fazie: 0.
 
-**Nie sprawdzono:** prawdziwego iPhone'a i Safari, czytnika ekranu z użytkownikiem, miniatur YouTube (sieć testowa je blokuje), prędkości na docelowym serwerze. Na działającym projekcie Supabase z wysyłką przez Gmail sprawdzono tylko rejestrację (e-mail, hasło, sesja, zapis zgody). Reset hasła, kopię danych i usunięcie konta sprawdzono lokalnie. Płatności nie istnieją.
+**Nie sprawdzono:** prawdziwego iPhone'a i Safari, czytnika ekranu z użytkownikiem, miniatur YouTube (sieć testowa je blokuje), prędkości na docelowym serwerze. Na działającym projekcie Supabase z wysyłką przez Gmail sprawdzono tylko rejestrację (e-mail, hasło, sesja, zapis zgody) i logowanie przez Google. Reset hasła, kopię danych i usunięcie konta sprawdzono lokalnie. Płatności nie istnieją.
