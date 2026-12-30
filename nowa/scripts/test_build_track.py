@@ -56,6 +56,12 @@ class Track(unittest.TestCase):
         self.assertEqual(self.j(f("low_level", since="2024-01-01", range=[38, 42]), low), "open")
         self.assertEqual(self.j(f("low_level", since="2024-01-01", range=[50, 60]), low), "miss")
 
+    def test_old_cycle(self):
+        v = [100] * 50 + [200] + [150] * 100 + [300]     # po dawnym cyklu przyszedł wyższy szczyt: cycle_end odcina nowy cykl
+        old = dict(since="2024-01-01", cycle_end="2024-05-29")
+        self.assertEqual(self.j(f("top_after", start="2024-03-15", **old), v + [250] * 200), "miss")
+        self.assertEqual(self.j(f("top_min", value=250, **old), v + [250] * 200), "miss")
+
     def test_report(self):
         fc = lambda i, **k: {"id": f"a{i}", "date": "2024-01-01", "claim": {"pl": "a", "en": "a"}, "src": {"name": "n", "url": "https://x.pl"}, **k}
         ok = [fc(i, kind="above", value=100, until="2024-01-02") for i in range(5)]
@@ -63,6 +69,10 @@ class Track(unittest.TestCase):
         r = B.build(src(ok + [fc(9, skip="undated")]), hist([100, 120]))["experts"][0]
         self.assertEqual((r["n"]["hit"], r["n"]["none"], r["done"], r["enough"]), (5, 1, 5, True))
         self.assertFalse(B.build(src(ok[:4]), hist([100, 120]))["experts"][0]["enough"])
+        r = B.build(src([fc(1, skip="vague", flag="outlet")]), hist([100, 120]))
+        self.assertEqual((r["from_year"], r["experts"][0]["rows"][0]["why"], r["experts"][0]["rows"][0]["flag"]), (2021, "vague", "outlet"))
+        with self.assertRaises(AssertionError):
+            B.build(src([fc(1, skip="vague", flag="inne")]), hist([100, 120]))
         bad = fc(1, kind="above", value=1, until="2024-01-02"); bad["src"] = {"name": "n", "url": ""}
         for rows in ([bad], [ok[0], ok[0]]):
             with self.assertRaises(AssertionError):

@@ -37,7 +37,7 @@ W `nowa/src/site.json` wpisz w `accounts` adres projektu (`url`) i klucz **publi
 ## 6. Raport „Trafność ekspertów”
 1. **SQL Editor**: uruchom `supabase/trafnosc.sql` (po `konta.sql`). Raport oddaje tylko funkcja `expert_report` i tylko kontu z aktywnym Premium.
 2. Lista prognoz jest poza repozytorium, bo repozytorium jest publiczne. Raport tworzy `python3 nowa/scripts/build_track.py prognozy.json raport.json raport.sql`.
-3. Uruchom w bazie zawartość `raport.sql`. Zapis się udał, gdy `uszkodzone` jest puste, a `zapisano` pokazuje datę. Strona zawsze bierze najnowszy raport, zmiana kodu nie jest potrzebna.
+3. Uruchom w bazie po kolei `raport-1.sql`, `raport-2.sql` itd. Porcja jest zapisana, gdy `uszkodzone` jest puste. Ostatni plik składa raport: `zapisano` pokazuje jego datę. Strona zawsze bierze najnowszy raport, zmiana kodu nie jest potrzebna.
 
 ## Przed włączeniem publicznie
 - Polityka prywatności i regulamin mówią dziś, że serwis nie ma kont. Trzeba dopisać konta, Supabase i Google jako dostawców oraz dane administratora (dziś są tam puste pola w nawiasach). Potem ustaw nową datę dokumentów w `TERMS` w `nowa/assets/sib-konto.js`.

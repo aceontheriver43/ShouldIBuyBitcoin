@@ -1,6 +1,6 @@
 """Trafność ekspertów: ocenia zebrane prognozy według jawnych reguł i dziennych cen zamknięcia BTC (nowa/data/history.json).
 
-Użycie:  python3 nowa/scripts/build_track.py prognozy.json raport.json [raport.sql]
+Użycie:  python3 nowa/scripts/build_track.py prognozy.json raport.json [raport.sql]  (powstają raport-1.sql, raport-2.sql itd.)
 Plik z prognozami NIE trafia do repozytorium (jest publiczne, a zestawienie jest tylko dla Premium). Wynik wgrywa się do tabeli private.expert_reports:
 patrz supabase/URUCHOMIENIE.md. Reguły są też opisane na stronie, w zakładce Premium.
 """
@@ -16,7 +16,9 @@ ON_NEAR = 0.25     # cena na konkretny dzień: do 10% trafiona, do 25% częścio
 WHEN_NEAR = 31     # dni poza zapowiadanym terminem szczytu lub dołka: częściowo trafiona
 SETTLED = 180      # szczyt lub dołek uznajemy za ustalony, gdy przez tyle dni nie padł nowy
 MIN_SCORED = 5     # poniżej tylu rozstrzygniętych prognoz nie podajemy wyniku eksperta
-REASONS = ("possible", "undated", "conditional")
+REASONS = ("possible", "undated", "conditional", "vague")
+FLAGS = ("outlet", "video")   # stałe dopiski: słowa redakcji, streszczenie filmu
+FROM_YEAR = 2021   # od poprzedniego szczytu i bessy: każdy rok bez wypowiedzi strona pokazuje jako lukę
 
 
 class Prices:
@@ -115,6 +117,7 @@ def check(f, today):
     assert f["src"].get("name") and f["src"].get("url", "").startswith("https://"), f"{f['id']}: źródło z linkiem"
     assert day(f["date"]) <= today, f"{f['id']}: data z przyszłości"
     assert f.get("skip") or f.get("kind"), f"{f['id']}: brak rodzaju prognozy"
+    assert f.get("flag") in (None,) + FLAGS, f"{f['id']}: nieznany dopisek"
 
 
 def build(src, hist):
@@ -127,7 +130,7 @@ def build(src, hist):
             seen.add(f["id"])
             st, fact = judge(f, p)
             n[st] += 1
-            row = {k: f[k] for k in ("id", "date", "claim", "quote", "src", "until", "note") if f.get(k)}
+            row = {k: f[k] for k in ("date", "claim", "quote", "src", "until", "note", "flag") if f.get(k)}
             row["st"] = st
             if f.get("skip"):
                 row["why"] = f["skip"]
@@ -138,22 +141,50 @@ def build(src, hist):
         done = n["hit"] + n["part"] + n["miss"]
         out.append({"key": e["key"], "name": e["name"], "region": e["region"], "n": n, "done": done, "enough": done >= MIN_SCORED,
                     **({"note": e["note"]} if e.get("note") else {}), "rows": rows})
-    return {"v": 1, "as_of": str(p.last), "next": src["next"], "min": MIN_SCORED, "experts": out, "unchecked": src.get("unchecked", [])}
+    return {"v": 1, "as_of": str(p.last), "from_year": FROM_YEAR, "next": src["next"], "min": MIN_SCORED, "experts": out, "unchecked": src.get("unchecked", [])}
 
 
-def sql(r):
-    """Jedno polecenie dla bazy. Każda część ma skrót: przy najmniejszej literówce nic się nie zapisze, a wynik wskaże uszkodzoną część."""
+SHORT = [("~a", '"},{"date":"'), ("~b", '","claim":{"pl":"'), ("~c", '","en":"'), ("~d", '"src":{"name":"'), ("~e", '","url":"https://'), ("~f", '"until":"'), ("~g", '"note":{"pl":"'),
+         ("~h", '"st":"none","why":"'), ("~i", '"flag":"outlet",'), ("~j", ',"pd":"'), ("~k", '"st":"hit","px":'), ("~l", '"st":"miss","px":'), ("~m", '"st":"open","px":'), ("~n", '"quote":"'),
+         ("~o", ', YouTube~ewww.youtube.com/watch?v='), ("~p", 'BeInCrypto Polska~epl.beincrypto.com/'), ("~q", 'The Daily Hodl~edailyhodl.com/')]   # skróty powtarzanych fragmentów: mniej do przeklejenia, baza je rozwija
+
+
+def sql(r, size=16000):
+    """Polecenia dla bazy, dzielone na porcje. Każda część ma skrót: przy najmniejszej literówce porcja się nie zapisze, a wynik wskaże uszkodzoną część.
+    Porcje czekają pod datami z roku 1900 (strona bierze najnowszy raport, więc ich nie pokaże), a ostatnie polecenie składa raport i je usuwa."""
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     parts = [dump({k: v for k, v in r.items() if k != "experts"})] + [dump(e) for e in r["experts"]]
-    assert not any("$j$" in x for x in parts)
-    rows = ",\n".join(f"({i},$j${x}$j$,'{hashlib.md5(x.encode()).hexdigest()}')" for i, x in enumerate(parts))
-    return f"""with p(i,x,h) as (values
+    assert not any("$j$" in x or "~" in x for x in parts)
+    sums, wide = [hashlib.md5(x.encode()).hexdigest() for x in parts], "x"
+    for a, b in SHORT:
+        parts = [x.replace(b, a) for x in parts]
+    for a, b in reversed(SHORT):
+        wide = f"replace({wide},'{a}','{b}')"
+    packs, n = [[]], 0
+    for i, x in enumerate(parts):
+        if n and n + len(x) > size:
+            packs.append([])
+            n = 0
+        packs[-1].append(i)
+        n += len(x)
+    out = []
+    for d, ids in enumerate(packs, 1):
+        rows = ",\n".join(f"({i},$j${parts[i]}$j$,'{sums[i]}')" for i in ids)
+        out.append(f"""with s(i,x,h) as (values
 {rows}),
+p as (select i,{wide} x,h from s),
 bad as (select i from p where md5(x)<>h),
-ins as (insert into private.expert_reports (as_of,data) select '{r["as_of"]}', (select x::jsonb from p where i=0)||jsonb_build_object('experts',(select jsonb_agg(x::jsonb order by i) from p where i>0))
-where not exists (select 1 from bad) on conflict (as_of) do update set data=excluded.data, published_at=now() returning as_of)
+ins as (insert into private.expert_reports (as_of,data) select date '1900-01-01'+{d}, (select jsonb_object_agg(i,x::jsonb) from p)
+where not exists (select 1 from bad) on conflict (as_of) do update set data=excluded.data returning as_of)
 select (select array_agg(i) from bad) as uszkodzone, (select as_of from ins) as zapisano;
-"""
+""")
+    out.append(f"""with q as (delete from private.expert_reports where as_of<'1901-01-01' and (select count(*) from private.expert_reports where as_of<'1901-01-01')={len(packs)} returning data),
+p as (select e.key::int i, e.value x from q, jsonb_each(q.data) e),
+ins as (insert into private.expert_reports (as_of,data) select '{r["as_of"]}', (select x from p where i=0)||jsonb_build_object('experts',(select jsonb_agg(x order by i) from p where i>0))
+where (select count(*) from p)={len(parts)} on conflict (as_of) do update set data=excluded.data, published_at=now() returning as_of)
+select (select as_of from ins) as zapisano, (select count(*) from p) as czesci;
+""")
+    return out
 
 
 def main(argv):
@@ -162,8 +193,9 @@ def main(argv):
     with open(argv[2], "w", encoding="utf-8") as f:
         json.dump(r, f, ensure_ascii=False, separators=(",", ":"))
     if len(argv) > 3:
-        with open(argv[3], "w", encoding="utf-8") as f:
-            f.write(sql(r))
+        for i, q in enumerate(sql(r), 1):
+            with open(argv[3].replace(".sql", f"-{i}.sql"), "w", encoding="utf-8") as f:
+                f.write(q)
     for e in r["experts"]:
         print(f"{e['name']}: {e['n']}{'' if e['enough'] else '  (za mało danych na wynik)'}")
         for x in e["rows"]:

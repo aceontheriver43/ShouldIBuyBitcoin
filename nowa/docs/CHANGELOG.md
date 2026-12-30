@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.16.0-beta (30.12.2026)
+- „Trafność ekspertów” obejmuje lata od 2021, czyli od poprzedniego szczytu i bessy. Raport można filtrować po roku, a przy każdej osobie widać lata, z których nie ma źródeł.
+- Sprawdzone są wszystkie osoby z katalogu. Zdania zbyt ogólne są pokazane, ale bez oceny.
+- `scripts/build_track.py` dzieli raport na kilka poleceń SQL ze skrótami kontrolnymi.
+
 ## 2.15.0-beta (30.12.2026)
 - Nowy wygląd „Wschód” (`sib-glow.css`): granatowa czerń, świecący łuk za panelem pulpitu, wyśrodkowany tytuł, karty z poświatą od dołu i pod kursorem, szklany nagłówek, łagodne wejścia sekcji. Treść, dane i funkcje bez zmian.
 - Premium używa tych samych zasad w kolorze szampana.

@@ -22,6 +22,9 @@
 .tr-card>.tr-note{margin:0 16px 12px}
 .tr-list,.tr-rules ul{margin:0;padding:0 16px 8px}
 .tr-list{list-style:none}
+.tr-card>.tr-y{margin:14px 16px 0;font-size:15px;color:var(--g1)}
+.tr-card>.tr-gap{margin:4px 16px 12px;font-size:14px;color:var(--mu)}
+.tr-no{order:4;flex:1 0 100%;font-size:13.5px;color:var(--mu)}
 .tr-rules{margin-top:24px}.tr-rules ul{padding:0 20px 14px 36px}.tr-rules li{margin:0 0 8px;color:var(--body);line-height:1.5}
 .tr-row{padding:14px 0;border-top:1px solid var(--line)}
 .tr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mu)}
