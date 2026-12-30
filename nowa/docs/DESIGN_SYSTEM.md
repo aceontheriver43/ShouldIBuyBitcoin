@@ -40,3 +40,8 @@ Nagłówek i wynik nigdy nie mają tego samego koloru.
 - Gradient mają nagłówki stron i sekcji, główny przycisk i wypełnienia pasków. Wyniki zostają białe, treść jasnoszara.
 - Pulpit: jeden panel zamiast wielu kart, jedna największa rzecz (faza), najwyżej dwa przyciski obok siebie. Nowy element na pierwszym ekranie wymaga usunięcia innego.
 - Nagłówek, treść i stopka mają tę samą lewą krawędź.
+
+## Światło i ruch (`sib-glow.css`)
+- Kolor światła to `--lt` (składowe RGB): pomarańcz w części darmowej, szampan w `.sib-apppage`. Nowa karta dostaje poświatę po dopisaniu jej klasy do listy w `sib-glow.css` i `sib-shell.js`.
+- Świecący łuk jest tylko na pulpicie. Podstrony mają samą miękką poświatę przy tytule.
+- Animacje wyłącza ustawienie „ogranicz ruch”. Tekst na pomarańczowym przycisku zostaje ciemny, bo biały ma za mały kontrast.

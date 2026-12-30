@@ -1,0 +1,74 @@
+/* „Wschód”: granatowa czerń, świecący łuk za panelem, karty z poświatą od dołu, łagodne wejścia sekcji.
+   Tylko wygląd: treść i układ są w sib-v2.css. Kolor światła: --lt (darmowe: pomarańcz, Premium: szampan). */
+.sib{--bg:#07080D;--card:#0E1016;--bg2:#171A22;--line:#20232D;--line2:#343945}
+.v2{--lt:255,122,40;--sun-b:radial-gradient(90% 130% at 50% 125%,#FFD08A,transparent 62%),linear-gradient(100deg,#FFA64A,#FF7F27 55%,#F2601D)}
+.v2 .sib-apppage{--lt:227,203,145}
+body.v2{background:#07080D}
+.v2 .sib-fx{display:none}
+
+/* nagłówek jak szkło */
+.v2 .v-top{background:rgba(7,8,13,.72)!important;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom-color:rgba(255,255,255,.07)!important}
+@media (max-width:1023px){.v2 .v-top{background:rgba(7,8,13,.95)!important}}
+.v2 .v-nav [aria-current]:not(.v-prem),.v2 .v-nav .on{background:linear-gradient(100deg,#FFB457,#F4641E) 50% 100%/calc(100% - 22px) 2px no-repeat}
+
+/* tytuły: lżejsze i większe */
+.v2.v2 main :is(.v-head h1,.v-doc h1,.v-hero h1){font-weight:700;letter-spacing:-.035em}
+.v2.v2 main .sib-h2,.v2.v2 h2.br-h{font-weight:700;letter-spacing:-.028em}
+.v2.v2 .v-head h1{font-size:clamp(30px,3.8vw,46px)}
+
+/* przyciski */
+.v2 .sib-btn{border-radius:12px;box-shadow:0 8px 28px -8px rgba(var(--lt),.55),inset 0 1px 0 rgba(255,255,255,.38);transition:box-shadow .2s,filter .2s,background-color .2s,border-color .2s}
+.v2 .sib-btn:hover{background:var(--sun-b);filter:brightness(1.08);box-shadow:0 10px 36px -6px rgba(var(--lt),.75),inset 0 1px 0 rgba(255,255,255,.45)}
+.v2 .sib-btn.sib-ghost,.v2 .sib-btn.sib-ghost:hover{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(var(--lt),.08));border-color:rgba(var(--lt),.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);filter:none}
+.v2 .sib-btn.sib-ghost:hover{border-color:rgba(var(--lt),.65);box-shadow:0 8px 28px -10px rgba(var(--lt),.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.v2 .sib-seg,.v2 .sib-seg button{border-radius:11px}.v2 .sib-seg button{border-radius:9px}
+.v2 .v-subnav a{border-radius:11px}
+.v2 .sib :is(input[type=checkbox],input[type=radio],input[type=range]),.v2 :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:rgb(var(--lt))}
+
+/* karty: cienka krawędź, światło od dołu i pod kursorem */
+.v2 main :is(.sib-card,.v-ind,.v-first,.v-mb,.v-press-go a,.ap-feat,.ap-price,.sib-nc){
+  background:radial-gradient(240px circle at var(--mx,-500px) var(--my,-500px),rgba(var(--lt),.13),transparent),radial-gradient(75% 90px at 50% 100%,rgba(var(--lt),.085),transparent),linear-gradient(180deg,rgba(255,255,255,.028),transparent 120px),var(--card);
+  border-color:rgba(255,255,255,.085);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 40px -28px #000}
+.v2 main :is(.sib-card,.v-first,.v-press-go a){border-radius:18px}
+@media (hover:hover){.v2 main :is(.v-ind,.v-press-go a,.sib-nc,.ap-feat):hover{border-color:rgba(var(--lt),.4)}}
+.v2 .v-mb{border-left:1px solid rgba(255,255,255,.085)}
+.v2 .v-hero .v-acts .v-mb{background:none;box-shadow:none}
+.v2.v2 .sib-sec+.sib-sec::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 20%,rgba(var(--lt),.45) 50%,rgba(255,255,255,.14) 80%,transparent)}
+
+/* pulpit: tytuł i odpowiedź na środku, panel wschodzi zza łuku */
+.v2 .v-hero::before{display:none}
+.v2 .v-panel{position:relative;border-radius:24px;background:radial-gradient(420px circle at var(--mx,-900px) var(--my,-900px),rgba(var(--lt),.09),transparent) padding-box,radial-gradient(70% 160px at 50% 100%,rgba(var(--lt),.1),transparent) padding-box,linear-gradient(180deg,#12141B,#0B0D13) padding-box,linear-gradient(180deg,rgba(255,190,120,.8),rgba(255,122,40,.28) 30%,rgba(255,255,255,.1) 70%) border-box;box-shadow:0 0 0 7px rgba(18,20,28,.9),0 0 0 8px rgba(255,255,255,.07),0 40px 80px -40px rgba(var(--lt),.45)}
+.v2 .v-panel::before,.v2 .v-panel::after{content:"";position:absolute;z-index:-1;left:50%;width:min(1120px,100vw);height:calc(var(--up) + 90px);top:calc(-1*var(--up));transform:translateX(-50%);pointer-events:none}
+.v2 .v-panel{--r:520px;--w:58px;--up:200px;--cy:calc(var(--r) + 64px)}
+/* pierścień */
+.v2 .v-panel::before{background:linear-gradient(90deg,transparent 10%,#4b4b52 21%,#8d3a1c 28%,#d8431b 34%,#f08a35 42%,#f7ab5e 47%,#f9b76f 50%,#f7ab5e 53%,#f08a35 58%,#d8431b 66%,#8d3a1c 72%,#4b4b52 79%,transparent 90%);
+  -webkit-mask-image:radial-gradient(circle at 50% var(--cy),transparent calc(var(--r) - var(--w) - 3px),rgba(0,0,0,.95) calc(var(--r) - var(--w)),rgba(0,0,0,.8) calc(var(--r) - var(--w)/2),#000 var(--r),transparent calc(var(--r) + 2px));mask-image:radial-gradient(circle at 50% var(--cy),transparent calc(var(--r) - var(--w) - 3px),rgba(0,0,0,.95) calc(var(--r) - var(--w)),rgba(0,0,0,.8) calc(var(--r) - var(--w)/2),#000 var(--r),transparent calc(var(--r) + 2px))}
+/* poświata nad łukiem i żar pod nim */
+.v2 .v-panel::after{z-index:-2;background:radial-gradient(34% 62px at 50% calc(100% - 92px),rgba(255,110,30,.5),transparent),radial-gradient(circle at 50% var(--cy),transparent var(--r),rgba(255,196,140,.34) calc(var(--r) + 1px),rgba(255,130,50,.12) calc(var(--r) + 24px),transparent calc(var(--r) + 64px));-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 34%,#000 66%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 34%,#000 66%,transparent 92%)}
+@media (min-width:761px){
+  .v2 .v-hero{padding-top:52px}
+  .v2.v2 .v-hero h1{text-align:center;font-size:clamp(38px,5vw,62px);line-height:1.06;background-image:linear-gradient(96deg,#FFC163 0,#FF962B 45%,#F4641E 100%);width:fit-content;max-width:100%;margin:0 auto}
+  .v2 #v-summary{margin:16px auto 158px;text-align:center}.v2 #v-summary .v-sum{margin:0 auto;max-width:62ch;text-wrap:balance}
+  .v2 .v-hero .v-acts{justify-content:center;margin-top:34px}.v2 .v-hero .v-acts .v-mb{flex:0 1 auto}
+}
+@media (max-width:760px){.v2 .v-panel{--r:300px;--w:30px;--up:92px;--cy:calc(var(--r) + 40px);border-radius:20px;box-shadow:0 0 0 4px rgba(18,20,28,.9),0 0 0 5px rgba(255,255,255,.07)}.v2 .v-panel::after{opacity:.75}.v2.v2 .v-hero h1{margin-bottom:58px;text-align:center}}
+
+/* podstrony: światło zza górnej krawędzi */
+.v2 main:not(.sib-apppage) .v-head::before{content:"";position:absolute;z-index:-1;left:50%;top:-150px;width:min(1160px,100vw);height:330px;transform:translateX(-50%);pointer-events:none;background:radial-gradient(38% 50% at 24% 50%,rgba(var(--lt),.13),transparent)}
+/* stopka: zachód */
+.v2 .v-foot{position:relative;background:radial-gradient(60% 150px at 50% 0,rgba(255,122,40,.13),transparent),#090B10;border-top-color:transparent}
+.v2 .v-foot::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 10%,rgba(255,150,70,.75) 50%,transparent 90%)}
+
+/* sekcje pojawiają się przy przewijaniu; bez wsparcia przeglądarki albo przy ograniczonym ruchu są po prostu widoczne */
+@media (prefers-reduced-motion:no-preference) and (min-width:761px){@supports (animation-timeline:view()){
+  .v2 main .sib-sec+.sib-sec{animation:sib-up linear backwards;animation-timeline:view();animation-range:entry 0 entry min(38%,320px)}
+  @keyframes sib-up{from{opacity:.25;translate:0 36px}to{opacity:1;translate:0 0}}
+}}
+@media print{.v2 .v-panel::before,.v2 .v-panel::after,.v2 .v-head::before{display:none!important}.v2 main .sib-sec{animation:none!important}}
+@media (forced-colors:active){.v2 .v-panel::before,.v2 .v-panel::after,.v2 .v-head::before{display:none}}
+.v2 #sib-news{min-height:120vh}.v2 #sib-rep-mini:empty{min-height:203px}@media (max-width:760px){.v2 #sib-rep-mini:empty{min-height:286px}}
+/* wyłączone w stopce */
+html[data-fx=off] .v2 :is(.v-panel,.v-head)::before,html[data-fx=off] .v2 .v-panel::after{display:none}
+html[data-fx=off] .v2 main .sib-sec{animation:none!important}html[data-fx=off] .v2 main *{--mx:-900px!important;--my:-900px!important}
+@media (min-width:761px){html[data-fx=off] .v2 #v-summary{margin-bottom:34px}}
+@media (max-width:760px){html[data-fx=off] .v2.v2 .v-hero h1{margin-bottom:16px}}

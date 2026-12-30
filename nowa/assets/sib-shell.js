@@ -54,6 +54,20 @@
   }
   if (acc) { account(); document.addEventListener("sib:account", account); window.addEventListener("storage", account); window.addEventListener("pageshow", account); }
 
+  /* ---------- światło pod kursorem na kartach (sib-glow.css) ---------- */
+  if (window.matchMedia && matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
+    var lit = null, at = null, raf = 0;
+    root.addEventListener("pointermove", function (e) {
+      at = e; if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0; var c = at.target.closest ? at.target.closest(".sib-card,.v-ind,.v-panel,.v-first,.v-mb,.v-press-go a,.ap-feat,.ap-price,.sib-nc") : null;
+        if (lit && lit !== c) { lit.style.removeProperty("--mx"); lit.style.removeProperty("--my"); }
+        lit = c; if (!c) return;
+        var r = c.getBoundingClientRect(); c.style.setProperty("--mx", Math.round(at.clientX - r.left) + "px"); c.style.setProperty("--my", Math.round(at.clientY - r.top) + "px");
+      });
+    }, { passive: true });
+  }
+
   /* ---------- aktywna zakładka analiz widoczna bez przewijania ---------- */
   var act = root.querySelector(".v-subnav [aria-current]");
   if (act) { var box = act.parentNode; box.scrollLeft = Math.max(0, act.offsetLeft - box.clientWidth / 2 + act.offsetWidth / 2); }

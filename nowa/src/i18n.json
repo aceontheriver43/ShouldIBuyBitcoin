@@ -376,8 +376,8 @@
   "Site tour"
  ],
  "foot.fx": [
-  "Wyłącz animowane tło",
-  "Turn off animated background"
+  "Wyłącz światło i animacje",
+  "Turn off glow and animations"
  ],
  "foot.src": [
   "Dane: alternative.me (cena, Fear &amp; Greed), Bitstamp (historia cen), mempool.space (blok), NBP (kursy walut), YouTube RSS (filmy), BLS (inflacja), New York Fed (stopa EFFR; content from the New York Fed subject to the Terms of Use at newyorkfed.org). Puell Multiple i średnie liczymy sami. Średni koszt Strategy wpisujemy ręcznie z datą i źródłem.",

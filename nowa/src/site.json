@@ -9,7 +9,8 @@
   "sib-extra.css",
   "sib-ux.css",
   "sib-beta.css",
-  "sib-v2.css"
+  "sib-v2.css",
+  "sib-glow.css"
  ],
  "bundles": {
   "data": [
