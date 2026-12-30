@@ -1,60 +1,68 @@
 {
- "updated": "2026-12-30T04:08:43+00:00",
+ "updated": "2026-12-30T06:04:12+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "stanek",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T04:08:43+00:00"
+   "checked": "2026-12-30T06:04:12+00:00"
   }
  ],
  "videos": [
