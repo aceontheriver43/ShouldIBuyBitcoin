@@ -6,11 +6,11 @@
   },
   "https://cointelegraph.com/rss/tag/bitcoin": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 13:10:38 GMT"
+   "lm": "Wed, 30 Dec 2026 14:15:03 GMT"
   },
   "https://bitcoinmagazine.com/feed": {
-   "etag": "W/\"fcd24b41b7e2879e8481dabd31572daa\"",
-   "lm": "Tue, 29 Dec 2026 19:50:25 GMT"
+   "etag": "W/\"e7b070a0f633e23511f5a9dcfc0bc3e6\"",
+   "lm": "Wed, 30 Dec 2026 13:57:11 GMT"
   },
   "https://www.theblock.co/rss.xml": {
    "etag": "W/\"e03edf94f4d6e59d9cf1b27473435ce3\"",
@@ -18,14 +18,14 @@
   },
   "https://decrypt.co/feed": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 13:14:23 GMT"
+   "lm": "Wed, 30 Dec 2026 14:13:50 GMT"
   },
   "https://cryptoslate.com/news/bitcoin/feed/": {
    "etag": null,
    "lm": null
   },
   "https://www.dlnews.com/arc/outboundfeeds/rss/": {
-   "etag": "\"471f4742045870b0\"",
+   "etag": "\"3bfeaa9af3fec901\"",
    "lm": "Mon, 21 Dec 2026 17:02:52 GMT"
   },
   "https://blockworks.co/feed": {
@@ -37,28 +37,28 @@
    "lm": "Tue, 29 Dec 2026 18:35:50 GMT"
   },
   "https://unchainedcrypto.com/feed/": {
-   "etag": "\"3453612183cf50f647942f7bd2291143\"",
-   "lm": "Wed, 30 Dec 2026 11:20:54 GMT"
+   "etag": "\"54e614e9f04392f44a3ed05d359d5efc\"",
+   "lm": "Wed, 30 Dec 2026 14:15:00 GMT"
   },
   "https://beincrypto.com/feed/": {
-   "etag": "\"986144ac511579a949ec232ecfc3e6e8\"",
-   "lm": "Wed, 30 Dec 2026 11:54:34 GMT"
+   "etag": "\"09dd424d5fb98fae54e8180eb4809475\"",
+   "lm": "Wed, 30 Dec 2026 14:03:19 GMT"
   },
   "https://crypto.news/feed/": {
-   "etag": "W/\"0a3754c1f53a7264b91c50672ffcfe73\"",
-   "lm": "Wed, 30 Dec 2026 13:00:36 GMT"
+   "etag": "W/\"e17dc09ed23ef22a9b9ef36205d61255\"",
+   "lm": "Wed, 30 Dec 2026 13:49:29 GMT"
   },
   "https://cryptonews.com/news/feed/": {
-   "etag": "W/\"3e2ef9f0781de4ceb61738487a652e5c\"",
-   "lm": "Wed, 30 Dec 2026 10:47:02 GMT"
+   "etag": "W/\"3b0a052b9069b6d902518c93382146d9\"",
+   "lm": "Wed, 30 Dec 2026 13:20:56 GMT"
   },
   "https://bitcoinist.com/feed/": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 12:55:46 GMT"
+   "lm": "Wed, 30 Dec 2026 14:13:41 GMT"
   },
   "https://www.newsbtc.com/feed/": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 13:09:20 GMT"
+   "lm": "Wed, 30 Dec 2026 14:06:08 GMT"
   },
   "https://cryptopotato.com/feed/": {
    "etag": null,
@@ -74,18 +74,18 @@
   },
   "https://u.today/rss": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 13:10:14 GMT"
+   "lm": "Wed, 30 Dec 2026 14:15:25 GMT"
   },
   "https://news.bitcoin.com/feed/": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 13:14:31 GMT"
+   "lm": "Wed, 30 Dec 2026 14:13:36 GMT"
   },
   "https://coinjournal.net/feed/": {
    "etag": "W/\"f84e6b2333a7f2fc1d7762a9e955b20e\"",
    "lm": "Wed, 30 Dec 2026 07:39:30 GMT"
   },
   "https://thedefiant.io/api/feed": {
-   "etag": "\"56a07658b9741f14e78623f02910f65445c692f3cda449af8f4e36100b1b1392\"",
+   "etag": "\"387c0477286f470807b747432332d9a7387410db7cd6effc564c6e046ba1df0a\"",
    "lm": null
   },
   "https://bitcoin.pl/feed/": {
@@ -97,8 +97,8 @@
    "lm": null
   },
   "https://comparic.pl/feed/": {
-   "etag": "\"3529baff5d997e20ab3021b53efb9397\"",
-   "lm": "Wed, 30 Dec 2026 12:26:18 GMT"
+   "etag": "\"2b416dfb233e649a6aea9038691bddb4\"",
+   "lm": "Wed, 30 Dec 2026 13:54:56 GMT"
   },
   "https://pl.beincrypto.com/feed/": {
    "etag": "\"56dd16047f5635ecdd6b3227adf3ade9\"",
@@ -138,15 +138,15 @@
   },
   "https://www.bleepingcomputer.com/feed/": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 13:11:54 GMT"
+   "lm": "Wed, 30 Dec 2026 14:14:53 GMT"
   },
   "https://feeds.feedburner.com/TheHackersNews": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 12:31:49 GMT"
+   "lm": "Wed, 30 Dec 2026 13:45:10 GMT"
   },
   "https://krebsonsecurity.com/feed/": {
    "etag": null,
-   "lm": "Wed, 30 Dec 2026 06:46:18 GMT"
+   "lm": "Wed, 30 Dec 2026 14:08:32 GMT"
   },
   "https://slowmist.medium.com/feed": {
    "etag": null,
@@ -157,7 +157,7 @@
    "lm": "Wed, 23 Dec 2026 16:51:25 GMT"
   },
   "https://blog.bitbox.swiss/en/feed/": {
-   "etag": "W/\"3a019-njGruorm0H4HDpoqTTm0hMHNK94\"",
+   "etag": "W/\"3a019-Kt8dM/hR6s75F8yL2ZifvDTmhh8\"",
    "lm": null
   },
   "https://drops.scamsniffer.io/rss/": {
