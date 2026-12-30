@@ -4,6 +4,7 @@
 - Nowy wygląd „Wschód” (`sib-glow.css`): granatowa czerń, świecący łuk za panelem pulpitu, wyśrodkowany tytuł, karty z poświatą od dołu i pod kursorem, szklany nagłówek, łagodne wejścia sekcji. Treść, dane i funkcje bez zmian.
 - Premium używa tych samych zasad w kolorze szampana.
 - Aktualności: strona nie skacze podczas wczytywania.
+- Automat: chwilowa awaria YouTube nie zatrzymuje już odświeżania cen ani publikacji.
 
 ## 2.14.0-beta (29.12.2026)
 - „Trafność ekspertów” na stronie Premium: dawne prognozy z datą, źródłem i jawną regułą oceny. Raport jest w bazie i dostaje go tylko konto z aktywnym Premium (`supabase/trafnosc.sql`, `expert_report`). Wynik eksperta dopiero od 5 rozstrzygniętych prognoz.
