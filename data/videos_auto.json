@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T06:48:50+00:00",
+ "updated": "2026-12-30T07:27:19+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
@@ -7,63 +7,61 @@
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 4,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "pifagor",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "cowen",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   },
   {
    "key": "strategy",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2026-12-30T06:48:50+00:00"
+   "checked": "2026-12-30T07:27:19+00:00"
   }
  ],
  "videos": [
@@ -96,7 +94,7 @@
    "updated": "2026-12-29T19:40:07+00:00",
    "url": "https://www.youtube.com/shorts/_9nIFHvuIIE",
    "short": true,
-   "views": 1014,
+   "views": 1147,
    "thumb": "https://i4.ytimg.com/vi/_9nIFHvuIIE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -114,7 +112,7 @@
    "updated": "2026-12-29T20:44:30+00:00",
    "url": "https://www.youtube.com/watch?v=xf7Fei3Tql8",
    "short": false,
-   "views": 93108,
+   "views": 104798,
    "thumb": "https://i1.ytimg.com/vi/xf7Fei3Tql8/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -186,7 +184,7 @@
    "updated": "2026-12-29T09:38:24+00:00",
    "url": "https://www.youtube.com/shorts/ae21P6siE-Q",
    "short": true,
-   "views": 6468,
+   "views": 6554,
    "thumb": "https://i2.ytimg.com/vi/ae21P6siE-Q/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -204,7 +202,7 @@
    "updated": "2026-12-29T23:58:29+00:00",
    "url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
    "short": false,
-   "views": 190208,
+   "views": 192437,
    "thumb": "https://i3.ytimg.com/vi/z_O4cqnNHv0/hqdefault.jpg",
    "desc": "Join the ITC Investor Network: *Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, …",
    "levels": [],
@@ -222,7 +220,7 @@
    "updated": "2026-12-28T17:08:59+00:00",
    "url": "https://www.youtube.com/shorts/PEJXdqnAHUY",
    "short": true,
-   "views": 230,
+   "views": 240,
    "thumb": "https://i1.ytimg.com/vi/PEJXdqnAHUY/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -258,7 +256,7 @@
    "updated": "2026-12-28T07:40:51+00:00",
    "url": "https://www.youtube.com/shorts/RiqzUhFbVNU",
    "short": true,
-   "views": 20765,
+   "views": 20911,
    "thumb": "https://i3.ytimg.com/vi/RiqzUhFbVNU/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -276,7 +274,7 @@
    "updated": "2026-12-28T14:37:33+00:00",
    "url": "https://www.youtube.com/watch?v=ZmyRiN7nago",
    "short": false,
-   "views": 222968,
+   "views": 223387,
    "thumb": "https://i3.ytimg.com/vi/ZmyRiN7nago/hqdefault.jpg",
    "desc": "Join the ITC Investor Network: *Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, …",
    "levels": [],
@@ -330,7 +328,7 @@
    "updated": "2026-12-26T18:11:19+00:00",
    "url": "https://www.youtube.com/shorts/LNgbC0UuP_U",
    "short": true,
-   "views": 239,
+   "views": 240,
    "thumb": "https://i1.ytimg.com/vi/LNgbC0UuP_U/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -348,7 +346,7 @@
    "updated": "2026-12-28T21:34:33+00:00",
    "url": "https://www.youtube.com/shorts/hek1zzwkNRw",
    "short": true,
-   "views": 3180,
+   "views": 3185,
    "thumb": "https://i1.ytimg.com/vi/hek1zzwkNRw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -366,7 +364,7 @@
    "updated": "2026-12-27T23:50:34+00:00",
    "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
    "short": false,
-   "views": 203001,
+   "views": 203127,
    "thumb": "https://i2.ytimg.com/vi/Y9GgouRfpk0/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -420,7 +418,7 @@
    "updated": "2026-12-27T21:47:57+00:00",
    "url": "https://www.youtube.com/shorts/aZK1UcF2liE",
    "short": true,
-   "views": 3087,
+   "views": 3090,
    "thumb": "https://i2.ytimg.com/vi/aZK1UcF2liE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -438,7 +436,7 @@
    "updated": "2026-12-27T21:43:20+00:00",
    "url": "https://www.youtube.com/watch?v=nV7tjtX9bRE",
    "short": false,
-   "views": 188821,
+   "views": 188915,
    "thumb": "https://i3.ytimg.com/vi/nV7tjtX9bRE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -510,7 +508,7 @@
    "updated": "2026-12-26T21:15:15+00:00",
    "url": "https://www.youtube.com/shorts/YRI1fnZhX2U",
    "short": true,
-   "views": 417,
+   "views": 418,
    "thumb": "https://i2.ytimg.com/vi/YRI1fnZhX2U/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -564,7 +562,7 @@
    "updated": "2026-12-23T01:11:46+00:00",
    "url": "https://www.youtube.com/watch?v=KGJF07mESKs",
    "short": false,
-   "views": 11997,
+   "views": 12015,
    "thumb": "https://i4.ytimg.com/vi/KGJF07mESKs/hqdefault.jpg",
    "desc": "Strategy CEO Phong Le joins Chase Palmieri on RE:Bitcoin to discuss how Strategy is building Digital Credit. They cover what investors look for in $STRC, how Strategy evaluates capital allocation, and what Phong is watching for Bitcoin in 2027. 00:00 - Introd…",
    "levels": [],
@@ -780,7 +778,7 @@
    "updated": "2026-12-19T21:12:12+00:00",
    "url": "https://www.youtube.com/watch?v=9nAhawEfUJU",
    "short": false,
-   "views": 51138,
+   "views": 51145,
    "thumb": "https://i2.ytimg.com/vi/9nAhawEfUJU/hqdefault.jpg",
    "desc": "Strategy CEO Phong Le joins Liz Claman on Fox Business to explain why he sees Bitcoin’s sell-off as a buying opportunity. He discusses how Bitcoin developers are responding to quantum computing concerns, what happened after the 2022 drawdown, and how Strategy…",
    "levels": [],
