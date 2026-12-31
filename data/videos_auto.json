@@ -1,63 +1,68 @@
 {
- "updated": "2026-12-31T03:03:16+00:00",
+ "updated": "2026-12-31T04:07:31+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 4,
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T03:03:16+00:00"
+   "checked": "2026-12-31T04:07:31+00:00"
   }
  ],
  "videos": [
@@ -216,7 +221,7 @@
    "updated": "2026-12-30T11:32:43+00:00",
    "url": "https://www.youtube.com/watch?v=lSbBOJK6a0o",
    "short": false,
-   "views": 2262,
+   "views": 2393,
    "thumb": "https://i1.ytimg.com/vi/lSbBOJK6a0o/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:30 Realized Price 4:02 34k 05:10 Midterm 06:18 Moja strategia ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytów (BFG). Materiał ma charakter wyłącznie eduka…",
    "levels": [],
@@ -288,7 +293,7 @@
    "updated": "2026-12-29T09:42:11+00:00",
    "url": "https://www.youtube.com/shorts/ijnKoXJ_QDQ",
    "short": true,
-   "views": 952,
+   "views": 959,
    "thumb": "https://i2.ytimg.com/vi/ijnKoXJ_QDQ/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -702,7 +707,7 @@
    "updated": "2026-12-21T13:32:01+00:00",
    "url": "https://www.youtube.com/watch?v=vepwwUhw45c",
    "short": false,
-   "views": 4453,
+   "views": 4454,
    "thumb": "https://i3.ytimg.com/vi/vepwwUhw45c/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:30 Midterm S&P 2:44 Bitcoin 04:10 Dolar i obligacje 07:08 2027 , 2028 ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytów (BFG). Materiał ma charakter wyłączn…",
    "levels": [],
@@ -738,7 +743,7 @@
    "updated": "2026-12-21T21:47:51+00:00",
    "url": "https://www.youtube.com/shorts/FfVPv4FYnco",
    "short": true,
-   "views": 1023,
+   "views": 1025,
    "thumb": "https://i3.ytimg.com/vi/FfVPv4FYnco/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -936,7 +941,7 @@
    "updated": "2026-12-17T08:32:05+00:00",
    "url": "https://www.youtube.com/watch?v=3Ehm3_5Sja8",
    "short": false,
-   "views": 4743,
+   "views": 4744,
    "thumb": "https://i4.ytimg.com/vi/3Ehm3_5Sja8/hqdefault.jpg",
    "desc": "⏱️ ROZDZIAŁY ODCINKA: 0:00 Wstęp 0:50 Short 1:49 COT 04:40 Grubasy kupują 06:40 Dołek 35k 11:18 Onchain 13:35 Sentymenty 14:40 Midterm i Złoto ⚠️ RYZYKO & DISCLAIMER (MiCA): Kryptoaktywa wiążą się z wysokim ryzykiem utraty środków i brakiem gwarancji depozytó…",
    "levels": [
@@ -1190,7 +1195,7 @@
    "updated": "2026-12-11T01:40:21+00:00",
    "url": "https://www.youtube.com/shorts/hZRHe0yTEkA",
    "short": true,
-   "views": 2127,
+   "views": 2128,
    "thumb": "https://i1.ytimg.com/vi/hZRHe0yTEkA/hqdefault.jpg",
    "desc": "",
    "levels": [],
