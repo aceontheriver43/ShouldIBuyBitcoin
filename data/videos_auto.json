@@ -1,60 +1,68 @@
 {
- "updated": "2026-12-31T18:59:47+00:00",
+ "updated": "2027-01-01T04:09:58+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "t21",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "stasiak",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "stanek",
    "ok": true,
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "pifagor",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   },
   {
    "key": "strategy",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2026-12-31T18:59:47+00:00"
+   "checked": "2027-01-01T04:09:58+00:00"
   }
  ],
  "videos": [
@@ -1223,7 +1231,7 @@
    "updated": "2026-12-08T22:23:54+00:00",
    "url": "https://www.youtube.com/watch?v=0B_AfOd9awQ",
    "short": false,
-   "views": 11727,
+   "views": 11740,
    "thumb": "https://i1.ytimg.com/vi/0B_AfOd9awQ/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
@@ -1331,7 +1339,7 @@
    "updated": "2026-12-25T14:17:04+00:00",
    "url": "https://www.youtube.com/watch?v=uW-glLqdRXY",
    "short": false,
-   "views": 9296,
+   "views": 9299,
    "thumb": "https://i2.ytimg.com/vi/uW-glLqdRXY/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
@@ -1493,7 +1501,7 @@
    "updated": "2026-12-20T15:20:48+00:00",
    "url": "https://www.youtube.com/watch?v=wscVPtGXosU",
    "short": false,
-   "views": 7970,
+   "views": 7971,
    "thumb": "https://i4.ytimg.com/vi/wscVPtGXosU/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
@@ -1565,7 +1573,7 @@
    "updated": "2026-12-20T14:56:03+00:00",
    "url": "https://www.youtube.com/watch?v=B_GCz4X8v9s",
    "short": false,
-   "views": 9020,
+   "views": 9022,
    "thumb": "https://i3.ytimg.com/vi/B_GCz4X8v9s/hqdefault.jpg",
    "desc": "\"Ja nie gonię rynku ... to rynek jest dla mnie, a nie ja dla rynku\" - by Stanek Witam na kanale ! Kanał ten ma charakter edukacyjny i informacyjny ! Jest to \"moja przestrzeń\" ,w której to omawiam swoje przemyślenia odnośnie rynku ! Żadne \"BS\" \"róźowe okulary\"…",
    "levels": [],
