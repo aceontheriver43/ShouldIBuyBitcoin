@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T06:12:00+00:00",
+ "updated": "2027-01-01T07:30:05+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
@@ -7,62 +7,62 @@
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "phil",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 4,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "pifagor",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "cowen",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   },
   {
    "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-01T06:12:00+00:00"
+   "checked": "2027-01-01T07:30:05+00:00"
   }
  ],
  "videos": [
@@ -437,7 +437,7 @@
    "updated": "2026-12-30T21:37:38+00:00",
    "url": "https://www.youtube.com/watch?v=_k_TjEbDTRY",
    "short": false,
-   "views": 35293,
+   "views": 35326,
    "thumb": "https://i4.ytimg.com/vi/_k_TjEbDTRY/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ставим Дно по Биткойн(BTC) 4:30 Как покупать Биткойн? 5:40 Локальный разбор по Биткойн 8:50 Готовые стратегии на pifagor.tarde 10:30 Где искать точки в Лонг по Биткойн? 12:30 Что ждет Биткойн в глобальной перспективе? 17:1…",
    "levels": [],
@@ -671,7 +671,7 @@
    "updated": "2026-12-25T20:55:01+00:00",
    "url": "https://www.youtube.com/shorts/BPmCUy_LXGs",
    "short": true,
-   "views": 13540,
+   "views": 13538,
    "thumb": "https://i3.ytimg.com/vi/BPmCUy_LXGs/hqdefault.jpg",
    "desc": "➡️ Смотри НОВЫЙ ВЫПУСК про BTC и АЛЬТУ! Уже на КАНАЛЕ!!!",
    "levels": [],
@@ -1213,7 +1213,7 @@
    "updated": "2026-12-08T22:23:06+00:00",
    "url": "https://www.youtube.com/watch?v=ybCFVhlO6Gw",
    "short": false,
-   "views": 39297,
+   "views": 39298,
    "thumb": "https://i2.ytimg.com/vi/ybCFVhlO6Gw/hqdefault.jpg",
    "desc": "📌 Подпишитесь на другие каналы: 0:00 Ставим Дно по Биткойн(BTC) 5:00 Что с моими текущими сделками? 7:30 Точки входа в Лонг по Биткойн 9:30 Если страшно покупать 13:20 Ожидания по Эфиру(ETH) 14:50 Когда буду продавать Спот Биткойн?",
    "levels": [],
