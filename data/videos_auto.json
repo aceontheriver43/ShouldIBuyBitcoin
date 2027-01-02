@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T04:58:49+00:00",
+ "updated": "2027-01-02T05:54:51+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
@@ -7,63 +7,62 @@
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "stasiak",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 4,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "jarzombek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "pifagor",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "cowen",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   },
   {
    "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T04:58:49+00:00"
+   "checked": "2027-01-02T05:54:51+00:00"
   }
  ],
  "videos": [
@@ -186,7 +185,7 @@
    "updated": "2026-12-31T07:34:14+00:00",
    "url": "https://www.youtube.com/shorts/L6ubMy01g2U",
    "short": true,
-   "views": 2864,
+   "views": 2998,
    "thumb": "https://i1.ytimg.com/vi/L6ubMy01g2U/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -240,7 +239,7 @@
    "updated": "2026-12-30T04:27:17+00:00",
    "url": "https://www.youtube.com/watch?v=NALACNXgFw8",
    "short": false,
-   "views": 5261,
+   "views": 5359,
    "thumb": "https://i3.ytimg.com/vi/NALACNXgFw8/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -312,7 +311,7 @@
    "updated": "2027-01-01T09:22:57+00:00",
    "url": "https://www.youtube.com/watch?v=rP2nK-vZZOM",
    "short": false,
-   "views": 20519,
+   "views": 20851,
    "thumb": "https://i3.ytimg.com/vi/rP2nK-vZZOM/hqdefault.jpg",
    "desc": "🟢 A rejestrując się ze mnie zyskujesz też dostęp do: - Moich zagrań tradingowych - Zagrań moich traderów - Sekcji dla początkujące - 10H live tygodniowo - Darmowych narzędzi tradingowych oraz indykatorów 0:00 - Intro 0:23 - Dane On-Chain 6:00 - Najważniejsze …",
    "levels": [],
@@ -546,7 +545,7 @@
    "updated": "2026-12-28T21:39:34+00:00",
    "url": "https://www.youtube.com/shorts/jNTLhPRf330",
    "short": true,
-   "views": 4038,
+   "views": 4054,
    "thumb": "https://i3.ytimg.com/vi/jNTLhPRf330/hqdefault.jpg",
    "desc": "",
    "levels": [],
@@ -600,7 +599,7 @@
    "updated": "2026-12-27T18:45:51+00:00",
    "url": "https://www.youtube.com/watch?v=xOfoJFpoZ1c",
    "short": false,
-   "views": 4836,
+   "views": 4843,
    "thumb": "https://i1.ytimg.com/vi/xOfoJFpoZ1c/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -672,7 +671,7 @@
    "updated": "2026-12-23T05:59:28+00:00",
    "url": "https://www.youtube.com/watch?v=DKuAQYZEJHA",
    "short": false,
-   "views": 18110,
+   "views": 18120,
    "thumb": "https://i1.ytimg.com/vi/DKuAQYZEJHA/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -762,7 +761,7 @@
    "updated": "2026-12-28T16:29:16+00:00",
    "url": "https://www.youtube.com/watch?v=36sEkoZlBrw",
    "short": false,
-   "views": 31036,
+   "views": 31059,
    "thumb": "https://i4.ytimg.com/vi/36sEkoZlBrw/hqdefault.jpg",
    "desc": "🟢 A rejestrując się ze mnie zyskujesz też dostęp do: - Moich zagrań tradingowych - Zagrań moich traderów - Sekcji dla początkujące - 10H live tygodniowo - Darmowych narzędzi tradingowych oraz indykatorów Kontakt📧: jakub.stasiak.krypto@gmail.com Pamiętaj! Inwe…",
    "levels": [],
@@ -798,7 +797,7 @@
    "updated": "2026-12-25T17:53:54+00:00",
    "url": "https://www.youtube.com/watch?v=Qx_GEZvkoMA",
    "short": false,
-   "views": 34376,
+   "views": 34391,
    "thumb": "https://i2.ytimg.com/vi/Qx_GEZvkoMA/hqdefault.jpg",
    "desc": "🟢 A rejestrując się ze mnie zyskujesz też dostęp do: - Moich zagrań tradingowych - Zagrań moich traderów - Sekcji dla początkujące - 10H live tygodniowo - Darmowych narzędzi tradingowych oraz indykatorów Kontakt📧: jakub.stasiak.krypto@gmail.com Pamiętaj! Inwe…",
    "levels": [],
@@ -906,7 +905,7 @@
    "updated": "2026-12-19T21:08:33+00:00",
    "url": "https://www.youtube.com/watch?v=82Ri33cipXU",
    "short": false,
-   "views": 4915,
+   "views": 4917,
    "thumb": "https://i1.ytimg.com/vi/82Ri33cipXU/hqdefault.jpg",
    "desc": "Wszystkich moich zagrań Zagrań moich traderów Dodatkowych LIVE Sekcji akademii Darmowych narzędzi tradingowych oraz indykatorów Twitter🔔:   / cryptostasiak Instagram🔔:   / cryptostasiak Kontakt📧: jakub.stasiak.krypto@gmail.com Uwaga! : To video i jego treść n…",
    "levels": [],
@@ -924,7 +923,7 @@
    "updated": "2026-12-17T09:06:30+00:00",
    "url": "https://www.youtube.com/shorts/O4YMZHIxM6Y",
    "short": true,
-   "views": 2072,
+   "views": 2099,
    "thumb": "https://i4.ytimg.com/vi/O4YMZHIxM6Y/hqdefault.jpg",
    "desc": "",
    "levels": [],
