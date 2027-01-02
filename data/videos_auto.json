@@ -1,66 +1,67 @@
 {
- "updated": "2027-01-02T02:59:09+00:00",
+ "updated": "2027-01-02T03:59:51+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
    "key": "tk",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "stanek",
-   "ok": true,
-   "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
+   "count": 4,
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
+   "ok": true,
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "pifagor",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "cowen",
    "ok": true,
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   },
   {
    "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T02:59:09+00:00"
+   "checked": "2027-01-02T03:59:51+00:00"
   }
  ],
  "videos": [
@@ -111,7 +112,7 @@
    "updated": "2027-01-01T08:08:17+00:00",
    "url": "https://www.youtube.com/shorts/uJ1rZjHVu7Q",
    "short": true,
-   "views": 10723,
+   "views": 10836,
    "thumb": "https://i2.ytimg.com/vi/uJ1rZjHVu7Q/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -129,7 +130,7 @@
    "updated": "2026-12-31T20:35:08+00:00",
    "url": "https://www.youtube.com/watch?v=5nAuqP-6smA",
    "short": false,
-   "views": 97277,
+   "views": 98122,
    "thumb": "https://i2.ytimg.com/vi/5nAuqP-6smA/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -201,7 +202,7 @@
    "updated": "2026-12-31T07:39:46+00:00",
    "url": "https://www.youtube.com/watch?v=fiHTKpMm7FE",
    "short": false,
-   "views": 13817,
+   "views": 14968,
    "thumb": "https://i3.ytimg.com/vi/fiHTKpMm7FE/hqdefault.jpg",
    "desc": "🎯 W jaki sposób zarobić na rynku w roku 2027? Zapisz się na webinar: Data: 12.01.2027 Godzina: 19:00 👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy 2027 rok będzie najbardziej przełomowym rokiem w historii ludzkości? Rozwój sztucznej inteligencji…",
    "levels": [],
@@ -255,7 +256,7 @@
    "updated": "2026-12-30T10:29:12+00:00",
    "url": "https://www.youtube.com/shorts/_9nIFHvuIIE",
    "short": true,
-   "views": 2710,
+   "views": 2711,
    "thumb": "https://i4.ytimg.com/vi/_9nIFHvuIIE/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -273,7 +274,7 @@
    "updated": "2026-12-31T23:44:41+00:00",
    "url": "https://www.youtube.com/watch?v=xf7Fei3Tql8",
    "short": false,
-   "views": 164775,
+   "views": 164911,
    "thumb": "https://i1.ytimg.com/vi/xf7Fei3Tql8/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -345,7 +346,7 @@
    "updated": "2026-12-31T21:05:20+00:00",
    "url": "https://www.youtube.com/shorts/ae21P6siE-Q",
    "short": true,
-   "views": 8312,
+   "views": 8358,
    "thumb": "https://i2.ytimg.com/vi/ae21P6siE-Q/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -363,7 +364,7 @@
    "updated": "2026-12-29T23:58:29+00:00",
    "url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
    "short": false,
-   "views": 226160,
+   "views": 226384,
    "thumb": "https://i3.ytimg.com/vi/z_O4cqnNHv0/hqdefault.jpg",
    "desc": "Join the ITC Investor Network: *Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, …",
    "levels": [],
@@ -435,7 +436,7 @@
    "updated": "2026-12-30T21:37:10+00:00",
    "url": "https://www.youtube.com/watch?v=ZmyRiN7nago",
    "short": false,
-   "views": 232615,
+   "views": 232718,
    "thumb": "https://i3.ytimg.com/vi/ZmyRiN7nago/hqdefault.jpg",
    "desc": "Join the ITC Investor Network: *Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, …",
    "levels": [],
@@ -507,7 +508,7 @@
    "updated": "2026-12-28T21:34:33+00:00",
    "url": "https://www.youtube.com/shorts/hek1zzwkNRw",
    "short": true,
-   "views": 3355,
+   "views": 3360,
    "thumb": "https://i1.ytimg.com/vi/hek1zzwkNRw/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -525,7 +526,7 @@
    "updated": "2026-12-27T23:50:34+00:00",
    "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
    "short": false,
-   "views": 205020,
+   "views": 205023,
    "thumb": "https://i2.ytimg.com/vi/Y9GgouRfpk0/hqdefault.jpg",
    "desc": "*Disclaimer: The information presented within this video is NOT financial advice.* TikTok: tiktok.com/@benjamincowencrypto ⚠️Beware of all the fake Ben *scam-bots.* ⚠️Only *scammers* post an Email or Phone#. ⚠️Report all Email, Telegram and Ph# *scams.* *Ben …",
    "levels": [],
@@ -977,7 +978,7 @@
    "updated": "2026-12-19T01:12:45+00:00",
    "url": "https://www.youtube.com/watch?v=1uCPi3BNpLY",
    "short": false,
-   "views": 38480,
+   "views": 38510,
    "thumb": "https://i2.ytimg.com/vi/1uCPi3BNpLY/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami narodzin AGI? Tempo rozwoju sztucznej inteligencji zaczyna przekraczać najśmielsze oczekiwania. Premiera GPT 6.3 od OpenAI, kolejne przełomy w matematyce, imponujące możliw…",
    "levels": [],
@@ -1085,7 +1086,7 @@
    "updated": "2026-12-13T21:04:49+00:00",
    "url": "https://www.youtube.com/watch?v=lkpWP_qE078",
    "short": false,
-   "views": 51893,
+   "views": 51902,
    "thumb": "https://i1.ytimg.com/vi/lkpWP_qE078/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin jest naprawdę zagrożony? Czy sztuczna inteligencja może złamać kryptografię, na której opiera się bezpieczeństwo kryptowalut? A może jesteśmy świadkami kolejnej fali FUD-u, napędzanej przez n…",
    "levels": [],
@@ -1247,7 +1248,7 @@
    "updated": "2026-12-06T21:08:29+00:00",
    "url": "https://www.youtube.com/watch?v=_dNsLLbwsYU",
    "short": false,
-   "views": 67051,
+   "views": 67060,
    "thumb": "https://i4.ytimg.com/vi/_dNsLLbwsYU/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin został złamany przez sztuczną inteligencję? Czy dynamiczny rozwój AI może zagrozić bezpieczeństwu kryptowalut i fundamentom, na których opiera się cały rynek? W dzisiejszym odcinku analizuję …",
    "levels": [],
@@ -1301,7 +1302,7 @@
    "updated": "2026-12-21T09:47:05+00:00",
    "url": "https://www.youtube.com/watch?v=Y7sse9XlZj8",
    "short": false,
-   "views": 84017,
+   "views": 84029,
    "thumb": "https://i2.ytimg.com/vi/Y7sse9XlZj8/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy Bitcoin znajduje się w kluczowym momencie swojego cyklu? Czy obecny strach na rynku kryptowalut przypomina sytuację z 2023 roku, a historia może się powtórzyć? Jednocześnie rozwój sztucznej inteligen…",
    "levels": [],
@@ -1373,7 +1374,7 @@
    "updated": "2026-12-24T15:41:28+00:00",
    "url": "https://www.youtube.com/watch?v=nutw6kJ75RQ",
    "short": false,
-   "views": 43102,
+   "views": 43104,
    "thumb": "https://i3.ytimg.com/vi/nutw6kJ75RQ/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: ▸   / jarzooomb ▸   / jarzoombek Czy właśnie jesteśmy świadkami początku ery superinteligencji? Sztuczna inteligencja zaczyna osiągać 100% w niektórych benchmarkach, pomaga rozwiązywać największe zagadki matematyczne ludzkości, a Google…",
    "levels": [],
@@ -1409,7 +1410,7 @@
    "updated": "2026-11-25T12:01:45+00:00",
    "url": "https://www.youtube.com/watch?v=KP7Lkm5sZPs",
    "short": false,
-   "views": 43289,
+   "views": 43300,
    "thumb": "https://i4.ytimg.com/vi/KP7Lkm5sZPs/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: AI zmienia internet, a giganci technologiczni zaczynają reagować! Czy sztuczna inteligencja zmieni internet nie do poznania? Dlaczego agenci AI są blokowani przed robieniem zakupów? Czy Adobe i tradycyjni deweloperzy gier mają powody do…",
    "levels": [],
@@ -1445,7 +1446,7 @@
    "updated": "2026-12-22T08:34:38+00:00",
    "url": "https://www.youtube.com/watch?v=gV6gbE-4UHU",
    "short": false,
-   "views": 42529,
+   "views": 42531,
    "thumb": "https://i4.ytimg.com/vi/gV6gbE-4UHU/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: Bitcoin znalazł się na jednym z najważniejszych poziomów technicznych dla dalszego przebiegu hossy! Czy BTC zdoła obronić kluczowe wsparcie i rozpocząć kolejne odbicie, czy czeka nas pogłębienie spadków? W dzisiejszej analizie rynku kry…",
    "levels": [],
@@ -1481,7 +1482,7 @@
    "updated": "2026-11-25T12:02:26+00:00",
    "url": "https://www.youtube.com/watch?v=n4MH4Ulb8fw",
    "short": false,
-   "views": 42349,
+   "views": 42347,
    "thumb": "https://i3.ytimg.com/vi/n4MH4Ulb8fw/hqdefault.jpg",
    "desc": "👨‍💻 MOJE SOCIAL MEDIA: WAŻNE! Każdy materiał opublikowany na kanale \"Jarzombek\" oraz w grupie telegramowej do której dostęp znajdziecie powyżej, jest tylko i wyłącznie moją opinią. Dzielę się z Wami moimi przemyśleniami, analizami i wieloletnim doświadczeniem…",
    "levels": [],
