@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T03:59:51+00:00",
+ "updated": "2027-01-02T04:58:49+00:00",
  "source": "YouTube RSS (oficjalne kanały)",
  "channels": [
   {
@@ -7,61 +7,63 @@
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "t21",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "phil",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "stasiak",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "stanek",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 4,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "jarzombek",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "pifagor",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "cowen",
-   "ok": true,
+   "ok": false,
+   "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   },
   {
    "key": "strategy",
    "ok": false,
    "error": "HTTP Error 503: Service Unavailable",
    "count": 10,
-   "checked": "2027-01-02T03:59:51+00:00"
+   "checked": "2027-01-02T04:58:49+00:00"
   }
  ],
  "videos": [
